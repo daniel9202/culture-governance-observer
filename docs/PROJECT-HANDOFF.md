@@ -1,5 +1,25 @@
 # 文化治理觀察站｜專案交接文件
 
+## 2026-11-14 HPDAN-Codex｜比對與發布實作前檢查（尚未部署）
+
+使用者已確認新增 AR:AV 五欄（處理方式、對應原筆ID、寫入內容、更正理由、寫入commit），新增 ready_to_write、written、pending_check、not_included 四個審核狀態，accepted 顯示「待比對」。本次只讀 Sheet 追查與記錄；尚未修改 apps-script、寫入 Sheet、commit、push 或 clasp 部署。需求依遠端 beta commit `47227184d47f8aded02c0455732b974aceacab39` 的 `docs/REVIEW-CONSOLE-COMPARE.md`。
+
+### 無正式欄名的舊分析資料：原樣保留
+
+- 實查「審核資料」AF2:AJ1690：非空資料位於第1399–1605列，共207列，AF:AJ五欄各207個非空儲存格；不是空白預留欄。
+- 補查AF1399:AQ1605，其內容依次符合舊AI分析格式：AF=AI摘要、AG=AI分類、AH=AI判斷理由、AI=信心分數、AJ=候選人／提出者、AK=政黨／提出者類型、AL=職務、AM=政策主張／具體訴求、AN=人工備註。這是依儲存值及舊程式schema辨識的用途，沒有將目前預設標題重新命名。
+- 抽查A1399:AQ1403，左側來源收集時間為2026-10-26T08:32:04+00:00；AF之後是同一批來源的較早分析版本。例如第1403列童子瑋，左側I:P已是後續修訂的客家政見內容，AF:AM仍留較早摘要與「職務不適用」判讀。不能拿右側舊分析覆蓋已審核內容。
+- `scripts/google_review_pipeline.py` 舊版（可見commit `9e985f4`）的summary/category/reason/confidence/actor/actor_type/office/policy_or_request/note輸出順序，與AF:AN相符；現行程式已改成固定範圍寫入並讀回驗證，註解也記錄2026-10-26 append API表格結尾判斷異常。據此可判斷是歷史AI分析輸出遺留；**尚無當次寫入回應或版本紀錄，不能確認究竟是哪次呼叫、操作者或哪個偏移錯誤造成，不能把推測寫成已證實原因**。
+- AO:AQ也一律保留，不清空、不改標題。新功能只使用有正式欄名的資料；AR:AV接在現有43欄之後，避免占用或覆寫任何歷史內容。
+
+### Git與部署阻礙
+
+- 本工作階段環境明確將repo的`.git`設為read；`.git`及`FETCH_HEAD`的NTFS ACL另可見sandbox SID之Deny Write規則。`git fetch origin`再試仍報cannot open '.git/FETCH_HEAD': Permission denied。不是單純檔案唯讀屬性，不能在此工作階段繞過或移除sandbox限制；需由執行環境恢復Git中繼資料的正常寫入權限。
+- `.git/hooks/commit-msg`已存在，未設定覆蓋的core.hooksPath；hook以`git interpret-trailers --in-place --if-exists doNothing --trailer "Machine: $machine"`加註來源，machine優先取COMPUTERNAME，目前為HPDAN。沒有修改hook，也尚未實際commit驗證。
+- `gh api user --jq .login`目前回HTTP 401 Requires authentication；本機CLI登入尚未能確認為daniel9202。GitHub連接工具的登入不等同本機gh登入。
+- 依使用者要求，先修好Git再進第二步；目前停在此阻礙。正式部署未動，沒有執行任何審核核准。後續推@HEAD後，只做讀取及截圖，等第三步匯入真資料才由使用者實測審核。
+- 本次交接紀錄只新增在現有文件，未以遠端整份文件覆蓋本機；Git恢復後須先同步最新beta，再保留此段完成commit。不要夾帶其他未提交資料。
+
 更新日期：2026-10-02（Asia/Taipei；補上跨帳號資料／版面協作規約；設計端更新工作進度、地圖、現任追蹤）
 
 適用對象：接手本專案的另一台電腦、開發者或 AI。
