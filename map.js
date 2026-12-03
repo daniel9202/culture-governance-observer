@@ -359,11 +359,24 @@ function incumbentCard(item){
   </a>`;
 }
 
+// 當選縣市長（點縣轄市時為縣轄市長）：名單來自中選會；有收錄文化政策的連到候選人頁，沒有的也照列。
+function electedMayorBlock(city,town){
+  if(!electionLoaded())return '';
+  if(ELECTION_PENDING_CITIES.includes(city))return '<p class="map-elected map-elected-pending"><span>當選人</span>驗票中，中選會公告後補上</p>';
+  const winner=electedList().find(row=>row.city===city&&(town?row.office==='縣轄市長'&&row.district===town.town:row.office==='縣市長'));
+  if(!winner)return '';
+  const pool=town?townshipCandidates(town):(byOffice.mayor.get(city)||[]);
+  const recorded=pool.find(item=>item.elected&&item.candidate===winner.candidate);
+  const party=partyInfo(winner.party),name=esc(winner.candidate);
+  const status=winner.result_status==='公告當選'?'中選會公告當選':'依中選會開票結果';
+  return `<p class="map-elected" style="${partyStyle(party)}"><span>當選人</span><span class="map-elected-name">${recorded?`<a href="${esc(candidateUrl(recorded))}">${name}</a>`:`<strong>${name}</strong>`}<em><i></i>${esc(winner.party||party.short)}</em></span><small>${esc(status)} · 得票 ${Number(winner.votes).toLocaleString('zh-TW')} 票${recorded?'':' · 尚未收錄文化政策'}</small></p>`;
+}
+
 function candidateCard(item,{district=true}={}){
   const party=partyInfo(item.party),counts=candidateSummaryCounts(item);
   const shared=item.shared_policies.length?`<span class="map-shared">共同政見 ${item.shared_policies.length} 項</span>`:'';
   return `<a class="map-candidate" href="${esc(candidateUrl(item))}" style="${partyStyle(party)}">
-    <div class="map-candidate-head"><div><h3>${esc(item.candidate)}${ballotBadge(item)}</h3><span class="map-party"><i></i>${esc(item.party||party.short)}</span>${district&&item.district?`<span class="map-district">${esc(districtLabel(item))}</span>`:''}</div></div>
+    <div class="map-candidate-head"><div><h3>${esc(item.candidate)}${ballotBadge(item)}${electedBadge(item)}</h3><span class="map-party"><i></i>${esc(item.party||party.short)}</span>${district&&item.district?`<span class="map-district">${esc(districtLabel(item))}</span>`:''}</div></div>
     <p class="map-count">收錄 ${counts.proposals} 項政見 · 相關新聞 ${counts.news} 則</p>${shared?`<div class="map-topics">${shared}</div>`:''}
     <span class="map-candidate-more">看文化政見與來源 →</span>
   </a>`;
@@ -421,7 +434,8 @@ function renderDetail(){
       +`<button type="button" class="map-detail-switch" data-back="1">← 回到${esc(city)}全部選舉區</button>`
     :`<p class="kicker">${esc(REGION_OF[city]||'')} / ${OFFICES[office].label}</p><h2>${esc(city)}</h2>`;
   const incumbentBlock=office==='mayor'&&!shape&&!town?(mayorIncumbents.get(city)||[]).map(incumbentCard).join(''):'';
-  detail.innerHTML=head+incumbentBlock+(list.length
+  const electedBlock=office==='mayor'&&!shape?electedMayorBlock(city,town):'';
+  detail.innerHTML=head+electedBlock+incumbentBlock+(list.length
     ?`<p class="map-detail-lead">登記參選 ${total} 位，其中 ${list.length} 位提出文化政策，共 ${list.reduce((sum,item)=>sum+item.recordCount,0)} 筆紀錄。</p>${office==='councilor'&&!shape?districtGroups(list,city):`<div class="map-candidates">${list.map(item=>candidateCard(item,{district:!shape})).join('')}</div>`}${missingNote}${regionLink}`
     :`<p class="map-detail-lead">登記參選 ${total} 位，目前尚未收錄符合口徑的文化政策。這不代表候選人沒有提出，只是本站還沒有可查核的資料。</p>${office==='mayor'&&missing.length?`<p class="map-detail-missing">登記參選人：${nameList(missing,12)}</p>`:''}${regionLink}`)+foot;
   detail.querySelector('[data-back]')?.addEventListener('click',()=>{activeDistrict='';activeTownship='';renderDistricts();renderDetail()});
@@ -452,7 +466,7 @@ function setLayer(next){
   drawMap();applyZoom(activeCity);renderDetail();renderLegend();
 }
 
-const chips=list=>list.length?list.map(item=>`<a class="compare-chip" href="${esc(candidateUrl(item))}" style="${partyStyle(partyInfo(item.party))}"><i></i>${esc(item.candidate)}<small>${esc(partyInfo(item.party).short)}</small></a>`).join(''):'<span class="compare-none">尚未收錄</span>';
+const chips=list=>list.length?list.map(item=>`<a class="compare-chip" href="${esc(candidateUrl(item))}" style="${partyStyle(partyInfo(item.party))}"><i></i>${esc(item.candidate)}${item.elected?'<b class="compare-elected">當選</b>':''}<small>${esc(partyInfo(item.party).short)}</small></a>`).join(''):'<span class="compare-none">尚未收錄</span>';
 function renderCompare(){
   document.getElementById('compareList').innerHTML=REGIONS.map(([region,cities])=>`<div class="compare-region"><h3>${region}</h3>${cities.map(city=>{
     const mayors=byOffice.mayor.get(city)||[],councilors=byOffice.councilor.get(city)||[];
@@ -490,7 +504,7 @@ function renderParties(){
 
 const loadJson=(url,message)=>fetch(url).then(response=>{if(!response.ok)throw Error(message);return response.json()});
 // 名冊由 loadCandidateDataset 一併載入（同時供議員選區查詢），不另外重複讀取。
-Promise.all([loadJson('map-geometry.json','無法讀取地圖'),loadCandidateDataset({districts:true,ballots:true}),loadJson('data/party_colors.json','無法讀取政黨色'),
+Promise.all([loadJson('map-geometry.json','無法讀取地圖'),loadCandidateDataset({districts:true,ballots:true,elected:true}),loadJson('data/party_colors.json','無法讀取政黨色'),
   // 選舉區界線讀不到時只是沒有界線，不影響其餘地圖
   fetch('district-geometry.json').then(response=>response.ok?response.json():null).catch(()=>null),
   // 縣轄市界線讀不到時只是沒有那一層，不影響其餘地圖

@@ -509,3 +509,21 @@ main>.section:first-child,.method{padding-top:4rem}
 .candidate-ballot:empty{display:none}
 .candidate-ballot .ballot-number{margin-left:0}
 .candidate-ballot .ballot-source{margin:0;flex:1 1 12rem}
+/* 當選標記（2026-12-03）：實心墨色，與號次的空心圓區隔，不用政黨色 */
+.elected-badge{display:inline-flex;align-items:baseline;gap:.3rem;margin-left:.45rem;padding:.18rem .45rem .22rem;background:var(--ink);color:var(--surface);font:800 .8rem/1.1 "Noto Sans TC","PingFang TC",sans-serif;letter-spacing:.06em;vertical-align:middle;white-space:nowrap}
+.candidate-ballot .elected-badge{margin-left:0;align-self:flex-start;margin-top:.05rem}
+.chip-elected,.compare-elected{display:inline-block;margin-left:.3rem;padding:0 .3rem;background:var(--ink);color:var(--surface);font-size:.68rem;font-weight:800;line-height:1.5;vertical-align:middle}
+.elected-toggle{display:inline-flex;align-items:center;gap:.45rem;margin-top:1.2rem;font-size:.92rem;font-weight:700;cursor:pointer}
+.elected-toggle input{width:1.05rem;height:1.05rem;accent-color:var(--ink);margin:0}
+.elected-toggle[hidden],.elected-coverage[hidden]{display:none}
+.elected-coverage{margin:.8rem 0 -.6rem;font-size:.88rem;line-height:1.7}
+.elected-coverage span{display:block;color:var(--muted);font-size:.8rem}
+.map-elected{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:.15rem .7rem;margin:1rem 0;padding:.8rem 1rem;background:var(--surface);border-left:4px solid var(--party,var(--ink))}
+.map-elected>span:first-child{grid-row:span 2;padding:.15rem .4rem;background:var(--ink);color:var(--surface);font-size:.75rem;font-weight:800;letter-spacing:.06em}
+.map-elected a,.map-elected strong{font:800 1.3rem/1.2 "Noto Sans TC","PingFang TC",sans-serif;color:var(--ink)}
+.map-elected a{text-underline-offset:3px}
+.map-elected em{font-style:normal;font-size:.82rem;font-weight:700;margin-left:.5rem;display:inline-flex;align-items:center;gap:.3rem}
+.map-elected em i{width:9px;height:9px;border-radius:50%;background:var(--party,var(--ink))}
+.map-elected small{grid-column:2;font-size:.8rem;color:var(--muted)}
+.map-elected-pending{display:block;color:var(--muted);font-size:.88rem}
+.map-elected-pending>span:first-child{margin-right:.6rem}
