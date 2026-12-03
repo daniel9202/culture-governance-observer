@@ -2,6 +2,14 @@
 
 正式資料請編輯 `data/input/` 內的 CSV；JSON 由部署流程自動產生，不要直接修改。
 
+## `election_results.csv`
+
+2026 年地方選舉當選人名單，獨立於候選人名冊與政見資料；只收當選人，一人一列。欄位依 2026-12-03 設計端交接規格：`city`、`office`（`縣市長`、`縣市議員`、`縣轄市長`）、`district`、`candidate`（含原住民族傳統名字）、`party`、`votes`（正整數）、`result_status`（`開票結果` 或 `公告當選`）、`result_source_title`、`result_source_url`、`result_as_of`（來源資料日期，YYYY-MM-DD）。身分四欄須精確對應 `registered_candidates.csv`；政黨照名冊，原始「無」統一為「無黨籍」。同一縣市、職務、姓名不得重複。
+
+來源限 `https://web.cec.gov.tw/` 或 `https://vote.cec.gov.tw/` 的實際結果或公告網址。有表12時採表12當選人名單，其餘用官方計票結果頁明示「◎」的記錄，均記為 `開票結果`。取得正式公告後須逐筆核對並更新狀態、來源及日期。輸出 `data/election_results.json`，檔案層級以 `sources` 保存 `id`、`title`、`url`、`as_of`，每筆以 `source_id` 對應，不重複附來源欄位。
+
+建置遇名冊無相符身分、非正整數得票、無效狀態／來源／日期、重複當選人或政黨不符時失敗。姓名近似僅提示可能的名冊寫法，仍須人工查核，不能自動配對。完整性依議員選區公告的 `seats`、各縣市長及縣轄市長選區逐區警告；雲林縣、花蓮縣驗票期間暫不納入完整性檢查，也暫不收錄。全國議員應選 919 人，扣除雲林 45 人、花蓮 33 人為 841 人；縣市長扣除兩縣為 20 人。缺列代表尚未完成核對，不能據此認定落選。
+
 各資料的 `topics` 保留原細標籤；建置依 `config/topic_categories.csv` 產生 `topic_categories`（大類陣列）與 `topic_subcategories`（子類別陣列）。適用於 `candidates`、`civic_policy_calls`、`pledge_fulfillment`、`local_cultural_issues`、`shared_policy_groups`。目前唯一子類別值為 `文化資產／保存`。細標籤未出現在對照表時建置會警告；對照表含 24 類以外的大類時建置會報錯。
 
 ## `candidates.csv`

@@ -555,6 +555,67 @@ def build_ballot_numbers(registered):
         print(f"WARNING ballot_numbers.csv: {len(missing)} 位縣市長／縣市議員尚未取得號次", file=sys.stderr)
     return records, sources
 
+def build_election_results(registered, districts):
+    """獨立當選名單；身分必須精確對上名冊，不猜測姓名或當選狀態。"""
+    records, sources, seen = [], [], set()
+    roster = {(r["city"], r["office"], r["district"], r["candidate"]): r for r in registered}
+    for index, row in enumerate(rows("election_results.csv"), start=2):
+        if not any(row.values()):
+            continue
+        label = f"election_results.csv row {index}"
+        required(row, ["city", "office", "district", "candidate", "party", "votes", "result_status", "result_source_title", "result_source_url", "result_as_of"], label)
+        if row["office"] not in {"縣市長", "縣市議員", "縣轄市長"}:
+            raise ValueError(f"{label}: unsupported office")
+        if not re.fullmatch(r"[0-9]+", row["votes"]) or int(row["votes"]) <= 0:
+            raise ValueError(f"{label}: votes must be a positive integer")
+        if row["result_status"] not in {"開票結果", "公告當選"}:
+            raise ValueError(f"{label}: result_status must be 開票結果 or 公告當選")
+        valid_date(row["result_as_of"], label)
+        date.fromisoformat(row["result_as_of"])
+        url = row["result_source_url"]
+        parsed = urlparse(url)
+        if parsed.scheme != "https" or parsed.netloc not in {"web.cec.gov.tw", "vote.cec.gov.tw"} or parsed.path in {"", "/"}:
+            raise ValueError(f"{label}: result_source_url must be an actual CEC result or announcement URL")
+        identity = (row["city"], row["office"], row["district"], row["candidate"])
+        if identity not in roster:
+            similar = [r["candidate"] for key, r in roster.items() if key[:3] == identity[:3] and same_candidate(key[3], identity[3])]
+            if similar:
+                report_warnings([f"{label}: 姓名寫法不同；名冊為 {similar}，須人工核對，不能自動配對"])
+            raise ValueError(f"{label}: candidate not found in registered_candidates.csv: {identity}")
+        person = (row["city"], row["office"], row["candidate"])
+        if person in seen:
+            raise ValueError(f"{label}: duplicate elected candidate")
+        seen.add(person)
+        # 名冊原始「無」統一輸出為前台既定的「無黨籍」。
+        expected_party = "無黨籍" if roster[identity]["party"] == "無" else roster[identity]["party"]
+        if row["party"] != expected_party:
+            raise ValueError(f"{label}: party differs from registered_candidates.csv")
+        source = {"title": row["result_source_title"], "url": url, "as_of": row["result_as_of"]}
+        if source not in sources:
+            sources.append(source)
+        record = {field: row[field] for field in ("city", "office", "district", "candidate", "party", "result_status")}
+        record.update(votes=int(row["votes"]), source_id=f"S{sources.index(source) + 1}")
+        records.append(record)
+    for index, source in enumerate(sources, 1):
+        source["id"] = f"S{index}"
+    # 驗票中的雲林、花蓮暫不列入完整性檢查；不能將缺資料當作落選。
+    skipped = {"雲林縣", "花蓮縣"}
+    expected = {}
+    for r in registered:
+        if r["city"] not in skipped and r["office"] in {"縣市長", "縣轄市長"}:
+            expected[(r["city"], r["office"], r["district"])] = 1
+    for d in districts:
+        if d["city"] not in skipped:
+            expected[(d["city"], "縣市議員", d["district"])] = d["seats"]
+    counts = {}
+    for r in records:
+        key = (r["city"], r["office"], r["district"])
+        counts[key] = counts.get(key, 0) + 1
+    report_warnings([f"election_results.csv: {'／'.join(key)} 當選名單 {counts.get(key, 0)} 人，應選 {seats} 人（待補或待查）"
+                     for key, seats in expected.items() if counts.get(key, 0) != seats])
+    return records, sources
+
+
 DISTRICT_TYPES = {"區域", "平地原住民", "山地原住民"}
 ELECTION_DISTRICTS_CONFIG = ROOT / "config" / "election_districts.csv"
 
@@ -676,6 +737,7 @@ if __name__ == "__main__":
     registered, registered_source = build_registered_candidates()
     ballot_numbers, ballot_sources = build_ballot_numbers(registered)
     districts, districts_source = build_election_districts(registered)
+    election_results, result_sources = build_election_results(registered, districts)
     errors, warnings = check_against_registration(candidates, shared_groups, registered)
     party_colors, party_warnings = build_party_colors(candidates, shared_groups)
     report_warnings(warnings + party_warnings + TOPIC_WARNINGS)
@@ -690,6 +752,7 @@ if __name__ == "__main__":
     write("pledge_fulfillment.json", fulfillment)
     write("registered_candidates.json", registered, sources=registered_source)
     write("ballot_numbers.json", ballot_numbers, sources=ballot_sources)
+    write("election_results.json", election_results, sources=result_sources)
     write("election_districts.json", districts, source=districts_source)
     (OUTPUT / "party_colors.json").write_text(json.dumps({"schema_version": "1.1", "last_updated": date.today().isoformat(), **party_colors}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("data validation passed")
