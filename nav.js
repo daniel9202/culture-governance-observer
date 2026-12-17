@@ -5,6 +5,8 @@ if(menuToggle&&siteMenu){
   siteMenu.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMenu));
   document.addEventListener('keydown',event=>{if(event.key==='Escape')closeMenu()});
 }
+// 手機版選舉分頁列可橫向滑動，載入時把目前頁捲進可見範圍（候選人頁由 candidate.js 標示後才有目前頁）。
+window.addEventListener('load',()=>{const tabs=document.querySelector('.h4-tabs'),current=tabs?.querySelector('[aria-current]');if(current)tabs.scrollLeft=current.offsetLeft-tabs.offsetLeft-(tabs.clientWidth-current.offsetWidth)/2});
 const currentPage=location.pathname.split('/').pop()||'index.html';
 siteMenu?.querySelectorAll('a').forEach(link=>{if(link.getAttribute('href')===currentPage)link.setAttribute('aria-current','page')});
 // 「候選人文化政見」子選單：點按鈕展開，點外面或按 Esc 收起；目前頁在子選單內（含候選人頁）時標示整組。

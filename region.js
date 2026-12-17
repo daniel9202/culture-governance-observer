@@ -1,6 +1,8 @@
 const city=new URLSearchParams(location.search).get('city')||'臺北市';
 const safeUrl=value=>{try{const url=new URL(value);return ['http:','https:'].includes(url.protocol)?url.href:'#'}catch{return '#'}};
 const escapeHtml=value=>String(value??'').replace(/[&<>'"]/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[char]));
+CITY_ORDER.forEach(name=>regionCity.append(new Option(name,name,false,name===city)));
+regionCity.addEventListener('change',()=>{location.href=regionUrl(regionCity.value)});
 const num=value=>value==null?'—':Number(value).toLocaleString('zh-TW');
 const moneyThousand=value=>value==null?'—':`${(Number(value)/1000).toLocaleString('zh-TW',{maximumFractionDigits:1})} 百萬元`;
 const metric=(label,value,unit='')=>`<div class="stat-line"><span>${label}</span><strong>${typeof value==='string'?value:num(value)}${unit}</strong></div>`;
@@ -50,7 +52,8 @@ const renderFinanceSection=records=>{
   draw('all');
 };
 
-Promise.all([loadCandidateDataset({districts:true,ballots:true,elected:true}),...['governments','local_cultural_issues','region_metrics'].map(x=>fetch('data/'+x+'.json').then(r=>r.json()))]).then(([p,g,i,m])=>{
+Promise.all([loadCandidateDataset({districts:true,ballots:true,elected:true}),fetch('data/party_colors.json').then(r=>r.ok?r.json():{}).catch(()=>({})),...['governments','local_cultural_issues','region_metrics'].map(x=>fetch('data/'+x+'.json').then(r=>r.json()))]).then(([p,colors,g,i,m])=>{
+  window.PARTY_COLOR_MAP=colors.parties||{};
   const rawPolicies=p.records.filter(x=>x.city===city),P=groupCandidateRecords(rawPolicies,(p.shared_policy_groups||[]).filter(x=>x.city===city)).sort((a,b)=>(a.office==='縣市長'?0:1)-(b.office==='縣市長'?0:1)||compareCandidates(a,b)),G=g.records.filter(x=>x.city===city),I=i.records.filter(x=>x.city===city),M=m.records.find(x=>x.city===city),topics=[...new Set(P.flatMap(x=>x.topics))];
   document.title=`${city}文化政策與議題儀表板｜文化治理觀察站`;
   title.textContent=city+'文化政策與議題儀表板';
@@ -69,13 +72,23 @@ Promise.all([loadCandidateDataset({districts:true,ballots:true,elected:true}),..
       ['文化生態',metric('藝文團體',M.arts_groups,' 個')+metric('文化藝術基金會',M.arts_foundations,' 家')+metric('街頭展演場地',M.street_performance_venues,' 處')+metric('街頭藝人／組數',M.street_artists_or_groups)],
     ].map(([heading,body])=>`<article class="stat-card"><h3>${heading}</h3>${body}</article>`).join('');
     document.getElementById('stats-source').innerHTML=`<p><strong>資料來源：</strong><a href="${escapeHtml(safeUrl(M.source_url))}" target="_blank" rel="noopener">${escapeHtml(M.source_title)} ↗</a></p><p>最後查核：${escapeHtml(M.last_verified)}。${escapeHtml(M.notes)}</p>`;
-    support.innerHTML=`<article class="support-card"><div><p class="kicker">PROGRAM FUNDING</p><h3>社區營造及地方文化館計畫經費</h3><p>僅包含文化部「社區營造」及「博物館與地方文化館」計畫的中央核定補助與地方配合款，不代表中央對地方的全部補助。</p></div><div>${metric('兩項計畫中央核定補助',moneyThousand(M.central_grants_thousand))}${metric('兩項計畫地方配合款',moneyThousand(M.local_matching_thousand))}${metric('社區營造－中央補助',moneyThousand(M.community_grants_thousand))}${metric('社區營造－地方配合',moneyThousand(M.community_matching_thousand))}${metric('博物館／地方文化館－中央補助',moneyThousand(M.museum_hall_grants_thousand))}${metric('博物館／地方文化館－地方配合',moneyThousand(M.museum_hall_matching_thousand))}</div></article>`;
+    support.innerHTML=`<article class="support-card"><div><h3>社區營造及地方文化館計畫經費</h3><p>僅包含文化部「社區營造」及「博物館與地方文化館」計畫的中央核定補助與地方配合款，不代表中央對地方的全部補助。</p></div><div>${metric('兩項計畫中央核定補助',moneyThousand(M.central_grants_thousand))}${metric('兩項計畫地方配合款',moneyThousand(M.local_matching_thousand))}${metric('社區營造－中央補助',moneyThousand(M.community_grants_thousand))}${metric('社區營造－地方配合',moneyThousand(M.community_matching_thousand))}${metric('博物館／地方文化館－中央補助',moneyThousand(M.museum_hall_grants_thousand))}${metric('博物館／地方文化館－地方配合',moneyThousand(M.museum_hall_matching_thousand))}</div></article>`;
   }else{
     stats.innerHTML='<p>縣市文化統計尚待查核。</p>';
     support.innerHTML='';
   }
 
   renderFinanceSection(G);
-  candidates.innerHTML=P.map(x=>renderCandidateCard(x,{showCity:false})).join('')||'<p class="empty">候選人政見尚待收錄。</p>';
+  candidates.innerHTML=P.map(x=>renderCandidateCompact(x)).join('')||'<p class="empty">候選人政見尚待收錄。</p>';
   issues.innerHTML=I.map(x=>`<article class="card"><div class="card-meta"><span class="tag">${escapeHtml(x.issue_type)}</span></div><h3>${escapeHtml(x.title)}</h3><p class="summary">${escapeHtml(x.summary)}</p><a href="${escapeHtml(safeUrl(x.source_url))}" target="_blank" rel="noopener">查看來源 ↗</a></article>`).join('')||'<p class="empty">地方文化議題尚待收錄。</p>';
+  // 資料載入後頁面才有高度，網址帶段落時重新捲到該段。
+  if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }).catch(()=>{lede.textContent='資料載入失敗，請稍後再試。'});
+// 頁內目錄：標示目前捲到的段落。
+const tocLinks=[...document.querySelectorAll('.h4-toc a')];
+const markSection=()=>{
+  const atEnd=innerHeight+scrollY>=document.documentElement.scrollHeight-4;
+  const passed=tocLinks.filter(link=>document.querySelector(link.hash).getBoundingClientRect().top<=140),current=atEnd?tocLinks.at(-1):passed.at(-1)||tocLinks[0];
+  tocLinks.forEach(link=>link===current?link.setAttribute('aria-current','true'):link.removeAttribute('aria-current'));
+};
+addEventListener('scroll',markSection,{passive:true});markSection();

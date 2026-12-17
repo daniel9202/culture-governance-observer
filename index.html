@@ -627,7 +627,7 @@
         }
         h2 small {
           display: block;
-          font-size: 10px;
+          font-size: 12px;
           margin-top: 4px;
         }
         #policy button,
@@ -655,7 +655,13 @@
           padding: 12px 0 20px;
         }
         .eyebrow {
-          font-size: 11px;
+          font-size: 12px;
+        }
+        summary {
+          padding: 10px 0;
+        }
+        #rail {
+          height: 44px;
         }
         #meta {
           font-size: 13px;
@@ -899,7 +905,7 @@
           letter-spacing: -0.04em;
         }
         .major small {
-          font-size: 10px;
+          font-size: 12px;
         }
         .major span,
         .minor span {
@@ -963,6 +969,38 @@
       }
       .major i {
         z-index: 1;
+      }
+      .skip {
+        position: absolute;
+        left: 12px;
+        top: -60px;
+        z-index: 20;
+        padding: 10px 16px;
+        background: var(--t);
+        color: white;
+      }
+      .skip:focus {
+        top: 0;
+      }
+      main:focus {
+        outline: none;
+      }
+      @media (max-width: 720px) {
+        header .brand small {
+          display: none;
+        }
+        .back {
+          display: inline-flex;
+          align-items: center;
+          min-height: 44px;
+          margin-top: 6px;
+        }
+        #hamb,
+        #series,
+        #search,
+        #county {
+          min-height: 44px;
+        }
       }
       .centralGrid {
         display: grid;
@@ -1202,6 +1240,7 @@
     </style>
   </head>
   <body>
+    <a class="skip" href="#main">跳到主要內容</a>
     <div id="load-error" role="alert" hidden>
       部分資料載入失敗，請重新整理。<a href="map.html">前往政見地圖</a>
     </div>
@@ -1212,12 +1251,12 @@
         </svg>
         <div>文化治理觀察站<small>TAIWAN CULTURAL POLICY WATCH</small></div></a
       ><button id="hamb" aria-expanded="false" aria-controls="topnav">選單 ☰</button>
-      <div id="topnav">
+      <div id="topnav" role="navigation" aria-label="主選單">
         <a href="#central">中央文化政策</a><a href="#local">地方文化政策</a><a href="#library">報告資料庫</a
         ><a href="#election">選舉追蹤</a><a href="about.html">關於本站</a>
       </div>
     </header>
-    <main>
+    <main id="main" tabindex="-1">
       <section id="topics">
         <div class="lead">
           <h1>探索台灣文化治理</h1>
@@ -1318,7 +1357,7 @@
         <a href="about.html">關於本站</a> · <a href="mailto:cj@tacps.tw">聯絡我們</a>
       </p>
     </footer>
-    <script src="nav.js?v=20261114-2"></script>
-    <script type="module" src="app.js?v=20261218-2"></script>
+    <script src="nav.js?v=20261218-1"></script>
+    <script type="module" src="app.js?v=20261218-4"></script>
   </body>
 </html>

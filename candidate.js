@@ -6,6 +6,8 @@ const OFFICE_LABEL={mayor:'縣市長',councilor:'縣市議員'};
 // 縣轄市長的 officeKey 和縣市長一樣是 mayor（同一個列表頁），但職務名稱不同，
 // 標題與說明一律用資料本身的 office，不要用 officeKey 反推。
 const officeName=record=>record&&record.office?record.office:OFFICE_LABEL[office];
+// 選舉分頁列：依職務標示所屬的候選人列表。
+document.querySelector(`#electionTabs a[href="${office==='councilor'?'councilors':'mayors'}.html"]`)?.setAttribute('aria-current','true');
 const escapeHtml=value=>String(value??'').replace(/[&<>'"]/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[char]));
 const listPage=key=>`${key==='councilor'?'councilors':'mayors'}.html?city=${encodeURIComponent(city)}`;
 

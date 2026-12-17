@@ -445,6 +445,7 @@ function renderDetail(){
 function selectCity(city,{scroll=false}={}){
   if(city!==activeCity){activeDistrict='';activeTownship=''}
   activeCity=city;
+  document.getElementById('mapCity').value=city;
   document.querySelectorAll('#taiwanMap .county').forEach(node=>node.classList.toggle('is-active',node.dataset.city===city));
   document.querySelector('#taiwanMap .county-outline-active')?.setAttribute('d',document.querySelector(`#taiwanMap .county[data-city="${CSS.escape(city)}"]`)?.getAttribute('d')||'');
   document.querySelectorAll('.compare-row').forEach(node=>node.classList.toggle('is-active',node.dataset.city===city));
@@ -547,10 +548,15 @@ Promise.all([loadJson('map-geometry.json','無法讀取地圖'),loadCandidateDat
   statParties.textContent=new Set(all.map(item=>item.party)).size;
   document.querySelectorAll('[data-office]').forEach(button=>button.addEventListener('click',()=>setOffice(button.dataset.office)));
   document.querySelectorAll('[data-layer]').forEach(button=>button.addEventListener('click',()=>setLayer(button.dataset.layer)));
+  // 縣市選單：手機上小縣市不易點中，鍵盤操作也較快。
+  const citySelect=document.getElementById('mapCity');
+  citySelect.innerHTML=CITY_ORDER.map(city=>`<option>${esc(city)}</option>`).join('');
+  citySelect.addEventListener('change',()=>selectCity(citySelect.value));
   document.getElementById('zoomOut').addEventListener('click',()=>{zoomOff=true;applyZoom(activeCity)});
   window.addEventListener('resize',()=>applyZoom(activeCity,{animate:false}));
   const requested=new URLSearchParams(location.search).get('city');
   activeCity=CITY_ORDER.includes(requested)?requested:CITY_ORDER.find(city=>byOffice.mayor.has(city))||'';
+  citySelect.value=activeCity;
   drawMap();renderCompare();renderLegend();renderParties();selectCity(activeCity);
 }).catch(error=>{
   console.error(error);

@@ -496,6 +496,11 @@ async function start() {
     all = false;
     books();
   };
+  // 首頁用網址的 # 切換畫面，跳到主要內容時不能改動 #，直接移動焦點。
+  q(".skip").onclick = (e) => {
+    e.preventDefault();
+    q("#main").focus();
+  };
   q("#hamb").onclick = (e) => e.target.setAttribute("aria-expanded", q("#topnav").classList.toggle("open"));
   q("#topnav").onclick = () => {
     q("#topnav").classList.remove("open");
@@ -614,6 +619,8 @@ async function start() {
           a.setAttribute("aria-current", "page");
         else a.removeAttribute("aria-current");
       });
+    // 單看報告系列時沒有其他主標題，把「報告資料庫」標為第 1 層
+    q("#library h2").ariaLevel = book ? "1" : null;
     if (book || home) {
       q("#library").hidden = false;
       series = book ? +book[1] : 0;
