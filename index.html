@@ -304,8 +304,7 @@
       .brand,
       #topnav,
       .mast,
-      h2,
-      #sites {
+      h2 {
         display: flex;
         align-items: center;
         gap: 14px;
@@ -451,8 +450,7 @@
         padding-bottom: 38px;
       }
       #policy section,
-      #library,
-      #election {
+      #library {
         border-top: 3px solid var(--t);
       }
       #policy section + section {
@@ -504,11 +502,6 @@
       }
       #more[hidden] {
         display: none;
-      }
-      #sites {
-        flex-wrap: wrap;
-        gap: 16px 36px;
-        margin: 0 0 36px;
       }
       footer {
         padding: 25px 0;
@@ -946,7 +939,8 @@
         }
       }
       #national,
-      #local {
+      #local,
+      #election {
         padding-bottom: 36px;
       }
       #topnav a[aria-current] {
@@ -1109,7 +1103,20 @@
       #finance nav:empty {
         display: none;
       }
+      .major {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .major a:nth-child(3) {
+        color: #143235;
+        background: #e9ecea;
+      }
       @media (max-width: 960px) {
+        .major {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .major a:nth-child(3) {
+          grid-column: span 2;
+        }
         .centralGrid {
           grid-template-columns: 1fr 1fr;
         }
@@ -1221,6 +1228,8 @@
             ><small>NATIONAL</small><b>中央文化政策</b><span>文化財政、補助與文化消費</span><i>→</i></a
           ><a href="#local"
             ><small>LOCAL</small><b>地方文化政策</b><span>縣市地圖與地方文化主題</span><i>→</i></a
+          ><a href="#election"
+            ><small>ELECTION 2026</small><b>選舉追蹤</b><span>候選人文化政見與現任追蹤</span><i>→</i></a
           >
         </div>
       </section>
@@ -1251,6 +1260,14 @@
             <div id="localList" aria-live="polite"></div>
           </div>
         </div>
+      </section>
+      <section id="election" hidden>
+        <a class="back" href="#home">← 首頁</a>
+        <div class="lead">
+          <h1>2026 地方選舉追蹤</h1>
+          <p>查閱候選人的文化政見、現任者的紀錄與民間訴求。</p>
+        </div>
+        <div class="centralGrid" id="sites"></div>
       </section>
       <div id="finance" hidden>
         <a class="back" href="#home">← 回到主題首頁</a>
@@ -1293,10 +1310,6 @@
         <div id="results"></div>
         <button id="more"></button>
       </section>
-      <section id="election">
-        <h2>2026 地方選舉與政策追蹤</h2>
-        <div id="sites"></div>
-      </section>
     </main>
     <footer>
       <a href="#home">回到頁首 ↑</a>
@@ -1306,6 +1319,6 @@
       </p>
     </footer>
     <script src="nav.js?v=20261114-2"></script>
-    <script type="module" src="app.js?v=20261218-1"></script>
+    <script type="module" src="app.js?v=20261218-2"></script>
   </body>
 </html>

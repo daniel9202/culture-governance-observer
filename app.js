@@ -502,13 +502,16 @@ async function start() {
     q("#hamb").setAttribute("aria-expanded", false);
   };
   q("#sites").innerHTML = [
-    ["map", "政見地圖"],
-    ["mayors", "縣市長候選人"],
-    ["councilors", "議員候選人"],
-    ["fulfillment", "現任追蹤"],
-    ["civic", "民間訴求"],
+    ["mayors", "縣市長候選人", "各縣市長候選人的文化政見", "候選人政見"],
+    ["councilors", "議員候選人", "各縣市議員候選人的文化政見", "候選人政見"],
+    ["map", "政見地圖", "從地圖查看各縣市的文化政見", "地圖"],
+    ["fulfillment", "現任追蹤", "首長過去政見的實現進度與民意代表任內問政", "現任者"],
+    ["civic", "民間訴求", "民間團體提出的文化政策訴求", "民間"],
   ]
-    .map(([p, t]) => link(p + ".html", t))
+    .map(
+      ([p, t, d, s]) =>
+        '<a href="' + p + '.html"><i>→</i><small>' + s + "</small><b>" + t + "</b><span>" + d + "</span></a>",
+    )
     .join("");
   document
     .querySelectorAll(".major a")
@@ -517,7 +520,9 @@ async function start() {
         "beforeend",
         '<svg aria-hidden="true" viewBox="0 0 220 168"><g stroke="currentColor" fill="none" stroke-width="1.1">' +
           Array.from({ length: 23 }, (_, j) =>
-            i
+            i === 2
+              ? '<path d="M' + j * 10 + " 170 V" + (120 - ((j * 37) % 90)) + 'h6V170"/>'
+              : i
               ? '<path d="M' +
                 j * 5 +
                 " 170 V" +
@@ -594,8 +599,10 @@ async function start() {
       book = key.match(/^reports-([123])$/),
       local = key === "local" || m?.[1] === "local",
       cent = key === "central" || m?.[1] === "central" || book,
-      home = !(cent || local);
-    for (const id of ["topics", "library", "election"]) q("#" + id).hidden = !home;
+      election = key === "election",
+      home = !(cent || local || election);
+    for (const id of ["topics", "library"]) q("#" + id).hidden = !home;
+    q("#election").hidden = !election;
     q("#national").hidden = key !== "central";
     q("#local").hidden = key !== "local";
     q("#finance").hidden = !m;
@@ -635,7 +642,7 @@ async function start() {
       city = local ? data.findIndex((r) => r[0] === focusCity) + 1 : 0;
       change(i);
     }
-    if (key === "library" || key === "election") q("#" + key).scrollIntoView();
+    if (key === "library") q("#library").scrollIntoView();
     else scrollTo(0, 0);
   }
   pick("");
