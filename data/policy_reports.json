@@ -1,0 +1,226 @@
+{
+  "schema_version": "1.1",
+  "last_updated": "2026-12-18",
+  "records": [
+    {
+      "series": "文化幣",
+      "edition": "2026",
+      "period": "第3季",
+      "title": "115年第三季文化禮金重點使用報告",
+      "published_date": "",
+      "source_url": "https://twcp.moc.gov.tw/prec-u/article/content/30cdfdd46acd4fd5b70f043dc2d9bde2",
+      "report_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/115Q3_Key_Usage_Report(OP).pdf",
+      "attachment_note": ""
+    },
+    {
+      "series": "文化幣",
+      "edition": "2026",
+      "period": "第2季",
+      "title": "115年第二季文化禮金重點使用報告",
+      "published_date": "",
+      "source_url": "https://twcp.moc.gov.tw/prec-u/article/content/30cdfdd46acd4fd5b70f043dc2d9bde2",
+      "report_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/115Q2_Key_Usage_Report(OP).pdf",
+      "attachment_note": ""
+    },
+    {
+      "series": "文化幣",
+      "edition": "2026",
+      "period": "第1季",
+      "title": "115年第一季文化禮金重點使用報告",
+      "published_date": "",
+      "source_url": "https://twcp.moc.gov.tw/prec-u/article/content/30cdfdd46acd4fd5b70f043dc2d9bde2",
+      "report_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/115Q1_Key_Usage_Report(OP).pdf",
+      "attachment_note": ""
+    },
+    {
+      "series": "文化幣",
+      "edition": "2025",
+      "period": "年度",
+      "title": "114年文化禮金重點使用報告",
+      "published_date": "",
+      "source_url": "https://twcp.moc.gov.tw/prec-u/article/content/30cdfdd46acd4fd5b70f043dc2d9bde2",
+      "report_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/114Key_Usage_Report(OP).pdf",
+      "attachment_note": ""
+    },
+    {
+      "series": "文化幣",
+      "edition": "2025",
+      "period": "第3季",
+      "title": "114年第三季文化禮金重點使用報告",
+      "published_date": "",
+      "source_url": "https://twcp.moc.gov.tw/prec-u/article/content/30cdfdd46acd4fd5b70f043dc2d9bde2",
+      "report_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/114Q3_Key_Usage_Report(OP).pdf",
+      "attachment_note": ""
+    },
+    {
+      "series": "文化幣",
+      "edition": "2025",
+      "period": "第2季",
+      "title": "114年第二季文化禮金重點使用報告",
+      "published_date": "",
+      "source_url": "https://twcp.moc.gov.tw/prec-u/article/content/30cdfdd46acd4fd5b70f043dc2d9bde2",
+      "report_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/114Q2_Key_Usage_Report(OP).pdf",
+      "attachment_note": ""
+    },
+    {
+      "series": "文化幣",
+      "edition": "2025",
+      "period": "第1季",
+      "title": "114年第一季文化禮金重點使用報告",
+      "published_date": "",
+      "source_url": "https://twcp.moc.gov.tw/prec-u/article/content/30cdfdd46acd4fd5b70f043dc2d9bde2",
+      "report_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/114Q1_Key_Usage_Report(OP1).pdf",
+      "attachment_note": ""
+    },
+    {
+      "series": "文化幣",
+      "edition": "2024",
+      "period": "年度",
+      "title": "113年文化禮金重點使用報告",
+      "published_date": "",
+      "source_url": "https://twcp.moc.gov.tw/prec-u/article/content/30cdfdd46acd4fd5b70f043dc2d9bde2",
+      "report_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/113Key_Usage_report(OP)4.pdf",
+      "attachment_note": ""
+    },
+    {
+      "series": "文化幣",
+      "edition": "2024",
+      "period": "第3季",
+      "title": "113年第三季文化禮金重點使用報告",
+      "published_date": "",
+      "source_url": "https://twcp.moc.gov.tw/prec-u/article/content/30cdfdd46acd4fd5b70f043dc2d9bde2",
+      "report_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/113Q3Key_Usage_report(OP)2.pdf",
+      "attachment_note": ""
+    },
+    {
+      "series": "文化幣",
+      "edition": "2023",
+      "period": "年度",
+      "title": "112年文化禮金重點使用報告",
+      "published_date": "",
+      "source_url": "https://twcp.moc.gov.tw/prec-u/article/content/30cdfdd46acd4fd5b70f043dc2d9bde2",
+      "report_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/112Key_Usage_report(OP)4.pdf",
+      "attachment_note": ""
+    },
+    {
+      "series": "消費趨勢調查",
+      "edition": "2025",
+      "period": "年度",
+      "title": "2025年臺灣文化內容消費趨勢調查報告",
+      "published_date": "2026-10-06",
+      "source_url": "https://www.taicca.tw/intelligence/industry_research/detail/84",
+      "report_url": "https://research.taicca.tw/pdf/6cb49a4c-22dc-3f6d-bb2f-79f49d8010d5",
+      "attachment_note": "數據與交叉分析表 ZIP"
+    },
+    {
+      "series": "消費趨勢調查",
+      "edition": "2024",
+      "period": "年度",
+      "title": "2024年臺灣文化內容消費趨勢調查報告",
+      "published_date": "2025-09-16",
+      "source_url": "https://www.taicca.tw/intelligence/industry_research/detail/74",
+      "report_url": "",
+      "attachment_note": ""
+    },
+    {
+      "series": "消費趨勢調查",
+      "edition": "2023",
+      "period": "年度",
+      "title": "2023年臺灣文化內容消費趨勢調查報告",
+      "published_date": "2024-08-02",
+      "source_url": "https://www.taicca.tw/intelligence/industry_research/detail/14",
+      "report_url": "",
+      "attachment_note": ""
+    },
+    {
+      "series": "消費趨勢調查",
+      "edition": "2022",
+      "period": "年度",
+      "title": "2022年臺灣文化內容消費趨勢調查計畫",
+      "published_date": "2023-07-07",
+      "source_url": "https://www.taicca.tw/intelligence/industry_research/detail/15",
+      "report_url": "",
+      "attachment_note": ""
+    },
+    {
+      "series": "消費趨勢調查",
+      "edition": "2021",
+      "period": "年度",
+      "title": "2021年臺灣文化內容消費趨勢調查計畫",
+      "published_date": "2022-05-23",
+      "source_url": "https://www.taicca.tw/intelligence/industry_research/detail/16",
+      "report_url": "",
+      "attachment_note": ""
+    },
+    {
+      "series": "消費趨勢調查",
+      "edition": "2020",
+      "period": "年度",
+      "title": "2020年臺灣文化內容消費趨勢調查計畫",
+      "published_date": "2021-04-01",
+      "source_url": "https://www.taicca.tw/intelligence/industry_research/detail/17",
+      "report_url": "",
+      "attachment_note": ""
+    },
+    {
+      "series": "文創產業年報",
+      "edition": "2024",
+      "period": "年度",
+      "title": "2024臺灣文化創意產業發展年報",
+      "published_date": "2026-01-30",
+      "source_url": "https://www.taicca.tw/intelligence/industry_research/detail/77",
+      "report_url": "",
+      "attachment_note": "附錄二 ZIP"
+    },
+    {
+      "series": "文創產業年報",
+      "edition": "2023",
+      "period": "年度",
+      "title": "2023臺灣文化創意產業發展年報",
+      "published_date": "2025-02-07",
+      "source_url": "https://www.taicca.tw/intelligence/industry_research/detail/65",
+      "report_url": "",
+      "attachment_note": ""
+    },
+    {
+      "series": "文創產業年報",
+      "edition": "2022-2023",
+      "period": "年度",
+      "title": "2022-2023臺灣文化創意產業發展年報",
+      "published_date": "2024-02-28",
+      "source_url": "https://www.taicca.tw/intelligence/industry_research/detail/6",
+      "report_url": "",
+      "attachment_note": ""
+    },
+    {
+      "series": "文創產業年報",
+      "edition": "2022",
+      "period": "年度",
+      "title": "2022年臺灣文化創意產業發展年報",
+      "published_date": "2023-03-01",
+      "source_url": "https://www.taicca.tw/intelligence/industry_research/detail/7",
+      "report_url": "",
+      "attachment_note": ""
+    },
+    {
+      "series": "文創產業年報",
+      "edition": "2021",
+      "period": "年度",
+      "title": "2021年臺灣文化創意產業發展年報",
+      "published_date": "2022-05-19",
+      "source_url": "https://www.taicca.tw/intelligence/industry_research/detail/8",
+      "report_url": "",
+      "attachment_note": ""
+    },
+    {
+      "series": "文創產業年報",
+      "edition": "2020",
+      "period": "年度",
+      "title": "2020年臺灣文化創意產業發展年報",
+      "published_date": "2021-07-16",
+      "source_url": "https://www.taicca.tw/intelligence/industry_research/detail/9",
+      "report_url": "",
+      "attachment_note": ""
+    }
+  ]
+}

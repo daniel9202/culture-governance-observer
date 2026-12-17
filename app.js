@@ -1,11 +1,651 @@
-const setStat=(name,value)=>{const el=document.querySelector(`[data-stat="${name}"]`);if(el)el.textContent=Number(value).toLocaleString('zh-TW')};
-Promise.all([loadCandidateDataset(),...['civic_policy_calls','pledge_fulfillment','region_metrics'].map(name=>fetch(`data/${name}.json`).then(r=>r.json()))]).then(([candidates,civic,fulfillment,regions])=>{
-  const councilors=candidates.records.filter(x=>String(x.office).includes('議員'));
-  setStat('mayors',candidates.records.length-councilors.length);
-  setStat('map-cities',new Set(candidates.records.map(x=>x.city)).size);
-  setStat('councilors',councilors.length);
-  setStat('regions',new Set(regions.records.map(x=>x.city)).size);
-  setStat('fulfillment',fulfillment.records.length+(candidates.incumbent_records||[]).length);
-  setStat('civic',civic.records.length);
-  updated.textContent=`最後更新 ${[candidates,civic,fulfillment,regions].map(x=>x.last_updated).sort().pop()}`;
-}).catch(()=>{updated.textContent='資料載入失敗，請稍後再試。'});
+function countyMap(g) {
+  let lines = "",
+    shapes = "",
+    left = [
+      "臺北市",
+      "桃園市",
+      "新竹縣",
+      "新竹市",
+      "苗栗縣",
+      "臺中市",
+      "彰化縣",
+      "雲林縣",
+      "嘉義市",
+      "嘉義縣",
+      "臺南市",
+      "高雄市",
+      "屏東縣",
+    ];
+  for (let {
+    name: c,
+    d,
+    anchor: [x, y],
+  } of g.counties) {
+    let island = x < 100,
+      j = left.indexOf(c),
+      a = j >= 0 ? 142 : 552,
+      b =
+        j >= 0
+          ? [34, 86, 185, 136, 230, 276, 322, 368, 414, 460, 506, 552, 623][j]
+          : { 基隆市: 39, 新北市: 100, 宜蘭縣: 178, 南投縣: 280, 花蓮縣: 360, 臺東縣: 526 }[c];
+    if (island) {
+      x -= 144;
+      a = -57;
+      b = y + 65;
+    }
+    shapes +=
+      '<path data-c="' +
+      c +
+      '" transform="translate(' +
+      (island ? -144 : 0) +
+      ' 0)" d="' +
+      d +
+      '"><title>' +
+      c +
+      "</title></path>";
+    if (!island)
+      lines +=
+        '<polyline points="' +
+        x +
+        "," +
+        y +
+        " " +
+        (x + (a - x) * 0.73) +
+        "," +
+        b +
+        " " +
+        a +
+        "," +
+        b +
+        '"/><circle r="3.3" cx="' +
+        x +
+        '" cy="' +
+        y +
+        '"/>';
+    lines +=
+      '<text data-c="' +
+      c +
+      '" text-anchor="' +
+      (island ? "middle" : j >= 0 ? "end" : "start") +
+      '" x="' +
+      (island ? a : j >= 0 ? a - 7 : a + 7) +
+      '" y="' +
+      (b + 7) +
+      '">' +
+      c +
+      "</text>";
+  }
+  let map =
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-137 0 785 760" aria-label="選擇台灣縣市">' +
+    shapes +
+    lines +
+    "</svg>";
+  return map;
+}
+async function loadJson(file) {
+  const response = await fetch(file);
+  if (!response.ok) throw Error(file + " " + response.status);
+  return response.json();
+}
+function escapeHTML(s) {
+  return String(s).replace(
+    /[&<>"']/g,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+  );
+}
+
+async function start() {
+  const [national, library, local, metrics, geometry] = await Promise.all(
+    [
+      "data/central_finance.json",
+      "data/policy_reports.json",
+      "data/governments.json",
+      "data/region_metrics.json",
+      "map-geometry.json",
+    ].map(loadJson),
+  );
+  const regions = metrics.records.filter((r) => r.year === 2024);
+  const yr = Array.from({ length: 14 }, (_, i) => 2011 + i);
+  function financeSeries(rows) {
+    const byYear = new Map(rows.map((r) => [r.year, r]));
+    return yr.map((y) => {
+      const r = byYear.get(y);
+      return [r.cultural_expenditure_budget, r.cultural_expenditure_final, r.total_budget];
+    });
+  }
+  const central = financeSeries(national.records);
+  const reports = library.records.map((r) => [
+    r.series,
+    r.edition,
+    r.period,
+    r.title,
+    r.published_date,
+    r.source_url,
+    r.report_url,
+    r.attachment_note,
+  ]);
+  const data = regions.map((r) => [
+    r.city,
+    [
+      r.community_grants_thousand,
+      r.community_matching_thousand,
+      r.museum_hall_grants_thousand,
+      r.museum_hall_matching_thousand,
+    ],
+    financeSeries(local.records.filter((x) => x.city === r.city)),
+  ]);
+  document.querySelector("#taiwan").innerHTML = countyMap(geometry);
+  const q = (s) => document.querySelector(s),
+    v = q("#view"),
+    tools = q(".tools"),
+    meta = q("#meta"),
+    n = (x) => x.toLocaleString("zh-TW", { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+    link = (url, t) =>
+      '<a target="_blank" rel="noopener" href="' + escapeHTML(url) + '">' + escapeHTML(t) + " ↗</a>",
+    moc = "https://stat.moc.gov.tw/",
+    names = ["文化預算", "文化決算", "預算占比"],
+    tabs = ["中央與地方", "縣市財政", "中央補助", "文化場館", "藝文活動", "文化資產"],
+    titles = ["台灣文化財政", "22 縣市文化支出", "中央補助與地方配合款", "文化幣與文策院報告"],
+    total = yr.map((_, j) => [0, 1, 2].map((k) => data.reduce((s, x) => s + x[2][j][k], 0)));
+  let mode = 0,
+    year = 13,
+    metric = 0,
+    city = 0,
+    plan = 0,
+    series = 0,
+    search = "";
+  function sel(arr, i, title, fn) {
+    let s = document.createElement("select");
+    s.setAttribute("aria-label", title);
+    arr.forEach((x) => s.add(new Option(x)));
+    s.selectedIndex = i;
+    s.onchange = () => {
+      fn(s.selectedIndex);
+      draw();
+    };
+    tools.append(s);
+  }
+  function table(h, r) {
+    q("table").innerHTML =
+      "<thead><tr>" +
+      h.map((x) => "<th>" + x + "</th>").join("") +
+      "</tr></thead><tbody>" +
+      r.map((row) => "<tr>" + row.map((x) => "<td>" + x + "</td>").join("") + "</tr>").join("") +
+      "</tbody>";
+  }
+  const unit = () => (metric === 2 ? "%" : " 億元"),
+    get = (row) => (metric === 2 ? (row[0] / row[2]) * 100 : row[metric] / 1e8),
+    area = () => (city ? data[city - 1][0] : "22 縣市合計");
+  function trend() {
+    let lines = [central.map(get), (city ? data[city - 1][2] : total).map(get)],
+      labels = ["中央政府", area()],
+      h = q("#chart"),
+      W = h.clientWidth,
+      L = 44,
+      B = W < 530 ? 205 : 260,
+      R = W - 18,
+      T = 18,
+      x = (i) => L + ((R - L) * i) / 13,
+      max = Math.max(...lines.flat()),
+      p = 10 ** Math.floor(Math.log10(max / 5)) / 5,
+      top = Math.ceil(max / (5 * p)) * 5 * p,
+      y = (t) => B - (t * (B - T)) / top;
+    q("#stats").innerHTML = lines
+      .map(
+        (r, i) => "<section>" + labels[i] + " · " + yr[year] + "<b>" + n(r[year]) + unit() + "</b></section>",
+      )
+      .join("");
+    let z =
+      '<svg role="img" aria-label="' +
+      labels.join("與") +
+      names[metric] +
+      '趨勢" width="' +
+      W +
+      '" height="' +
+      (B + 34) +
+      '">';
+    for (let j = 0; j <= 5; j++) {
+      let a = (top * j) / 5;
+      z +=
+        '<path stroke="#d6dfdc" d="M' +
+        L +
+        " " +
+        y(a) +
+        "H" +
+        R +
+        '"/><text text-anchor="end" x="' +
+        (L - 7) +
+        '" y="' +
+        (y(a) + 4) +
+        '">' +
+        Number(a.toPrecision(3)) +
+        "</text>";
+    }
+    yr.forEach((t, j) => {
+      if (W > 660 || [0, 4, 8, 13].includes(j))
+        z += '<text x="' + x(j) + '" y="' + (B + 24) + '" text-anchor="middle">' + t + "</text>";
+    });
+    z += '<path d="M' + x(year) + " " + T + "V" + B + '" stroke="#667d7a" stroke-dasharray="3 3"/>';
+    lines.forEach((r, i) => {
+      let c = i ? "#b44824" : "#006861";
+      z +=
+        '<polyline fill="none" stroke="' +
+        c +
+        '" stroke-width="3" stroke-dasharray="' +
+        (i ? "8 4" : "none") +
+        '" points="' +
+        r.map((a, j) => x(j) + "," + y(a)).join(" ") +
+        '"/>' +
+        r
+          .map(
+            (a, j) =>
+              '<circle fill="' +
+              c +
+              '" cx="' +
+              x(j) +
+              '" cy="' +
+              y(a) +
+              '" r="' +
+              (j === year ? 6 : 3) +
+              '"/>',
+          )
+          .join("");
+    });
+    h.innerHTML = z + "</svg>";
+    h.onclick = (e) => {
+      year = Math.max(
+        0,
+        Math.min(13, Math.round(((e.clientX - h.getBoundingClientRect().left - L) * 13) / (R - L))),
+      );
+      q("#rail").value = year;
+      trend();
+    };
+    q("#rail").setAttribute("aria-valuetext", yr[year] + " 年");
+    table(
+      ["年度", ...labels.map((t) => t + "（" + unit().trim() + "）")],
+      yr.map((t, j) => [t, ...lines.map((r) => n(r[j]))]).reverse(),
+    );
+  }
+  function draw() {
+    if (mode >= 3) return regional();
+    if (mode === 0) {
+      v.innerHTML =
+        '<div id="chart"></div><input type="range" aria-label="查看年度" id="rail" min="0" max="13" value="' +
+        year +
+        '">';
+      q("#rail").oninput = (e) => {
+        year = +e.target.value;
+        trend();
+      };
+      trend();
+    } else {
+      let grant = mode === 2,
+        rows = data
+          .map(([name, g, series]) => {
+            let sum = (i) => (plan ? g[2 * (plan - 1) + i] : g[i] + g[i + 2]) / 10;
+            return grant ? [name, sum(0), sum(1)] : [name, get(series[year]), 0];
+          })
+          .sort((a, b) => b[1] + b[2] - a[1] - a[2]),
+        max = rows[0][1] + rows[0][2];
+      let chosen = location.hash.startsWith("#local-") && rows.find((r) => r[0] === focusCity);
+      q("#stats").innerHTML = chosen
+        ? "<section>" +
+          focusCity +
+          " · " +
+          (grant ? "補助與配合款合計" : names[metric]) +
+          "<b>" +
+          n(chosen[1] + chosen[2]) +
+          (grant ? " 萬元" : unit()) +
+          "</b></section>"
+        : "";
+      v.innerHTML =
+        (grant
+          ? '<div class="keys">2024 年　<b>中央核定補助</b><b>地方配合款</b>右列為合計（萬元）</div>'
+          : '<div class="keys">' + yr[year] + " 年 · " + names[metric] + "（" + unit() + "）</div>") +
+        rows
+          .map(
+            ([name, a, b]) =>
+              '<div class="line' +
+              (location.hash.startsWith("#local-") && name === focusCity ? " selected" : "") +
+              '"><span>' +
+              name +
+              '</span><div class="track" title="' +
+              (grant ? "中央 " + n(a) + " 萬元、地方 " + n(b) + " 萬元" : n(a) + unit()) +
+              '"><div style="background:var(--t);width:' +
+              (a / max) * 100 +
+              '%"></div><div style="background:var(--o);width:' +
+              (b / max) * 100 +
+              '%"></div></div><b>' +
+              n(a + b) +
+              (metric === 2 && !grant ? "%" : "") +
+              "</b></div>",
+          )
+          .join("");
+      table(
+        grant ? ["縣市", "中央（萬）", "地方（萬）", "合計（萬）"] : ["縣市", names[metric] + unit()],
+        rows.map(([t, a, b]) => (grant ? [t, n(a), n(b), n(a + b)] : [t, n(a)])),
+      );
+    }
+  }
+  const topics = [
+    [
+      ["文化展演場地", "處", "cultural_venues_total"],
+      ["專職藝文場地", "處", "dedicated_arts_venues"],
+      ["地方文化館", "家", "local_cultural_halls"],
+    ],
+    [
+      ["藝文活動", "個", "arts_events_total"],
+      ["出席人次", "千人次", "arts_attendance_thousands"],
+      ["藝術節慶", "個", "festivals"],
+    ],
+    [
+      ["古蹟", "處", "monuments"],
+      ["歷史建築", "處", "historical_buildings"],
+      ["傳統藝術", "項", "traditional_arts"],
+    ],
+  ];
+  const picks = [0, 0, 0];
+  let focusCity = "";
+  function regional() {
+    let [name, u, k] = topics[mode - 3][picks[mode - 3]],
+      r = regions.map((a) => [a.city, a[k]]).sort((a, b) => b[1] - a[1]),
+      max = r[0][1],
+      sum = r.reduce((s, a) => s + a[1], 0),
+      num = (x) => x.toLocaleString("zh-TW");
+    q("#sub").textContent = "2024 年　／　" + name + "（" + u + "）";
+    let active = r.find((a) => a[0] === focusCity);
+    q("#stats").innerHTML =
+      "<section>22 縣市合計<b>" +
+      num(sum) +
+      " " +
+      u +
+      "</b></section>" +
+      (active ? "<section>" + active[0] + "<b>" + num(active[1]) + " " + u + "</b></section>" : "");
+    v.innerHTML =
+      '<div class="regions">' +
+      r
+        .map(
+          ([c, a]) =>
+            '<button class="district" aria-pressed="' +
+            (c === focusCity) +
+            '"><span>' +
+            c +
+            '</span><span class="track"><i style="width:' +
+            (100 * a) / max +
+            '%"></i></span><b>' +
+            num(a) +
+            "</b></button>",
+        )
+        .join("") +
+      "</div>";
+    v.querySelectorAll("button").forEach(
+      (el, i) =>
+        (el.onclick = () => {
+          focusCity = focusCity === r[i][0] ? "" : r[i][0];
+          tools.lastChild.value = focusCity || "全部縣市";
+          regional();
+          v.querySelectorAll("button")[i].focus({ preventScroll: true });
+        }),
+    );
+    table(
+      ["縣市", name + "（" + u + "）"],
+      r.map(([c, a]) => [c, num(a)]),
+    );
+    meta.innerHTML =
+      "2024 年縣市統計，依數量排序。" +
+      (k === "arts_attendance_thousands" ? "出席人次可重複計入同一位觀眾。" : "") +
+      "　" +
+      link(moc + "eBook_List_DoL.aspx?id=114_01&year=2025", "文化部文化統計網");
+  }
+  function theme(i) {
+    mode = i;
+    tools.replaceChildren();
+    q("#workspace").classList.remove("trend");
+    q("details").hidden = false;
+    q("details").open = false;
+    q("#finance h1").textContent = tabs[i];
+    document
+      .querySelectorAll("nav button")
+      .forEach((x, j) => x.setAttribute("aria-pressed", i === +x.dataset.index));
+    sel(
+      topics[i - 3].map((t) => t[0]),
+      picks[i - 3],
+      "指標",
+      (j) => (picks[i - 3] = j),
+    );
+    const cities = ["全部縣市", ...regions.map((a) => a.city)];
+    sel(cities, Math.max(0, cities.indexOf(focusCity)), "標示縣市", (j) => (focusCity = j ? cities[j] : ""));
+    regional();
+  }
+  function change(i) {
+    if (i >= 3) return theme(i);
+    q("#stats").innerHTML = "";
+    q("#workspace").classList.toggle("trend", i === 0);
+    q("#sub").textContent = ["2011–2024　年度趨勢", "2011–2024　依指標排序", "2024　兩類計畫核定經費"][i];
+    mode = i;
+    q("#finance h1").textContent = titles[i];
+    tools.replaceChildren();
+    q("details").open = false;
+    q("details").hidden = i === 3;
+    document
+      .querySelectorAll("nav button")
+      .forEach((x, j) => x.setAttribute("aria-pressed", i === +x.dataset.index));
+    if (!i) sel(["22 縣市合計", ...data.map((r) => r[0])], city, "地方範圍", (j) => (city = j));
+    if (i === 1) sel(yr, year, "年度", (j) => (year = j));
+    if (i < 2) sel(["文化支出預算", "文化支出決算", "文化預算占總預算"], metric, "指標", (j) => (metric = j));
+    if (i === 2) sel(["兩類計畫合計", "社區營造", "博物館及地方文化館"], plan, "計畫", (j) => (plan = j));
+    meta.innerHTML =
+      i < 2
+        ? "2011–2024 年，政事別文化支出，採當年價格。占比以各級政府總預算為分母，地方合計按總額計算。中央與地方不相加。<br>文化部文化統計網　" +
+          link(moc + "StatisticsData.aspx?id=4", "中央原表") +
+          "　" +
+          link(moc + "StatisticsData.aspx?id=10", "地方原表")
+        : i === 2
+          ? "僅涵蓋社區營造、博物館及地方文化館兩類計畫，核定補助並非實際撥款。 " +
+            link(moc + "eBook_List_DoL.aspx?id=114_01&year=2025", "文化部文化統計網")
+          : "本頁提供書目檢索，官方報告與附件需連網閱讀。季報和年報分列。";
+    draw();
+  }
+  let all = false;
+  function books() {
+    let a = reports.filter(
+      (r) =>
+        (!series || r[0] === ["", "文化幣", "消費趨勢調查", "文創產業年報"][series]) &&
+        r.slice(0, 5).concat(r[7]).join(" ").includes(search.trim().replaceAll("台", "臺")),
+    );
+    q("#results").innerHTML =
+      '<p aria-live="polite">' +
+      a.length +
+      " 份報告 · 依標題、年份與附件名稱搜尋</p>" +
+      (all
+        ? a
+        : series || search.trim()
+          ? a.slice(0, 4)
+          : a.filter((row, index) => a.findIndex((other) => other[0] === row[0]) === index)
+      )
+        .map(
+          ([s, y, t, name, date, u, f, note]) =>
+            '<div class="report"><div><b>' +
+            escapeHTML(name) +
+            "</b><small>" +
+            s +
+            "　" +
+            escapeHTML(date ? "發布 " + date : y + " 年 " + t) +
+            (note ? " · " + escapeHTML(note) : "") +
+            "</small></div><div>" +
+            link(u, s === "文化幣" ? "官方目錄" : "報告頁") +
+            (f ? link(f, "原報告") : "") +
+            "</div></div>",
+        )
+        .join("");
+    q("#more").hidden = a.length <= 4;
+    q("#more").textContent = all ? "收合目錄 ↑" : "展開全部 " + a.length + " 份報告 ↓";
+  }
+  q("#more").onclick = () => {
+    all = !all;
+    books();
+    if (!all) q("#library").scrollIntoView();
+  };
+  q("#series").onchange = (e) => {
+    series = e.target.selectedIndex;
+    all = false;
+    books();
+  };
+  q("#search").oninput = (e) => {
+    search = e.target.value;
+    all = false;
+    books();
+  };
+  q("#hamb").onclick = (e) => e.target.setAttribute("aria-expanded", q("#topnav").classList.toggle("open"));
+  q("#topnav").onclick = () => {
+    q("#topnav").classList.remove("open");
+    q("#hamb").setAttribute("aria-expanded", false);
+  };
+  q("#sites").innerHTML = [
+    ["map", "政見地圖"],
+    ["mayors", "縣市長候選人"],
+    ["councilors", "議員候選人"],
+    ["fulfillment", "現任追蹤"],
+    ["civic", "民間訴求"],
+  ]
+    .map(([p, t]) => link(p + ".html", t))
+    .join("");
+  document
+    .querySelectorAll(".major a")
+    .forEach((a, i) =>
+      a.insertAdjacentHTML(
+        "beforeend",
+        '<svg aria-hidden="true" viewBox="0 0 220 168"><g stroke="currentColor" fill="none" stroke-width="1.1">' +
+          Array.from({ length: 23 }, (_, j) =>
+            i
+              ? '<path d="M' +
+                j * 5 +
+                " 170 V" +
+                (145 - j * 4) +
+                " L" +
+                (90 + j * 5) +
+                " " +
+                (80 - j * 4) +
+                'l98 50"/>'
+              : '<circle cx="132" cy="130" r="' + (24 + j * 4.6) + '"/>',
+          ).join("") +
+          "</g></svg>",
+      ),
+    );
+  const centralTopics = [
+    ["中央文化財政", "中央與地方的預算、決算與支出占比", "2011–2024　數據", "central-0"],
+    ["中央補助", "社區營造、博物館及地方文化館的補助與配合款", "2024　數據", "central-2"],
+    ["文化幣", "文化禮金季度與年度使用報告", "文化部　10 份", "reports-1"],
+    ["文化內容消費", "臺灣文化內容消費趨勢調查", "文策院　6 份", "reports-2"],
+    ["文化創意產業", "臺灣文化創意產業發展年報", "文策院　6 份", "reports-3"],
+  ];
+  q(".centralGrid").innerHTML = centralTopics
+    .map(
+      ([t, d, s, id]) =>
+        '<a href="#' + id + '"><i>→</i><small>' + s + "</small><b>" + t + "</b><span>" + d + "</span></a>",
+    )
+    .join("");
+  const county = q("#county"),
+    map = q("#taiwan"),
+    num4 = (x) => x.toLocaleString("zh-TW");
+  county.add(new Option("22 縣市", ""));
+  for (let c of data) county.add(new Option(c[0], c[0]));
+  function pick(c) {
+    focusCity = c;
+    county.value = c;
+    city = data.findIndex((r) => r[0] === c) + 1;
+    map.querySelectorAll("[data-c]").forEach((e) => e.classList.toggle("chosen", e.dataset.c === c));
+    let r = regions.find((x) => x.city === c),
+      a = data.find((x) => x[0] === c),
+      val = (k) => num4(r ? r[k] : regions.reduce((s, x) => s + x[k], 0));
+    let topics4 = [
+      ["地方文化財政", "2024 年文化支出預算 " + n((a ? a[2] : total)[13][0] / 1e8) + " 億元", 1],
+      ["補助與配合款", "社區營造、博物館及地方文化館", 2],
+      ["文化場館", "文化展演場地 " + val("cultural_venues_total") + " 處", 3],
+      ["藝文活動", "藝文活動 " + val("arts_events_total") + " 個", 4],
+      ["文化資產", "古蹟 " + val("monuments") + " 處、歷史建築 " + val("historical_buildings") + " 處", 5],
+    ];
+    q("#localList").innerHTML =
+      "<p><b>" +
+      (c || "22 縣市合計") +
+      "</b>　<small>2024 年主題概覽</small></p>" +
+      topics4
+        .map(([t, d, j]) => '<a href="#local-' + j + '"><i>→</i><b>' + t + "</b><small>" + d + "</small></a>")
+        .join("") +
+      '<a href="' +
+      (c ? "region.html?city=" + encodeURIComponent(c) : "regions.html") +
+      '" target="_blank" rel="noopener"><i>↗</i>' +
+      (c || "各縣市") +
+      "政策與議題專頁</a>";
+  }
+  county.onchange = () => pick(county.value);
+  map.onclick = (e) => {
+    let c = e.target.dataset.c;
+    if (c) pick(c);
+  };
+  map.onpointerover = (e) => {
+    let c = e.target.dataset.c;
+    map.querySelectorAll("path").forEach((el) => el.classList.toggle("hot", el.dataset.c === c));
+  };
+  map.onpointerleave = () => map.querySelectorAll(".hot").forEach((el) => el.classList.remove("hot"));
+  function route() {
+    let key = location.hash.slice(1) || "home",
+      m = key.match(/^(central|local)-([0-5])$/),
+      book = key.match(/^reports-([123])$/),
+      local = key === "local" || m?.[1] === "local",
+      cent = key === "central" || m?.[1] === "central" || book,
+      home = !(cent || local);
+    for (const id of ["topics", "library", "election"]) q("#" + id).hidden = !home;
+    q("#national").hidden = key !== "central";
+    q("#local").hidden = key !== "local";
+    q("#finance").hidden = !m;
+    q("#bookback").hidden = !book;
+    q("#topnav")
+      .querySelectorAll("a")
+      .forEach((a) => {
+        if (a.hash === (local ? "#local" : cent ? "#central" : "#" + key))
+          a.setAttribute("aria-current", "page");
+        else a.removeAttribute("aria-current");
+      });
+    if (book || home) {
+      q("#library").hidden = false;
+      series = book ? +book[1] : 0;
+      q("#series").selectedIndex = series;
+      q("#search").value = search = "";
+      all = !!book;
+      books();
+    }
+    if (key === "local") pick(focusCity);
+    if (m) {
+      const i = +m[2];
+      q("#finance .back").href = local ? "#local" : "#central";
+      q("#finance .back").textContent = local ? "← 地方文化政策" : "← 中央文化政策";
+      q(".eyebrow").textContent = local ? "地方文化政策　/　LOCAL" : "中央文化政策　/　NATIONAL";
+      q("nav").replaceChildren();
+      for (const j of local ? [1, 2, 3, 4, 5] : [0, 2]) {
+        let b = document.createElement("button");
+        b.textContent = j === 0 ? "中央財政" : tabs[j];
+        b.dataset.index = j;
+        b.onclick = () => (location.hash = (local ? "local-" : "central-") + j);
+        q("nav").append(b);
+      }
+      year = 13;
+      metric = 0;
+      plan = 0;
+      city = local ? data.findIndex((r) => r[0] === focusCity) + 1 : 0;
+      change(i);
+    }
+    if (key === "library" || key === "election") q("#" + key).scrollIntoView();
+    else scrollTo(0, 0);
+  }
+  pick("");
+  route();
+  window.addEventListener("hashchange", route);
+  window.onresize = () => {
+    if (!q("#finance").hidden && !mode) trend();
+  };
+}
+start().catch((error) => {
+  console.error(error);
+  document.getElementById("load-error").hidden = false;
+});

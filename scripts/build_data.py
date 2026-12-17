@@ -724,6 +724,44 @@ def report_warnings(warnings):
         # 在 GitHub Actions 中以 annotation 顯示，本機則印出到標準錯誤
         print(f"::warning title=資料檢查::{message}" if os.environ.get("GITHUB_ACTIONS") else f"WARNING {message}", file=sys.stderr)
 
+def build_central_finance():
+    records = rows("central_finance.csv")
+    for row in records:
+        for key in ("year", "cultural_expenditure_budget", "cultural_expenditure_final", "total_budget"):
+            row[key] = int(row[key])
+            if row[key] <= 0:
+                raise ValueError(f"central_finance.csv: {key} 應為正整數")
+        if urlparse(row["source_url"]).hostname != "stat.moc.gov.tw":
+            raise ValueError("central_finance.csv: 缺少文化統計來源")
+    records.sort(key=lambda row: row["year"])
+    years = [row["year"] for row in records]
+    if not years or years != list(range(2011, years[-1] + 1)) or years[-1] < 2024:
+        raise ValueError("central_finance.csv: 年度缺漏或重複")
+    return records
+
+
+def build_policy_reports():
+    records = rows("policy_reports.csv")
+    seen = set()
+    for row in records:
+        if not row["title"] or row["title"] in seen:
+            raise ValueError("policy_reports.csv: 報告名稱空白或重複")
+        seen.add(row["title"])
+        if row["series"] not in ("文化幣", "消費趨勢調查", "文創產業年報"):
+            raise ValueError(f"未知報告系列：{row['series']}")
+        if row["published_date"]:
+            date.fromisoformat(row["published_date"])
+        for key in ("source_url", "report_url"):
+            if key == "report_url" and not row[key]:
+                continue
+            url = urlparse(row[key])
+            if url.scheme != "https" or url.hostname not in {
+                "twcp.moc.gov.tw", "taicca.tw", "www.taicca.tw", "research.taicca.tw"
+            }:
+                raise ValueError(f"policy_reports.csv: 非官方連結 {row[key]}")
+    return records
+
+
 def write(name, records, **meta):
     payload = {"schema_version": "1.1", "last_updated": date.today().isoformat(), **meta, "records": records}
     (OUTPUT / name).write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -748,6 +786,8 @@ if __name__ == "__main__":
     write("local_cultural_issues.json", local_issues)
     write("civic_policy_calls.json", civic_calls)
     write("governments.json", build_governments())
+    write("central_finance.json", build_central_finance())
+    write("policy_reports.json", build_policy_reports())
     write("region_metrics.json", build_region_metrics())
     write("pledge_fulfillment.json", fulfillment)
     write("registered_candidates.json", registered, sources=registered_source)

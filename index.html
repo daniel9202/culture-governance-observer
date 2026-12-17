@@ -1,61 +1,1311 @@
 <!doctype html>
-<html lang="zh-Hant">
-<head>
-  <meta charset="utf-8"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23d7ff48'/><circle cx='32' cy='32' r='28' fill='%23151712'/><g fill='none' stroke='%23d7ff48' stroke-width='5' stroke-linecap='round'><path d='M32 16v4M20 26h24M39 27C35 37 29 42 21 46M25 28C29 37 35 42 43 46'/></g></svg>">
-  <meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://collect.culturalpolicywatch.tw; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="description" content="整理台灣文化政策的公開資料：2026 地方選舉文化政見、地方文化財政與資源、現任追蹤與民間政策訴求。">
-  <title>文化治理觀察站｜台灣文化政策觀察</title>
-  <link rel="stylesheet" href="styles.css?v=20261203-1">
-</head>
-<body>
-  <header class="hero">
-    <nav><a class="brand" href="index.html">文化治理觀察站</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu"><span aria-hidden="true"></span><span class="menu-label">選單</span></button><div class="nav-links" id="site-menu"><a href="map.html">文化政見地圖</a><div class="nav-group"><button class="nav-group-toggle" type="button" aria-expanded="false" aria-controls="nav-candidates">候選人文化政見</button><div class="nav-sub" id="nav-candidates"><a href="mayors.html">縣市長候選人</a><a href="councilors.html">議員候選人</a></div></div><a href="regions.html">地方文化政策與議題儀表板</a><a href="fulfillment.html">現任追蹤</a><a href="civic.html">民間訴求</a><a href="methodology.html">資料方法</a><a href="updates.html">更新紀錄</a><a href="about.html">關於本站</a></div></nav>
-    <div class="hero-copy" id="top">
-      <p class="eyebrow">TAIWAN CULTURAL GOVERNANCE</p>
-      <h1>追蹤台灣的文化治理。</h1>
-      <p class="lede">文化治理觀察站整理台灣文化政策的公開資料，追蹤承諾如何落實。<br>目前從 2026 地方選舉的文化政見與地方文化財政開始，<br>之後陸續加入中央文化預算、預算對應的政策與要點，<br>以及全國文化會議的回應與追蹤。</p>
-      <div class="status"><span class="pulse"></span><span>資料庫建置中</span><span id="updated"></span></div>
+<html id="home" lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23d7ff48'/><circle cx='32' cy='32' r='28' fill='%23151712'/><g fill='none' stroke='%23d7ff48' stroke-width='5' stroke-linecap='round'><path d='M32 16v4M20 26h24M39 27C35 37 29 42 21 46M25 28C29 37 35 42 43 46'/></g></svg>"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://collect.culturalpolicywatch.tw; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      name="description"
+      content="查詢中央與地方文化政策、歷年文化預決算、縣市文化資源、文化幣與文策院報告，追蹤地方選舉政見。"
+    />
+    <title>文化治理觀察站｜台灣文化政策觀察</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        --t: #006861;
+        --o: #b44824;
+        color: #132f37;
+        background: #fbfaf6;
+        margin: auto;
+        width: 90%;
+        max-width: 1160px;
+        font:
+          16px/1.6 "Noto Sans TC",
+          "Microsoft JhengHei",
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      header,
+      nav,
+      .row,
+      .cards,
+      footer,
+      .report {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+      header,
+      footer,
+      .row,
+      .report {
+        justify-content: space-between;
+      }
+      header {
+        padding: 21px 0;
+        border-bottom: 2px solid;
+      }
+      strong,
+      h1 {
+        font-family: "Noto Serif TC", serif;
+        font-weight: 900;
+      }
+      strong {
+        font-size: 25px;
+      }
+      strong:before {
+        content: "◩";
+        color: var(--t);
+        margin-right: 10px;
+      }
+      small,
+      footer {
+        font-size: 14px;
+        color: #476169;
+      }
+      button,
+      input,
+      select {
+        color: inherit;
+        font: inherit;
+        padding: 8px 12px;
+        background: white;
+        border: 1px solid #a1b4b3;
+        border-radius: 4px;
+        max-width: 100%;
+      }
+      select,
+      button {
+        cursor: pointer;
+      }
+      button:hover {
+        background: #e1ede8;
+      }
+      button[aria-pressed="true"] {
+        background: var(--t);
+        color: white;
+      }
+      nav {
+        gap: 6px;
+      }
+      nav button {
+        border: 0;
+        background: none;
+        font-weight: 600;
+      }
+      h1 {
+        font-size: clamp(26px, 3vw, 42px);
+        margin: 0;
+        line-height: 1.3;
+      }
+      main {
+        padding: 26px 0;
+      }
+      .row {
+        margin-bottom: 18px;
+      }
+      .tools {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .cards {
+        gap: 0;
+        align-items: stretch;
+      }
+      .cards section {
+        flex: 1;
+        border-top: 3px solid;
+        padding: 12px 0;
+        background: #eef5f2;
+        color: var(--t);
+        padding-left: 2.5%;
+      }
+      .cards section + section {
+        background: #faf0e9;
+        color: var(--o);
+      }
+      .cards b {
+        font-size: clamp(22px, 2.4vw, 33px);
+        display: block;
+      }
+      .cards label {
+        display: block;
+      }
+      .cards section + section {
+        border-top-style: dashed;
+      }
+      svg {
+        display: block;
+        width: 100%;
+        touch-action: pan-y;
+      }
+      text {
+        font: 13px Arial;
+        fill: #425b61;
+      }
+      #rail {
+        width: 100%;
+        accent-color: var(--t);
+        padding: 0;
+      }
+      #meta {
+        margin: 16px 0;
+        color: #375760;
+        font-size: 14px;
+      }
+      footer {
+        border-top: 1px solid #b9c7c6;
+        padding: 18px 0;
+      }
+      a {
+        color: var(--t);
+        text-underline-offset: 4px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        text-align: right;
+      }
+      td,
+      th {
+        padding: 7px;
+        border-bottom: 1px solid #d2dcd9;
+      }
+      td:first-child,
+      th:first-child {
+        text-align: left;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: bold;
+      }
+      .line {
+        display: grid;
+        grid-template-columns: 65px 1fr 90px;
+        gap: 9px;
+        align-items: center;
+        margin: 8px 0;
+        font-size: 15px;
+      }
+      .line b {
+        text-align: right;
+      }
+      .track {
+        background: #e7ebe8;
+        display: flex;
+        height: 16px;
+      }
+      .report {
+        border-top: 1px solid #b9c7c6;
+        padding: 14px 0;
+      }
+      .report small {
+        display: block;
+      }
+      .report a {
+        margin-right: 12px;
+      }
+      .keys {
+        margin: 14px 0;
+      }
+      .keys b {
+        margin-right: 15px;
+      }
+      .keys b:before {
+        content: "■ ";
+        color: var(--t);
+      }
+      .keys b + b:before {
+        color: var(--o);
+      }
+      @media (max-width: 720px) {
+        header {
+          gap: 10px;
+          padding: 12px 0;
+        }
+        strong {
+          font-size: 20px;
+        }
+        header small {
+          font-size: 12px;
+        }
+        nav {
+          width: 100%;
+          justify-content: space-between;
+          gap: 2px;
+        }
+        nav button {
+          padding: 10px 4px;
+          font-size: 14px;
+        }
+        main {
+          padding-top: 18px;
+        }
+        .cards section {
+          font-size: 14px;
+        }
+        .cards b {
+          font-size: 19px;
+        }
+        td,
+        th {
+          padding: 5px 2px;
+          font-size: 13px;
+        }
+        .line {
+          grid-template-columns: 50px 1fr 73px;
+          font-size: 13px;
+        }
+        .row {
+          gap: 12px;
+        }
+        text {
+          font-size: 11px;
+        }
+        .tools {
+          gap: 5px;
+        }
+        select {
+          padding: 9px 5px;
+        }
+      }
+      body {
+        max-width: 1210px;
+        width: 88%;
+        background: #fffefa;
+      }
+      html {
+        scroll-padding-top: 18px;
+      }
+      header {
+        position: relative;
+        padding: 24px 0;
+      }
+      a {
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+        text-underline-offset: 5px;
+      }
+      .brand,
+      #topnav,
+      .mast,
+      h2,
+      #sites {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .brand {
+        font:
+          900 26px/1.2 "Noto Serif TC",
+          serif;
+        letter-spacing: 2px;
+        color: inherit;
+      }
+      .brand svg {
+        width: 46px;
+        color: var(--t);
+      }
+      .brand small {
+        display: block;
+        font: 600 10px Arial;
+        letter-spacing: 1.1px;
+        margin-top: 6px;
+      }
+      #topnav {
+        gap: 2.5vw;
+        font-weight: 500;
+      }
+      #topnav a {
+        color: inherit;
+      }
+      #hamb {
+        display: none;
+      }
+      main {
+        padding: 0;
+      }
+      .mast,
+      h2 {
+        justify-content: space-between;
+      }
+      .mast {
+        margin: 24px 0 15px;
+        flex-wrap: wrap;
+      }
+      .eyebrow,
+      h2 small {
+        font:
+          650 13px "Noto Sans TC",
+          sans-serif;
+        letter-spacing: 1.6px;
+        color: var(--t);
+      }
+      nav {
+        padding: 3px;
+        background: #f0f3f0;
+        border-radius: 6px;
+      }
+      nav button {
+        font-size: 15px;
+        padding: 6px 14px;
+      }
+      #workspace {
+        background: #f1f5f2;
+        padding: 28px 30px;
+      }
+      #workspace.trend {
+        display: grid;
+        grid-template-columns: 34% 1fr;
+        align-items: center;
+        gap: 3%;
+      }
+      .plot {
+        min-width: 0;
+      }
+      h1 {
+        font-size: clamp(32px, 3.3vw, 48px);
+        line-height: 1.35;
+        letter-spacing: -0.03em;
+      }
+      #sub {
+        color: #44635f;
+        margin: 10px 0 20px;
+      }
+      #stats section {
+        font-size: 15px;
+        margin-top: 14px;
+        color: var(--t);
+      }
+      #stats section:before {
+        content: "";
+        display: inline-block;
+        vertical-align: middle;
+        border-top: 3px solid;
+        width: 22px;
+        margin-right: 10px;
+      }
+      #stats section + section {
+        color: var(--o);
+      }
+      #stats section + section:before {
+        border-top-style: dashed;
+      }
+      #stats b {
+        display: block;
+        font:
+          600 clamp(27px, 2.45vw, 37px) "Noto Sans TC",
+          sans-serif;
+        letter-spacing: -1px;
+      }
+      .trend .tools {
+        justify-content: flex-end;
+      }
+      .tools select,
+      .tools input {
+        font-size: 15px;
+        background: #fffefa;
+        padding: 7px 10px;
+      }
+      #chart {
+        margin-top: 6px;
+      }
+      .notes {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 14px 0 28px;
+      }
+      #meta {
+        margin: 0;
+        max-width: 83%;
+      }
+      details[open] {
+        width: 100%;
+      }
+      summary {
+        color: var(--t);
+        font-size: 15px;
+      }
+      #policy {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5%;
+        padding-bottom: 38px;
+      }
+      #policy section,
+      #library,
+      #election {
+        border-top: 3px solid var(--t);
+      }
+      #policy section + section {
+        border-color: var(--o);
+      }
+      #policy section + section small {
+        color: var(--o);
+      }
+      h2 {
+        font:
+          850 28px "Noto Serif TC",
+          serif;
+        margin: 17px 0;
+      }
+      #policy button,
+      #policy a {
+        display: flex;
+        justify-content: space-between;
+        color: inherit;
+        background: none;
+        border: none;
+        border-radius: 0;
+        border-top: 1px solid #cfdbd8;
+        width: 100%;
+        padding: 12px 0;
+        text-align: left;
+      }
+      #policy button:hover,
+      #policy a:hover {
+        background: #f1f5f2;
+        text-decoration: none;
+      }
+      #policy span {
+        color: var(--t);
+      }
+      #library h2 {
+        gap: 18px;
+      }
+      #library .row {
+        margin: 0;
+      }
+      #results p {
+        font-size: 14px;
+        color: #476169;
+      }
+      #more {
+        margin: 18px auto 36px;
+        display: block;
+      }
+      #more[hidden] {
+        display: none;
+      }
+      #sites {
+        flex-wrap: wrap;
+        gap: 16px 36px;
+        margin: 0 0 36px;
+      }
+      footer {
+        padding: 25px 0;
+      }
+      #workspace:not(.trend) .track {
+        background: #dfe8e4;
+      }
+      @media (max-width: 960px) {
+        #hamb {
+          display: block;
+        }
+        #topnav {
+          display: none;
+        }
+        #topnav.open {
+          display: grid;
+          position: absolute;
+          top: 100%;
+          right: 0;
+          padding: 25px;
+          background: #fffefa;
+          border: 1px solid;
+          z-index: 3;
+          gap: 18px;
+        }
+        body {
+          width: 92%;
+        }
+        #workspace {
+          padding: 20px;
+        }
+        #workspace.trend {
+          grid-template-columns: 31% 1fr;
+        }
+        #meta {
+          max-width: none;
+        }
+      }
+      @media (max-width: 720px) {
+        header {
+          padding: 15px 0;
+        }
+        .brand {
+          font-size: 19px;
+          gap: 8px;
+        }
+        .brand small {
+          font-size: 7px;
+        }
+        .brand svg {
+          width: 32px;
+        }
+        #hamb {
+          font-size: 14px;
+          padding: 6px;
+        }
+        .mast {
+          margin: 17px 0 10px;
+          gap: 12px;
+        }
+        nav {
+          gap: 0;
+        }
+        nav button {
+          flex: 1;
+          padding: 8px 0;
+          font-size: 14px;
+        }
+        #workspace.trend {
+          display: block;
+        }
+        #workspace {
+          padding: 16px 12px;
+        }
+        h1 {
+          font-size: 27px;
+        }
+        #sub {
+          font-size: 14px;
+          margin: 4px 0 10px;
+        }
+        #stats {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 8px;
+        }
+        #stats:empty {
+          display: none;
+        }
+        #stats section {
+          font-size: 12px;
+          margin: 4px 0 14px;
+        }
+        #stats section:before {
+          width: 12px;
+          margin-right: 4px;
+        }
+        #stats b {
+          font-size: 5.15vw;
+          letter-spacing: -0.03em;
+        }
+        #workspace .tools {
+          display: grid;
+          grid-template-columns: 1fr 1.18fr;
+          gap: 5px;
+        }
+        #workspace .tools select {
+          font-size: 14px;
+          min-width: 0;
+          padding: 8px 2px;
+        }
+        #workspace .tools select:only-child {
+          grid-column: span 2;
+        }
+        #policy {
+          gap: 4%;
+          padding-bottom: 18px;
+        }
+        h2 {
+          font-size: 21px;
+          display: block;
+          margin: 12px 0;
+        }
+        h2 small {
+          display: block;
+          font-size: 10px;
+          margin-top: 4px;
+        }
+        #policy button,
+        #policy a {
+          font-size: 14px;
+          min-height: 70px;
+          gap: 5px;
+          align-items: center;
+        }
+        #library .row {
+          gap: 4px;
+        }
+        #library .tools {
+          display: grid;
+          grid-template-columns: 42% 56%;
+          width: 100%;
+        }
+        #library input {
+          min-width: 0;
+        }
+        .report {
+          gap: 6px;
+        }
+        .notes {
+          padding: 12px 0 20px;
+        }
+        .eyebrow {
+          font-size: 11px;
+        }
+        #meta {
+          font-size: 13px;
+        }
+        .line {
+          gap: 4px;
+        }
+      }
+      .regions {
+        display: grid;
+        grid-template-rows: repeat(11, auto);
+        grid-auto-flow: column;
+        gap: 0 4%;
+        margin-top: 14px;
+      }
+      .district {
+        display: grid;
+        grid-template-columns: 56px 1fr 72px;
+        align-items: center;
+        gap: 8px;
+        border: 0;
+        background: none;
+        font-size: 15px;
+        text-align: left;
+        padding: 5px 6px;
+      }
+      .district .track {
+        height: 12px;
+      }
+      .district i {
+        background: var(--t);
+      }
+      .district b {
+        text-align: right;
+      }
+      .district[aria-pressed="true"] {
+        background: #fbe4d9;
+        color: #813013;
+      }
+      .district[aria-pressed="true"] i {
+        background: var(--o);
+      }
+      #workspace:not(.trend) #stats {
+        display: flex;
+        gap: 7%;
+        margin-bottom: 15px;
+      }
+      #workspace:not(.trend) #sub {
+        margin-bottom: 0;
+      }
+      #workspace:not(.trend) #stats b {
+        font-size: 24px;
+      }
+      .mast {
+        gap: 12px;
+      }
+      nav button {
+        font-size: 14px;
+      }
+      #workspace:not(.trend) h1 {
+        font-size: 32px;
+      }
+      @media (max-width: 850px) {
+        nav {
+          width: 100%;
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 3px;
+        }
+        nav button {
+          padding: 10px 0;
+        }
+        .regions {
+          display: block;
+        }
+        .district {
+          width: 100%;
+          min-height: 42px;
+        }
+        #workspace:not(.trend) #stats b {
+          font-size: 5vw;
+        }
+        #workspace:not(.trend) #stats {
+          margin-bottom: 0;
+        }
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .lead {
+        margin: 36px 0 25px;
+      }
+      .lead h1 {
+        letter-spacing: 0.02em;
+      }
+      .lead p {
+        margin: 9px 0;
+        color: #49605f;
+      }
+      .major,
+      .minor {
+        display: grid;
+        gap: 18px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .minor {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        margin: 18px 0 38px;
+      }
+      .major a,
+      .minor a {
+        display: block;
+        position: relative;
+        padding: 24px 26px;
+        overflow: hidden;
+        color: #075c56;
+        background: #e2efeb;
+        border-top: 3px solid;
+      }
+      .major a + a {
+        color: #91391f;
+        background: #faeae1;
+      }
+      .major a:hover,
+      .minor a:hover {
+        text-decoration: none;
+        filter: brightness(0.96);
+      }
+      .major b,
+      .minor b {
+        display: block;
+        font:
+          800 31px "Noto Serif TC",
+          serif;
+        margin: 12px 0 5px;
+      }
+      .major small {
+        font: 600 12px Arial;
+        letter-spacing: 2px;
+        color: inherit;
+      }
+      .major span,
+      .minor span {
+        color: #203d40;
+        display: block;
+      }
+      .major i,
+      .minor i {
+        position: absolute;
+        right: 22px;
+        top: 15px;
+        font: 26px Arial;
+      }
+      .major svg {
+        position: absolute;
+        width: 40%;
+        bottom: -36%;
+        right: -5%;
+        opacity: 0.38;
+        pointer-events: none;
+      }
+      .minor a {
+        background: #fffefa;
+        border: 1px solid #cad6d3;
+        padding: 20px;
+      }
+      .minor b {
+        font-size: 22px;
+        color: #143235;
+        margin: 8px 0 4px;
+      }
+      .minor span {
+        font-size: 14px;
+      }
+      .minor svg {
+        width: 34px;
+      }
+      .minor i {
+        font-size: 21px;
+      }
+      .back {
+        display: inline-block;
+        margin-top: 22px;
+        font-weight: bold;
+      }
+      .mast {
+        margin-top: 18px;
+      }
+      #library .row {
+        gap: 8px;
+      }
+      #library h2 {
+        display: flex;
+      }
+      #library {
+        padding-bottom: 16px;
+      }
+      #library #more {
+        margin-bottom: 12px;
+      }
+      #library input {
+        width: 100%;
+      }
+      #library .tools {
+        flex-wrap: nowrap;
+      }
+      #library select {
+        flex-shrink: 0;
+      }
+      @media (max-width: 940px) {
+        .minor {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .major svg {
+          opacity: 0.18;
+        }
+        .major a {
+          padding: 20px;
+        }
+        .major b {
+          font-size: 26px;
+        }
+      }
+      @media (max-width: 720px) {
+        .lead {
+          margin: 24px 0 18px;
+        }
+        .lead p {
+          font-size: 14px;
+        }
+        .major,
+        .minor {
+          gap: 10px;
+        }
+        .major a,
+        .minor a {
+          padding: 14px 10px;
+        }
+        .major b {
+          font-size: clamp(17px, 4.8vw, 24px);
+          letter-spacing: -0.04em;
+        }
+        .major small {
+          font-size: 10px;
+        }
+        .major span,
+        .minor span {
+          font-size: 13px;
+          line-height: 1.6;
+        }
+        .major i,
+        .minor i {
+          font-size: 18px;
+          top: 11px;
+          right: 9px;
+        }
+        .minor b {
+          font-size: 18px;
+        }
+        .minor svg {
+          width: 26px;
+        }
+        .minor {
+          margin: 10px 0 24px;
+        }
+        .major svg {
+          display: none;
+        }
+        #library .tools {
+          display: flex;
+          width: 100%;
+        }
+        #library select {
+          max-width: 46%;
+        }
+        #library input {
+          flex: 1;
+        }
+        #library h2 {
+          margin-bottom: 6px;
+        }
+      }
+      #national,
+      #local {
+        padding-bottom: 36px;
+      }
+      #topnav a[aria-current] {
+        text-decoration: underline;
+        text-underline-offset: 7px;
+        color: var(--t);
+      }
+      .major {
+        margin-bottom: 35px;
+      }
+      .major a {
+        padding: 32px;
+      }
+      .major b {
+        font-size: clamp(26px, 2.5vw, 36px);
+      }
+      .major svg {
+        max-width: 38%;
+        bottom: -32%;
+      }
+      .major i {
+        z-index: 1;
+      }
+      .centralGrid {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 18px;
+      }
+      .centralGrid a {
+        padding: 24px;
+        grid-column: span 2;
+        border-top: 3px solid var(--t);
+        background: #eff5f2;
+        color: inherit;
+      }
+      .centralGrid a:nth-child(-n + 2) {
+        grid-column: span 3;
+        background: #e2efeb;
+      }
+      .centralGrid small {
+        color: var(--t);
+        font-weight: 600;
+      }
+      .centralGrid b {
+        display: block;
+        font:
+          800 24px "Noto Serif TC",
+          serif;
+        margin: 16px 0 8px;
+      }
+      .centralGrid i,
+      #localList i {
+        float: right;
+        font: 22px Arial;
+      }
+      .centralGrid a:hover,
+      #localList a:hover {
+        background: #e7eee9;
+        text-decoration: none;
+      }
+      .atlas {
+        display: grid;
+        grid-template-columns: 1fr 1.02fr;
+        gap: 5%;
+        align-items: start;
+      }
+      .atlas > div:first-child {
+        text-align: center;
+      }
+      #taiwan {
+        background: #f0f4f1;
+        padding: 6px 0;
+      }
+      #taiwan svg {
+        height: clamp(440px, 40vw, 575px);
+        max-width: 100%;
+        margin: auto;
+      }
+      #taiwan path {
+        fill: #d0e4df;
+        stroke: #3a6e69;
+        stroke-width: 1.5;
+        cursor: pointer;
+      }
+      #taiwan text {
+        font:
+          600 23px "Noto Sans TC",
+          sans-serif;
+        fill: #163f40;
+        cursor: pointer;
+      }
+      #taiwan polyline {
+        stroke: #6c8582;
+        stroke-width: 1.2;
+        fill: none;
+        pointer-events: none;
+      }
+      #taiwan circle {
+        fill: #174744;
+        pointer-events: none;
+      }
+      #taiwan .hot {
+        fill: #b7d3ce;
+      }
+      #taiwan .chosen {
+        fill: #c55733;
+      }
+      #taiwan text.chosen {
+        fill: #9d361b;
+        font-weight: 900;
+      }
+      .choose {
+        padding: 14px 18px;
+        display: flex;
+        align-items: center;
+        background: #f7ece5;
+        justify-content: space-between;
+        border-top: 3px solid var(--o);
+        font-weight: 700;
+      }
+      .choose select {
+        color: #893419;
+      }
+      #localList a {
+        display: block;
+        border-bottom: 1px solid #c9d6d3;
+        color: inherit;
+        padding: 12px 10px;
+      }
+      #localList b {
+        font-size: 19px;
+      }
+      #localList small {
+        display: block;
+        margin-top: 3px;
+      }
+      #localList i {
+        color: var(--o);
+      }
+      .line.selected {
+        background: #f9dfce;
+        font-weight: 700;
+      }
+      .line.selected .track {
+        background: #ecd2c1;
+      }
+      .line.selected span:first-child {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      #bookback {
+        margin: 18px 0 0;
+      }
+      #library:has(#bookback:not([hidden])) {
+        border-top: none;
+      }
+      .atlas small {
+        font-size: 13px;
+      }
+      #finance nav:empty {
+        display: none;
+      }
+      @media (max-width: 960px) {
+        .centralGrid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .centralGrid a,
+        .centralGrid a:nth-child(-n + 2) {
+          grid-column: span 1;
+        }
+        .atlas {
+          gap: 2%;
+        }
+        #taiwan svg {
+          height: auto;
+        }
+        .major a {
+          padding: 22px 15px;
+        }
+        .major span {
+          max-width: 80%;
+        }
+      }
+      @media (max-width: 720px) {
+        .major a {
+          padding: 14px 10px;
+        }
+        .major b {
+          font-size: clamp(17px, 4.8vw, 24px);
+        }
+        .major span {
+          max-width: 100%;
+          text-wrap: balance;
+        }
+        .centralGrid,
+        .atlas {
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+          align-items: stretch;
+        }
+        .centralGrid a {
+          padding: 12px 15px;
+        }
+        .centralGrid b {
+          font-size: 20px;
+          margin: 4px 0;
+        }
+        .centralGrid span {
+          font-size: 14px;
+        }
+        .atlas > div:first-child {
+          order: 2;
+        }
+        #taiwan svg {
+          max-height: 460px;
+        }
+        .atlas > div:last-child {
+          display: contents;
+        }
+        .choose {
+          order: 1;
+        }
+        #localList {
+          order: 3;
+        }
+        #topnav {
+          min-width: 165px;
+        }
+        .atlas small {
+          font-size: 12px;
+        }
+        .choose {
+          padding: 8px 14px;
+        }
+        .lead p {
+          margin: 6px 0;
+        }
+        #local .lead {
+          margin: 12px 0;
+        }
+        .major {
+          margin-bottom: 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="load-error" role="alert" hidden>
+      部分資料載入失敗，請重新整理。<a href="map.html">前往政見地圖</a>
     </div>
-  </header>
-
-  <main>
-    <section class="section">
-      <div class="section-head"><div><h2>從哪裡看起</h2></div></div>
-      <div class="hub-grid">
-        <a class="hub-card hub-card-map" href="map.html">
-          <div><h3>文化政見地圖</h3><p>依縣市查看候選人的文化政見與所屬政黨，以及各縣市已收錄的人數。</p></div>
-          <div class="hub-foot"><span class="hub-stat"><strong data-stat="map-cities">—</strong>個縣市已有候選人提出</span><span class="hub-go" aria-hidden="true">↗</span></div>
-        </a>
-        <a class="hub-card hub-card-primary" href="mayors.html">
-          <div><h3>縣市長政見</h3><p>收錄各縣市長候選人的文化政見、具體主張、相關發言與來源。</p></div>
-          <div class="hub-foot"><span class="hub-stat"><strong data-stat="mayors">—</strong>筆已查核政見</span><span class="hub-go" aria-hidden="true">↗</span></div>
-        </a>
-        <a class="hub-card" href="regions.html">
-          <div><h3>地方文化政策與議題儀表板</h3><p>收錄各縣市的文化預算、文化支出、文化資源、藝文活動與地方議題。</p></div>
-          <div class="hub-foot"><span class="hub-stat"><strong data-stat="regions">—</strong>個縣市儀表板</span><span class="hub-go" aria-hidden="true">↗</span></div>
-        </a>
-        <a class="hub-card" href="fulfillment.html">
-          <div><h3>現任追蹤</h3><p>現任首長過往文化政見的實現進度，以及現任議員任內的文化問政紀錄。</p></div>
-          <div class="hub-foot"><span class="hub-stat"><strong data-stat="fulfillment">—</strong>筆現任紀錄</span><span class="hub-go" aria-hidden="true">↗</span></div>
-        </a>
-        <a class="hub-card" href="councilors.html">
-          <div><h3>議員政見</h3><p>收錄各縣市議員候選人的文化政見、具體主張、相關發言與來源。</p></div>
-          <div class="hub-foot"><span class="hub-stat"><strong data-stat="councilors">—</strong>筆已查核政見</span><span class="hub-go" aria-hidden="true">↗</span></div>
-        </a>
-        <a class="hub-card" href="civic.html">
-          <div><h3>民間訴求</h3><p>居民、社區與民間團體提出的文化政策方向；這些訴求不等於候選人的立場。</p></div>
-          <div class="hub-foot"><span class="hub-stat"><strong data-stat="civic">—</strong>筆已查核訴求</span><span class="hub-go" aria-hidden="true">↗</span></div>
-        </a>
-        <div class="hub-card hub-card-note">
-          <div><h3>資料怎麼來的</h3><p>自動蒐集的結果先由 AI 初審；高信心的資料先上架，其餘經人工確認後才公開，先上架的資料每週由人工複核。</p></div>
-          <div class="hub-links"><a href="methodology.html">資料方法 ↗</a><a href="updates.html">更新紀錄 ↗</a><a href="about.html">關於本站 ↗</a></div>
+    <header>
+      <a class="brand" href="#home"
+        ><svg viewBox="0 0 54 54" aria-hidden="true">
+          <path d="M0 12L16 1V42L0 53ZM19 12L35 1V42L19 53ZM38 12L54 1V42L38 53Z" fill="currentColor" />
+        </svg>
+        <div>文化治理觀察站<small>TAIWAN CULTURAL POLICY WATCH</small></div></a
+      ><button id="hamb" aria-expanded="false" aria-controls="topnav">選單 ☰</button>
+      <div id="topnav">
+        <a href="#central">中央文化政策</a><a href="#local">地方文化政策</a><a href="#library">報告資料庫</a
+        ><a href="#election">選舉追蹤</a><a href="about.html">關於本站</a>
+      </div>
+    </header>
+    <main>
+      <section id="topics">
+        <div class="lead">
+          <h1>探索台灣文化治理</h1>
+          <p>從中央政策主題或地方地圖出發，查閱文化數據與官方報告。</p>
+        </div>
+        <div class="major">
+          <a href="#central"
+            ><small>NATIONAL</small><b>中央文化政策</b><span>文化財政、補助與文化消費</span><i>→</i></a
+          ><a href="#local"
+            ><small>LOCAL</small><b>地方文化政策</b><span>縣市地圖與地方文化主題</span><i>→</i></a
+          >
+        </div>
+      </section>
+      <section id="national" hidden>
+        <a class="back" href="#home">← 首頁</a>
+        <div class="lead">
+          <h1>中央文化政策</h1>
+          <p>從政府的經費分配到民眾的文化消費，按主題查看統計與原始報告。</p>
+        </div>
+        <div class="centralGrid"></div>
+      </section>
+      <section id="local" hidden>
+        <a class="back" href="#home">← 首頁</a>
+        <div class="lead">
+          <h1>地方文化政策</h1>
+          <p>選擇縣市，再按主題與全台比較。</p>
+        </div>
+        <div class="atlas">
+          <div>
+            <div id="taiwan"></div>
+            <small>圖資：內政部國土測繪中心　離島位置及比例經調整</small>
+          </div>
+          <div>
+            <div class="choose">
+              <label for="county">選擇地區</label
+              ><select id="county"></select>
+            </div>
+            <div id="localList" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+      <div id="finance" hidden>
+        <a class="back" href="#home">← 回到主題首頁</a>
+        <div class="mast">
+          <div class="eyebrow">文化數據　 /　 CULTURAL DATA</div>
+          <nav aria-label="切換數據主題"></nav>
+        </div>
+        <div id="workspace">
+          <div id="intro">
+            <h1></h1>
+            <div id="sub"></div>
+            <div id="stats" aria-live="polite"></div>
+          </div>
+          <div class="plot">
+            <div class="tools"></div>
+            <div id="view"></div>
+          </div>
+        </div>
+        <div class="notes">
+          <div id="meta"></div>
+          <details>
+            <summary>查看數值表</summary>
+            <table></table>
+          </details>
         </div>
       </div>
-    </section>
-  </main>
-  <footer><div class="footer-brand"><p>文化治理觀察站</p><p class="footer-credit"><a href="mailto:cj@tacps.tw">cj@tacps.tw</a></p></div><p>開放資料專案 · <a href="methodology.html">資料方法</a> · <a href="updates.html">更新紀錄</a> · <a href="about.html">關於本站</a></p></footer>
-  <script src="nav.js?v=20261114-2"></script>
-  <script src="public-candidates.js?v=20261203-1"></script>
-  <script src="app.js?v=20261002-8"></script>
-</body>
+      <section id="library">
+        <a id="bookback" hidden href="#central">← 中央文化政策</a>
+        <div class="row">
+          <h2>報告資料庫<small>PUBLICATIONS</small></h2>
+          <div class="tools">
+            <select id="series" aria-label="報告系列">
+              <option>全部系列</option>
+              <option>文化幣</option>
+              <option>消費趨勢調查</option>
+              <option>文創產業年報</option></select
+            ><input id="search" type="search" aria-label="搜尋報告" placeholder="搜尋年份、標題或附件" />
+          </div>
+        </div>
+        <div id="results"></div>
+        <button id="more"></button>
+      </section>
+      <section id="election">
+        <h2>2026 地方選舉與政策追蹤</h2>
+        <div id="sites"></div>
+      </section>
+    </main>
+    <footer>
+      <a href="#home">回到頁首 ↑</a>
+      <p>
+        <a href="methodology.html">資料方法</a> · <a href="updates.html">更新紀錄</a> ·
+        <a href="about.html">關於本站</a> · <a href="mailto:cj@tacps.tw">聯絡我們</a>
+      </p>
+    </footer>
+    <script src="nav.js?v=20261114-2"></script>
+    <script type="module" src="app.js?v=20261218-1"></script>
+  </body>
 </html>

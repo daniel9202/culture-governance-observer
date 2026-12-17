@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.1",
+  "last_updated": "2026-12-18",
+  "records": [
+    {
+      "year": 2011,
+      "cultural_expenditure_budget": 27938177000,
+      "cultural_expenditure_final": 26514502000,
+      "total_budget": 1788411931000,
+      "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=4"
+    },
+    {
+      "year": 2012,
+      "cultural_expenditure_budget": 28292285000,
+      "cultural_expenditure_final": 26525145000,
+      "total_budget": 1938637325000,
+      "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=4"
+    },
+    {
+      "year": 2013,
+      "cultural_expenditure_budget": 26788215000,
+      "cultural_expenditure_final": 25514492000,
+      "total_budget": 1907567387000,
+      "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=4"
+    },
+    {
+      "year": 2014,
+      "cultural_expenditure_budget": 28081051000,
+      "cultural_expenditure_final": 26366367000,
+      "total_budget": 1916227714000,
+      "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=4"
+    },
+    {
+      "year": 2015,
+      "cultural_expenditure_budget": 31785078000,
+      "cultural_expenditure_final": 30964826460,
+      "total_budget": 1934636035000,
+      "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=4"
+    },
+    {
+      "year": 2016,
+      "cultural_expenditure_budget": 28891699000,
+      "cultural_expenditure_final": 27163732000,
+      "total_budget": 1975866301000,
+      "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=4"
+    },
+    {
+      "year": 2017,
+      "cultural_expenditure_budget": 30708050000,
+      "cultural_expenditure_final": 29793689830,
+      "total_budget": 1973995947000,
+      "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=4"
+    },
+    {
+      "year": 2018,
+      "cultural_expenditure_budget": 26124002000,
+      "cultural_expenditure_final": 25257804630,
+      "total_budget": 1966862309000,
+      "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=4"
+    },
+    {
+      "year": 2019,
+      "cultural_expenditure_budget": 28802039000,
+      "cultural_expenditure_final": 27521278950,
+      "total_budget": 1997977761000,
+      "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=4"
+    },
+    {
+      "year": 2020,
+      "cultural_expenditure_budget": 28526307000,
+      "cultural_expenditure_final": 27776796900,
+      "total_budget": 2077568744000,
+      "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=4"
+    },
+    {
+      "year": 2021,
+      "cultural_expenditure_budget": 25744908000,
+      "cultural_expenditure_final": 25086039120,
+      "total_budget": 2135896877000,
+      "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=4"
+    },
+    {
+      "year": 2022,
+      "cultural_expenditure_budget": 26233433000,
+      "cultural_expenditure_final": 25638585850,
+      "total_budget": 2251064897000,
+      "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=4"
+    },
+    {
+      "year": 2023,
+      "cultural_expenditure_budget": 32049725000,
+      "cultural_expenditure_final": 31638110616,
+      "total_budget": 2689097857000,
+      "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=4"
+    },
+    {
+      "year": 2024,
+      "cultural_expenditure_budget": 38476130000,
+      "cultural_expenditure_final": 37900486769,
+      "total_budget": 2851855874000,
+      "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=4"
+    }
+  ]
+}
