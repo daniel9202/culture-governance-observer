@@ -5,7 +5,7 @@
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23d7ff48'/><circle cx='32' cy='32' r='28' fill='%23151712'/><g fill='none' stroke='%23d7ff48' stroke-width='5' stroke-linecap='round'><path d='M32 16v4M20 26h24M39 27C35 37 29 42 21 46M25 28C29 37 35 42 43 46'/></g></svg>"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 54'><rect width='54' height='54' rx='6' fill='%23fffefa'/><path fill='%23185D54' d='M1 16 21 2V9L14 14V43L1 52ZM17 16 37 2V9L30 14V43L17 52ZM33 16 53 2V38L33 52Z'/></svg>"
     />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
@@ -22,6 +22,7 @@
       * {
         box-sizing: border-box;
       }
+      :root { --brand-mark:#185D54;--brand-name:#343431;--brand-caption:#5A5651; }
       body {
         --t: #006861;
         --o: #b44824;
@@ -314,13 +315,14 @@
           900 26px/1.2 "Noto Serif TC",
           serif;
         letter-spacing: 2px;
-        color: inherit;
+        color: var(--brand-name);
       }
       .brand svg {
         width: 46px;
-        color: var(--t);
+        color: var(--brand-mark);
       }
       .brand small {
+        color: var(--brand-caption);
         display: block;
         font: 600 10px Arial;
         letter-spacing: 1.1px;
@@ -1270,7 +1272,7 @@
     <header>
       <a class="brand" href="#home"
         ><svg viewBox="0 0 54 54" aria-hidden="true">
-          <path d="M0 12L16 1V42L0 53ZM19 12L35 1V42L19 53ZM38 12L54 1V42L38 53Z" fill="currentColor" />
+          <path d="M0 15.28 20.77 1V10.6L15.12 14.49V42.61L0 53ZM16.62 15.28 37.38 1V10.6L31.73 14.49V42.61L16.62 53ZM33.23 15.28 54 1V38.72L33.23 53Z" fill="currentColor"/>
         </svg>
         <div>文化治理觀察站<small>TAIWAN CULTURAL POLICY WATCH</small></div></a
       ><button id="hamb" aria-expanded="false" aria-controls="topnav">選單 ☰</button>
