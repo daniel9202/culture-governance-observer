@@ -447,19 +447,37 @@ async function start() {
     draw();
   }
   let all = false;
+  let kind = "all";
+  const filters = document.querySelectorAll(".library-filters button");
+  const normalize = (value) => value.trim().replaceAll("台", "臺").toLowerCase();
+  const journalText = normalize(q("#journals article").textContent);
+  for (const button of filters) {
+    button.onclick = () => {
+      kind = button.dataset.kind;
+      q("#series").selectedIndex = series = 0;
+      all = false;
+      books();
+    };
+  }
   function books() {
+    const term = normalize(search);
+    for (const button of filters) button.setAttribute("aria-pressed", String(kind === button.dataset.kind));
+    q("#series").hidden = kind === "journals";
+    q("#search").placeholder = kind === "journals" ? "搜尋期刊或研究主題" :
+      kind === "reports" ? "搜尋年份、標題或附件" : "搜尋報告或期刊";
     let a = reports.filter(
       (r) =>
         (!series || r[0] === ["", "文化幣", "消費趨勢調查", "文創產業年報"][series]) &&
-        r.slice(0, 5).concat(r[7]).join(" ").includes(search.trim().replaceAll("台", "臺")),
+        normalize(r.slice(0, 5).concat(r[7]).join(" ")).includes(term),
     );
+    q("#official").hidden = kind === "journals" || !a.length;
+    q("#journals").hidden = kind === "reports" || !journalText.includes(term);
+    q("#no-research").hidden = !q("#official").hidden || !q("#journals").hidden;
+    q("#report-count").textContent = a.length + " 份報告";
     q("#results").innerHTML =
-      '<p aria-live="polite">' +
-      a.length +
-      " 份報告 · 依標題、年份與附件名稱搜尋</p>" +
       (all
         ? a
-        : series || search.trim()
+        : series || term || a.length <= 4
           ? a.slice(0, 4)
           : a.filter((row, index) => a.findIndex((other) => other[0] === row[0]) === index)
       )
@@ -488,6 +506,7 @@ async function start() {
   };
   q("#series").onchange = (e) => {
     series = e.target.selectedIndex;
+    if (series) kind = "reports";
     all = false;
     books();
   };
@@ -619,11 +638,12 @@ async function start() {
           a.setAttribute("aria-current", "page");
         else a.removeAttribute("aria-current");
       });
-    // 單看報告系列時沒有其他主標題，把「報告資料庫」標為第 1 層
+    // 單看報告系列時沒有其他主標題，把「研究資料庫」標為第 1 層
     q("#library h2").ariaLevel = book ? "1" : null;
     if (book || home) {
       q("#library").hidden = false;
       series = book ? +book[1] : 0;
+      kind = book ? "reports" : "all";
       q("#series").selectedIndex = series;
       q("#search").value = search = "";
       all = !!book;
