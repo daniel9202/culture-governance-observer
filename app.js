@@ -1,3 +1,4 @@
+import { actions, compare, find, journal, params, remember, study } from "./explore.js?v=20261219-2";
 function countyMap(g) {
   let lines = "",
     shapes = "",
@@ -95,15 +96,20 @@ function escapeHTML(s) {
 }
 
 async function start() {
-  const [national, library, local, metrics, geometry] = await Promise.all(
+  const [national, library, local, metrics, geometry, research] = await Promise.all(
     [
       "data/central_finance.json",
       "data/policy_reports.json",
       "data/governments.json",
       "data/region_metrics.json",
       "map-geometry.json",
+      "data/research.json",
     ].map(loadJson),
   );
+  const db = research.records;
+  const stamp = "研究資料核對日期 " + research.checked_on;
+  const latest = (metric) => db.regional_indicators.find((r) => r.year === "2025" && r.metric === metric);
+  const localData = local;
   const regions = metrics.records.filter((r) => r.year === 2024);
   const yr = Array.from({ length: 14 }, (_, i) => 2011 + i);
   function financeSeries(rows) {
@@ -124,6 +130,9 @@ async function start() {
     r.report_url,
     r.attachment_note,
   ]);
+  for (const r of db.participation_reports) {
+    reports.push(["文化參與調查", r.year, "年度", r.title, "", r.source_url, r.report_url, "加權統計表"]);
+  }
   const data = regions.map((r) => [
     r.city,
     [
@@ -166,7 +175,29 @@ async function start() {
     tools.append(s);
   }
   function table(h, r) {
-    q("table").innerHTML =
+    remember({
+      y: yr[year],
+      measure: metric,
+      plan,
+      city: mode === 0 ? data[city - 1]?.[0] : focusCity,
+      topic: mode >= 3 ? picks[mode - 3] : null,
+    });
+    const title =
+      q("#finance h1").textContent +
+      " · " +
+      (mode >= 3
+        ? topics[mode - 3][picks[mode - 3]][0]
+        : mode === 2
+          ? tools.firstElementChild.value
+          : names[metric]) +
+      (mode === 1 ? " " + yr[year] : "");
+    actions(q("#finance-actions"), () => ({
+      title,
+      rows: [h, ...r],
+      source: [...meta.querySelectorAll("a")].map((a) => a.href).join(" "),
+      note: q("#sub").textContent + " · 文化部文化統計網",
+    }));
+    q("#finance table").innerHTML =
       "<thead><tr>" +
       h.map((x) => "<th>" + x + "</th>").join("") +
       "</tr></thead><tbody>" +
@@ -401,8 +432,8 @@ async function start() {
     mode = i;
     tools.replaceChildren();
     q("#workspace").classList.remove("trend");
-    q("details").hidden = false;
-    q("details").open = false;
+    q("#finance details").hidden = false;
+    q("#finance details").open = false;
     q("#finance h1").textContent = tabs[i];
     document
       .querySelectorAll("nav button")
@@ -425,8 +456,8 @@ async function start() {
     mode = i;
     q("#finance h1").textContent = titles[i];
     tools.replaceChildren();
-    q("details").open = false;
-    q("details").hidden = i === 3;
+    q("#finance details").open = false;
+    q("#finance details").hidden = i === 3;
     document
       .querySelectorAll("nav button")
       .forEach((x, j) => x.setAttribute("aria-pressed", i === +x.dataset.index));
@@ -446,73 +477,132 @@ async function start() {
           : "本頁提供書目檢索，官方報告與附件需連網閱讀。季報和年報分列。";
     draw();
   }
-  let all = false;
+  const seriesNames = ["全部報告", "文化幣", "消費趨勢調查", "文創產業年報", "文化參與調查"];
+  const countSeries = (i) => reports.filter((r) => !i || r[0] === seriesNames[i]).length;
+  const seriesTitles = [
+    "全部官方報告",
+    "文化幣使用報告",
+    "臺灣文化內容消費趨勢調查",
+    "臺灣文化創意產業發展年報",
+    "民眾文化參與及消費調查",
+  ];
+  const siteTitle = document.title;
+  function seriesLink(i) {
+    const editions = reports
+      .filter((r) => r[0] === seriesNames[i])
+      .map((r) => r[1])
+      .sort();
+    const agency = i === 1 || i === 4 ? "文化部" : "文化內容策進院";
+    const range =
+      i === 4
+        ? "2014/15–2024/25 年調查"
+        : escapeHTML(editions[0]) + "–" + escapeHTML(editions.at(-1)) + (i === 3 ? " 年版" : " 年");
+    return `<a class="series-link" href="#reports-${i}"><div><b>${seriesTitles[i]}</b>
+      <small>${agency}　${range}</small></div>
+      <span aria-hidden="true">→</span></a>`;
+  }
+  function showFeature(i) {
+    const article = q("#feature");
+    article.hidden = !i;
+    article.replaceChildren();
+    q("#library").classList.toggle("in-series", !!i);
+    document.title = i ? seriesTitles[i] + "｜文化治理觀察站" : siteTitle;
+    if (!i) return;
+    article.innerHTML = `<h1>${seriesTitles[i]}</h1>`;
+    if (i !== 3) article.insertAdjacentHTML("beforeend", `<small>${stamp}</small>`);
+    if (i === 3) {
+      article.innerHTML += "<p>文化內容策進院出版。依年報版本排列，點選各期可至官方頁面取得原檔。</p>";
+      return;
+    }
+    study(article, i, db);
+  }
+  let page = 0;
+  q("#series").innerHTML = seriesNames.map((name, i) => `<a href="#reports-${i}">${name}</a>`).join("");
   let kind = "all";
   const filters = document.querySelectorAll(".library-filters button");
   const normalize = (value) => value.trim().replaceAll("台", "臺").toLowerCase();
-  const journalText = normalize(q("#journals article").textContent);
+  const journalText = normalize(
+    q("#journals article").textContent +
+      db.cpme_articles.map((r) => [r.title, r.authors, r.year].join(" ")).join(" "),
+  );
   for (const button of filters) {
     button.onclick = () => {
       kind = button.dataset.kind;
-      q("#series").selectedIndex = series = 0;
-      all = false;
+      page = 0;
       books();
     };
   }
   function books() {
     const term = normalize(search);
     for (const button of filters) button.setAttribute("aria-pressed", String(kind === button.dataset.kind));
-    q("#series").hidden = kind === "journals";
-    q("#search").placeholder = kind === "journals" ? "搜尋期刊或研究主題" :
-      kind === "reports" ? "搜尋年份、標題或附件" : "搜尋報告或期刊";
+    const overview = q("#bookback").hidden && !term;
+    q("#browse-all").hidden = !overview;
+    q("#report-label").textContent = series ? seriesNames[series] : "官方報告";
+    q("#official h3").hidden = !!series;
+    const pageSize = series === 3 ? 6 : 4;
+    q("#search").placeholder =
+      kind === "journals"
+        ? "搜尋期刊或研究主題"
+        : kind === "reports"
+          ? "搜尋年份、標題或附件"
+          : "搜尋報告或期刊";
     let a = reports.filter(
       (r) =>
-        (!series || r[0] === ["", "文化幣", "消費趨勢調查", "文創產業年報"][series]) &&
+        (!series || r[0] === seriesNames[series]) &&
         normalize(r.slice(0, 5).concat(r[7]).join(" ")).includes(term),
     );
     q("#official").hidden = kind === "journals" || !a.length;
+    q("#journal-link").href =
+      term && db.cpme_articles.some((r) => normalize([r.title, r.authors, r.year].join(" ")).includes(term))
+        ? "#journal?q=" + encodeURIComponent(search.trim())
+        : "#journal";
     q("#journals").hidden = kind === "reports" || !journalText.includes(term);
     q("#no-research").hidden = !q("#official").hidden || !q("#journals").hidden;
     q("#report-count").textContent = a.length + " 份報告";
-    q("#results").innerHTML =
-      (all
-        ? a
-        : series || term || a.length <= 4
-          ? a.slice(0, 4)
-          : a.filter((row, index) => a.findIndex((other) => other[0] === row[0]) === index)
-      )
-        .map(
-          ([s, y, t, name, date, u, f, note]) =>
-            '<div class="report"><div><b>' +
-            escapeHTML(name) +
-            "</b><small>" +
-            s +
-            "　" +
-            escapeHTML(date ? "發布 " + date : y + " 年 " + t) +
-            (note ? " · " + escapeHTML(note) : "") +
-            "</small></div><div>" +
-            link(u, s === "文化幣" ? "官方目錄" : "報告頁") +
-            (f ? link(f, "原報告") : "") +
-            "</div></div>",
-        )
-        .join("");
-    q("#more").hidden = a.length <= 4;
-    q("#more").textContent = all ? "收合目錄 ↑" : "展開全部 " + a.length + " 份報告 ↓";
+    q("#results").innerHTML = overview
+      ? [1, 2, 4, 3].filter(countSeries).map(seriesLink).join("")
+      : a
+          .slice(page * pageSize, (page + 1) * pageSize)
+          .map(
+            ([s, y, t, name, date, u, f, note]) =>
+              '<div class="report"><div><b>' +
+              escapeHTML(name) +
+              "</b><small>" +
+              s +
+              "　" +
+              escapeHTML(
+                date
+                  ? "發布 " + date
+                  : s === "文化參與調查"
+                    ? y + "/" + (+y + 1) + " 年調查"
+                    : y + " 年 " + t,
+              ) +
+              (note ? " · " + escapeHTML(note) : "") +
+              "</small></div><div>" +
+              link(u, s === "文化幣" ? "官方目錄" : s === "文化參與調查" ? "統計表" : "官方報告與下載") +
+              (f ? link(f, s === "消費趨勢調查" && y === "2020" ? "研究專頁" : "原報告") : "") +
+              "</div></div>",
+          )
+          .join("");
+    const pages = Math.ceil(a.length / pageSize);
+    q("#pages").hidden = overview || pages <= 1;
+    q("#page-status").textContent = `第 ${page + 1} / ${pages} 頁`;
+    q("#previous").disabled = page === 0;
+    q("#next").disabled = page + 1 >= pages;
   }
-  q("#more").onclick = () => {
-    all = !all;
-    books();
-    if (!all) q("#library").scrollIntoView();
-  };
-  q("#series").onchange = (e) => {
-    series = e.target.selectedIndex;
-    if (series) kind = "reports";
-    all = false;
-    books();
-  };
+  for (const [id, step] of [
+    ["#previous", -1],
+    ["#next", 1],
+  ]) {
+    q(id).onclick = () => {
+      page += step;
+      books();
+      q("#library .archive").scrollIntoView();
+    };
+  }
   q("#search").oninput = (e) => {
     search = e.target.value;
-    all = false;
+    page = 0;
     books();
   };
   // 首頁用網址的 # 切換畫面，跳到主要內容時不能改動 #，直接移動焦點。
@@ -547,16 +637,16 @@ async function start() {
             i === 2
               ? '<path d="M' + j * 10 + " 170 V" + (120 - ((j * 37) % 90)) + 'h6V170"/>'
               : i
-              ? '<path d="M' +
-                j * 5 +
-                " 170 V" +
-                (145 - j * 4) +
-                " L" +
-                (90 + j * 5) +
-                " " +
-                (80 - j * 4) +
-                'l98 50"/>'
-              : '<circle cx="132" cy="130" r="' + (24 + j * 4.6) + '"/>',
+                ? '<path d="M' +
+                  j * 5 +
+                  " 170 V" +
+                  (145 - j * 4) +
+                  " L" +
+                  (90 + j * 5) +
+                  " " +
+                  (80 - j * 4) +
+                  'l98 50"/>'
+                : '<circle cx="132" cy="130" r="' + (24 + j * 4.6) + '"/>',
           ).join("") +
           "</g></svg>",
       ),
@@ -564,9 +654,10 @@ async function start() {
   const centralTopics = [
     ["中央文化財政", "中央與地方的預算、決算與支出占比", "2011–2024　數據", "central-0"],
     ["中央補助", "社區營造、博物館及地方文化館的補助與配合款", "2024　數據", "central-2"],
-    ["文化幣", "文化禮金季度與年度使用報告", "文化部　10 份", "reports-1"],
-    ["文化內容消費", "臺灣文化內容消費趨勢調查", "文策院　6 份", "reports-2"],
-    ["文化創意產業", "臺灣文化創意產業發展年報", "文策院　6 份", "reports-3"],
+    ["文化幣", "文化禮金季度與年度使用報告", `文化部　${countSeries(1)} 份`, "reports-1"],
+    ["文化內容消費", "臺灣文化內容消費趨勢調查", `文策院　${countSeries(2)} 份`, "reports-2"],
+    ["文化參與調查", "歷年參與率、年齡層與活動類型", "文化部　10 期", "reports-4"],
+    ["文化創意產業", "臺灣文化創意產業發展年報", `文策院　${countSeries(3)} 份`, "reports-3"],
   ];
   q(".centralGrid").innerHTML = centralTopics
     .map(
@@ -598,6 +689,9 @@ async function start() {
       "<p><b>" +
       (c || "22 縣市合計") +
       "</b>　<small>2024 年主題概覽</small></p>" +
+      '<a href="#compare' +
+      (c ? "?cities=" + encodeURIComponent(c) : "") +
+      '"><i>→</i><b>縣市比較</b><small>人均文化預算、每十萬人場地數等 8 項指標</small></a>' +
       topics4
         .map(([t, d, j]) => '<a href="#local-' + j + '"><i>→</i><b>' + t + "</b><small>" + d + "</small></a>")
         .join("") +
@@ -618,13 +712,14 @@ async function start() {
   };
   map.onpointerleave = () => map.querySelectorAll(".hot").forEach((el) => el.classList.remove("hot"));
   function route() {
-    let key = location.hash.slice(1) || "home",
+    let key = location.hash.slice(1).split("?")[0] || "home",
       m = key.match(/^(central|local)-([0-5])$/),
-      book = key.match(/^reports-([123])$/),
+      book = key.match(/^reports-([01234])$/),
       local = key === "local" || m?.[1] === "local",
-      cent = key === "central" || m?.[1] === "central" || book,
+      cent = key === "central" || m?.[1] === "central",
       election = key === "election",
-      home = !(cent || local || election);
+      extra = ["compare", "journal", "find"].includes(key),
+      home = !(cent || local || election || book || extra);
     for (const id of ["topics", "library"]) q("#" + id).hidden = !home;
     q("#election").hidden = !election;
     q("#national").hidden = key !== "central";
@@ -634,19 +729,52 @@ async function start() {
     q("#topnav")
       .querySelectorAll("a")
       .forEach((a) => {
-        if (a.hash === (local ? "#local" : cent ? "#central" : "#" + key))
+        if (
+          a.hash ===
+          (book || key === "journal"
+            ? "#library"
+            : local || key === "compare"
+              ? "#local"
+              : cent
+                ? "#central"
+                : "#" + key)
+        )
           a.setAttribute("aria-current", "page");
         else a.removeAttribute("aria-current");
       });
-    // 單看報告系列時沒有其他主標題，把「研究資料庫」標為第 1 層
-    q("#library h2").ariaLevel = book ? "1" : null;
+    series = book ? +book[1] : 0;
+    showFeature(series);
+    const extraPage = q("#extra");
+    extraPage.hidden = !extra;
+    extraPage.replaceChildren();
+    if (extra) {
+      if (key === "compare") compare(extraPage, db, regions, localData.records);
+      if (key === "journal") journal(extraPage, db);
+      if (key === "find")
+        find(extraPage, db, library.records, regions, loadJson).catch(
+          () => (q("#load-error").hidden = false),
+        );
+      document.title = extraPage.querySelector("h1").textContent + "｜文化治理觀察站";
+    }
+    q("#last-check").textContent = stamp;
+
+    q("#library h2").ariaLevel = book && !series ? "1" : null;
+    q("#library h2").innerHTML = series
+      ? series === 3
+        ? "年報目錄"
+        : "歷年報告與原檔"
+      : "研究資料庫<small>RESEARCH LIBRARY</small>";
     if (book || home) {
       q("#library").hidden = false;
-      series = book ? +book[1] : 0;
       kind = book ? "reports" : "all";
-      q("#series").selectedIndex = series;
+      q("#series").hidden = !book;
+      q(".library-filters").hidden = !!book;
+      for (const a of q("#series").querySelectorAll("a")) {
+        if (a.hash === "#" + key) a.setAttribute("aria-current", "page");
+        else a.removeAttribute("aria-current");
+      }
       q("#search").value = search = "";
-      all = !!book;
+      page = 0;
       books();
     }
     if (key === "local") pick(focusCity);
@@ -663,10 +791,35 @@ async function start() {
         b.onclick = () => (location.hash = (local ? "local-" : "central-") + j);
         q("nav").append(b);
       }
-      year = 13;
-      metric = 0;
-      plan = 0;
-      city = local ? data.findIndex((r) => r[0] === focusCity) + 1 : 0;
+      const state = params();
+      const pickIndex = (name, max) => {
+        const v = Number(state.get(name));
+        return Number.isInteger(v) && v >= 0 && v <= max ? v : 0;
+      };
+      year = yr.includes(+state.get("y")) ? yr.indexOf(+state.get("y")) : yr.length - 1;
+      metric = pickIndex("measure", 2);
+      plan = pickIndex("plan", 2);
+      if (i >= 3) picks[i - 3] = pickIndex("topic", topics[i - 3].length - 1);
+      if (state.has("city"))
+        focusCity = data.some((a) => a[0] === state.get("city")) ? state.get("city") : "";
+      else if (!local) focusCity = "";
+      const info = q("#finance-latest");
+      const budget = latest("文化支出預算"),
+        events = latest("藝文活動數");
+      info.innerHTML =
+        (i === 0
+          ? `2025 年中央文化支出法定預算 <b>${n(budget.value / 1e8)} 億元</b>，每人 ${num4(latest("文化支出預算每人金額").value)} 元（暫時資料，不含追加減）　${link(budget.source_url, "文化部原表")}。下圖採預決算均完整的共同年度。`
+          : i === 4
+            ? `2025 年全國藝文活動 <b>${num4(events.value)} 個</b>，出席 ${num4(latest("藝文活動出席人次").value)} 千人次（暫時資料）　${link(events.source_url, "文化部原表")}。下圖按 2024 年縣市資料比較。`
+            : local
+              ? '<a href="#compare' +
+                (i === 3 ? "?indicator=" + encodeURIComponent("每十萬人展演場所") : "") +
+                '">比較縣市人均預算與展演場所 →</a>'
+              : "") +
+        "　" +
+        stamp;
+
+      city = data.findIndex((r) => r[0] === focusCity) + 1;
       change(i);
     }
     if (key === "library") q("#library").scrollIntoView();

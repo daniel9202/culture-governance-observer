@@ -1,0 +1,5533 @@
+{
+  "schema_version": "1.1",
+  "last_updated": "2026-12-19",
+  "checked_on": "2026-12-19",
+  "records": {
+    "research_metrics": [
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2026 第3季",
+        "label": "書店及出版業",
+        "value": 45.65,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/115Q3_Key_Usage_Report(OP).pdf#page=8"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2026 第3季",
+        "label": "電影院",
+        "value": 14.48,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/115Q3_Key_Usage_Report(OP).pdf#page=8"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2026 第3季",
+        "label": "表演藝術及文化體驗",
+        "value": 14.53,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/115Q3_Key_Usage_Report(OP).pdf#page=8"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2026 第3季",
+        "label": "博物館",
+        "value": 1.17,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/115Q3_Key_Usage_Report(OP).pdf#page=8"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2026 第3季",
+        "label": "文資保存與社區營造場域",
+        "value": 0.49,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/115Q3_Key_Usage_Report(OP).pdf#page=8"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2026 第3季",
+        "label": "流行音樂",
+        "value": 14.42,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/115Q3_Key_Usage_Report(OP).pdf#page=8"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2026 第3季",
+        "label": "文創工藝",
+        "value": 9.26,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/115Q3_Key_Usage_Report(OP).pdf#page=8"
+      },
+      {
+        "series": "文化幣",
+        "metric": "領用概況",
+        "period": "2026 第3季",
+        "label": "符合資格",
+        "value": 2039038.0,
+        "unit": "人",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/115Q3_Key_Usage_Report(OP).pdf#page=6"
+      },
+      {
+        "series": "文化幣",
+        "metric": "領用概況",
+        "period": "2026 第3季",
+        "label": "已領取",
+        "value": 1473070.0,
+        "unit": "人",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/115Q3_Key_Usage_Report(OP).pdf#page=6"
+      },
+      {
+        "series": "文化幣",
+        "metric": "領用概況",
+        "period": "2026 第3季",
+        "label": "領取率",
+        "value": 72.24,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/115Q3_Key_Usage_Report(OP).pdf#page=6"
+      },
+      {
+        "series": "文化幣",
+        "metric": "領用概況",
+        "period": "2026 第3季",
+        "label": "使用金額",
+        "value": 1389119.0,
+        "unit": "千元",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/115Q3_Key_Usage_Report(OP).pdf#page=6"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2026 第2季",
+        "label": "書店及出版業",
+        "value": 43.86,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/115Q2_Key_Usage_Report(OP).pdf#page=8"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2026 第2季",
+        "label": "電影院",
+        "value": 16.16,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/115Q2_Key_Usage_Report(OP).pdf#page=8"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2026 第2季",
+        "label": "表演藝術及文化體驗",
+        "value": 14.24,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/115Q2_Key_Usage_Report(OP).pdf#page=8"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2026 第2季",
+        "label": "博物館",
+        "value": 0.96,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/115Q2_Key_Usage_Report(OP).pdf#page=8"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2026 第2季",
+        "label": "文資保存與社區營造場域",
+        "value": 0.41,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/115Q2_Key_Usage_Report(OP).pdf#page=8"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2026 第2季",
+        "label": "流行音樂",
+        "value": 15.1,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/115Q2_Key_Usage_Report(OP).pdf#page=8"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2026 第2季",
+        "label": "文創工藝",
+        "value": 9.27,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/115Q2_Key_Usage_Report(OP).pdf#page=8"
+      },
+      {
+        "series": "文化幣",
+        "metric": "領用概況",
+        "period": "2026 第2季",
+        "label": "符合資格",
+        "value": 2039038.0,
+        "unit": "人",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/115Q2_Key_Usage_Report(OP).pdf#page=6"
+      },
+      {
+        "series": "文化幣",
+        "metric": "領用概況",
+        "period": "2026 第2季",
+        "label": "已領取",
+        "value": 1373796.0,
+        "unit": "人",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/115Q2_Key_Usage_Report(OP).pdf#page=6"
+      },
+      {
+        "series": "文化幣",
+        "metric": "領用概況",
+        "period": "2026 第2季",
+        "label": "領取率",
+        "value": 67.37,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/115Q2_Key_Usage_Report(OP).pdf#page=6"
+      },
+      {
+        "series": "文化幣",
+        "metric": "領用概況",
+        "period": "2026 第2季",
+        "label": "使用金額",
+        "value": 1106175.0,
+        "unit": "千元",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/115Q2_Key_Usage_Report(OP).pdf#page=6"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2026 第1季",
+        "label": "書店及出版業",
+        "value": 41.24,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/115Q1_Key_Usage_Report(OP).pdf#page=8"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2026 第1季",
+        "label": "電影院",
+        "value": 20.36,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/115Q1_Key_Usage_Report(OP).pdf#page=8"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2026 第1季",
+        "label": "表演藝術及文化體驗",
+        "value": 13.62,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/115Q1_Key_Usage_Report(OP).pdf#page=8"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2026 第1季",
+        "label": "博物館",
+        "value": 0.85,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/115Q1_Key_Usage_Report(OP).pdf#page=8"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2026 第1季",
+        "label": "文資保存與社區營造場域",
+        "value": 0.35,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/115Q1_Key_Usage_Report(OP).pdf#page=8"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2026 第1季",
+        "label": "流行音樂",
+        "value": 14.34,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/115Q1_Key_Usage_Report(OP).pdf#page=8"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2026 第1季",
+        "label": "文創工藝",
+        "value": 9.24,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/115Q1_Key_Usage_Report(OP).pdf#page=8"
+      },
+      {
+        "series": "文化幣",
+        "metric": "領用概況",
+        "period": "2026 第1季",
+        "label": "符合資格",
+        "value": 2039038.0,
+        "unit": "人",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/115Q1_Key_Usage_Report(OP).pdf#page=6"
+      },
+      {
+        "series": "文化幣",
+        "metric": "領用概況",
+        "period": "2026 第1季",
+        "label": "已領取",
+        "value": 1258719.0,
+        "unit": "人",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/115Q1_Key_Usage_Report(OP).pdf#page=6"
+      },
+      {
+        "series": "文化幣",
+        "metric": "領用概況",
+        "period": "2026 第1季",
+        "label": "領取率",
+        "value": 61.73,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/115Q1_Key_Usage_Report(OP).pdf#page=6"
+      },
+      {
+        "series": "文化幣",
+        "metric": "領用概況",
+        "period": "2026 第1季",
+        "label": "使用金額",
+        "value": 817419.0,
+        "unit": "千元",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/115Q1_Key_Usage_Report(OP).pdf#page=6"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2025 年度",
+        "label": "書店及出版業",
+        "value": 51.01,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/114Key_Usage_Report(OP).pdf#page=8"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2025 年度",
+        "label": "電影院",
+        "value": 5.9,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/114Key_Usage_Report(OP).pdf#page=8"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2025 年度",
+        "label": "表演藝術及文化體驗",
+        "value": 16.23,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/114Key_Usage_Report(OP).pdf#page=8"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2025 年度",
+        "label": "博物館",
+        "value": 1.4,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/114Key_Usage_Report(OP).pdf#page=8"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2025 年度",
+        "label": "文資保存與社區營造場域",
+        "value": 0.67,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/114Key_Usage_Report(OP).pdf#page=8"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2025 年度",
+        "label": "流行音樂",
+        "value": 12.35,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/114Key_Usage_Report(OP).pdf#page=8"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2025 年度",
+        "label": "文創工藝",
+        "value": 12.45,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/114Key_Usage_Report(OP).pdf#page=8"
+      },
+      {
+        "series": "文化幣",
+        "metric": "領用概況",
+        "period": "2025 年度",
+        "label": "符合資格",
+        "value": 2065215.0,
+        "unit": "人",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/114Key_Usage_Report(OP).pdf#page=5"
+      },
+      {
+        "series": "文化幣",
+        "metric": "領用概況",
+        "period": "2025 年度",
+        "label": "已領取",
+        "value": 1696245.0,
+        "unit": "人",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/114Key_Usage_Report(OP).pdf#page=5"
+      },
+      {
+        "series": "文化幣",
+        "metric": "領用概況",
+        "period": "2025 年度",
+        "label": "領取率",
+        "value": 82.13,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/114Key_Usage_Report(OP).pdf#page=5"
+      },
+      {
+        "series": "文化幣",
+        "metric": "領用概況",
+        "period": "2025 年度",
+        "label": "使用金額",
+        "value": 1665561.0,
+        "unit": "千元",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/114Key_Usage_Report(OP).pdf#page=5"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2025 第3季",
+        "label": "書店及出版業",
+        "value": 47.83,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/114Q3_Key_Usage_Report(OP).pdf#page=6"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2025 第3季",
+        "label": "電影院",
+        "value": 5.59,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/114Q3_Key_Usage_Report(OP).pdf#page=6"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2025 第3季",
+        "label": "表演藝術及文化體驗",
+        "value": 18.57,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/114Q3_Key_Usage_Report(OP).pdf#page=6"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2025 第3季",
+        "label": "博物館",
+        "value": 1.5,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/114Q3_Key_Usage_Report(OP).pdf#page=6"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2025 第3季",
+        "label": "文資保存與社區營造場域",
+        "value": 0.66,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/114Q3_Key_Usage_Report(OP).pdf#page=6"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2025 第3季",
+        "label": "流行音樂",
+        "value": 13.48,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/114Q3_Key_Usage_Report(OP).pdf#page=6"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2025 第3季",
+        "label": "文創工藝",
+        "value": 12.38,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/114Q3_Key_Usage_Report(OP).pdf#page=6"
+      },
+      {
+        "series": "文化幣",
+        "metric": "領用概況",
+        "period": "2025 第3季",
+        "label": "符合資格",
+        "value": 2065215.0,
+        "unit": "人",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/114Q3_Key_Usage_Report(OP).pdf#page=5"
+      },
+      {
+        "series": "文化幣",
+        "metric": "領用概況",
+        "period": "2025 第3季",
+        "label": "已領取",
+        "value": 1598612.0,
+        "unit": "人",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/114Q3_Key_Usage_Report(OP).pdf#page=5"
+      },
+      {
+        "series": "文化幣",
+        "metric": "領用概況",
+        "period": "2025 第3季",
+        "label": "領取率",
+        "value": 77.41,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/114Q3_Key_Usage_Report(OP).pdf#page=5"
+      },
+      {
+        "series": "文化幣",
+        "metric": "領用概況",
+        "period": "2025 第3季",
+        "label": "使用金額",
+        "value": 1229853.0,
+        "unit": "千元",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/114Q3_Key_Usage_Report(OP).pdf#page=5"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2025 第2季",
+        "label": "書店及出版業",
+        "value": 48.18,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/114Q2_Key_Usage_Report(OP).pdf#page=6"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2025 第2季",
+        "label": "電影院",
+        "value": 3.35,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/114Q2_Key_Usage_Report(OP).pdf#page=6"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2025 第2季",
+        "label": "表演藝術及文化體驗",
+        "value": 18.93,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/114Q2_Key_Usage_Report(OP).pdf#page=6"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2025 第2季",
+        "label": "博物館",
+        "value": 1.29,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/114Q2_Key_Usage_Report(OP).pdf#page=6"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2025 第2季",
+        "label": "文資保存與社區營造場域",
+        "value": 0.64,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/114Q2_Key_Usage_Report(OP).pdf#page=6"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2025 第2季",
+        "label": "流行音樂",
+        "value": 14.62,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/114Q2_Key_Usage_Report(OP).pdf#page=6"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2025 第2季",
+        "label": "文創工藝",
+        "value": 12.99,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/114Q2_Key_Usage_Report(OP).pdf#page=6"
+      },
+      {
+        "series": "文化幣",
+        "metric": "領用概況",
+        "period": "2025 第2季",
+        "label": "符合資格",
+        "value": 2065215.0,
+        "unit": "人",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/114Q2_Key_Usage_Report(OP).pdf#page=5"
+      },
+      {
+        "series": "文化幣",
+        "metric": "領用概況",
+        "period": "2025 第2季",
+        "label": "已領取",
+        "value": 1454687.0,
+        "unit": "人",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/114Q2_Key_Usage_Report(OP).pdf#page=5"
+      },
+      {
+        "series": "文化幣",
+        "metric": "領用概況",
+        "period": "2025 第2季",
+        "label": "領取率",
+        "value": 70.44,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/114Q2_Key_Usage_Report(OP).pdf#page=5"
+      },
+      {
+        "series": "文化幣",
+        "metric": "領用概況",
+        "period": "2025 第2季",
+        "label": "使用金額",
+        "value": 956604.0,
+        "unit": "千元",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/114Q2_Key_Usage_Report(OP).pdf#page=5"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2025 第1季",
+        "label": "書店及出版業",
+        "value": 48.98,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/114Q1_Key_Usage_Report(OP1).pdf#page=5"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2025 第1季",
+        "label": "電影院",
+        "value": 0.45,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/114Q1_Key_Usage_Report(OP1).pdf#page=5"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2025 第1季",
+        "label": "表演藝術及文化體驗",
+        "value": 20.02,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/114Q1_Key_Usage_Report(OP1).pdf#page=5"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2025 第1季",
+        "label": "博物館",
+        "value": 1.12,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/114Q1_Key_Usage_Report(OP1).pdf#page=5"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2025 第1季",
+        "label": "文資保存與社區營造場域",
+        "value": 0.65,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/114Q1_Key_Usage_Report(OP1).pdf#page=5"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2025 第1季",
+        "label": "流行音樂",
+        "value": 15.31,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/114Q1_Key_Usage_Report(OP1).pdf#page=5"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2025 第1季",
+        "label": "文創工藝",
+        "value": 13.47,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/114Q1_Key_Usage_Report(OP1).pdf#page=5"
+      },
+      {
+        "series": "文化幣",
+        "metric": "領用概況",
+        "period": "2025 第1季",
+        "label": "符合資格",
+        "value": 2065215.0,
+        "unit": "人",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/114Q1_Key_Usage_Report(OP1).pdf#page=4"
+      },
+      {
+        "series": "文化幣",
+        "metric": "領用概況",
+        "period": "2025 第1季",
+        "label": "已領取",
+        "value": 1336199.0,
+        "unit": "人",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/114Q1_Key_Usage_Report(OP1).pdf#page=4"
+      },
+      {
+        "series": "文化幣",
+        "metric": "領用概況",
+        "period": "2025 第1季",
+        "label": "領取率",
+        "value": 64.7,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/114Q1_Key_Usage_Report(OP1).pdf#page=4"
+      },
+      {
+        "series": "文化幣",
+        "metric": "領用概況",
+        "period": "2025 第1季",
+        "label": "使用金額",
+        "value": 689744.0,
+        "unit": "千元",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/114Q1_Key_Usage_Report(OP1).pdf#page=4"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2024 年度",
+        "label": "書店及出版業",
+        "value": 49.81,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/113Key_Usage_report(OP)4.pdf#page=5"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2024 年度",
+        "label": "電影院",
+        "value": 4.52,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/113Key_Usage_report(OP)4.pdf#page=5"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2024 年度",
+        "label": "表演藝術及文化體驗",
+        "value": 16.63,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/113Key_Usage_report(OP)4.pdf#page=5"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2024 年度",
+        "label": "博物館",
+        "value": 1.28,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/113Key_Usage_report(OP)4.pdf#page=5"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2024 年度",
+        "label": "文資保存與社區營造場域",
+        "value": 0.77,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/113Key_Usage_report(OP)4.pdf#page=5"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2024 年度",
+        "label": "流行音樂",
+        "value": 9.55,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/113Key_Usage_report(OP)4.pdf#page=5"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2024 年度",
+        "label": "文創工藝",
+        "value": 17.44,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/113Key_Usage_report(OP)4.pdf#page=5"
+      },
+      {
+        "series": "文化幣",
+        "metric": "領用概況",
+        "period": "2024 年度",
+        "label": "符合資格",
+        "value": 1505625.0,
+        "unit": "人",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/113Key_Usage_report(OP)4.pdf#page=4"
+      },
+      {
+        "series": "文化幣",
+        "metric": "領用概況",
+        "period": "2024 年度",
+        "label": "已領取",
+        "value": 1289718.0,
+        "unit": "人",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/113Key_Usage_report(OP)4.pdf#page=4"
+      },
+      {
+        "series": "文化幣",
+        "metric": "領用概況",
+        "period": "2024 年度",
+        "label": "領取率",
+        "value": 85.66,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/113Key_Usage_report(OP)4.pdf#page=4"
+      },
+      {
+        "series": "文化幣",
+        "metric": "領用概況",
+        "period": "2024 年度",
+        "label": "使用金額",
+        "value": 1508755.0,
+        "unit": "千元",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/113Key_Usage_report(OP)4.pdf#page=4"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2024 第3季",
+        "label": "書店及出版業",
+        "value": 46.94,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/113Q3Key_Usage_report(OP)2.pdf#page=4"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2024 第3季",
+        "label": "電影院",
+        "value": 5.56,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/113Q3Key_Usage_report(OP)2.pdf#page=4"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2024 第3季",
+        "label": "表演藝術及文化體驗",
+        "value": 18.23,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/113Q3Key_Usage_report(OP)2.pdf#page=4"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2024 第3季",
+        "label": "博物館",
+        "value": 1.38,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/113Q3Key_Usage_report(OP)2.pdf#page=4"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2024 第3季",
+        "label": "文資保存與社區營造場域",
+        "value": 0.81,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/113Q3Key_Usage_report(OP)2.pdf#page=4"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2024 第3季",
+        "label": "流行音樂",
+        "value": 10.27,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/113Q3Key_Usage_report(OP)2.pdf#page=4"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2024 第3季",
+        "label": "文創工藝",
+        "value": 16.81,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/113Q3Key_Usage_report(OP)2.pdf#page=4"
+      },
+      {
+        "series": "文化幣",
+        "metric": "領用概況",
+        "period": "2024 第3季",
+        "label": "符合資格",
+        "value": 1505625.0,
+        "unit": "人",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/113Q3Key_Usage_report(OP)2.pdf#page=3"
+      },
+      {
+        "series": "文化幣",
+        "metric": "領用概況",
+        "period": "2024 第3季",
+        "label": "已領取",
+        "value": 1226221.0,
+        "unit": "人",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/113Q3Key_Usage_report(OP)2.pdf#page=3"
+      },
+      {
+        "series": "文化幣",
+        "metric": "領用概況",
+        "period": "2024 第3季",
+        "label": "領取率",
+        "value": 81.44,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/113Q3Key_Usage_report(OP)2.pdf#page=3"
+      },
+      {
+        "series": "文化幣",
+        "metric": "領用概況",
+        "period": "2024 第3季",
+        "label": "使用金額",
+        "value": 1173359.0,
+        "unit": "千元",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/113Q3Key_Usage_report(OP)2.pdf#page=3"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2023 年度",
+        "label": "書店及出版業",
+        "value": 48.42,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/112Key_Usage_report(OP)4.pdf#page=4"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2023 年度",
+        "label": "電影院",
+        "value": 8.63,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/112Key_Usage_report(OP)4.pdf#page=4"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2023 年度",
+        "label": "表演藝術及文化體驗",
+        "value": 17.32,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/112Key_Usage_report(OP)4.pdf#page=4"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2023 年度",
+        "label": "博物館",
+        "value": 2.21,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/112Key_Usage_report(OP)4.pdf#page=4"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2023 年度",
+        "label": "文資保存與社區營造場域",
+        "value": 1.43,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/112Key_Usage_report(OP)4.pdf#page=4"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2023 年度",
+        "label": "流行音樂",
+        "value": 8.08,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/112Key_Usage_report(OP)4.pdf#page=4"
+      },
+      {
+        "series": "文化幣",
+        "metric": "消費類別占比",
+        "period": "2023 年度",
+        "label": "文創工藝",
+        "value": 13.91,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/112Key_Usage_report(OP)4.pdf#page=4"
+      },
+      {
+        "series": "文化幣",
+        "metric": "領用概況",
+        "period": "2023 年度",
+        "label": "符合資格",
+        "value": 984730.0,
+        "unit": "人",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/112Key_Usage_report(OP)4.pdf#page=3"
+      },
+      {
+        "series": "文化幣",
+        "metric": "領用概況",
+        "period": "2023 年度",
+        "label": "已領取",
+        "value": 874098.0,
+        "unit": "人",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/112Key_Usage_report(OP)4.pdf#page=3"
+      },
+      {
+        "series": "文化幣",
+        "metric": "領用概況",
+        "period": "2023 年度",
+        "label": "領取率",
+        "value": 88.77,
+        "unit": "%",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/112Key_Usage_report(OP)4.pdf#page=3"
+      },
+      {
+        "series": "文化幣",
+        "metric": "領用概況",
+        "period": "2023 年度",
+        "label": "使用金額",
+        "value": 1006409.0,
+        "unit": "千元",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/112Key_Usage_report(OP)4.pdf#page=3"
+      },
+      {
+        "series": "文化幣",
+        "metric": "年齡別使用金額",
+        "period": "2026 第3季",
+        "label": "13 歲",
+        "value": 78192.0,
+        "unit": "千元",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/115Q3_Key_Usage_Report(OP).pdf#page=11"
+      },
+      {
+        "series": "文化幣",
+        "metric": "年齡別使用金額",
+        "period": "2026 第3季",
+        "label": "14 歲",
+        "value": 139287.0,
+        "unit": "千元",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/115Q3_Key_Usage_Report(OP).pdf#page=11"
+      },
+      {
+        "series": "文化幣",
+        "metric": "年齡別使用金額",
+        "period": "2026 第3季",
+        "label": "15 歲",
+        "value": 130119.0,
+        "unit": "千元",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/115Q3_Key_Usage_Report(OP).pdf#page=11"
+      },
+      {
+        "series": "文化幣",
+        "metric": "年齡別使用金額",
+        "period": "2026 第3季",
+        "label": "16 歲",
+        "value": 116688.0,
+        "unit": "千元",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/115Q3_Key_Usage_Report(OP).pdf#page=11"
+      },
+      {
+        "series": "文化幣",
+        "metric": "年齡別使用金額",
+        "period": "2026 第3季",
+        "label": "17 歲",
+        "value": 148571.0,
+        "unit": "千元",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/115Q3_Key_Usage_Report(OP).pdf#page=11"
+      },
+      {
+        "series": "文化幣",
+        "metric": "年齡別使用金額",
+        "period": "2026 第3季",
+        "label": "18 歲",
+        "value": 162502.0,
+        "unit": "千元",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/115Q3_Key_Usage_Report(OP).pdf#page=11"
+      },
+      {
+        "series": "文化幣",
+        "metric": "年齡別使用金額",
+        "period": "2026 第3季",
+        "label": "19 歲",
+        "value": 162734.0,
+        "unit": "千元",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/115Q3_Key_Usage_Report(OP).pdf#page=11"
+      },
+      {
+        "series": "文化幣",
+        "metric": "年齡別使用金額",
+        "period": "2026 第3季",
+        "label": "20 歲",
+        "value": 153257.0,
+        "unit": "千元",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/115Q3_Key_Usage_Report(OP).pdf#page=11"
+      },
+      {
+        "series": "文化幣",
+        "metric": "年齡別使用金額",
+        "period": "2026 第3季",
+        "label": "21 歲",
+        "value": 149161.0,
+        "unit": "千元",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/115Q3_Key_Usage_Report(OP).pdf#page=11"
+      },
+      {
+        "series": "文化幣",
+        "metric": "年齡別使用金額",
+        "period": "2026 第3季",
+        "label": "22 歲",
+        "value": 148608.0,
+        "unit": "千元",
+        "source_url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/115Q3_Key_Usage_Report(OP).pdf#page=11"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "接觸與參與率",
+        "period": "2020",
+        "label": "影視節目",
+        "value": 97.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "接觸與參與率",
+        "period": "2021",
+        "label": "影視節目",
+        "value": 98.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "接觸與參與率",
+        "period": "2022",
+        "label": "影視節目",
+        "value": 96.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "接觸與參與率",
+        "period": "2023",
+        "label": "影視節目",
+        "value": 96.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "接觸與參與率",
+        "period": "2024",
+        "label": "影視節目",
+        "value": 96.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "接觸與參與率",
+        "period": "2020",
+        "label": "電影院",
+        "value": 66.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "接觸與參與率",
+        "period": "2021",
+        "label": "電影院",
+        "value": 54.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "接觸與參與率",
+        "period": "2022",
+        "label": "電影院",
+        "value": 60.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "接觸與參與率",
+        "period": "2023",
+        "label": "電影院",
+        "value": 60.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "接觸與參與率",
+        "period": "2024",
+        "label": "電影院",
+        "value": 64.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "接觸與參與率",
+        "period": "2020",
+        "label": "Podcast",
+        "value": 28.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "接觸與參與率",
+        "period": "2021",
+        "label": "Podcast",
+        "value": 38.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "接觸與參與率",
+        "period": "2022",
+        "label": "Podcast",
+        "value": 51.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "接觸與參與率",
+        "period": "2023",
+        "label": "Podcast",
+        "value": 43.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "接觸與參與率",
+        "period": "2024",
+        "label": "Podcast",
+        "value": 48.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "接觸與參與率",
+        "period": "2020",
+        "label": "音樂",
+        "value": 93.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "接觸與參與率",
+        "period": "2021",
+        "label": "音樂",
+        "value": 93.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "接觸與參與率",
+        "period": "2022",
+        "label": "音樂",
+        "value": 94.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "接觸與參與率",
+        "period": "2023",
+        "label": "音樂",
+        "value": 90.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "接觸與參與率",
+        "period": "2024",
+        "label": "音樂",
+        "value": 91.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "接觸與參與率",
+        "period": "2020",
+        "label": "流行音樂展演",
+        "value": 36.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "接觸與參與率",
+        "period": "2021",
+        "label": "流行音樂展演",
+        "value": 22.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "接觸與參與率",
+        "period": "2022",
+        "label": "流行音樂展演",
+        "value": 44.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "接觸與參與率",
+        "period": "2023",
+        "label": "流行音樂展演",
+        "value": 37.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "接觸與參與率",
+        "period": "2024",
+        "label": "流行音樂展演",
+        "value": 43.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "接觸與參與率",
+        "period": "2021",
+        "label": "表演藝術",
+        "value": 31.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "接觸與參與率",
+        "period": "2022",
+        "label": "表演藝術",
+        "value": 53.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "接觸與參與率",
+        "period": "2023",
+        "label": "表演藝術",
+        "value": 52.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "接觸與參與率",
+        "period": "2024",
+        "label": "表演藝術",
+        "value": 50.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "接觸與參與率",
+        "period": "2020",
+        "label": "出版",
+        "value": 84.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "接觸與參與率",
+        "period": "2021",
+        "label": "出版",
+        "value": 77.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "接觸與參與率",
+        "period": "2022",
+        "label": "出版",
+        "value": 83.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "接觸與參與率",
+        "period": "2023",
+        "label": "出版",
+        "value": 77.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "接觸與參與率",
+        "period": "2024",
+        "label": "出版",
+        "value": 77.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "接觸與參與率",
+        "period": "2020",
+        "label": "電玩遊戲",
+        "value": 74.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "接觸與參與率",
+        "period": "2021",
+        "label": "電玩遊戲",
+        "value": 73.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "接觸與參與率",
+        "period": "2022",
+        "label": "電玩遊戲",
+        "value": 76.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "接觸與參與率",
+        "period": "2023",
+        "label": "電玩遊戲",
+        "value": 71.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "接觸與參與率",
+        "period": "2024",
+        "label": "電玩遊戲",
+        "value": 74.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "接觸與參與率",
+        "period": "2020",
+        "label": "原創角色",
+        "value": 47.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "接觸與參與率",
+        "period": "2021",
+        "label": "原創角色",
+        "value": 45.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "接觸與參與率",
+        "period": "2022",
+        "label": "原創角色",
+        "value": 60.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "接觸與參與率",
+        "period": "2023",
+        "label": "原創角色",
+        "value": 53.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "接觸與參與率",
+        "period": "2024",
+        "label": "原創角色",
+        "value": 56.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "閱聽者付費率",
+        "period": "2020",
+        "label": "影視節目",
+        "value": 49.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "閱聽者付費率",
+        "period": "2021",
+        "label": "影視節目",
+        "value": 52.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "閱聽者付費率",
+        "period": "2022",
+        "label": "影視節目",
+        "value": 60.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "閱聽者付費率",
+        "period": "2023",
+        "label": "影視節目",
+        "value": 58.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "閱聽者付費率",
+        "period": "2024",
+        "label": "影視節目",
+        "value": 61.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "閱聽者付費率",
+        "period": "2020",
+        "label": "電影院",
+        "value": 94.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "閱聽者付費率",
+        "period": "2021",
+        "label": "電影院",
+        "value": 93.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "閱聽者付費率",
+        "period": "2022",
+        "label": "電影院",
+        "value": 93.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "閱聽者付費率",
+        "period": "2023",
+        "label": "電影院",
+        "value": 91.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "閱聽者付費率",
+        "period": "2024",
+        "label": "電影院",
+        "value": 94.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "閱聽者付費率",
+        "period": "2023",
+        "label": "Podcast",
+        "value": 31.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "閱聽者付費率",
+        "period": "2024",
+        "label": "Podcast",
+        "value": 40.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "閱聽者付費率",
+        "period": "2020",
+        "label": "音樂",
+        "value": 41.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "閱聽者付費率",
+        "period": "2021",
+        "label": "音樂",
+        "value": 34.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "閱聽者付費率",
+        "period": "2022",
+        "label": "音樂",
+        "value": 40.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "閱聽者付費率",
+        "period": "2023",
+        "label": "音樂",
+        "value": 40.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "閱聽者付費率",
+        "period": "2024",
+        "label": "音樂",
+        "value": 41.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "閱聽者付費率",
+        "period": "2020",
+        "label": "流行音樂展演",
+        "value": 66.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "閱聽者付費率",
+        "period": "2021",
+        "label": "流行音樂展演",
+        "value": 67.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "閱聽者付費率",
+        "period": "2022",
+        "label": "流行音樂展演",
+        "value": 71.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "閱聽者付費率",
+        "period": "2023",
+        "label": "流行音樂展演",
+        "value": 82.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "閱聽者付費率",
+        "period": "2024",
+        "label": "流行音樂展演",
+        "value": 88.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "閱聽者付費率",
+        "period": "2021",
+        "label": "表演藝術",
+        "value": 55.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "閱聽者付費率",
+        "period": "2022",
+        "label": "表演藝術",
+        "value": 60.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "閱聽者付費率",
+        "period": "2023",
+        "label": "表演藝術",
+        "value": 70.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "閱聽者付費率",
+        "period": "2024",
+        "label": "表演藝術",
+        "value": 78.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "閱聽者付費率",
+        "period": "2020",
+        "label": "出版",
+        "value": 52.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "閱聽者付費率",
+        "period": "2021",
+        "label": "出版",
+        "value": 49.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "閱聽者付費率",
+        "period": "2022",
+        "label": "出版",
+        "value": 53.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "閱聽者付費率",
+        "period": "2023",
+        "label": "出版",
+        "value": 62.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "閱聽者付費率",
+        "period": "2024",
+        "label": "出版",
+        "value": 68.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "閱聽者付費率",
+        "period": "2020",
+        "label": "電玩遊戲",
+        "value": 45.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "閱聽者付費率",
+        "period": "2021",
+        "label": "電玩遊戲",
+        "value": 43.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "閱聽者付費率",
+        "period": "2022",
+        "label": "電玩遊戲",
+        "value": 57.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "閱聽者付費率",
+        "period": "2023",
+        "label": "電玩遊戲",
+        "value": 59.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "閱聽者付費率",
+        "period": "2024",
+        "label": "電玩遊戲",
+        "value": 59.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "閱聽者付費率",
+        "period": "2021",
+        "label": "原創角色",
+        "value": 63.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "閱聽者付費率",
+        "period": "2022",
+        "label": "原創角色",
+        "value": 69.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "閱聽者付費率",
+        "period": "2023",
+        "label": "原創角色",
+        "value": 56.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "閱聽者付費率",
+        "period": "2024",
+        "label": "原創角色",
+        "value": 64.0,
+        "unit": "%",
+        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "付費閱聽族群",
+        "period": "2025",
+        "label": "輕度付費閱聽",
+        "value": 40.0,
+        "unit": "%",
+        "source_url": "https://www.taicca.tw/intelligence/industry_research/detail/84"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "付費閱聽族群",
+        "period": "2025",
+        "label": "中度均衡消費",
+        "value": 26.0,
+        "unit": "%",
+        "source_url": "https://www.taicca.tw/intelligence/industry_research/detail/84"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "付費閱聽族群",
+        "period": "2025",
+        "label": "影音展演偏好",
+        "value": 16.0,
+        "unit": "%",
+        "source_url": "https://www.taicca.tw/intelligence/industry_research/detail/84"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "付費閱聽族群",
+        "period": "2025",
+        "label": "全方位重度消費",
+        "value": 15.0,
+        "unit": "%",
+        "source_url": "https://www.taicca.tw/intelligence/industry_research/detail/84"
+      },
+      {
+        "series": "消費趨勢調查",
+        "metric": "接觸廣度",
+        "period": "2025",
+        "label": "平均接觸作品形式",
+        "value": 7.75,
+        "unit": "種",
+        "source_url": "https://www.taicca.tw/intelligence/industry_research/detail/84"
+      }
+    ],
+    "coin_guides": [
+      {
+        "year": "2024",
+        "title": "113年文化幣懶人包說明資料",
+        "url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/113cpuse.pdf"
+      },
+      {
+        "year": "2025",
+        "title": "114年文化幣懶人包說明資料",
+        "url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/CP_114_Tips_V3.pdf"
+      },
+      {
+        "year": "2026",
+        "title": "115年文化幣懶人包說明資料",
+        "url": "https://twcp.moc.gov.tw/prec-u/download/cp_download/115CP_mannual_s.pdf"
+      }
+    ],
+    "participation_metrics": [
+      {
+        "year": "2014",
+        "metric": "表演藝術類活動",
+        "group": "全體",
+        "value": 48.8,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2014/2015；樣本 10,097 人；官方歷年比較表。"
+      },
+      {
+        "year": "2015",
+        "metric": "表演藝術類活動",
+        "group": "全體",
+        "value": 40.7,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2015/2016；樣本 10,115 人；官方歷年比較表。"
+      },
+      {
+        "year": "2016",
+        "metric": "表演藝術類活動",
+        "group": "全體",
+        "value": 44.3,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2016/2017；樣本 10,236 人；官方歷年比較表。"
+      },
+      {
+        "year": "2017",
+        "metric": "表演藝術類活動",
+        "group": "全體",
+        "value": 40.5,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2017/2018；樣本 10,296 人；官方歷年比較表。"
+      },
+      {
+        "year": "2018",
+        "metric": "表演藝術類活動",
+        "group": "全體",
+        "value": 41.1,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2018/2019；樣本 10,146 人；官方歷年比較表。"
+      },
+      {
+        "year": "2019",
+        "metric": "表演藝術類活動",
+        "group": "全體",
+        "value": 35.6,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_08#page=13",
+        "note": "調查期間過去一年 2019/2020；樣本 10,121 人；官方歷年比較表。"
+      },
+      {
+        "year": "2020",
+        "metric": "表演藝術類活動",
+        "group": "全體",
+        "value": 23.1,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_08#page=13",
+        "note": "調查期間過去一年 2020/2021；樣本 10,003 人；官方歷年比較表。"
+      },
+      {
+        "year": "2021",
+        "metric": "表演藝術類活動",
+        "group": "全體",
+        "value": 32.4,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_08#page=13",
+        "note": "調查期間過去一年 2021/2022；樣本 10,231 人；官方歷年比較表。"
+      },
+      {
+        "year": "2023",
+        "metric": "表演藝術類活動",
+        "group": "15-19歲",
+        "value": 60.6,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=11",
+        "note": "調查年度2023/2024；E-1-11；該組未加權樣本=308；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "表演藝術類活動",
+        "group": "20-29歲",
+        "value": 63.3,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=11",
+        "note": "調查年度2023/2024；E-1-11；該組未加權樣本=992；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "表演藝術類活動",
+        "group": "30-39歲",
+        "value": 53.9,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=11",
+        "note": "調查年度2023/2024；E-1-11；該組未加權樣本=1,229；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "表演藝術類活動",
+        "group": "40-49歲",
+        "value": 47.7,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=11",
+        "note": "調查年度2023/2024；E-1-11；該組未加權樣本=1,372；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "表演藝術類活動",
+        "group": "50-59歲",
+        "value": 39.5,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=11",
+        "note": "調查年度2023/2024；E-1-11；該組未加權樣本=1,181；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "表演藝術類活動",
+        "group": "60-64歲",
+        "value": 38.4,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=11",
+        "note": "調查年度2023/2024；E-1-11；該組未加權樣本=603；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "表演藝術類活動",
+        "group": "65歲及以上",
+        "value": 28.7,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=11",
+        "note": "調查年度2023/2024；E-1-11；該組未加權樣本=1,415；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "表演藝術類活動",
+        "group": "全體",
+        "value": 45.4,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=11",
+        "note": "調查年度2023/2024；E-1-11；該組未加權樣本=7,100；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "表演藝術類活動",
+        "group": "15-19歲",
+        "value": 45.8,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=11",
+        "note": "調查年度2024/2025；E-1-11；該組未加權樣本=267；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "表演藝術類活動",
+        "group": "20-29歲",
+        "value": 49.9,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=11",
+        "note": "調查年度2024/2025；E-1-11；該組未加權樣本=912；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "表演藝術類活動",
+        "group": "30-39歲",
+        "value": 47.1,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=11",
+        "note": "調查年度2024/2025；E-1-11；該組未加權樣本=1,146；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "表演藝術類活動",
+        "group": "40-49歲",
+        "value": 40.4,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=11",
+        "note": "調查年度2024/2025；E-1-11；該組未加權樣本=1,348；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "表演藝術類活動",
+        "group": "50-59歲",
+        "value": 36.4,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=11",
+        "note": "調查年度2024/2025；E-1-11；該組未加權樣本=1,221；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "表演藝術類活動",
+        "group": "60-64歲",
+        "value": 34.3,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=11",
+        "note": "調查年度2024/2025；E-1-11；該組未加權樣本=549；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "表演藝術類活動",
+        "group": "65歲及以上",
+        "value": 24.2,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=11",
+        "note": "調查年度2024/2025；E-1-11；該組未加權樣本=1,599；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "表演藝術類活動",
+        "group": "全體",
+        "value": 38.2,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=11",
+        "note": "調查年度2024/2025；E-1-11；該組未加權樣本=7,042；加權比率。"
+      },
+      {
+        "year": "2014",
+        "metric": "視覺藝術類活動",
+        "group": "全體",
+        "value": 44.8,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2014/2015；樣本 10,097 人；官方歷年比較表。"
+      },
+      {
+        "year": "2015",
+        "metric": "視覺藝術類活動",
+        "group": "全體",
+        "value": 43.2,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2015/2016；樣本 10,115 人；官方歷年比較表。"
+      },
+      {
+        "year": "2016",
+        "metric": "視覺藝術類活動",
+        "group": "全體",
+        "value": 41.2,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2016/2017；樣本 10,236 人；官方歷年比較表。"
+      },
+      {
+        "year": "2017",
+        "metric": "視覺藝術類活動",
+        "group": "全體",
+        "value": 38.5,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2017/2018；樣本 10,296 人；官方歷年比較表。"
+      },
+      {
+        "year": "2018",
+        "metric": "視覺藝術類活動",
+        "group": "全體",
+        "value": 43.1,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2018/2019；樣本 10,146 人；官方歷年比較表。"
+      },
+      {
+        "year": "2019",
+        "metric": "視覺藝術類活動",
+        "group": "全體",
+        "value": 40.7,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_08#page=13",
+        "note": "調查期間過去一年 2019/2020；樣本 10,121 人；官方歷年比較表。"
+      },
+      {
+        "year": "2020",
+        "metric": "視覺藝術類活動",
+        "group": "全體",
+        "value": 29.1,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_08#page=13",
+        "note": "調查期間過去一年 2020/2021；樣本 10,003 人；官方歷年比較表。"
+      },
+      {
+        "year": "2021",
+        "metric": "視覺藝術類活動",
+        "group": "全體",
+        "value": 38.6,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_08#page=13",
+        "note": "調查期間過去一年 2021/2022；樣本 10,231 人；官方歷年比較表。"
+      },
+      {
+        "year": "2023",
+        "metric": "視覺藝術類活動",
+        "group": "15-19歲",
+        "value": 47.8,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=12",
+        "note": "調查年度2023/2024；E-1-12；該組未加權樣本=308；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "視覺藝術類活動",
+        "group": "20-29歲",
+        "value": 56.0,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=12",
+        "note": "調查年度2023/2024；E-1-12；該組未加權樣本=992；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "視覺藝術類活動",
+        "group": "30-39歲",
+        "value": 48.5,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=12",
+        "note": "調查年度2023/2024；E-1-12；該組未加權樣本=1,229；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "視覺藝術類活動",
+        "group": "40-49歲",
+        "value": 46.8,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=12",
+        "note": "調查年度2023/2024；E-1-12；該組未加權樣本=1,372；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "視覺藝術類活動",
+        "group": "50-59歲",
+        "value": 42.5,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=12",
+        "note": "調查年度2023/2024；E-1-12；該組未加權樣本=1,181；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "視覺藝術類活動",
+        "group": "60-64歲",
+        "value": 42.2,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=12",
+        "note": "調查年度2023/2024；E-1-12；該組未加權樣本=603；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "視覺藝術類活動",
+        "group": "65歲及以上",
+        "value": 29.4,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=12",
+        "note": "調查年度2023/2024；E-1-12；該組未加權樣本=1,415；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "視覺藝術類活動",
+        "group": "全體",
+        "value": 43.7,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=12",
+        "note": "調查年度2023/2024；E-1-12；該組未加權樣本=7,100；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "視覺藝術類活動",
+        "group": "15-19歲",
+        "value": 39.9,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=12",
+        "note": "調查年度2024/2025；E-1-12；該組未加權樣本=267；加權比率。採明細統計表，提要比較表或正文另有不同數值。"
+      },
+      {
+        "year": "2024",
+        "metric": "視覺藝術類活動",
+        "group": "20-29歲",
+        "value": 49.3,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=12",
+        "note": "調查年度2024/2025；E-1-12；該組未加權樣本=912；加權比率。採明細統計表，提要比較表或正文另有不同數值。"
+      },
+      {
+        "year": "2024",
+        "metric": "視覺藝術類活動",
+        "group": "30-39歲",
+        "value": 48.0,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=12",
+        "note": "調查年度2024/2025；E-1-12；該組未加權樣本=1,146；加權比率。採明細統計表，提要比較表或正文另有不同數值。"
+      },
+      {
+        "year": "2024",
+        "metric": "視覺藝術類活動",
+        "group": "40-49歲",
+        "value": 43.4,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=12",
+        "note": "調查年度2024/2025；E-1-12；該組未加權樣本=1,348；加權比率。採明細統計表，提要比較表或正文另有不同數值。"
+      },
+      {
+        "year": "2024",
+        "metric": "視覺藝術類活動",
+        "group": "50-59歲",
+        "value": 42.4,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=12",
+        "note": "調查年度2024/2025；E-1-12；該組未加權樣本=1,221；加權比率。採明細統計表，提要比較表或正文另有不同數值。"
+      },
+      {
+        "year": "2024",
+        "metric": "視覺藝術類活動",
+        "group": "60-64歲",
+        "value": 34.2,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=12",
+        "note": "調查年度2024/2025；E-1-12；該組未加權樣本=549；加權比率。採明細統計表，提要比較表或正文另有不同數值。"
+      },
+      {
+        "year": "2024",
+        "metric": "視覺藝術類活動",
+        "group": "65歲及以上",
+        "value": 25.7,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=12",
+        "note": "調查年度2024/2025；E-1-12；該組未加權樣本=1,599；加權比率。採明細統計表，提要比較表或正文另有不同數值。"
+      },
+      {
+        "year": "2024",
+        "metric": "視覺藝術類活動",
+        "group": "全體",
+        "value": 39.9,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=12",
+        "note": "調查年度2024/2025；E-1-12；該組未加權樣本=7,042；加權比率。採明細統計表，提要比較表或正文另有不同數值。"
+      },
+      {
+        "year": "2014",
+        "metric": "參觀博物館",
+        "group": "全體",
+        "value": 40.9,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2014/2015；樣本 10,097 人；官方歷年比較表。2017/2018問法新增產業博物館類別。"
+      },
+      {
+        "year": "2015",
+        "metric": "參觀博物館",
+        "group": "全體",
+        "value": 40.9,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2015/2016；樣本 10,115 人；官方歷年比較表。2017/2018問法新增產業博物館類別。"
+      },
+      {
+        "year": "2016",
+        "metric": "參觀博物館",
+        "group": "全體",
+        "value": 43.9,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2016/2017；樣本 10,236 人；官方歷年比較表。2017/2018問法新增產業博物館類別。"
+      },
+      {
+        "year": "2017",
+        "metric": "參觀博物館",
+        "group": "全體",
+        "value": 47.4,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2017/2018；樣本 10,296 人；官方歷年比較表。2017/2018問法新增產業博物館類別。"
+      },
+      {
+        "year": "2018",
+        "metric": "參觀博物館",
+        "group": "全體",
+        "value": 49.0,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2018/2019；樣本 10,146 人；官方歷年比較表。"
+      },
+      {
+        "year": "2019",
+        "metric": "參觀博物館",
+        "group": "全體",
+        "value": 46.5,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_08#page=13",
+        "note": "調查期間過去一年 2019/2020；樣本 10,121 人；官方歷年比較表。"
+      },
+      {
+        "year": "2020",
+        "metric": "參觀博物館",
+        "group": "全體",
+        "value": 32.2,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_08#page=13",
+        "note": "調查期間過去一年 2020/2021；樣本 10,003 人；官方歷年比較表。"
+      },
+      {
+        "year": "2021",
+        "metric": "參觀博物館",
+        "group": "全體",
+        "value": 41.0,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_08#page=13",
+        "note": "調查期間過去一年 2021/2022；樣本 10,231 人；官方歷年比較表。"
+      },
+      {
+        "year": "2023",
+        "metric": "參觀博物館",
+        "group": "15-19歲",
+        "value": 55.8,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=20",
+        "note": "調查年度2023/2024；E-1-19；該組未加權樣本=308；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "參觀博物館",
+        "group": "20-29歲",
+        "value": 61.0,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=20",
+        "note": "調查年度2023/2024；E-1-19；該組未加權樣本=992；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "參觀博物館",
+        "group": "30-39歲",
+        "value": 58.9,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=20",
+        "note": "調查年度2023/2024；E-1-19；該組未加權樣本=1,229；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "參觀博物館",
+        "group": "40-49歲",
+        "value": 55.8,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=20",
+        "note": "調查年度2023/2024；E-1-19；該組未加權樣本=1,372；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "參觀博物館",
+        "group": "50-59歲",
+        "value": 46.5,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=20",
+        "note": "調查年度2023/2024；E-1-19；該組未加權樣本=1,181；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "參觀博物館",
+        "group": "60-64歲",
+        "value": 44.1,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=20",
+        "note": "調查年度2023/2024；E-1-19；該組未加權樣本=603；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "參觀博物館",
+        "group": "65歲及以上",
+        "value": 31.8,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=20",
+        "note": "調查年度2023/2024；E-1-19；該組未加權樣本=1,415；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "參觀博物館",
+        "group": "全體",
+        "value": 49.5,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=20",
+        "note": "調查年度2023/2024；E-1-19；該組未加權樣本=7,100；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "參觀博物館",
+        "group": "15-19歲",
+        "value": 43.8,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=20",
+        "note": "調查年度2024/2025；E-1-19；該組未加權樣本=267；加權比率。採明細統計表，提要比較表或正文另有不同數值。"
+      },
+      {
+        "year": "2024",
+        "metric": "參觀博物館",
+        "group": "20-29歲",
+        "value": 52.4,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=20",
+        "note": "調查年度2024/2025；E-1-19；該組未加權樣本=912；加權比率。採明細統計表，提要比較表或正文另有不同數值。"
+      },
+      {
+        "year": "2024",
+        "metric": "參觀博物館",
+        "group": "30-39歲",
+        "value": 55.6,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=20",
+        "note": "調查年度2024/2025；E-1-19；該組未加權樣本=1,146；加權比率。採明細統計表，提要比較表或正文另有不同數值。"
+      },
+      {
+        "year": "2024",
+        "metric": "參觀博物館",
+        "group": "40-49歲",
+        "value": 54.0,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=20",
+        "note": "調查年度2024/2025；E-1-19；該組未加權樣本=1,348；加權比率。採明細統計表，提要比較表或正文另有不同數值。"
+      },
+      {
+        "year": "2024",
+        "metric": "參觀博物館",
+        "group": "50-59歲",
+        "value": 43.9,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=20",
+        "note": "調查年度2024/2025；E-1-19；該組未加權樣本=1,221；加權比率。採明細統計表，提要比較表或正文另有不同數值。"
+      },
+      {
+        "year": "2024",
+        "metric": "參觀博物館",
+        "group": "60-64歲",
+        "value": 35.8,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=20",
+        "note": "調查年度2024/2025；E-1-19；該組未加權樣本=549；加權比率。採明細統計表，提要比較表或正文另有不同數值。"
+      },
+      {
+        "year": "2024",
+        "metric": "參觀博物館",
+        "group": "65歲及以上",
+        "value": 29.0,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=20",
+        "note": "調查年度2024/2025；E-1-19；該組未加權樣本=1,599；加權比率。採明細統計表，提要比較表或正文另有不同數值。"
+      },
+      {
+        "year": "2024",
+        "metric": "參觀博物館",
+        "group": "全體",
+        "value": 44.8,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=20",
+        "note": "調查年度2024/2025；E-1-19；該組未加權樣本=7,042；加權比率。採明細統計表，提要比較表或正文另有不同數值。"
+      },
+      {
+        "year": "2014",
+        "metric": "文藝民俗節慶活動",
+        "group": "全體",
+        "value": 42.9,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2014/2015；樣本 10,097 人；官方歷年比較表。"
+      },
+      {
+        "year": "2015",
+        "metric": "文藝民俗節慶活動",
+        "group": "全體",
+        "value": 41.1,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2015/2016；樣本 10,115 人；官方歷年比較表。"
+      },
+      {
+        "year": "2016",
+        "metric": "文藝民俗節慶活動",
+        "group": "全體",
+        "value": 46.8,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2016/2017；樣本 10,236 人；官方歷年比較表。"
+      },
+      {
+        "year": "2017",
+        "metric": "文藝民俗節慶活動",
+        "group": "全體",
+        "value": 42.8,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2017/2018；樣本 10,296 人；官方歷年比較表。"
+      },
+      {
+        "year": "2018",
+        "metric": "文藝民俗節慶活動",
+        "group": "全體",
+        "value": 44.6,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2018/2019；樣本 10,146 人；官方歷年比較表。"
+      },
+      {
+        "year": "2019",
+        "metric": "文藝民俗節慶活動",
+        "group": "全體",
+        "value": 39.8,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_08#page=13",
+        "note": "調查期間過去一年 2019/2020；樣本 10,121 人；官方歷年比較表。"
+      },
+      {
+        "year": "2020",
+        "metric": "文藝民俗節慶活動",
+        "group": "全體",
+        "value": 28.6,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_08#page=13",
+        "note": "調查期間過去一年 2020/2021；樣本 10,003 人；官方歷年比較表。"
+      },
+      {
+        "year": "2021",
+        "metric": "文藝民俗節慶活動",
+        "group": "全體",
+        "value": 37.6,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_08#page=13",
+        "note": "調查期間過去一年 2021/2022；樣本 10,231 人；官方歷年比較表。"
+      },
+      {
+        "year": "2023",
+        "metric": "文藝民俗節慶活動",
+        "group": "15-19歲",
+        "value": 38.1,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=15",
+        "note": "調查年度2023/2024；E-1-15；該組未加權樣本=308；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "文藝民俗節慶活動",
+        "group": "20-29歲",
+        "value": 44.2,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=15",
+        "note": "調查年度2023/2024；E-1-15；該組未加權樣本=992；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "文藝民俗節慶活動",
+        "group": "30-39歲",
+        "value": 46.9,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=15",
+        "note": "調查年度2023/2024；E-1-15；該組未加權樣本=1,229；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "文藝民俗節慶活動",
+        "group": "40-49歲",
+        "value": 48.4,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=15",
+        "note": "調查年度2023/2024；E-1-15；該組未加權樣本=1,372；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "文藝民俗節慶活動",
+        "group": "50-59歲",
+        "value": 49.9,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=15",
+        "note": "調查年度2023/2024；E-1-15；該組未加權樣本=1,181；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "文藝民俗節慶活動",
+        "group": "60-64歲",
+        "value": 51.5,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=15",
+        "note": "調查年度2023/2024；E-1-15；該組未加權樣本=603；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "文藝民俗節慶活動",
+        "group": "65歲及以上",
+        "value": 38.2,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=15",
+        "note": "調查年度2023/2024；E-1-15；該組未加權樣本=1,415；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "文藝民俗節慶活動",
+        "group": "全體",
+        "value": 45.5,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=15",
+        "note": "調查年度2023/2024；E-1-15；該組未加權樣本=7,100；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "文藝民俗節慶活動",
+        "group": "15-19歲",
+        "value": 33.3,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=15",
+        "note": "調查年度2024/2025；E-1-15；該組未加權樣本=267；加權比率。採明細統計表，提要比較表或正文另有不同數值。"
+      },
+      {
+        "year": "2024",
+        "metric": "文藝民俗節慶活動",
+        "group": "20-29歲",
+        "value": 34.2,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=15",
+        "note": "調查年度2024/2025；E-1-15；該組未加權樣本=912；加權比率。採明細統計表，提要比較表或正文另有不同數值。"
+      },
+      {
+        "year": "2024",
+        "metric": "文藝民俗節慶活動",
+        "group": "30-39歲",
+        "value": 44.7,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=15",
+        "note": "調查年度2024/2025；E-1-15；該組未加權樣本=1,146；加權比率。採明細統計表，提要比較表或正文另有不同數值。"
+      },
+      {
+        "year": "2024",
+        "metric": "文藝民俗節慶活動",
+        "group": "40-49歲",
+        "value": 45.2,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=15",
+        "note": "調查年度2024/2025；E-1-15；該組未加權樣本=1,348；加權比率。採明細統計表，提要比較表或正文另有不同數值。"
+      },
+      {
+        "year": "2024",
+        "metric": "文藝民俗節慶活動",
+        "group": "50-59歲",
+        "value": 43.9,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=15",
+        "note": "調查年度2024/2025；E-1-15；該組未加權樣本=1,221；加權比率。採明細統計表，提要比較表或正文另有不同數值。"
+      },
+      {
+        "year": "2024",
+        "metric": "文藝民俗節慶活動",
+        "group": "60-64歲",
+        "value": 42.0,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=15",
+        "note": "調查年度2024/2025；E-1-15；該組未加權樣本=549；加權比率。採明細統計表，提要比較表或正文另有不同數值。"
+      },
+      {
+        "year": "2024",
+        "metric": "文藝民俗節慶活動",
+        "group": "65歲及以上",
+        "value": 32.5,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=15",
+        "note": "調查年度2024/2025；E-1-15；該組未加權樣本=1,599；加權比率。採明細統計表，提要比較表或正文另有不同數值。"
+      },
+      {
+        "year": "2024",
+        "metric": "文藝民俗節慶活動",
+        "group": "全體",
+        "value": 39.7,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=15",
+        "note": "調查年度2024/2025；E-1-15；該組未加權樣本=7,042；加權比率。採明細統計表，提要比較表或正文另有不同數值。"
+      },
+      {
+        "year": "2014",
+        "metric": "文化藝術機構與設施",
+        "group": "全體",
+        "value": 84.7,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2014/2015；樣本 10,097 人；官方歷年比較表。2015/2016起不含公園、民間文教機構／組織及觀光工廠。"
+      },
+      {
+        "year": "2015",
+        "metric": "文化藝術機構與設施",
+        "group": "全體",
+        "value": 81.8,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2015/2016；樣本 10,115 人；官方歷年比較表。2015/2016起不含公園、民間文教機構／組織及觀光工廠。"
+      },
+      {
+        "year": "2016",
+        "metric": "文化藝術機構與設施",
+        "group": "全體",
+        "value": 86.9,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2016/2017；樣本 10,236 人；官方歷年比較表。"
+      },
+      {
+        "year": "2017",
+        "metric": "文化藝術機構與設施",
+        "group": "全體",
+        "value": 82.3,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2017/2018；樣本 10,296 人；官方歷年比較表。"
+      },
+      {
+        "year": "2018",
+        "metric": "文化藝術機構與設施",
+        "group": "全體",
+        "value": 85.9,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2018/2019；樣本 10,146 人；官方歷年比較表。"
+      },
+      {
+        "year": "2019",
+        "metric": "文化藝術機構與設施",
+        "group": "全體",
+        "value": 82.1,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_08#page=13",
+        "note": "調查期間過去一年 2019/2020；樣本 10,121 人；官方歷年比較表。"
+      },
+      {
+        "year": "2020",
+        "metric": "文化藝術機構與設施",
+        "group": "全體",
+        "value": 72.9,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_08#page=13",
+        "note": "調查期間過去一年 2020/2021；樣本 10,003 人；官方歷年比較表。"
+      },
+      {
+        "year": "2021",
+        "metric": "文化藝術機構與設施",
+        "group": "全體",
+        "value": 78.1,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_08#page=13",
+        "note": "調查期間過去一年 2021/2022；樣本 10,231 人；官方歷年比較表。"
+      },
+      {
+        "year": "2023",
+        "metric": "文化藝術機構與設施",
+        "group": "15-19歲",
+        "value": 87.2,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=18",
+        "note": "調查年度2023/2024；E-1-17；該組未加權樣本=308；加權比率。100%減「都沒有」。"
+      },
+      {
+        "year": "2023",
+        "metric": "文化藝術機構與設施",
+        "group": "20-29歲",
+        "value": 89.6,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=18",
+        "note": "調查年度2023/2024；E-1-17；該組未加權樣本=992；加權比率。100%減「都沒有」。"
+      },
+      {
+        "year": "2023",
+        "metric": "文化藝術機構與設施",
+        "group": "30-39歲",
+        "value": 88.9,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=18",
+        "note": "調查年度2023/2024；E-1-17；該組未加權樣本=1,229；加權比率。100%減「都沒有」。"
+      },
+      {
+        "year": "2023",
+        "metric": "文化藝術機構與設施",
+        "group": "40-49歲",
+        "value": 89.1,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=18",
+        "note": "調查年度2023/2024；E-1-17；該組未加權樣本=1,372；加權比率。100%減「都沒有」。"
+      },
+      {
+        "year": "2023",
+        "metric": "文化藝術機構與設施",
+        "group": "50-59歲",
+        "value": 86.0,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=18",
+        "note": "調查年度2023/2024；E-1-17；該組未加權樣本=1,181；加權比率。100%減「都沒有」。"
+      },
+      {
+        "year": "2023",
+        "metric": "文化藝術機構與設施",
+        "group": "60-64歲",
+        "value": 87.5,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=18",
+        "note": "調查年度2023/2024；E-1-17；該組未加權樣本=603；加權比率。100%減「都沒有」。"
+      },
+      {
+        "year": "2023",
+        "metric": "文化藝術機構與設施",
+        "group": "65歲及以上",
+        "value": 73.4,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=18",
+        "note": "調查年度2023/2024；E-1-17；該組未加權樣本=1,415；加權比率。100%減「都沒有」。"
+      },
+      {
+        "year": "2023",
+        "metric": "文化藝術機構與設施",
+        "group": "全體",
+        "value": 85.2,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=18",
+        "note": "調查年度2023/2024；E-1-17；該組未加權樣本=7,100；加權比率。100%減「都沒有」。"
+      },
+      {
+        "year": "2024",
+        "metric": "文化藝術機構與設施",
+        "group": "15-19歲",
+        "value": 86.5,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=18",
+        "note": "調查年度2024/2025；E-1-17；該組未加權樣本=267；加權比率。100%減「都沒有」。"
+      },
+      {
+        "year": "2024",
+        "metric": "文化藝術機構與設施",
+        "group": "20-29歲",
+        "value": 87.6,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=18",
+        "note": "調查年度2024/2025；E-1-17；該組未加權樣本=912；加權比率。100%減「都沒有」。"
+      },
+      {
+        "year": "2024",
+        "metric": "文化藝術機構與設施",
+        "group": "30-39歲",
+        "value": 88.6,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=18",
+        "note": "調查年度2024/2025；E-1-17；該組未加權樣本=1,146；加權比率。100%減「都沒有」。"
+      },
+      {
+        "year": "2024",
+        "metric": "文化藝術機構與設施",
+        "group": "40-49歲",
+        "value": 90.4,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=18",
+        "note": "調查年度2024/2025；E-1-17；該組未加權樣本=1,348；加權比率。100%減「都沒有」。"
+      },
+      {
+        "year": "2024",
+        "metric": "文化藝術機構與設施",
+        "group": "50-59歲",
+        "value": 86.9,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=18",
+        "note": "調查年度2024/2025；E-1-17；該組未加權樣本=1,221；加權比率。100%減「都沒有」。"
+      },
+      {
+        "year": "2024",
+        "metric": "文化藝術機構與設施",
+        "group": "60-64歲",
+        "value": 82.9,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=18",
+        "note": "調查年度2024/2025；E-1-17；該組未加權樣本=549；加權比率。100%減「都沒有」。"
+      },
+      {
+        "year": "2024",
+        "metric": "文化藝術機構與設施",
+        "group": "65歲及以上",
+        "value": 76.5,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=18",
+        "note": "調查年度2024/2025；E-1-17；該組未加權樣本=1,599；加權比率。100%減「都沒有」。"
+      },
+      {
+        "year": "2024",
+        "metric": "文化藝術機構與設施",
+        "group": "全體",
+        "value": 85.3,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=18",
+        "note": "調查年度2024/2025；E-1-17；該組未加權樣本=7,042；加權比率。100%減「都沒有」。"
+      },
+      {
+        "year": "2014",
+        "metric": "電影院看電影",
+        "group": "全體",
+        "value": 49.5,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2014/2015；樣本 10,097 人；官方歷年比較表。"
+      },
+      {
+        "year": "2015",
+        "metric": "電影院看電影",
+        "group": "全體",
+        "value": 46.5,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2015/2016；樣本 10,115 人；官方歷年比較表。"
+      },
+      {
+        "year": "2016",
+        "metric": "電影院看電影",
+        "group": "全體",
+        "value": 47.1,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2016/2017；樣本 10,236 人；官方歷年比較表。"
+      },
+      {
+        "year": "2017",
+        "metric": "電影院看電影",
+        "group": "全體",
+        "value": 46.9,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2017/2018；樣本 10,296 人；官方歷年比較表。"
+      },
+      {
+        "year": "2018",
+        "metric": "電影院看電影",
+        "group": "全體",
+        "value": 45.9,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2018/2019；樣本 10,146 人；官方歷年比較表。"
+      },
+      {
+        "year": "2019",
+        "metric": "電影院看電影",
+        "group": "全體",
+        "value": 39.3,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_08#page=13",
+        "note": "調查期間過去一年 2019/2020；樣本 10,121 人；官方歷年比較表。"
+      },
+      {
+        "year": "2020",
+        "metric": "電影院看電影",
+        "group": "全體",
+        "value": 28.2,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_08#page=13",
+        "note": "調查期間過去一年 2020/2021；樣本 10,003 人；官方歷年比較表。"
+      },
+      {
+        "year": "2021",
+        "metric": "電影院看電影",
+        "group": "全體",
+        "value": 35.3,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_08#page=13",
+        "note": "調查期間過去一年 2021/2022；樣本 10,231 人；官方歷年比較表。"
+      },
+      {
+        "year": "2023",
+        "metric": "電影院看電影",
+        "group": "15-19歲",
+        "value": 70.9,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=1",
+        "note": "調查年度2023/2024；E-1-1；該組未加權樣本=308；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "電影院看電影",
+        "group": "20-29歲",
+        "value": 72.1,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=1",
+        "note": "調查年度2023/2024；E-1-1；該組未加權樣本=992；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "電影院看電影",
+        "group": "30-39歲",
+        "value": 58.8,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=1",
+        "note": "調查年度2023/2024；E-1-1；該組未加權樣本=1,229；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "電影院看電影",
+        "group": "40-49歲",
+        "value": 48.5,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=1",
+        "note": "調查年度2023/2024；E-1-1；該組未加權樣本=1,372；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "電影院看電影",
+        "group": "50-59歲",
+        "value": 25.8,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=1",
+        "note": "調查年度2023/2024；E-1-1；該組未加權樣本=1,181；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "電影院看電影",
+        "group": "60-64歲",
+        "value": 19.7,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=1",
+        "note": "調查年度2023/2024；E-1-1；該組未加權樣本=603；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "電影院看電影",
+        "group": "65歲及以上",
+        "value": 7.4,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=1",
+        "note": "調查年度2023/2024；E-1-1；該組未加權樣本=1,415；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "電影院看電影",
+        "group": "全體",
+        "value": 39.7,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=1",
+        "note": "調查年度2023/2024；E-1-1；該組未加權樣本=7,100；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "電影院看電影",
+        "group": "15-19歲",
+        "value": 55.7,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=1",
+        "note": "調查年度2024/2025；E-1-1；該組未加權樣本=267；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "電影院看電影",
+        "group": "20-29歲",
+        "value": 62.5,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=1",
+        "note": "調查年度2024/2025；E-1-1；該組未加權樣本=912；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "電影院看電影",
+        "group": "30-39歲",
+        "value": 48.0,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=1",
+        "note": "調查年度2024/2025；E-1-1；該組未加權樣本=1,146；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "電影院看電影",
+        "group": "40-49歲",
+        "value": 42.4,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=1",
+        "note": "調查年度2024/2025；E-1-1；該組未加權樣本=1,348；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "電影院看電影",
+        "group": "50-59歲",
+        "value": 26.5,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=1",
+        "note": "調查年度2024/2025；E-1-1；該組未加權樣本=1,221；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "電影院看電影",
+        "group": "60-64歲",
+        "value": 13.2,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=1",
+        "note": "調查年度2024/2025；E-1-1；該組未加權樣本=549；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "電影院看電影",
+        "group": "65歲及以上",
+        "value": 6.1,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=1",
+        "note": "調查年度2024/2025；E-1-1；該組未加權樣本=1,599；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "電影院看電影",
+        "group": "全體",
+        "value": 33.5,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=1",
+        "note": "調查年度2024/2025；E-1-1；該組未加權樣本=7,042；加權比率。"
+      },
+      {
+        "year": "2014",
+        "metric": "閱讀書籍",
+        "group": "全體",
+        "value": 72.7,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2014/2015；樣本 10,097 人；官方歷年比較表。書籍定義曾調整：2015/2016起不含電子書，2023/2024起含紙本、電子及有聲書，不宜直接串成一致趨勢。"
+      },
+      {
+        "year": "2015",
+        "metric": "閱讀書籍",
+        "group": "全體",
+        "value": 64.8,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2015/2016；樣本 10,115 人；官方歷年比較表。書籍定義曾調整：2015/2016起不含電子書，2023/2024起含紙本、電子及有聲書，不宜直接串成一致趨勢。"
+      },
+      {
+        "year": "2016",
+        "metric": "閱讀書籍",
+        "group": "全體",
+        "value": 62.6,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2016/2017；樣本 10,236 人；官方歷年比較表。書籍定義曾調整：2015/2016起不含電子書，2023/2024起含紙本、電子及有聲書，不宜直接串成一致趨勢。"
+      },
+      {
+        "year": "2017",
+        "metric": "閱讀書籍",
+        "group": "全體",
+        "value": 59.9,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2017/2018；樣本 10,296 人；官方歷年比較表。書籍定義曾調整：2015/2016起不含電子書，2023/2024起含紙本、電子及有聲書，不宜直接串成一致趨勢。"
+      },
+      {
+        "year": "2018",
+        "metric": "閱讀書籍",
+        "group": "全體",
+        "value": 57.4,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2018/2019；樣本 10,146 人；官方歷年比較表。書籍定義曾調整：2015/2016起不含電子書，2023/2024起含紙本、電子及有聲書，不宜直接串成一致趨勢。"
+      },
+      {
+        "year": "2019",
+        "metric": "閱讀書籍",
+        "group": "全體",
+        "value": 59.2,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_08#page=13",
+        "note": "調查期間過去一年 2019/2020；樣本 10,121 人；官方歷年比較表。書籍定義曾調整：2015/2016起不含電子書，2023/2024起含紙本、電子及有聲書，不宜直接串成一致趨勢。"
+      },
+      {
+        "year": "2020",
+        "metric": "閱讀書籍",
+        "group": "全體",
+        "value": 58.0,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_08#page=13",
+        "note": "調查期間過去一年 2020/2021；樣本 10,003 人；官方歷年比較表。書籍定義曾調整：2015/2016起不含電子書，2023/2024起含紙本、電子及有聲書，不宜直接串成一致趨勢。"
+      },
+      {
+        "year": "2021",
+        "metric": "閱讀書籍",
+        "group": "全體",
+        "value": 56.1,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_08#page=13",
+        "note": "調查期間過去一年 2021/2022；樣本 10,231 人；官方歷年比較表。書籍定義曾調整：2015/2016起不含電子書，2023/2024起含紙本、電子及有聲書，不宜直接串成一致趨勢。"
+      },
+      {
+        "year": "2023",
+        "metric": "閱讀書籍",
+        "group": "15-19歲",
+        "value": 91.0,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=4",
+        "note": "調查年度2023/2024；E-1-4；該組未加權樣本=308；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "閱讀書籍",
+        "group": "20-29歲",
+        "value": 76.5,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=4",
+        "note": "調查年度2023/2024；E-1-4；該組未加權樣本=992；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "閱讀書籍",
+        "group": "30-39歲",
+        "value": 67.0,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=4",
+        "note": "調查年度2023/2024；E-1-4；該組未加權樣本=1,229；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "閱讀書籍",
+        "group": "40-49歲",
+        "value": 65.8,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=4",
+        "note": "調查年度2023/2024；E-1-4；該組未加權樣本=1,372；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "閱讀書籍",
+        "group": "50-59歲",
+        "value": 58.4,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=4",
+        "note": "調查年度2023/2024；E-1-4；該組未加權樣本=1,181；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "閱讀書籍",
+        "group": "60-64歲",
+        "value": 55.0,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=4",
+        "note": "調查年度2023/2024；E-1-4；該組未加權樣本=603；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "閱讀書籍",
+        "group": "65歲及以上",
+        "value": 36.8,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=4",
+        "note": "調查年度2023/2024；E-1-4；該組未加權樣本=1,415；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "閱讀書籍",
+        "group": "全體",
+        "value": 60.6,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=4",
+        "note": "調查年度2023/2024；E-1-4；該組未加權樣本=7,100；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "閱讀書籍",
+        "group": "15-19歲",
+        "value": 85.2,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=4",
+        "note": "調查年度2024/2025；E-1-4；該組未加權樣本=267；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "閱讀書籍",
+        "group": "20-29歲",
+        "value": 68.2,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=4",
+        "note": "調查年度2024/2025；E-1-4；該組未加權樣本=912；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "閱讀書籍",
+        "group": "30-39歲",
+        "value": 66.1,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=4",
+        "note": "調查年度2024/2025；E-1-4；該組未加權樣本=1,146；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "閱讀書籍",
+        "group": "40-49歲",
+        "value": 61.6,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=4",
+        "note": "調查年度2024/2025；E-1-4；該組未加權樣本=1,348；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "閱讀書籍",
+        "group": "50-59歲",
+        "value": 55.5,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=4",
+        "note": "調查年度2024/2025；E-1-4；該組未加權樣本=1,221；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "閱讀書籍",
+        "group": "60-64歲",
+        "value": 46.0,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=4",
+        "note": "調查年度2024/2025；E-1-4；該組未加權樣本=549；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "閱讀書籍",
+        "group": "65歲及以上",
+        "value": 34.4,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=4",
+        "note": "調查年度2024/2025；E-1-4；該組未加權樣本=1,599；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "閱讀書籍",
+        "group": "全體",
+        "value": 56.0,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=4",
+        "note": "調查年度2024/2025；E-1-4；該組未加權樣本=7,042；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "圖書館",
+        "group": "15-19歲",
+        "value": 70.1,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=17",
+        "note": "調查年度2023/2024；E-1-17；該組未加權樣本=308；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "圖書館",
+        "group": "20-29歲",
+        "value": 56.3,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=17",
+        "note": "調查年度2023/2024；E-1-17；該組未加權樣本=992；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "圖書館",
+        "group": "30-39歲",
+        "value": 49.7,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=17",
+        "note": "調查年度2023/2024；E-1-17；該組未加權樣本=1,229；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "圖書館",
+        "group": "40-49歲",
+        "value": 54.8,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=17",
+        "note": "調查年度2023/2024；E-1-17；該組未加權樣本=1,372；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "圖書館",
+        "group": "50-59歲",
+        "value": 40.0,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=17",
+        "note": "調查年度2023/2024；E-1-17；該組未加權樣本=1,181；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "圖書館",
+        "group": "60-64歲",
+        "value": 36.0,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=17",
+        "note": "調查年度2023/2024；E-1-17；該組未加權樣本=603；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "圖書館",
+        "group": "65歲及以上",
+        "value": 25.3,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=17",
+        "note": "調查年度2023/2024；E-1-17；該組未加權樣本=1,415；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "圖書館",
+        "group": "全體",
+        "value": 44.7,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=17",
+        "note": "調查年度2023/2024；E-1-17；該組未加權樣本=7,100；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "圖書館",
+        "group": "15-19歲",
+        "value": 59.4,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=17",
+        "note": "調查年度2024/2025；E-1-17；該組未加權樣本=267；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "圖書館",
+        "group": "20-29歲",
+        "value": 48.8,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=17",
+        "note": "調查年度2024/2025；E-1-17；該組未加權樣本=912；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "圖書館",
+        "group": "30-39歲",
+        "value": 45.2,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=17",
+        "note": "調查年度2024/2025；E-1-17；該組未加權樣本=1,146；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "圖書館",
+        "group": "40-49歲",
+        "value": 50.4,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=17",
+        "note": "調查年度2024/2025；E-1-17；該組未加權樣本=1,348；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "圖書館",
+        "group": "50-59歲",
+        "value": 40.3,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=17",
+        "note": "調查年度2024/2025；E-1-17；該組未加權樣本=1,221；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "圖書館",
+        "group": "60-64歲",
+        "value": 31.2,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=17",
+        "note": "調查年度2024/2025；E-1-17；該組未加權樣本=549；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "圖書館",
+        "group": "65歲及以上",
+        "value": 25.1,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=17",
+        "note": "調查年度2024/2025；E-1-17；該組未加權樣本=1,599；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "圖書館",
+        "group": "全體",
+        "value": 40.9,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=17",
+        "note": "調查年度2024/2025；E-1-17；該組未加權樣本=7,042；加權比率。"
+      },
+      {
+        "year": "2014",
+        "metric": "古典及傳統音樂類",
+        "group": "全體",
+        "value": 16.5,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2014/2015；樣本 10,097 人；官方歷年比較表。"
+      },
+      {
+        "year": "2015",
+        "metric": "古典及傳統音樂類",
+        "group": "全體",
+        "value": 14.2,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2015/2016；樣本 10,115 人；官方歷年比較表。"
+      },
+      {
+        "year": "2016",
+        "metric": "古典及傳統音樂類",
+        "group": "全體",
+        "value": 15.2,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2016/2017；樣本 10,236 人；官方歷年比較表。"
+      },
+      {
+        "year": "2017",
+        "metric": "古典及傳統音樂類",
+        "group": "全體",
+        "value": 14.4,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2017/2018；樣本 10,296 人；官方歷年比較表。"
+      },
+      {
+        "year": "2018",
+        "metric": "古典及傳統音樂類",
+        "group": "全體",
+        "value": 15.4,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2018/2019；樣本 10,146 人；官方歷年比較表。"
+      },
+      {
+        "year": "2019",
+        "metric": "古典及傳統音樂類",
+        "group": "全體",
+        "value": 12.7,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_08#page=13",
+        "note": "調查期間過去一年 2019/2020；樣本 10,121 人；官方歷年比較表。"
+      },
+      {
+        "year": "2020",
+        "metric": "古典及傳統音樂類",
+        "group": "全體",
+        "value": 8.0,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_08#page=13",
+        "note": "調查期間過去一年 2020/2021；樣本 10,003 人；官方歷年比較表。"
+      },
+      {
+        "year": "2021",
+        "metric": "古典及傳統音樂類",
+        "group": "全體",
+        "value": 10.9,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_08#page=13",
+        "note": "調查期間過去一年 2021/2022；樣本 10,231 人；官方歷年比較表。"
+      },
+      {
+        "year": "2023",
+        "metric": "古典及傳統音樂類",
+        "group": "15-19歲",
+        "value": 25.2,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=11",
+        "note": "調查年度2023/2024；E-1-11；該組未加權樣本=308；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "古典及傳統音樂類",
+        "group": "20-29歲",
+        "value": 19.1,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=11",
+        "note": "調查年度2023/2024；E-1-11；該組未加權樣本=992；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "古典及傳統音樂類",
+        "group": "30-39歲",
+        "value": 16.8,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=11",
+        "note": "調查年度2023/2024；E-1-11；該組未加權樣本=1,229；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "古典及傳統音樂類",
+        "group": "40-49歲",
+        "value": 18.0,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=11",
+        "note": "調查年度2023/2024；E-1-11；該組未加權樣本=1,372；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "古典及傳統音樂類",
+        "group": "50-59歲",
+        "value": 15.8,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=11",
+        "note": "調查年度2023/2024；E-1-11；該組未加權樣本=1,181；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "古典及傳統音樂類",
+        "group": "60-64歲",
+        "value": 16.5,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=11",
+        "note": "調查年度2023/2024；E-1-11；該組未加權樣本=603；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "古典及傳統音樂類",
+        "group": "65歲及以上",
+        "value": 12.1,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=11",
+        "note": "調查年度2023/2024；E-1-11；該組未加權樣本=1,415；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "古典及傳統音樂類",
+        "group": "全體",
+        "value": 16.6,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=11",
+        "note": "調查年度2023/2024；E-1-11；該組未加權樣本=7,100；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "古典及傳統音樂類",
+        "group": "15-19歲",
+        "value": 10.9,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=11",
+        "note": "調查年度2024/2025；E-1-11；該組未加權樣本=267；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "古典及傳統音樂類",
+        "group": "20-29歲",
+        "value": 14.1,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=11",
+        "note": "調查年度2024/2025；E-1-11；該組未加權樣本=912；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "古典及傳統音樂類",
+        "group": "30-39歲",
+        "value": 12.8,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=11",
+        "note": "調查年度2024/2025；E-1-11；該組未加權樣本=1,146；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "古典及傳統音樂類",
+        "group": "40-49歲",
+        "value": 15.2,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=11",
+        "note": "調查年度2024/2025；E-1-11；該組未加權樣本=1,348；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "古典及傳統音樂類",
+        "group": "50-59歲",
+        "value": 14.8,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=11",
+        "note": "調查年度2024/2025；E-1-11；該組未加權樣本=1,221；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "古典及傳統音樂類",
+        "group": "60-64歲",
+        "value": 11.8,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=11",
+        "note": "調查年度2024/2025；E-1-11；該組未加權樣本=549；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "古典及傳統音樂類",
+        "group": "65歲及以上",
+        "value": 9.4,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=11",
+        "note": "調查年度2024/2025；E-1-11；該組未加權樣本=1,599；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "古典及傳統音樂類",
+        "group": "全體",
+        "value": 12.8,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=11",
+        "note": "調查年度2024/2025；E-1-11；該組未加權樣本=7,042；加權比率。"
+      },
+      {
+        "year": "2014",
+        "metric": "流行音樂",
+        "group": "全體",
+        "value": 22.7,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2014/2015；樣本 10,097 人；官方歷年比較表。"
+      },
+      {
+        "year": "2015",
+        "metric": "流行音樂",
+        "group": "全體",
+        "value": 18.2,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2015/2016；樣本 10,115 人；官方歷年比較表。"
+      },
+      {
+        "year": "2016",
+        "metric": "流行音樂",
+        "group": "全體",
+        "value": 19.9,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2016/2017；樣本 10,236 人；官方歷年比較表。"
+      },
+      {
+        "year": "2017",
+        "metric": "流行音樂",
+        "group": "全體",
+        "value": 19.9,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2017/2018；樣本 10,296 人；官方歷年比較表。"
+      },
+      {
+        "year": "2018",
+        "metric": "流行音樂",
+        "group": "全體",
+        "value": 19.3,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2018/2019；樣本 10,146 人；官方歷年比較表。"
+      },
+      {
+        "year": "2019",
+        "metric": "流行音樂",
+        "group": "全體",
+        "value": 16.5,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_08#page=13",
+        "note": "調查期間過去一年 2019/2020；樣本 10,121 人；官方歷年比較表。"
+      },
+      {
+        "year": "2020",
+        "metric": "流行音樂",
+        "group": "全體",
+        "value": 8.9,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_08#page=13",
+        "note": "調查期間過去一年 2020/2021；樣本 10,003 人；官方歷年比較表。"
+      },
+      {
+        "year": "2021",
+        "metric": "流行音樂",
+        "group": "全體",
+        "value": 16.1,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_08#page=13",
+        "note": "調查期間過去一年 2021/2022；樣本 10,231 人；官方歷年比較表。"
+      },
+      {
+        "year": "2023",
+        "metric": "流行音樂",
+        "group": "15-19歲",
+        "value": 41.7,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=11",
+        "note": "調查年度2023/2024；E-1-11；該組未加權樣本=308；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "流行音樂",
+        "group": "20-29歲",
+        "value": 47.2,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=11",
+        "note": "調查年度2023/2024；E-1-11；該組未加權樣本=992；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "流行音樂",
+        "group": "30-39歲",
+        "value": 35.4,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=11",
+        "note": "調查年度2023/2024；E-1-11；該組未加權樣本=1,229；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "流行音樂",
+        "group": "40-49歲",
+        "value": 24.7,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=11",
+        "note": "調查年度2023/2024；E-1-11；該組未加權樣本=1,372；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "流行音樂",
+        "group": "50-59歲",
+        "value": 17.5,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=11",
+        "note": "調查年度2023/2024；E-1-11；該組未加權樣本=1,181；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "流行音樂",
+        "group": "60-64歲",
+        "value": 17.4,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=11",
+        "note": "調查年度2023/2024；E-1-11；該組未加權樣本=603；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "流行音樂",
+        "group": "65歲及以上",
+        "value": 10.4,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=11",
+        "note": "調查年度2023/2024；E-1-11；該組未加權樣本=1,415；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "流行音樂",
+        "group": "全體",
+        "value": 25.6,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=11",
+        "note": "調查年度2023/2024；E-1-11；該組未加權樣本=7,100；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "流行音樂",
+        "group": "15-19歲",
+        "value": 28.6,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=11",
+        "note": "調查年度2024/2025；E-1-11；該組未加權樣本=267；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "流行音樂",
+        "group": "20-29歲",
+        "value": 36.4,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=11",
+        "note": "調查年度2024/2025；E-1-11；該組未加權樣本=912；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "流行音樂",
+        "group": "30-39歲",
+        "value": 27.5,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=11",
+        "note": "調查年度2024/2025；E-1-11；該組未加權樣本=1,146；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "流行音樂",
+        "group": "40-49歲",
+        "value": 20.2,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=11",
+        "note": "調查年度2024/2025；E-1-11；該組未加權樣本=1,348；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "流行音樂",
+        "group": "50-59歲",
+        "value": 16.0,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=11",
+        "note": "調查年度2024/2025；E-1-11；該組未加權樣本=1,221；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "流行音樂",
+        "group": "60-64歲",
+        "value": 13.1,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=11",
+        "note": "調查年度2024/2025；E-1-11；該組未加權樣本=549；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "流行音樂",
+        "group": "65歲及以上",
+        "value": 8.5,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=11",
+        "note": "調查年度2024/2025；E-1-11；該組未加權樣本=1,599；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "流行音樂",
+        "group": "全體",
+        "value": 20.0,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=11",
+        "note": "調查年度2024/2025；E-1-11；該組未加權樣本=7,042；加權比率。"
+      },
+      {
+        "year": "2014",
+        "metric": "舞蹈類",
+        "group": "全體",
+        "value": 15.6,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2014/2015；樣本 10,097 人；官方歷年比較表。"
+      },
+      {
+        "year": "2015",
+        "metric": "舞蹈類",
+        "group": "全體",
+        "value": 14.1,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2015/2016；樣本 10,115 人；官方歷年比較表。"
+      },
+      {
+        "year": "2016",
+        "metric": "舞蹈類",
+        "group": "全體",
+        "value": 17.8,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2016/2017；樣本 10,236 人；官方歷年比較表。"
+      },
+      {
+        "year": "2017",
+        "metric": "舞蹈類",
+        "group": "全體",
+        "value": 14.3,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2017/2018；樣本 10,296 人；官方歷年比較表。"
+      },
+      {
+        "year": "2018",
+        "metric": "舞蹈類",
+        "group": "全體",
+        "value": 14.8,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2018/2019；樣本 10,146 人；官方歷年比較表。"
+      },
+      {
+        "year": "2019",
+        "metric": "舞蹈類",
+        "group": "全體",
+        "value": 11.6,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_08#page=13",
+        "note": "調查期間過去一年 2019/2020；樣本 10,121 人；官方歷年比較表。"
+      },
+      {
+        "year": "2020",
+        "metric": "舞蹈類",
+        "group": "全體",
+        "value": 6.7,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_08#page=13",
+        "note": "調查期間過去一年 2020/2021；樣本 10,003 人；官方歷年比較表。"
+      },
+      {
+        "year": "2021",
+        "metric": "舞蹈類",
+        "group": "全體",
+        "value": 10.0,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_08#page=13",
+        "note": "調查期間過去一年 2021/2022；樣本 10,231 人；官方歷年比較表。"
+      },
+      {
+        "year": "2023",
+        "metric": "舞蹈類",
+        "group": "15-19歲",
+        "value": 32.1,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=11",
+        "note": "調查年度2023/2024；E-1-11；該組未加權樣本=308；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "舞蹈類",
+        "group": "20-29歲",
+        "value": 17.9,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=11",
+        "note": "調查年度2023/2024；E-1-11；該組未加權樣本=992；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "舞蹈類",
+        "group": "30-39歲",
+        "value": 14.0,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=11",
+        "note": "調查年度2023/2024；E-1-11；該組未加權樣本=1,229；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "舞蹈類",
+        "group": "40-49歲",
+        "value": 13.1,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=11",
+        "note": "調查年度2023/2024；E-1-11；該組未加權樣本=1,372；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "舞蹈類",
+        "group": "50-59歲",
+        "value": 12.7,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=11",
+        "note": "調查年度2023/2024；E-1-11；該組未加權樣本=1,181；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "舞蹈類",
+        "group": "60-64歲",
+        "value": 10.7,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=11",
+        "note": "調查年度2023/2024；E-1-11；該組未加權樣本=603；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "舞蹈類",
+        "group": "65歲及以上",
+        "value": 10.3,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=11",
+        "note": "調查年度2023/2024；E-1-11；該組未加權樣本=1,415；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "舞蹈類",
+        "group": "全體",
+        "value": 14.0,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=11",
+        "note": "調查年度2023/2024；E-1-11；該組未加權樣本=7,100；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "舞蹈類",
+        "group": "15-19歲",
+        "value": 15.8,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=11",
+        "note": "調查年度2024/2025；E-1-11；該組未加權樣本=267；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "舞蹈類",
+        "group": "20-29歲",
+        "value": 11.0,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=11",
+        "note": "調查年度2024/2025；E-1-11；該組未加權樣本=912；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "舞蹈類",
+        "group": "30-39歲",
+        "value": 10.8,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=11",
+        "note": "調查年度2024/2025；E-1-11；該組未加權樣本=1,146；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "舞蹈類",
+        "group": "40-49歲",
+        "value": 11.2,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=11",
+        "note": "調查年度2024/2025；E-1-11；該組未加權樣本=1,348；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "舞蹈類",
+        "group": "50-59歲",
+        "value": 9.6,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=11",
+        "note": "調查年度2024/2025；E-1-11；該組未加權樣本=1,221；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "舞蹈類",
+        "group": "60-64歲",
+        "value": 13.5,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=11",
+        "note": "調查年度2024/2025；E-1-11；該組未加權樣本=549；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "舞蹈類",
+        "group": "65歲及以上",
+        "value": 6.6,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=11",
+        "note": "調查年度2024/2025；E-1-11；該組未加權樣本=1,599；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "舞蹈類",
+        "group": "全體",
+        "value": 10.2,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=11",
+        "note": "調查年度2024/2025；E-1-11；該組未加權樣本=7,042；加權比率。"
+      },
+      {
+        "year": "2014",
+        "metric": "傳統戲曲類",
+        "group": "全體",
+        "value": 15.3,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2014/2015；樣本 10,097 人；官方歷年比較表。"
+      },
+      {
+        "year": "2015",
+        "metric": "傳統戲曲類",
+        "group": "全體",
+        "value": 13.0,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2015/2016；樣本 10,115 人；官方歷年比較表。"
+      },
+      {
+        "year": "2016",
+        "metric": "傳統戲曲類",
+        "group": "全體",
+        "value": 14.2,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2016/2017；樣本 10,236 人；官方歷年比較表。"
+      },
+      {
+        "year": "2017",
+        "metric": "傳統戲曲類",
+        "group": "全體",
+        "value": 11.7,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2017/2018；樣本 10,296 人；官方歷年比較表。"
+      },
+      {
+        "year": "2018",
+        "metric": "傳統戲曲類",
+        "group": "全體",
+        "value": 11.8,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2018/2019；樣本 10,146 人；官方歷年比較表。"
+      },
+      {
+        "year": "2019",
+        "metric": "傳統戲曲類",
+        "group": "全體",
+        "value": 10.9,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_08#page=13",
+        "note": "調查期間過去一年 2019/2020；樣本 10,121 人；官方歷年比較表。"
+      },
+      {
+        "year": "2020",
+        "metric": "傳統戲曲類",
+        "group": "全體",
+        "value": 7.3,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_08#page=13",
+        "note": "調查期間過去一年 2020/2021；樣本 10,003 人；官方歷年比較表。"
+      },
+      {
+        "year": "2021",
+        "metric": "傳統戲曲類",
+        "group": "全體",
+        "value": 9.8,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_08#page=13",
+        "note": "調查期間過去一年 2021/2022；樣本 10,231 人；官方歷年比較表。"
+      },
+      {
+        "year": "2023",
+        "metric": "傳統戲曲類",
+        "group": "15-19歲",
+        "value": 14.0,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=11",
+        "note": "調查年度2023/2024；E-1-11；該組未加權樣本=308；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "傳統戲曲類",
+        "group": "20-29歲",
+        "value": 11.5,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=11",
+        "note": "調查年度2023/2024；E-1-11；該組未加權樣本=992；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "傳統戲曲類",
+        "group": "30-39歲",
+        "value": 10.7,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=11",
+        "note": "調查年度2023/2024；E-1-11；該組未加權樣本=1,229；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "傳統戲曲類",
+        "group": "40-49歲",
+        "value": 11.3,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=11",
+        "note": "調查年度2023/2024；E-1-11；該組未加權樣本=1,372；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "傳統戲曲類",
+        "group": "50-59歲",
+        "value": 14.0,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=11",
+        "note": "調查年度2023/2024；E-1-11；該組未加權樣本=1,181；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "傳統戲曲類",
+        "group": "60-64歲",
+        "value": 15.1,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=11",
+        "note": "調查年度2023/2024；E-1-11；該組未加權樣本=603；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "傳統戲曲類",
+        "group": "65歲及以上",
+        "value": 12.4,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=11",
+        "note": "調查年度2023/2024；E-1-11；該組未加權樣本=1,415；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "傳統戲曲類",
+        "group": "全體",
+        "value": 12.4,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=11",
+        "note": "調查年度2023/2024；E-1-11；該組未加權樣本=7,100；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "傳統戲曲類",
+        "group": "15-19歲",
+        "value": 10.7,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=11",
+        "note": "調查年度2024/2025；E-1-11；該組未加權樣本=267；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "傳統戲曲類",
+        "group": "20-29歲",
+        "value": 6.1,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=11",
+        "note": "調查年度2024/2025；E-1-11；該組未加權樣本=912；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "傳統戲曲類",
+        "group": "30-39歲",
+        "value": 10.8,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=11",
+        "note": "調查年度2024/2025；E-1-11；該組未加權樣本=1,146；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "傳統戲曲類",
+        "group": "40-49歲",
+        "value": 11.6,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=11",
+        "note": "調查年度2024/2025；E-1-11；該組未加權樣本=1,348；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "傳統戲曲類",
+        "group": "50-59歲",
+        "value": 10.4,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=11",
+        "note": "調查年度2024/2025；E-1-11；該組未加權樣本=1,221；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "傳統戲曲類",
+        "group": "60-64歲",
+        "value": 12.4,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=11",
+        "note": "調查年度2024/2025；E-1-11；該組未加權樣本=549；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "傳統戲曲類",
+        "group": "65歲及以上",
+        "value": 8.8,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=11",
+        "note": "調查年度2024/2025；E-1-11；該組未加權樣本=1,599；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "傳統戲曲類",
+        "group": "全體",
+        "value": 9.9,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=11",
+        "note": "調查年度2024/2025；E-1-11；該組未加權樣本=7,042；加權比率。"
+      },
+      {
+        "year": "2014",
+        "metric": "現代戲劇類",
+        "group": "全體",
+        "value": 16.0,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2014/2015；樣本 10,097 人；官方歷年比較表。"
+      },
+      {
+        "year": "2015",
+        "metric": "現代戲劇類",
+        "group": "全體",
+        "value": 16.2,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2015/2016；樣本 10,115 人；官方歷年比較表。"
+      },
+      {
+        "year": "2016",
+        "metric": "現代戲劇類",
+        "group": "全體",
+        "value": 15.5,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2016/2017；樣本 10,236 人；官方歷年比較表。"
+      },
+      {
+        "year": "2017",
+        "metric": "現代戲劇類",
+        "group": "全體",
+        "value": 14.0,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2017/2018；樣本 10,296 人；官方歷年比較表。"
+      },
+      {
+        "year": "2018",
+        "metric": "現代戲劇類",
+        "group": "全體",
+        "value": 14.3,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06#page=43",
+        "note": "調查期間過去一年 2018/2019；樣本 10,146 人；官方歷年比較表。"
+      },
+      {
+        "year": "2019",
+        "metric": "現代戲劇類",
+        "group": "全體",
+        "value": 11.9,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_08#page=13",
+        "note": "調查期間過去一年 2019/2020；樣本 10,121 人；官方歷年比較表。"
+      },
+      {
+        "year": "2020",
+        "metric": "現代戲劇類",
+        "group": "全體",
+        "value": 7.5,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_08#page=13",
+        "note": "調查期間過去一年 2020/2021；樣本 10,003 人；官方歷年比較表。"
+      },
+      {
+        "year": "2021",
+        "metric": "現代戲劇類",
+        "group": "全體",
+        "value": 10.9,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_08#page=13",
+        "note": "調查期間過去一年 2021/2022；樣本 10,231 人；官方歷年比較表。"
+      },
+      {
+        "year": "2023",
+        "metric": "現代戲劇類",
+        "group": "15-19歲",
+        "value": 16.0,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=11",
+        "note": "調查年度2023/2024；E-1-11；該組未加權樣本=308；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "現代戲劇類",
+        "group": "20-29歲",
+        "value": 20.2,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=11",
+        "note": "調查年度2023/2024；E-1-11；該組未加權樣本=992；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "現代戲劇類",
+        "group": "30-39歲",
+        "value": 19.3,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=11",
+        "note": "調查年度2023/2024；E-1-11；該組未加權樣本=1,229；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "現代戲劇類",
+        "group": "40-49歲",
+        "value": 18.4,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=11",
+        "note": "調查年度2023/2024；E-1-11；該組未加權樣本=1,372；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "現代戲劇類",
+        "group": "50-59歲",
+        "value": 14.7,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=11",
+        "note": "調查年度2023/2024；E-1-11；該組未加權樣本=1,181；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "現代戲劇類",
+        "group": "60-64歲",
+        "value": 15.0,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=11",
+        "note": "調查年度2023/2024；E-1-11；該組未加權樣本=603；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "現代戲劇類",
+        "group": "65歲及以上",
+        "value": 8.9,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=11",
+        "note": "調查年度2023/2024；E-1-11；該組未加權樣本=1,415；加權比率。"
+      },
+      {
+        "year": "2023",
+        "metric": "現代戲劇類",
+        "group": "全體",
+        "value": 15.8,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15#page=11",
+        "note": "調查年度2023/2024；E-1-11；該組未加權樣本=7,100；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "現代戲劇類",
+        "group": "15-19歲",
+        "value": 8.5,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=11",
+        "note": "調查年度2024/2025；E-1-11；該組未加權樣本=267；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "現代戲劇類",
+        "group": "20-29歲",
+        "value": 12.2,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=11",
+        "note": "調查年度2024/2025；E-1-11；該組未加權樣本=912；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "現代戲劇類",
+        "group": "30-39歲",
+        "value": 15.2,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=11",
+        "note": "調查年度2024/2025；E-1-11；該組未加權樣本=1,146；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "現代戲劇類",
+        "group": "40-49歲",
+        "value": 12.6,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=11",
+        "note": "調查年度2024/2025；E-1-11；該組未加權樣本=1,348；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "現代戲劇類",
+        "group": "50-59歲",
+        "value": 12.4,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=11",
+        "note": "調查年度2024/2025；E-1-11；該組未加權樣本=1,221；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "現代戲劇類",
+        "group": "60-64歲",
+        "value": 8.9,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=11",
+        "note": "調查年度2024/2025；E-1-11；該組未加權樣本=549；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "現代戲劇類",
+        "group": "65歲及以上",
+        "value": 5.7,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=11",
+        "note": "調查年度2024/2025；E-1-11；該組未加權樣本=1,599；加權比率。"
+      },
+      {
+        "year": "2024",
+        "metric": "現代戲劇類",
+        "group": "全體",
+        "value": 10.9,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15#page=11",
+        "note": "調查年度2024/2025；E-1-11；該組未加權樣本=7,042；加權比率。"
+      }
+    ],
+    "participation_reports": [
+      {
+        "year": "2024",
+        "title": "2025文化統計：文化參與官方統計表",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_15",
+        "report_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_08"
+      },
+      {
+        "year": "2023",
+        "title": "2024文化統計：文化參與官方統計表",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_15",
+        "report_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2024&id=113_08"
+      },
+      {
+        "year": "2021",
+        "title": "2022文化統計：文化參與官方統計表",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2022&id=111_11",
+        "report_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2022&id=111_06"
+      },
+      {
+        "year": "2020",
+        "title": "2021文化統計：文化參與官方統計表",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2021&id=110_11",
+        "report_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2021&id=110_06"
+      },
+      {
+        "year": "2019",
+        "title": "2020文化統計：文化參與官方統計表",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2020&id=109_11",
+        "report_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2020&id=109_06"
+      },
+      {
+        "year": "2018",
+        "title": "2019文化統計：文化參與官方統計表",
+        "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_11",
+        "report_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2019&id=108_06"
+      }
+    ],
+    "regional_indicators": [
+      {
+        "city": "新北市",
+        "year": "2024",
+        "metric": "年底人口",
+        "value": 4047001.0,
+        "unit": "人",
+        "source_url": "https://www.ris.gov.tw/documents/data/5/2/DemographicQuarterly_Winter2024.pdf#page=21",
+        "note": "戶籍人口，12月底"
+      },
+      {
+        "city": "臺北市",
+        "year": "2024",
+        "metric": "年底人口",
+        "value": 2490869.0,
+        "unit": "人",
+        "source_url": "https://www.ris.gov.tw/documents/data/5/2/DemographicQuarterly_Winter2024.pdf#page=21",
+        "note": "戶籍人口，12月底"
+      },
+      {
+        "city": "桃園市",
+        "year": "2024",
+        "metric": "年底人口",
+        "value": 2338648.0,
+        "unit": "人",
+        "source_url": "https://www.ris.gov.tw/documents/data/5/2/DemographicQuarterly_Winter2024.pdf#page=21",
+        "note": "戶籍人口，12月底"
+      },
+      {
+        "city": "臺中市",
+        "year": "2024",
+        "metric": "年底人口",
+        "value": 2860601.0,
+        "unit": "人",
+        "source_url": "https://www.ris.gov.tw/documents/data/5/2/DemographicQuarterly_Winter2024.pdf#page=21",
+        "note": "戶籍人口，12月底"
+      },
+      {
+        "city": "臺南市",
+        "year": "2024",
+        "metric": "年底人口",
+        "value": 1858651.0,
+        "unit": "人",
+        "source_url": "https://www.ris.gov.tw/documents/data/5/2/DemographicQuarterly_Winter2024.pdf#page=21",
+        "note": "戶籍人口，12月底"
+      },
+      {
+        "city": "高雄市",
+        "year": "2024",
+        "metric": "年底人口",
+        "value": 2731412.0,
+        "unit": "人",
+        "source_url": "https://www.ris.gov.tw/documents/data/5/2/DemographicQuarterly_Winter2024.pdf#page=21",
+        "note": "戶籍人口，12月底"
+      },
+      {
+        "city": "宜蘭縣",
+        "year": "2024",
+        "metric": "年底人口",
+        "value": 449212.0,
+        "unit": "人",
+        "source_url": "https://www.ris.gov.tw/documents/data/5/2/DemographicQuarterly_Winter2024.pdf#page=21",
+        "note": "戶籍人口，12月底"
+      },
+      {
+        "city": "新竹縣",
+        "year": "2024",
+        "metric": "年底人口",
+        "value": 594641.0,
+        "unit": "人",
+        "source_url": "https://www.ris.gov.tw/documents/data/5/2/DemographicQuarterly_Winter2024.pdf#page=21",
+        "note": "戶籍人口，12月底"
+      },
+      {
+        "city": "苗栗縣",
+        "year": "2024",
+        "metric": "年底人口",
+        "value": 532854.0,
+        "unit": "人",
+        "source_url": "https://www.ris.gov.tw/documents/data/5/2/DemographicQuarterly_Winter2024.pdf#page=21",
+        "note": "戶籍人口，12月底"
+      },
+      {
+        "city": "彰化縣",
+        "year": "2024",
+        "metric": "年底人口",
+        "value": 1225675.0,
+        "unit": "人",
+        "source_url": "https://www.ris.gov.tw/documents/data/5/2/DemographicQuarterly_Winter2024.pdf#page=21",
+        "note": "戶籍人口，12月底"
+      },
+      {
+        "city": "南投縣",
+        "year": "2024",
+        "metric": "年底人口",
+        "value": 472299.0,
+        "unit": "人",
+        "source_url": "https://www.ris.gov.tw/documents/data/5/2/DemographicQuarterly_Winter2024.pdf#page=21",
+        "note": "戶籍人口，12月底"
+      },
+      {
+        "city": "雲林縣",
+        "year": "2024",
+        "metric": "年底人口",
+        "value": 658427.0,
+        "unit": "人",
+        "source_url": "https://www.ris.gov.tw/documents/data/5/2/DemographicQuarterly_Winter2024.pdf#page=21",
+        "note": "戶籍人口，12月底"
+      },
+      {
+        "city": "嘉義縣",
+        "year": "2024",
+        "metric": "年底人口",
+        "value": 478786.0,
+        "unit": "人",
+        "source_url": "https://www.ris.gov.tw/documents/data/5/2/DemographicQuarterly_Winter2024.pdf#page=21",
+        "note": "戶籍人口，12月底"
+      },
+      {
+        "city": "屏東縣",
+        "year": "2024",
+        "metric": "年底人口",
+        "value": 789239.0,
+        "unit": "人",
+        "source_url": "https://www.ris.gov.tw/documents/data/5/2/DemographicQuarterly_Winter2024.pdf#page=21",
+        "note": "戶籍人口，12月底"
+      },
+      {
+        "city": "臺東縣",
+        "year": "2024",
+        "metric": "年底人口",
+        "value": 210219.0,
+        "unit": "人",
+        "source_url": "https://www.ris.gov.tw/documents/data/5/2/DemographicQuarterly_Winter2024.pdf#page=21",
+        "note": "戶籍人口，12月底"
+      },
+      {
+        "city": "花蓮縣",
+        "year": "2024",
+        "metric": "年底人口",
+        "value": 315374.0,
+        "unit": "人",
+        "source_url": "https://www.ris.gov.tw/documents/data/5/2/DemographicQuarterly_Winter2024.pdf#page=21",
+        "note": "戶籍人口，12月底"
+      },
+      {
+        "city": "澎湖縣",
+        "year": "2024",
+        "metric": "年底人口",
+        "value": 107901.0,
+        "unit": "人",
+        "source_url": "https://www.ris.gov.tw/documents/data/5/2/DemographicQuarterly_Winter2024.pdf#page=21",
+        "note": "戶籍人口，12月底"
+      },
+      {
+        "city": "基隆市",
+        "year": "2024",
+        "metric": "年底人口",
+        "value": 361441.0,
+        "unit": "人",
+        "source_url": "https://www.ris.gov.tw/documents/data/5/2/DemographicQuarterly_Winter2024.pdf#page=21",
+        "note": "戶籍人口，12月底"
+      },
+      {
+        "city": "新竹市",
+        "year": "2024",
+        "metric": "年底人口",
+        "value": 457242.0,
+        "unit": "人",
+        "source_url": "https://www.ris.gov.tw/documents/data/5/2/DemographicQuarterly_Winter2024.pdf#page=21",
+        "note": "戶籍人口，12月底"
+      },
+      {
+        "city": "嘉義市",
+        "year": "2024",
+        "metric": "年底人口",
+        "value": 262177.0,
+        "unit": "人",
+        "source_url": "https://www.ris.gov.tw/documents/data/5/2/DemographicQuarterly_Winter2024.pdf#page=21",
+        "note": "戶籍人口，12月底"
+      },
+      {
+        "city": "金門縣",
+        "year": "2024",
+        "metric": "年底人口",
+        "value": 143601.0,
+        "unit": "人",
+        "source_url": "https://www.ris.gov.tw/documents/data/5/2/DemographicQuarterly_Winter2024.pdf#page=21",
+        "note": "戶籍人口，12月底"
+      },
+      {
+        "city": "連江縣",
+        "year": "2024",
+        "metric": "年底人口",
+        "value": 13950.0,
+        "unit": "人",
+        "source_url": "https://www.ris.gov.tw/documents/data/5/2/DemographicQuarterly_Winter2024.pdf#page=21",
+        "note": "戶籍人口，12月底"
+      },
+      {
+        "city": "全國",
+        "year": "2024",
+        "metric": "年底人口",
+        "value": 23400220.0,
+        "unit": "人",
+        "source_url": "https://www.ris.gov.tw/documents/data/5/2/DemographicQuarterly_Winter2024.pdf#page=21",
+        "note": "戶籍人口，12月底"
+      },
+      {
+        "city": "全國",
+        "year": "2025",
+        "metric": "年底人口",
+        "value": 23299132.0,
+        "unit": "人",
+        "source_url": "https://www.ris.gov.tw/documents/data/5/2/DemographicQuarterly_Winter2025.pdf#page=21",
+        "note": "戶籍人口，12月底"
+      },
+      {
+        "city": "中央",
+        "year": "2025",
+        "metric": "文化支出預算",
+        "value": 42046912000.0,
+        "unit": "元",
+        "source_url": "https://stat.moc.gov.tw/ImportantPointer_LatestDownload.aspx?sqno=3",
+        "note": "暫時性資料；法定預算，不含追加減"
+      },
+      {
+        "city": "中央",
+        "year": "2025",
+        "metric": "政府總預算",
+        "value": 2924966563000.0,
+        "unit": "元",
+        "source_url": "https://stat.moc.gov.tw/ImportantPointer_LatestDownload.aspx?sqno=3",
+        "note": "暫時性資料；法定預算，不含追加減"
+      },
+      {
+        "city": "中央",
+        "year": "2025",
+        "metric": "文化支出預算占政府總預算比率",
+        "value": 1.44,
+        "unit": "%",
+        "source_url": "https://stat.moc.gov.tw/ImportantPointer_LatestDownload.aspx?sqno=3",
+        "note": "暫時性資料；法定預算，不含追加減"
+      },
+      {
+        "city": "中央",
+        "year": "2025",
+        "metric": "文化支出預算每人金額",
+        "value": 1804.66,
+        "unit": "元/人",
+        "source_url": "https://stat.moc.gov.tw/ImportantPointer_LatestDownload.aspx?sqno=3",
+        "note": "法定預算（暫時性資料）；除以同年12月底戶籍人口，人口來源 https://www.ris.gov.tw/documents/data/5/2/DemographicQuarterly_Winter2025.pdf#page=21"
+      },
+      {
+        "city": "全國",
+        "year": "2025",
+        "metric": "藝文活動數",
+        "value": 62495.0,
+        "unit": "個",
+        "source_url": "https://stat.moc.gov.tw/ImportantPointer_LatestDownload.aspx?sqno=22",
+        "note": "暫時性資料；未提供縣市拆分"
+      },
+      {
+        "city": "全國",
+        "year": "2025",
+        "metric": "藝文活動出席人次",
+        "value": 352758.0,
+        "unit": "千人次",
+        "source_url": "https://stat.moc.gov.tw/ImportantPointer_LatestDownload.aspx?sqno=22",
+        "note": "暫時性資料；未提供縣市拆分"
+      }
+    ],
+    "cpme_articles": [
+      {
+        "year": "2022",
+        "issue": "1(1)",
+        "title": "主編創刊序｜臺灣．亞太—文化作為方法：國際文化政策、管理與新創的知識體制與網絡生態系",
+        "authors": "劉俊裕",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-1-1-1-zh/"
+      },
+      {
+        "year": "2022",
+        "issue": "1(1)",
+        "title": "文化權利之論述取徑與文化影響評估",
+        "authors": "張宇欣",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-1-1-2-zh/"
+      },
+      {
+        "year": "2022",
+        "issue": "1(1)",
+        "title": "Eating People and Selling Taiwan. W. Wykeham Myers, Indigenized Orientalism, and Culture Wars during the 1890s",
+        "authors": "Ian Inkster、音雅恩",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-1-1-3-zh/"
+      },
+      {
+        "year": "2022",
+        "issue": "1(1)",
+        "title": "Changing Landscape—Art Exhibitions for Two Centenaries in Taiwan’s History and their Political Connotations",
+        "authors": "WU Chieh-Hsing 、吳介祥",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-1-1-4-zh/"
+      },
+      {
+        "year": "2022",
+        "issue": "1(1)",
+        "title": "Complex Indicators for the Research of Artists Conditions: the Empirical Case of Lithuania",
+        "authors": "Rusnė Kregždaitė、Erika Godlevska、Morta Vidūnaitė",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-1-1-5-zh/"
+      },
+      {
+        "year": "2022",
+        "issue": "1(1)",
+        "title": "以文化作為城市治理的方法—評《臺東文化政策白皮書》",
+        "authors": "古淑薫",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-1-1-6-zh/"
+      },
+      {
+        "year": "2022",
+        "issue": "1(1)",
+        "title": "文化資產再生如何可行？談台灣文化資產保存政策與再生現場的困境",
+        "authors": "林宜珍",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-1-1-7-zh/"
+      },
+      {
+        "year": "2022",
+        "issue": "1(1)",
+        "title": "社會共融5%解方？從人權觀點探討文化平權政策發展與困境",
+        "authors": "趙欣怡",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-1-1-8-zh/"
+      },
+      {
+        "year": "2023",
+        "issue": "2(1)",
+        "title": "文化永續的全球在地取徑：衡量文化的價值與影響力",
+        "authors": "Annick Schramme、劉俊裕",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-2-1-1-zh/"
+      },
+      {
+        "year": "2023",
+        "issue": "2(1)",
+        "title": "為何改變？如何影響？紀錄片文化價值與社會影響力論述辯證初探",
+        "authors": "陳德齡",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-2-1-2-zh/"
+      },
+      {
+        "year": "2023",
+        "issue": "2(1)",
+        "title": "從價值出發：反思藝文類行政法人社會及文化影響力",
+        "authors": "楊孟穎",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-2-1-3-zh/"
+      },
+      {
+        "year": "2023",
+        "issue": "2(1)",
+        "title": "Can “Artistic Innovation” be Measured? Exploring Value and Impacts of Artistic Innovation on Sustainable Development",
+        "authors": "Elena Raevskikh",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-2-1-4-zh/"
+      },
+      {
+        "year": "2023",
+        "issue": "2(1)",
+        "title": "The BEAM Cultural Indicators, A Pilot Study of an Urban Cultural Indicators System",
+        "authors": "茹國烈",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-2-1-5-zh/"
+      },
+      {
+        "year": "2023",
+        "issue": "2(1)",
+        "title": "Bones in Auction–A History of Creating, Acquiring, and Selling Human Relics",
+        "authors": "Julien Volper",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-2-1-6-zh/"
+      },
+      {
+        "year": "2023",
+        "issue": "2(1)",
+        "title": "追求自主彈性效益與彰顯社會公共價值的平衡—談臺灣地方公立博物館／美術館行政法人化博物館治理挑戰",
+        "authors": "賴維鈞",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-2-1-7-zh/"
+      },
+      {
+        "year": "2023",
+        "issue": "2(1)",
+        "title": "負面歷史的記憶工程：論臺灣困難遺產的再生想像",
+        "authors": "李政緯",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-2-1-8-zh/"
+      },
+      {
+        "year": "2023",
+        "issue": "2(2)",
+        "title": "編輯室報告—開啟全球南方文化永續與文化公共領域價值論述的新頁",
+        "authors": "劉俊裕",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-2-2-1-zh/"
+      },
+      {
+        "year": "2023",
+        "issue": "2(2)",
+        "title": "盛會無形文化襲產價值探索研究：以2017年臺北世界大學運動會開幕創意製作為例",
+        "authors": "林冠文",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-2-2-2-zh/"
+      },
+      {
+        "year": "2023",
+        "issue": "2(2)",
+        "title": "Understanding the Roles and Values of Zimeiti in Taiwanese Independent Music Networks",
+        "authors": "廖學民",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-2-2-3-zh/"
+      },
+      {
+        "year": "2023",
+        "issue": "2(2)",
+        "title": "Data poverty, SDGs and Coloniality in the Anglophone Caribbean",
+        "authors": "Gillian Wilkinson McDaniel",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-2-2-4-zh/"
+      },
+      {
+        "year": "2023",
+        "issue": "2(2)",
+        "title": "電視劇《茶金》中的審茶杯與其智慧財產權之加值程序",
+        "authors": "江品慧",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-2-2-5-zh/"
+      },
+      {
+        "year": "2023",
+        "issue": "2(2)",
+        "title": "未完待續？奧地利林茲電子藝術節的（刻意）未完成式",
+        "authors": "柯惠晴、錢又琳、嚴睿淇",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-2-2-6-zh/"
+      },
+      {
+        "year": "2023",
+        "issue": "2(2)",
+        "title": "朝向紀念政治識讀的書寫實踐",
+        "authors": "鄭安齊",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-2-2-7-zh/"
+      },
+      {
+        "year": "2024",
+        "issue": "3(1)",
+        "title": "「文化科技主題特刊」編輯室報告",
+        "authors": "王俐容、李世暉、Nobuko Kawashima",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-3-1-1-zh/"
+      },
+      {
+        "year": "2024",
+        "issue": "3(1)",
+        "title": "生成式人工智慧、新聞室自動化與變遷中的新聞樣貌",
+        "authors": "唐士哲",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-3-1-2-zh/"
+      },
+      {
+        "year": "2024",
+        "issue": "3(1)",
+        "title": "藝術博覽會應用NFT作為創新行銷策略研究—以「ART TAIPEI 2021台北國際藝術博覽會」為例",
+        "authors": "溫家瑋",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-3-1-3-zh/"
+      },
+      {
+        "year": "2024",
+        "issue": "3(1)",
+        "title": "Saving in Progress…: The Impact of Policy on Video Game Preservation",
+        "authors": "Leo Barton",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-3-1-4-zh/"
+      },
+      {
+        "year": "2024",
+        "issue": "3(1)",
+        "title": "國際文化科技政策比較：以臺灣文化科技個案研究為中心",
+        "authors": "柯惠晴",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-3-1-5-zh/"
+      },
+      {
+        "year": "2024",
+        "issue": "3(1)",
+        "title": "創新科技融合賦權、增能與體驗：赫胥宏博物館AccessKit應用",
+        "authors": "詹話字",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-3-1-6-zh/"
+      },
+      {
+        "year": "2024",
+        "issue": "3(1)",
+        "title": "AI or Not —Art as an Ambition to Bear Witness",
+        "authors": "吳介祥",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-3-1-7-zh/"
+      },
+      {
+        "year": "2024",
+        "issue": "3(1)",
+        "title": "《臺灣文化治理・下一步論壇》論壇緣起說明",
+        "authors": "劉俊裕",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-3-1-8-zh/"
+      },
+      {
+        "year": "2024",
+        "issue": "3(1)",
+        "title": "《臺灣文化治理・下一步論壇》 「場次A.文化治理與文化永續？」",
+        "authors": "李珮瑀",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-3-1-9-zh/"
+      },
+      {
+        "year": "2024",
+        "issue": "3(1)",
+        "title": "《臺灣文化治理・下一步論壇》 「場次C.文化科技與文化傳播：《文化科技施政綱領》的下一步？」",
+        "authors": "劉育良",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-3-1-10-zh/"
+      },
+      {
+        "year": "2024",
+        "issue": "3(2)",
+        "title": "編輯室報告—人文、企管的創新知識典範與文化基礎設施的跨域治理",
+        "authors": "劉俊裕",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-3-2-1-zh/"
+      },
+      {
+        "year": "2024",
+        "issue": "3(2)",
+        "title": "人文創新H-EHA模式的理論與實踐：以「金魚厝邊」個案為例",
+        "authors": "吳思華、羅婷萱",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-3-2-2-zh/"
+      },
+      {
+        "year": "2024",
+        "issue": "3(2)",
+        "title": "文化治理基礎設施化的張力與潛能：以地方展演為例",
+        "authors": "王志弘",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-3-2-3-zh/"
+      },
+      {
+        "year": "2024",
+        "issue": "3(2)",
+        "title": "一個國家政策的結界—公共藝術法令到底怎麼了?",
+        "authors": "褚瑞基",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-3-2-4-zh/"
+      },
+      {
+        "year": "2024",
+        "issue": "3(2)",
+        "title": "對「島嶼」的追問：臺灣當代人文研究與藝術的認識—感知之地緣性條件",
+        "authors": "梁廷毓",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-3-2-5-zh/"
+      },
+      {
+        "year": "2024",
+        "issue": "3(2)",
+        "title": "論壇紀要—《臺灣文化治理・下一步論壇》 「場次 B. 文資保存、再生與空間再造」",
+        "authors": "謝惠伃",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-3-2-6-zh/"
+      },
+      {
+        "year": "2025",
+        "issue": "4(1)",
+        "title": "編輯室報告—襲產製造的「可視性」：二十一世紀文化多樣性與公共記憶再現之政治/策」",
+        "authors": "黃舒楣、王舒俐、李炫炅",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-4-1-1-zh/"
+      },
+      {
+        "year": "2025",
+        "issue": "4(1)",
+        "title": "Visualising Contestation of Storytelling: Kowloon Walled City Park as a Site of Counter Memory",
+        "authors": "Karma Hoi-Pan KONG",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-4-1-2-zh/"
+      },
+      {
+        "year": "2025",
+        "issue": "4(1)",
+        "title": "(In)visible Audiences: From Inclusivity and Access to Caring Museum Practice",
+        "authors": "Danja Karanovic",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-4-1-3-zh/"
+      },
+      {
+        "year": "2025",
+        "issue": "4(1)",
+        "title": "Towards an Integrated Heritage Policy: Cultivating Infrastructural Commons for a Maintenance-Oriented Society",
+        "authors": "王志弘、高郁婷",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-4-1-4-zh/"
+      },
+      {
+        "year": "2025",
+        "issue": "4(1)",
+        "title": "《人造黑暗》書評—「部署」與其可見策略",
+        "authors": "黃家怡",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-4-1-5-zh/"
+      },
+      {
+        "year": "2025",
+        "issue": "4(1)",
+        "title": "K-pop與粉絲行動主義－「屠牛小分隊」的修法倡議",
+        "authors": "陳琪芳",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-4-1-6-zh/"
+      },
+      {
+        "year": "2025",
+        "issue": "4(1)",
+        "title": "部落治理與政策實踐的思辨 —以卡大地布光電案為例",
+        "authors": "張宇欣",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-4-1-7-zh/"
+      },
+      {
+        "year": "2025",
+        "issue": "4(1)",
+        "title": "藝術永續行動研究國際論壇─藝術創意工作者如何將永續概念融入專業生涯發展？",
+        "authors": "蘇瑤華、林祈昱、林姿儀",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-4-1-8-zh/"
+      },
+      {
+        "year": "2025",
+        "issue": "4(2)",
+        "title": "編輯室報告—跨域文化治理：法規、文資、外交、科技與創意城市的深度對話",
+        "authors": "劉俊裕",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-4-2-1-zh/"
+      },
+      {
+        "year": "2025",
+        "issue": "4(2)",
+        "title": "從Adrian Vermeule法理學視角論文化基本法規範性質及其行政彈性",
+        "authors": "邱子宇",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-4-2-2-zh/"
+      },
+      {
+        "year": "2025",
+        "issue": "4(2)",
+        "title": "文化資產委外經營模式下公民參與的限制與反思：以空軍三重一村為例",
+        "authors": "黃小聞",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-4-2-3-zh/"
+      },
+      {
+        "year": "2025",
+        "issue": "4(2)",
+        "title": "臺灣是世界的臺灣：「再造歷史現場」的尺度政治與地方想像",
+        "authors": "劉塗中",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-4-2-4-zh/"
+      },
+      {
+        "year": "2025",
+        "issue": "4(2)",
+        "title": "探討臺灣文化外交旗艦機制：以《Taiwan NOW》臺日文化交流藝術計畫為例",
+        "authors": "郭唐菱、吳家祺",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-4-2-5-zh/"
+      },
+      {
+        "year": "2025",
+        "issue": "4(2)",
+        "title": "Intermediary Talent under Taiwan’s Cultural Creative Industries Policy Transformation: Roles and Development Challenges of Local Cultural Administrators in Tainan",
+        "authors": "CHUNG Hsiao-Ling",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-4-2-6-zh/"
+      },
+      {
+        "year": "2025",
+        "issue": "4(2)",
+        "title": "韓國法政策觀點：Web 3.0 時代下 Webtoon的產業應用模式",
+        "authors": "洪嘉翎",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-4-2-7-zh/"
+      },
+      {
+        "year": "2025",
+        "issue": "4(2)",
+        "title": "《創意都市性：再生陰影中的義大利中產階級》書評",
+        "authors": "高郁婷",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-4-2-8-zh/"
+      },
+      {
+        "year": "2026",
+        "issue": "5(1)",
+        "title": "編輯室報告—當代亞洲文化政策的轉型及多重悖論",
+        "authors": "Venka PURUSHOTHAMAN, 劉俊裕",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-5-1-1-zh/"
+      },
+      {
+        "year": "2026",
+        "issue": "5(1)",
+        "title": "從委外到共創：古蹟再生協力治理與公共價值實踐",
+        "authors": "林宜珍",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-5-1-2-zh/"
+      },
+      {
+        "year": "2026",
+        "issue": "5(1)",
+        "title": "Rigid Roots: Cartographic Constraints of Cultural Policy in Contemporary India",
+        "authors": "Dev Nath PATHAK, Deotima GHOSH",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-5-1-3-zh/"
+      },
+      {
+        "year": "2026",
+        "issue": "5(1)",
+        "title": "From Cultural Service to Cultural Infrastructure: A Review of Cultural and Urban Development in Hong Kong from the 1960s-2000s",
+        "authors": "Melody Hoi Lam YIU",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-5-1-4-zh/"
+      },
+      {
+        "year": "2026",
+        "issue": "5(1)",
+        "title": "Cultural Districts in Transition: Navigating Global-Local Tensions in the West Kowloon Cultural District",
+        "authors": "Zexun Zhang",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-5-1-5-zh/"
+      },
+      {
+        "year": "2026",
+        "issue": "5(1)",
+        "title": "An Exploratory Study of Initial Policy Responses to Generative AI in Creative Industries: Evidence from Australia, Canada, Singapore, and the UK",
+        "authors": "Takao TERUI",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-5-1-6-zh/"
+      },
+      {
+        "year": "2026",
+        "issue": "5(1)",
+        "title": "百年糖廍的黎明破曉：萬座曉劇場「團隊與場館共生」的營運模式與價值創造",
+        "authors": "伍貞萍",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-5-1-7-zh/"
+      },
+      {
+        "year": "2026",
+        "issue": "5(1)",
+        "title": "音樂劇製作的創新商業模式：以五口創意工作室個案為例",
+        "authors": "黃莉芸",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-5-1-8-zh/"
+      },
+      {
+        "year": "2026",
+        "issue": "5(1)",
+        "title": "ANCER Research Camp 2025: A Bridge Between Research and Practice",
+        "authors": "Audrey Wai Yen WONG, Sunitha JANAMOHANAN",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-5-1-9-zh/"
+      },
+      {
+        "year": "2026",
+        "issue": "5(2)",
+        "title": "編輯室報告—多層次文化治理：地方實踐、文化技藝與企業永續影響力",
+        "authors": "劉俊裕",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-5-2-1-zh/"
+      },
+      {
+        "year": "2026",
+        "issue": "5(2)",
+        "title": "積累到有為：從澳門特區政府《財政年度施政報告》看回歸後文化發展的轉變",
+        "authors": "張少鵬",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-5-2-2-zh/"
+      },
+      {
+        "year": "2026",
+        "issue": "5(2)",
+        "title": "制度與工藝的交會：重要傳統工藝傳習計畫中的傳承與再創造—以剪黏與鑿花傳習場域為例",
+        "authors": "張淑賢",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-5-2-3-zh/"
+      },
+      {
+        "year": "2026",
+        "issue": "5(2)",
+        "title": "從指標治理到影響力建構：企業永續與文化永續的理論整合與對話框架",
+        "authors": "王薌君",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-5-2-4-zh/"
+      },
+      {
+        "year": "2026",
+        "issue": "5(2)",
+        "title": "Fieldwork, Compilation and Curating: An Archeology of the Cultural Techniques of Place-Making in Taiwan",
+        "authors": "KAO Yu-Ting",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-5-2-5-zh/"
+      },
+      {
+        "year": "2026",
+        "issue": "5(2)",
+        "title": "Attitudes and Behaviors of Cultural Service Consumers Towards Phygital Solutions",
+        "authors": "Grzegorz Maciejewski, Łukasz Wróblewski",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-5-2-6-zh/"
+      },
+      {
+        "year": "2026",
+        "issue": "5(2)",
+        "title": "橋洞：那一年於存續不明的八德市場之藝術實踐（2021.04.28-2021.11.28）",
+        "authors": "王欣翮",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-5-2-7-zh/"
+      },
+      {
+        "year": "2026",
+        "issue": "5(2)",
+        "title": "《人工智慧基本法》下的藝文勞動、文化權與治理轉型",
+        "authors": "張維倫、王維元",
+        "doi": "",
+        "url": "https://tacps.tw/journal-articles-zh/issue-5-2-8-zh/"
+      }
+    ]
+  }
+}

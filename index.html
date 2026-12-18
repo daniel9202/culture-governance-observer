@@ -498,12 +498,22 @@
         font-size: 14px;
         color: #476169;
       }
-      #more {
-        margin: 18px auto 36px;
-        display: block;
-      }
-      #more[hidden] {
-        display: none;
+      .series-link { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 0; border-top:1px solid #b9c7c6; color:inherit }
+      .series-link small { display:block; margin-top:3px }
+      .series-link span { font-size:23px; color:var(--t) }
+      .series-link:hover, #series a:hover { background:color-mix(in srgb,var(--t) 6%,transparent) }
+      .report > div:last-child { display:flex; align-items:center; flex-wrap:wrap; gap:6px }
+      #series, #pages, #bookback { display:flex; align-items:center; flex-wrap:wrap; gap:16px }
+      #series { margin:8px 0 20px; border-bottom:1px solid var(--t) }
+      #series a { padding:10px 2px }
+      #series [aria-current] { font-weight:700; box-shadow:inset 0 -3px var(--t) }
+      #pages { justify-content:center; margin:16px auto }
+      #pages button:disabled { opacity:.5; cursor:default }
+      @media(max-width:600px) {
+        #series { display:grid; grid-template-columns:1fr 1fr; gap:0 12px }
+        .report > div:last-child { width:100%; font-size:14px }
+        .report a:not(.series-link) { margin-right:4px }
+        #pages { gap:8px }
       }
       footer {
         padding: 25px 0;
@@ -861,9 +871,6 @@
       #library {
         padding-bottom: 16px;
       }
-      #library #more {
-        margin-bottom: 12px;
-      }
       #library input {
         width: 100%;
       }
@@ -1050,45 +1057,45 @@
       .atlas > div:first-child {
         text-align: center;
       }
-      #taiwan {
+      :is(#taiwan,.compare-map) {
         background: #f0f4f1;
         padding: 6px 0;
       }
-      #taiwan svg {
+      :is(#taiwan,.compare-map) svg {
         height: clamp(440px, 40vw, 575px);
         max-width: 100%;
         margin: auto;
       }
-      #taiwan path {
+      :is(#taiwan,.compare-map) path {
         fill: #d0e4df;
         stroke: #3a6e69;
         stroke-width: 1.5;
         cursor: pointer;
       }
-      #taiwan text {
+      :is(#taiwan,.compare-map) text {
         font:
           600 23px "Noto Sans TC",
           sans-serif;
         fill: #163f40;
         cursor: pointer;
       }
-      #taiwan polyline {
+      :is(#taiwan,.compare-map) polyline {
         stroke: #6c8582;
         stroke-width: 1.2;
         fill: none;
         pointer-events: none;
       }
-      #taiwan circle {
+      :is(#taiwan,.compare-map) circle {
         fill: #174744;
         pointer-events: none;
       }
-      #taiwan .hot {
+      :is(#taiwan,.compare-map) .hot {
         fill: #b7d3ce;
       }
-      #taiwan .chosen {
+      :is(#taiwan,.compare-map) .chosen {
         fill: #c55733;
       }
-      #taiwan text.chosen {
+      :is(#taiwan,.compare-map) text.chosen {
         fill: #9d361b;
         font-weight: 900;
       }
@@ -1167,7 +1174,7 @@
         .atlas {
           gap: 2%;
         }
-        #taiwan svg {
+        :is(#taiwan,.compare-map) svg {
           height: auto;
         }
         .major a {
@@ -1208,7 +1215,7 @@
         .atlas > div:first-child {
           order: 2;
         }
-        #taiwan svg {
+        :is(#taiwan,.compare-map) svg {
           max-height: 460px;
         }
         .atlas > div:last-child {
@@ -1262,6 +1269,54 @@
         .monogram { font-size:26px; padding:10px 8px 18px }
         #journals h4 { font-size:18px }
       }
+      #feature h1 { font-size:clamp(26px,3vw,40px); margin:12px 0 }
+      #feature p { margin:8px 0; max-width:48em }
+      #feature dl { display:grid; grid-template-columns:auto 1fr; gap:8px 20px; margin:18px 0 }
+      #feature dt { font-weight:700; color:var(--t) }
+      #feature dd { margin:0 }
+      .study { display:grid; grid-template-columns:1fr 1.35fr; gap:5%; margin:24px 0 32px; align-items:start }
+      .study figure { margin:0; padding:20px 24px; background:color-mix(in srgb,var(--t) 5%,transparent) }
+      .study figcaption { font-size:20px; font-weight:700 }
+      .study select { font-size:15px; padding:6px }
+      .study .bar { display:grid; grid-template-columns:11em 1fr 5em; align-items:center; gap:10px; font-size:14px; margin:13px 0 }
+      .study .bar b { text-align:right; color:var(--t) }
+      .study .bar i { height:12px; background:color-mix(in srgb,var(--t) 10%,transparent) }
+      .study .bar i::before { content:""; display:block; width:var(--share); height:100%; background:var(--t) }
+      .study .bar:first-child i::before { background:var(--o) }
+      .study small { display:block; margin-top:12px }
+      .study .highlight { margin:20px 0 6px; color:var(--t); font:800 32px "Noto Serif TC",serif }
+      #library.in-series .row.archive { border-top:2px solid var(--t); padding:14px 0; margin-top:20px }
+      #library.in-series #report-label { font-size:22px }
+      @media(max-width:1000px) {
+        .study { grid-template-columns:1fr; gap:16px }
+        .study figure { padding:14px }
+        .study .bar { grid-template-columns:1fr auto; gap:4px }
+        .study .bar i { grid-row:2; grid-column:1/-1; height:8px }
+      }
+      .choices,.actions {display:flex;flex-wrap:wrap;gap:10px;margin:12px 0;align-items:center}
+      .choices input {flex:1;min-width:min(245px,100%)}
+      .actions button {font-size:14px;color:var(--t);padding:8px 12px}
+      .study figure,.study>div,.articles,.report>div {min-width:0;overflow-wrap:anywhere}
+      .study .bar {grid-template-columns:minmax(105px, 1.35fr) minmax(50px,3fr) minmax(80px,auto)}
+      .study .bar:first-child i::before {background:var(--t)}
+      .study .bar b {white-space:nowrap}
+      #extra h1 {font-size:clamp(26px,3vw,40px);margin:18px 0}
+      #extra .city-options {display:grid;grid-template-columns:repeat(auto-fit,minmax(82px,1fr));gap:6px}
+      .compare-map {margin:14px auto}
+      .compare-map svg {display:block;width:100%;height:auto;max-height:460px}
+      .table-scroll,.notes details {overflow:auto}
+      .study table {width:100%;font-size:14px}
+      .articles summary {font-size:18px;padding:14px 0;border-top:1px solid var(--t)}
+      .articles details {margin-bottom:14px}
+      #finance-latest,.guide {font-size:14px;line-height:1.8;margin:14px 0}
+      #journal-link {font-weight:700}
+      @media(max-width:1000px){
+        .study .bar {grid-template-columns:1fr auto}
+        .compare-layout .compare-map svg {max-height:300px}
+        #series a {font-size:15px}
+        #topnav {gap:14px}
+      }
+      @media(min-width:961px) and (max-width:1150px) {#topnav{gap:15px;font-size:15px}}
     </style>
   </head>
   <body>
@@ -1278,7 +1333,7 @@
       ><button id="hamb" aria-expanded="false" aria-controls="topnav">選單 ☰</button>
       <div id="topnav" role="navigation" aria-label="主選單">
         <a href="#central">中央文化政策</a><a href="#local">地方文化政策</a><a href="#library">研究資料庫</a
-        ><a href="#election">選舉追蹤</a><a href="about.html">關於本站</a>
+        ><a href="#election">選舉追蹤</a><a href="about.html">關於本站</a><a href="#find">全站搜尋</a>
       </div>
     </header>
     <main id="main" tabindex="-1">
@@ -1339,7 +1394,7 @@
           <div class="eyebrow">文化數據　 /　 CULTURAL DATA</div>
           <nav aria-label="切換數據主題"></nav>
         </div>
-        <div id="workspace">
+        <p id="finance-latest"></p><div id="workspace">
           <div id="intro">
             <h1></h1>
             <div id="sub"></div>
@@ -1350,7 +1405,7 @@
             <div id="view"></div>
           </div>
         </div>
-        <div class="notes">
+        <div id="finance-actions"></div><div class="notes">
           <div id="meta"></div>
           <details>
             <summary>查看數值表</summary>
@@ -1358,17 +1413,15 @@
           </details>
         </div>
       </div>
+      <section id="extra" hidden></section>
       <section id="library">
-        <a id="bookback" hidden href="#central">← 中央文化政策</a>
-        <div class="row">
+        <div id="bookback" hidden><a href="#library">← 研究資料庫</a><a href="#central">中央文化政策</a></div>
+        <div id="series" role="navigation" aria-label="報告系列" hidden></div>
+        <article id="feature" hidden></article>
+        <div class="row archive">
           <h2>研究資料庫<small>RESEARCH LIBRARY</small></h2>
           <div class="tools">
-            <select id="series" aria-label="報告系列">
-              <option>全部報告系列</option>
-              <option>文化幣</option>
-              <option>消費趨勢調查</option>
-              <option>文創產業年報</option></select
-            ><input id="search" type="search" aria-label="搜尋研究資料庫" placeholder="搜尋報告或期刊" />
+            <input id="search" type="search" aria-label="搜尋研究資料庫" placeholder="搜尋報告或期刊" />
           </div>
         </div>
         <div class="library-filters" role="group" aria-label="資料類型">
@@ -1378,9 +1431,14 @@
         </div>
         <div class="shelves">
           <div id="official">
-            <h3>官方報告<span id="report-count"></span></h3>
+            <h3><b id="report-label">官方報告</b><span id="report-count" aria-live="polite"></span></h3>
             <div id="results"></div>
-            <button id="more"></button>
+            <div id="pages" hidden>
+              <button id="previous">上一頁</button>
+              <span id="page-status" aria-live="polite"></span>
+              <button id="next">下一頁</button>
+            </div>
+            <a id="browse-all" href="#reports-0">瀏覽全部官方報告 →</a>
           </div>
           <div id="journals">
             <h3>學術研究<span>1 種期刊</span></h3>
@@ -1390,7 +1448,7 @@
                 <h4>文化：政策・管理・新創</h4>
                 <small>臺灣文化政策研究學會 · CPME</small>
                 <p>收錄文化政策、文化管理與文化新創研究，涵蓋文化權利、地方創生與文化永續等議題。</p>
-                <a href="https://tacps.tw/cpme-zh/about-cpme-zh/" target="_blank" rel="noopener">期刊官網 ↗</a>
+                <a id="journal-link" href="#journal">瀏覽歷期書目 →</a><a href="https://tacps.tw/cpme-zh/about-cpme-zh/" target="_blank" rel="noopener">期刊官網 ↗</a>
                 <a href="https://scholar.google.com/citations?user=Oq4w2lAAAAAJ&amp;hl=zh-TW" target="_blank" rel="noopener">Google 學術搜尋 ↗</a>
               </div>
             </article>
@@ -1399,14 +1457,14 @@
         <p id="no-research" hidden role="status">查無符合的資料，請更換關鍵字或篩選條件。</p>
       </section>
     </main>
-    <footer>
+    <footer><small id="last-check"></small>
       <a href="#home">回到頁首 ↑</a>
       <p>
         <a href="methodology.html">資料方法</a> · <a href="updates.html">更新紀錄</a> ·
-        <a href="about.html">關於本站</a> · <a href="mailto:cj@tacps.tw">聯絡我們</a>
+        <a href="about.html">關於本站</a><a href="#find">全站搜尋</a> · <a href="mailto:cj@tacps.tw">聯絡我們</a>
       </p>
     </footer>
     <script src="nav.js?v=20261218-1"></script>
-    <script type="module" src="app.js?v=20261218-5"></script>
+    <script type="module" src="app.js?v=20261219-2"></script>
   </body>
 </html>

@@ -2,6 +2,7 @@
 import csv
 import io
 import json
+import math
 import os
 import re
 import subprocess
@@ -762,6 +763,58 @@ def build_policy_reports():
     return records
 
 
+def build_research():
+    # Every published indicator retains a link to its source, including the table page.
+    specs = {
+        "research_metrics": "series metric period label",
+        "coin_guides": "year",
+        "participation_metrics": "year metric group",
+        "participation_reports": "year",
+        "regional_indicators": "city year metric",
+        "cpme_articles": "url",
+    }
+    output = {}
+    for name, key in specs.items():
+        seen = set()
+        output[name] = records = rows(name + ".csv")
+        if not records:
+            raise ValueError(f"{name} 缺少資料")
+        for number, row in enumerate(records, 2):
+            where = f"{name}:{number}"
+            identity = tuple(row[k] for k in key.split())
+            if identity in seen or any(not v for k, v in row.items() if k != "doi"):
+                raise ValueError(f"{where} 欄位空白或指標重複")
+            seen.add(identity)
+            for k, v in row.items():
+                if k.endswith("url"):
+                    url = urlparse(v)
+                    if url.scheme != "https" or url.hostname not in {
+                        "tacps.tw", "stat.moc.gov.tw", "twcp.moc.gov.tw", "www.ris.gov.tw",
+                        "taicca.tw", "www.taicca.tw", "research.taicca.tw"
+                    }:
+                        raise ValueError(f"{where} 來源非核准網站")
+            if "value" in row:
+                value = row["value"] = float(row["value"])
+                if not math.isfinite(value) or value < 0 or (row["unit"] == "%" and value > 100):
+                    raise ValueError(f"{where} 統計值不合理")
+    population = [r for r in output["regional_indicators"] if r["metric"] == "年底人口" and r["year"] == "2024"]
+    by_city = {r["city"]: r["value"] for r in population}
+    national = by_city.pop("全國")
+    if set(by_city) != {r["city"] for r in rows("region_metrics.csv")} or sum(by_city.values()) != national or min(by_city.values()) <= 0:
+        raise ValueError("縣市人口未齊或與全國加總不一致")
+    for r in rows("policy_reports.csv"):
+        if r["series"] == "文化幣":
+            uptake = {x["label"]: x["value"] for x in output["research_metrics"]
+                      if x["period"] == r["edition"] + " " + r["period"] and x["metric"] == "領用概況"}
+            if not uptake.get("符合資格") or abs(uptake["已領取"] * 100 / uptake["符合資格"] - uptake["領取率"]) > 0.005:
+                raise ValueError(f"文化幣人數與領取率不符 {r['title']}")
+            parts = [x for x in output["research_metrics"] if x["metric"] == "消費類別占比"
+                     and x["period"] == r["edition"] + " " + r["period"]]
+            if len(parts) != 7 or abs(sum(x["value"] for x in parts) - 100) > 0.05:
+                raise ValueError(f"{r['title']} 類別未齊或占比合計有誤")
+    return output
+
+
 def write(name, records, **meta):
     payload = {"schema_version": "1.1", "last_updated": date.today().isoformat(), **meta, "records": records}
     (OUTPUT / name).write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -788,6 +841,7 @@ if __name__ == "__main__":
     write("governments.json", build_governments())
     write("central_finance.json", build_central_finance())
     write("policy_reports.json", build_policy_reports())
+    write("research.json", build_research(), checked_on="2026-12-19")
     write("region_metrics.json", build_region_metrics())
     write("pledge_fulfillment.json", fulfillment)
     write("registered_candidates.json", registered, sources=registered_source)

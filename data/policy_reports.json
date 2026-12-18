@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "last_updated": "2026-12-18",
+  "last_updated": "2026-12-19",
   "records": [
     {
       "series": "文化幣",
@@ -119,8 +119,8 @@
       "title": "2024年臺灣文化內容消費趨勢調查報告",
       "published_date": "2025-09-16",
       "source_url": "https://www.taicca.tw/intelligence/industry_research/detail/74",
-      "report_url": "",
-      "attachment_note": ""
+      "report_url": "https://taicca.tw/content/book_download_file?id=78",
+      "attachment_note": "原始數據與交叉分析表（見官方頁）"
     },
     {
       "series": "消費趨勢調查",
@@ -129,8 +129,8 @@
       "title": "2023年臺灣文化內容消費趨勢調查報告",
       "published_date": "2024-08-02",
       "source_url": "https://www.taicca.tw/intelligence/industry_research/detail/14",
-      "report_url": "",
-      "attachment_note": ""
+      "report_url": "https://taicca.tw/files/book/1730370950670.pdf",
+      "attachment_note": "原始數據與交叉分析表（見官方頁）"
     },
     {
       "series": "消費趨勢調查",
@@ -139,8 +139,8 @@
       "title": "2022年臺灣文化內容消費趨勢調查計畫",
       "published_date": "2023-07-07",
       "source_url": "https://www.taicca.tw/intelligence/industry_research/detail/15",
-      "report_url": "",
-      "attachment_note": ""
+      "report_url": "https://taicca.tw/files/book/1730704674367.pdf",
+      "attachment_note": "原始數據與交叉分析表（見官方頁）"
     },
     {
       "series": "消費趨勢調查",
@@ -149,8 +149,8 @@
       "title": "2021年臺灣文化內容消費趨勢調查計畫",
       "published_date": "2022-05-23",
       "source_url": "https://www.taicca.tw/intelligence/industry_research/detail/16",
-      "report_url": "",
-      "attachment_note": ""
+      "report_url": "https://taicca.tw/files/book/1730704584735.pdf",
+      "attachment_note": "原始數據與交叉分析表（見官方頁）"
     },
     {
       "series": "消費趨勢調查",
@@ -159,8 +159,8 @@
       "title": "2020年臺灣文化內容消費趨勢調查計畫",
       "published_date": "2021-04-01",
       "source_url": "https://www.taicca.tw/intelligence/industry_research/detail/17",
-      "report_url": "",
-      "attachment_note": ""
+      "report_url": "https://research.taicca.tw/static/tc_2020",
+      "attachment_note": "原始數據與交叉分析表（見官方頁）"
     },
     {
       "series": "文創產業年報",
