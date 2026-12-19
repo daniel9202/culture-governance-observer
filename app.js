@@ -7,7 +7,7 @@ import {
   params,
   remember,
   study,
-} from "./explore.js?v=20261219-4";
+} from "./explore.js?v=20261219-7";
 function countyMap(g) {
   let lines = "",
     shapes = "",
@@ -108,7 +108,7 @@ async function start() {
   const [national, library, local, metrics, geometry, research] = await Promise.all(
     [
       "data/central_finance.json",
-      "data/policy_reports.json",
+      "data/policy_reports.json?v=20261219-8",
       "data/governments.json",
       "data/region_metrics.json",
       "map-geometry.json",
@@ -535,6 +535,33 @@ async function start() {
           : "本頁提供書目檢索，官方報告與附件需連網閱讀。季報和年報分列。";
     draw();
   }
+  const conferenceDocs = library.records.filter((r) => r.series === "全國文化會議");
+  const papers = library.records.filter((r) => r.series === "文化政策白皮書");
+  const editions = [...new Set(conferenceDocs.map((r) => r.edition))].sort().reverse();
+  const conferenceRoutes = new Map(editions.map((edition, i) => [
+    i === 0 ? "conference" : "conference-" + edition.slice(0, 4), edition,
+  ]));
+  function documentLinks(rows) {
+    return rows.map((r) =>
+      `<a class="series-link" href="${escapeHTML(r.source_url)}" target="_blank" rel="noopener noreferrer">
+        <div><b>${escapeHTML(r.title)}</b><small>${escapeHTML(r.attachment_note)}</small></div>
+        <span>${escapeHTML(r.period)} ↗</span></a>`
+    ).join("");
+  }
+  q("#conference-policy").innerHTML = documentLinks(papers);
+  q("#conference-years").innerHTML = [...conferenceRoutes].map(([route, year]) =>
+    `<a href="#${route}">${escapeHTML(year)}</a>`
+  ).join("");
+  function showConference(key) {
+    const year = conferenceRoutes.get(key);
+    for (const a of q("#conference-years").querySelectorAll("a")) {
+      if (a.hash === "#" + key) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    }
+    q("#conference-title").textContent = year + " 年會議文件";
+    q("#conference-docs").innerHTML = documentLinks(conferenceDocs.filter((r) => r.edition === year));
+    document.title = year + " 全國文化會議｜文化治理觀察站";
+  }
   const seriesNames = ["全部報告", "文化幣", "消費趨勢調查", "文創產業年報", "文化參與調查"];
   const countSeries = (i) => reports.filter((r) => !i || r[0] === seriesNames[i]).length;
   const seriesTitles = [
@@ -616,14 +643,17 @@ async function start() {
         : "#journal";
     q("#journals").hidden = kind === "reports" || !journalText.includes(term);
     q("#no-research").hidden = !q("#official").hidden || !q("#journals").hidden;
-    q("#report-count").textContent = a.length + " 份報告";
+    q("#report-count").textContent = a.length + " 份文件";
     q("#results").innerHTML = overview
-      ? [1, 2, 4, 3].filter(countSeries).map(seriesLink).join("")
+      ? [1, 2, 4, 3].filter(countSeries).map(seriesLink).join("") +
+        '<a class="series-link" href="#conference"><div><b>全國文化會議與文化政策白皮書</b><small>歷屆實錄、提問與回應、政策建議</small></div><span aria-hidden="true">→</span></a>'
       : a
           .slice(page * pageSize, (page + 1) * pageSize)
           .map(
             ([s, y, t, name, date, u, f, note]) =>
-              '<div class="report"><div><b>' +
+              s === "全國文化會議" || s === "文化政策白皮書"
+                ? documentLinks([{ title: name, source_url: u, attachment_note: note, period: t }])
+                : '<div class="report"><div><b>' +
               escapeHTML(name) +
               "</b><small>" +
               s +
@@ -692,7 +722,9 @@ async function start() {
         "beforeend",
         '<svg aria-hidden="true" viewBox="0 0 220 168"><g stroke="currentColor" fill="none" stroke-width="1.1">' +
           Array.from({ length: 23 }, (_, j) =>
-            i === 2
+            i === 3
+              ? `<ellipse cx="121" cy="${72 + j * 4}" rx="91" ry="38"/>`
+              : i === 2
               ? '<path d="M' + j * 10 + " 170 V" + (120 - ((j * 37) % 90)) + 'h6V170"/>'
               : i
                 ? '<path d="M' +
@@ -775,11 +807,22 @@ async function start() {
       book = key.match(/^reports-([01234])$/),
       local = key === "local" || m?.[1] === "local",
       cent = key === "central" || m?.[1] === "central",
-      election = key === "election",
+      presidential = key === "presidential",
+      election = key === "election" || presidential,
       extra = ["compare", "journal", "find"].includes(key),
-      home = !(cent || local || election || book || extra);
+      conference = conferenceRoutes.has(key),
+      home = !(cent || local || election || conference || book || extra);
     for (const id of ["topics", "library"]) q("#" + id).hidden = !home;
     q("#election").hidden = !election;
+    q("#conference").hidden = !conference;
+    if (election) {
+      q("#sites").hidden = q("#election-description").hidden = presidential;
+      q("#presidential-note").hidden = !presidential;
+      for (const link of q("#election-tabs").querySelectorAll("a")) {
+        if (link.hash === "#" + key) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      }
+    }
     q("#national").hidden = key !== "central";
     q("#local").hidden = key !== "local";
     q("#finance").hidden = !m;
@@ -795,13 +838,15 @@ async function start() {
               ? "#local"
               : cent
                 ? "#central"
-                : "#" + key)
+                : election ? "#election" : "#" + key)
         )
           a.setAttribute("aria-current", "page");
         else a.removeAttribute("aria-current");
       });
     series = book ? +book[1] : 0;
     showFeature(series);
+    if (conference) showConference(key);
+    if (election) document.title = q("#election-tabs [aria-current]").textContent + "｜大選政見追蹤｜文化治理觀察站";
     const extraPage = q("#extra");
     extraPage.hidden = !extra;
     extraPage.replaceChildren();

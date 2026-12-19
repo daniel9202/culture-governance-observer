@@ -748,17 +748,24 @@ def build_policy_reports():
         if not row["title"] or row["title"] in seen:
             raise ValueError("policy_reports.csv: 報告名稱空白或重複")
         seen.add(row["title"])
-        if row["series"] not in ("文化幣", "消費趨勢調查", "文創產業年報"):
+        conference = row["series"] in ("全國文化會議", "文化政策白皮書")
+        if not conference and row["series"] not in ("文化幣", "消費趨勢調查", "文創產業年報"):
             raise ValueError(f"未知報告系列：{row['series']}")
+        if conference and not row["edition"]:
+            raise ValueError(f"會議或白皮書缺少年份：{row['title']}")
         if row["published_date"]:
             date.fromisoformat(row["published_date"])
         for key in ("source_url", "report_url"):
             if key == "report_url" and not row[key]:
                 continue
             url = urlparse(row[key])
-            if url.scheme != "https" or url.hostname not in {
-                "twcp.moc.gov.tw", "taicca.tw", "www.taicca.tw", "research.taicca.tw"
-            }:
+            allowed = {"twcp.moc.gov.tw", "taicca.tw", "www.taicca.tw", "research.taicca.tw"}
+            if conference:
+                allowed = {"themefile.culture.tw", "file.moc.gov.tw", "library.lym.gov.tw"}
+                # 全國大會手冊由主辦方透過 Drive 提供，僅接受已核對的檔案。
+                if url.path == "/file/d/1Wr5pFcufhEZ68nx-aUOf0-L4cNRvIgFa/view":
+                    allowed.add("drive.google.com")
+            if url.scheme != "https" or url.hostname not in allowed:
                 raise ValueError(f"policy_reports.csv: 非官方連結 {row[key]}")
     return records
 

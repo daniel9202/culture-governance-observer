@@ -713,7 +713,8 @@ export async function find(host, db, reports, regions, load) {
         "reports-3": "文創產業年報",
         "reports-4": "民眾文化參與及消費調查",
         journal: "CPME 學術研究",
-        election: "選舉追蹤",
+        election: "大選政見追蹤",
+        conference: "全國文化會議",
       }))
         add("主題", title, "#" + id);
       for (const [u, title] of Object.entries({
