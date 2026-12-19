@@ -1317,6 +1317,24 @@
         #topnav {gap:14px}
       }
       @media(min-width:961px) and (max-width:1150px) {#topnav{gap:15px;font-size:15px}}
+
+      .readout strong::before {content:none}
+      .timeplot {min-width:0;touch-action:pan-y;cursor:crosshair}
+      .timeplot svg {display:block;width:100%;height:auto}
+      .timeplot:focus-visible {outline:2px solid var(--t);outline-offset:3px}
+      .readout {display:flex;gap:6px 16px;flex-wrap:wrap;align-items:baseline;font-size:15px;font-variant-numeric:tabular-nums;margin:10px 0}
+      .readout span {color:var(--t)}
+      .readout span+span {color:var(--o)}
+      .readout span::before {content:"";display:inline-block;width:20px;border-top:3px solid;vertical-align:middle;margin-right:6px}
+      .readout span+span::before {border-top-style:dashed}
+      .viz h3 small,#local-history h3 small {display:inline;font-size:14px;font-weight:400}
+      #local-history {margin:0 auto 28px;padding-bottom:22px;border-bottom:1px solid var(--t)}
+      #local-history small {display:block;margin-top:10px}
+      #local-history table {width:100%}
+      #local-history .actions {justify-content:flex-start}
+      .study .choices select,.tools select{max-width:100%}
+      #workspace .tools {flex-wrap:wrap}
+      @media(max-width:540px){#workspace .tools select:first-child:nth-last-child(3){grid-column:1/-1}.readout strong{width:100%}.readout{font-size:14px}.readout span{width:100%}}
     </style>
   </head>
   <body>
@@ -1402,7 +1420,7 @@
           </div>
           <div class="plot">
             <div class="tools"></div>
-            <div id="view"></div>
+            <div id="local-history" hidden></div><div id="view"></div>
           </div>
         </div>
         <div id="finance-actions"></div><div class="notes">
@@ -1465,6 +1483,6 @@
       </p>
     </footer>
     <script src="nav.js?v=20261218-1"></script>
-    <script type="module" src="app.js?v=20261219-2"></script>
+    <script type="module" src="app.js?v=20261219-4"></script>
   </body>
 </html>

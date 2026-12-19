@@ -1,4 +1,13 @@
-import { actions, compare, find, journal, params, remember, study } from "./explore.js?v=20261219-2";
+import {
+  histories,
+  actions,
+  compare,
+  find,
+  journal,
+  params,
+  remember,
+  study,
+} from "./explore.js?v=20261219-4";
 function countyMap(g) {
   let lines = "",
     shapes = "",
@@ -179,7 +188,7 @@ async function start() {
       y: yr[year],
       measure: metric,
       plan,
-      city: mode === 0 ? data[city - 1]?.[0] : focusCity,
+      city: mode === 0 ? data[city - 1]?.[0] : mode === 1 ? null : focusCity,
       topic: mode >= 3 ? picks[mode - 3] : null,
     });
     const title =
@@ -197,7 +206,7 @@ async function start() {
       source: [...meta.querySelectorAll("a")].map((a) => a.href).join(" "),
       note: q("#sub").textContent + " · 文化部文化統計網",
     }));
-    q("#finance table").innerHTML =
+    q("#finance .notes table").innerHTML =
       "<thead><tr>" +
       h.map((x) => "<th>" + x + "</th>").join("") +
       "</tr></thead><tbody>" +
@@ -310,6 +319,46 @@ async function start() {
       };
       trend();
     } else {
+      if (mode === 1) {
+        while (tools.children.length > 1) tools.lastElementChild.remove();
+        const groups = Object.fromEntries(
+          data.map(([name, , series]) => [
+            name,
+            series.map((r, j) => ({
+              year: yr[j],
+              value: +get(r).toFixed(4),
+              source_url: moc + "StatisticsData.aspx?id=10",
+            })),
+          ]),
+        );
+        histories(
+          q("#local-history"),
+          tools,
+          names[metric],
+          unit().trim(),
+          groups,
+          "金額採當年價格，占比以各縣市總預算為分母。",
+          "文化部｜地方文化預決算",
+          focusCity,
+          (name, r) => {
+            focusCity = name;
+            q("#stats").innerHTML =
+              "<section>" +
+              name +
+              " · " +
+              r.year +
+              " · " +
+              names[metric] +
+              "<b>" +
+              n(r.value) +
+              unit() +
+              "</b></section>";
+            v.querySelectorAll(".line").forEach((el) =>
+              el.classList.toggle("selected", el.querySelector("span").textContent === name),
+            );
+          },
+        );
+      }
       let grant = mode === 2,
         rows = data
           .map(([name, g, series]) => {
@@ -332,7 +381,7 @@ async function start() {
       v.innerHTML =
         (grant
           ? '<div class="keys">2024 年　<b>中央核定補助</b><b>地方配合款</b>右列為合計（萬元）</div>'
-          : '<div class="keys">' + yr[year] + " 年 · " + names[metric] + "（" + unit() + "）</div>") +
+          : '<div class="keys">' + yr[year] + " 年排名 · " + names[metric] + "（" + unit() + "）</div>") +
         rows
           .map(
             ([name, a, b]) =>
@@ -432,8 +481,8 @@ async function start() {
     mode = i;
     tools.replaceChildren();
     q("#workspace").classList.remove("trend");
-    q("#finance details").hidden = false;
-    q("#finance details").open = false;
+    q("#finance .notes details").hidden = false;
+    q("#finance .notes details").open = false;
     q("#finance h1").textContent = tabs[i];
     document
       .querySelectorAll("nav button")
@@ -449,20 +498,29 @@ async function start() {
     regional();
   }
   function change(i) {
+    q("#local-history").hidden = i !== 1;
+    q("#local-history").replaceChildren();
     if (i >= 3) return theme(i);
     q("#stats").innerHTML = "";
     q("#workspace").classList.toggle("trend", i === 0);
-    q("#sub").textContent = ["2011–2024　年度趨勢", "2011–2024　依指標排序", "2024　兩類計畫核定經費"][i];
+    q("#sub").textContent = [
+      "2011–2024　年度趨勢",
+      "2011–2024　歷年趨勢與最新年度排名",
+      "2024　兩類計畫核定經費",
+    ][i];
     mode = i;
     q("#finance h1").textContent = titles[i];
     tools.replaceChildren();
-    q("#finance details").open = false;
-    q("#finance details").hidden = i === 3;
+    q("#finance .notes details").open = false;
+    q("#finance .notes details").hidden = i === 3;
     document
       .querySelectorAll("nav button")
       .forEach((x, j) => x.setAttribute("aria-pressed", i === +x.dataset.index));
     if (!i) sel(["22 縣市合計", ...data.map((r) => r[0])], city, "地方範圍", (j) => (city = j));
-    if (i === 1) sel(yr, year, "年度", (j) => (year = j));
+    if (i === 1) {
+      year = yr.length - 1;
+      if (focusCity && !params().has("field")) remember({ field: focusCity });
+    }
     if (i < 2) sel(["文化支出預算", "文化支出決算", "文化預算占總預算"], metric, "指標", (j) => (metric = j));
     if (i === 2) sel(["兩類計畫合計", "社區營造", "博物館及地方文化館"], plan, "計畫", (j) => (plan = j));
     meta.innerHTML =

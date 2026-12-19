@@ -108,7 +108,8 @@ export function actions(host, getData) {
     save(new Blob([encodeCSV(data)], { type: "text/csv;charset=utf-8" }), title + ".csv");
   };
   image.onclick = () => {
-    const { title, rows, note } = getData();
+    const { title, rows, note, download } = getData();
+    if (download) return download();
     png(title, rows, note);
   };
   copy.onclick = () => share(copy);
@@ -134,6 +135,224 @@ function graph(host, title, rows, unit, note, sourceLabel) {
     ],
   }));
 }
+// Missing years occupy their own position and split the line.
+function timeline(host, title, unit, series, note, credit) {
+  const years = series.flatMap((s) => s.points.map((r) => r.year));
+  const start = Math.min(...years),
+    end = Math.max(...years);
+  const labels = Array.from({ length: end - start + 1 }, (_, i) => start + i);
+  const lines = series.map((s) => ({ ...s, values: new Map(s.points.map((r) => [r.year, r])) }));
+  const style = getComputedStyle(document.body);
+  const ink = style.color,
+    paper = style.backgroundColor;
+  const colors = ["--t", "--o"].map((k) => style.getPropertyValue(k).trim());
+  const values = series.flatMap((s) => s.points.map((r) => r.value));
+  const high = Math.max(...values),
+    low = Math.min(...values);
+  const rough = Math.max(high - low, high * 0.12, 0.04) / 4;
+  const scale = 10 ** Math.floor(Math.log10(rough));
+  const step = [1, 2, 2.5, 5, 10].find((x) => x * scale >= rough) * scale;
+  const bottom = Math.max(0, Math.floor(low / step) * step - (low % step < step * 0.08 ? step : 0));
+  const top = Math.ceil(high / step) * step + (high % step > step * 0.92 || high === bottom ? step : 0);
+  const fmt = (x) => num(+x.toFixed(5));
+  const span = series.some((s) => s.points.some((r) => r.span));
+  const date = (y) => (span ? y + "/" + String(y + 1).slice(-2) : String(y));
+  const gap = labels.filter((y) => lines.every((s) => !s.values.has(y)));
+  const missing = (year) => (span && year === 2022 ? "文化部未公布該年資料" : "未收錄");
+  const gapNote = gap.map((year) => date(year) + " 年，" + missing(year)).join("。");
+  const legend = lines.map((s) => s.name).join("、");
+  const desc = title + "（" + unit + "） · " + legend;
+  function render(width, download = false) {
+    const w = Math.max(228, width),
+      narrow = w < 445;
+    const h = download ? 318 : narrow ? 216 : 254;
+    const ticks = Array.from({ length: Math.round((top - bottom) / step) + 1 }, (_, i) => bottom + i * step);
+    const left = 16 + Math.max(...ticks.map((v) => fmt(v).length)) * 7;
+    const right = w - (span ? 28 : 19),
+      base = h - 32;
+    const x = (y) => left + ((right - left) * (y - start)) / Math.max(end - start, 1);
+    const y = (v) => base - ((base - 19) * (v - bottom)) / (top - bottom);
+    const stride = Math.ceil(((end - start) * (span ? 68 : 46)) / (right - left));
+    let g = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(desc)}" font-size="12" font-family="sans-serif" fill="${ink}">`;
+    for (const v of ticks) {
+      g += `<path d="M${left} ${y(v)}H${right}" stroke="${ink}" opacity=".15"/><text x="${left - 9}" y="${y(v) + 4}" text-anchor="end">${fmt(v)}</text>`;
+    }
+    for (const yr of labels) {
+      const xx = x(yr);
+      if (gap.includes(yr))
+        g += `<path d="M${xx} 19V${base}" stroke="${ink}" stroke-dasharray="2 4" opacity=".45"/>`;
+      if (yr === end || ((yr - start) % stride === 0 && yr <= end - stride))
+        g += `<text x="${xx}" y="${base + 23}" text-anchor="middle">${date(yr)}</text>`;
+    }
+    lines.forEach((s, i) => {
+      let d = "",
+        dots = "";
+      for (const yr of labels) {
+        const p = s.values.get(yr);
+        if (!p) continue;
+        const xx = x(yr),
+          yy = y(p.value);
+        d += (s.values.has(yr - 1) ? "L" : "M") + xx + " " + yy;
+        dots += `<circle cx="${xx}" cy="${yy}" r="${i ? 3.4 : 3.8}" fill="${i ? colors[i] : paper}" stroke="${colors[i]}" stroke-width="2"><title>${esc(s.name)} ${date(yr)}　${fmt(p.value)}${unit}</title></circle>`;
+      }
+      g += `<path class="series-path" stroke="${colors[i]}" stroke-width="2.5" ${i ? 'stroke-dasharray="6 4"' : ""} d="${d}" fill="none"/>${dots}`;
+    });
+    if (!download) g += `<path class="cursor" stroke="${ink}" stroke-opacity=".33" d="M0 12V${base}"/>`;
+    return { svg: g + "</svg>", x, left, right, width };
+  }
+  host.innerHTML = `<h3>${esc(title)} <small>（${unit}）</small></h3><div class="readout" aria-live="polite"></div><div class="timeplot" role="slider" tabindex="0" aria-label="查看各年數值" aria-valuemin="${start}" aria-valuemax="${end}"></div>${gap.length ? `<small>${gapNote}。</small>` : ""}<small>${esc(note)}</small><small>${ext(series[0].points.at(-1).source_url, credit)}　各期來源見數值表</small><div class="actions"></div><details><summary>查看數值表與出處</summary><div class="table-scroll"><table><thead><tr><th>年度</th>${lines.map((s) => `<th>${esc(s.name)}（${unit}）</th>`).join("")}</tr></thead><tbody>${labels
+    .map(
+      (yr) =>
+        `<tr><td>${date(yr)}</td>${lines
+          .map((s) => {
+            const r = s.values.get(yr);
+            return `<td>${r ? ext(r.source_url, fmt(r.value)) : missing(yr)}</td>`;
+          })
+          .join("")}</tr>`,
+    )
+    .join("")}</tbody></table></div></details>`;
+  const box = host.querySelector(".timeplot"),
+    read = host.querySelector(".readout");
+  let active = end,
+    plot;
+  function show(yr) {
+    active = Math.max(start, Math.min(end, yr));
+    read.innerHTML =
+      `<strong>${date(active)}</strong>` +
+      lines
+        .map((s, i) => {
+          const p = s.values.get(active);
+          return `<span>${esc(s.name)}　<b>${p ? fmt(p.value) + unit : missing(active)}</b></span>`;
+        })
+        .join("");
+    box.setAttribute("aria-valuenow", active);
+    box.setAttribute("aria-valuetext", read.innerText);
+    box.querySelector(".cursor").setAttribute("transform", "translate(" + plot.x(active) + " 0)");
+  }
+  function paint() {
+    plot = render(box.clientWidth);
+    box.innerHTML = plot.svg;
+    show(active);
+  }
+  paint();
+  const resize = new ResizeObserver(() => {
+    if (box.clientWidth && box.clientWidth !== plot.width) paint();
+  });
+  resize.observe(box);
+  box.onpointermove = box.onpointerdown = (e) =>
+    show(
+      Math.round(
+        start +
+          ((end - start) * (e.clientX - box.getBoundingClientRect().left - plot.left)) /
+            (plot.right - plot.left),
+      ),
+    );
+  box.onkeydown = (e) => {
+    const yr = { ArrowLeft: active - 1, ArrowRight: active + 1, Home: start, End: end }[e.key];
+    if (yr !== undefined) {
+      e.preventDefault();
+      show(yr);
+    }
+  };
+  function download() {
+    const image = new Image(),
+      graphic = render(740, true);
+    image.onload = () => {
+      const c = document.createElement("canvas");
+      c.width = 1600;
+      c.height = 1020;
+      const ctx = c.getContext("2d");
+      ctx.scale(2, 2);
+      ctx.fillStyle = paper;
+      ctx.fillRect(0, 0, 800, 510);
+      ctx.fillStyle = ink;
+      ctx.font = "bold 21px sans-serif";
+      ctx.fillText(title + "（" + unit + "）", 30, 40, 740);
+      lines.forEach((s, i) => {
+        ctx.fillStyle = colors[i];
+        ctx.font = "bold 16px sans-serif";
+        ctx.fillText((i ? "┄ " : "━ ") + s.name, 30 + i * 370, 76, 350);
+      });
+      ctx.drawImage(image, 30, 88);
+      ctx.fillStyle = ink;
+      ctx.font = "14px sans-serif";
+      ctx.fillText("文化治理觀察站　" + credit + (gap.length ? "　" + gapNote : ""), 30, 440, 740);
+      ctx.font = "13px sans-serif";
+      ctx.fillText(note.slice(0, 55), 30, 468, 740);
+      ctx.fillText(note.slice(55), 30, 489, 740);
+      c.toBlob((blob) => save(blob, title + "-" + legend + ".png"));
+    };
+    image.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(graphic.svg);
+  }
+  actions(host.querySelector(".actions"), () => ({
+    title: title + "-" + legend,
+    download,
+    raw: [
+      ["圖表", "年度", "項目", "數值", "單位", "說明", "來源"],
+      ...labels.flatMap((y) =>
+        lines.map((s) => {
+          const r = s.values.get(y);
+          return [
+            title,
+            date(y),
+            s.name,
+            r?.value ?? "",
+            unit,
+            r ? r.note || note : missing(y),
+            r?.source_url || "",
+          ];
+        }),
+      ),
+    ],
+  }));
+}
+
+export function histories(host, controls, title, unit, groups, note, credit, preferred, onSelect) {
+  const keys = Object.keys(groups);
+  for (const points of Object.values(groups)) points.sort((a, b) => a.year - b.year);
+  const primary = select("field", "主要項目", keys, keys.includes(preferred) ? preferred : keys[0]);
+  const second = select("against", "比較項目", ["加入比較", ...keys.filter((k) => k !== primary.value)]);
+  const refresh = () => {
+    const list = [primary.value, ...(second.selectedIndex ? [second.value] : [])];
+    const caveats = {
+      閱讀書籍: "各期紙本、電子及有聲書範圍有變。",
+      文化藝術機構與設施: "以 100% 減去「都沒有」，2015/16 涵蓋範圍較小。",
+      參觀博物館: "2017/18 起增加產業博物館。",
+    };
+    const extra = list.map((k) => caveats[k] || "").join("");
+    const supplement = list.some((k) => groups[k].some((r) => r.source_url.includes("sqno=48#")));
+    let context = note;
+    if (supplement) context = "補充資料採文化部《2023/2024 文化參與概況》表 1（暫時性資料）。";
+    if (list.includes("繪畫書法類"))
+      context += "2023/24 年繪畫書法類採概況表 30.0%，年度明細表 E-1-13 為 25.9%。";
+    onSelect?.(primary.value, groups[primary.value].at(-1));
+    timeline(
+      host,
+      title,
+      unit,
+      list.map((name) => ({ name, points: groups[name] })),
+      context + extra,
+      credit,
+    );
+  };
+  if (keys.length > 1) {
+    controls.append(primary, second);
+    primary.onchange = () => {
+      const prev = second.value;
+      second.replaceChildren(
+        ...["加入比較", ...keys.filter((k) => k !== primary.value)].map((k) => new Option(k, k)),
+      );
+      if (prev !== primary.value) second.value = prev;
+      second.onchange();
+    };
+    second.onchange = () => {
+      remember({ field: primary.value, against: second.selectedIndex ? second.value : null });
+      refresh();
+    };
+  }
+  refresh();
+}
+
 export function study(host, code, db) {
   const coins = code === 1,
     part = code === 4;
@@ -143,7 +362,7 @@ export function study(host, code, db) {
   const about = part
     ? [
         "文化部調查民眾過去一年參與展演、參觀博物館及閱讀等情形，可按活動或年齡比較。",
-        "2014/15 至 2024/25 共 10 期，未列 2022/23",
+        "2014/15 至 2024/25 共 10 期。2022/23 年，文化部未公布該年資料。",
         "15 歲以上民眾，最新一期有效樣本 7,042 人",
         "電話訪問，依人口結構加權。年度為跨年調查期間，各類活動可複選。",
       ]
@@ -170,11 +389,13 @@ export function study(host, code, db) {
   const controls = host.querySelector(".choices"),
     viz = host.querySelector(".viz");
   const metrics = part
-    ? ["歷年參與率", "年齡層比較", "各類參與率"]
+    ? ["歷年參與率", "年齡層比較"]
     : coins
       ? ["消費類別占比", "領取率", "已領取", "符合資格", "使用金額", "年齡別使用金額"]
-      : ["付費閱聽族群", "接觸與參與率", "閱聽者付費率", "各領域歷年接觸率", "各領域歷年付費率"];
+      : ["接觸與參與率", "閱聽者付費率", "付費閱聽族群"];
   const metric = select("type", "統計指標", metrics);
+  const alias = { 各領域歷年接觸率: "接觸與參與率", 各領域歷年付費率: "閱聽者付費率" }[params().get("type")];
+  if (metrics.includes(alias)) metric.value = alias;
   function update() {
     controls.replaceChildren(metric);
     let rows,
@@ -184,8 +405,8 @@ export function study(host, code, db) {
       highlight,
       note,
       credit;
-    function dimension(k, label, options) {
-      const el = select(k, label, options);
+    function dimension(k, label, options, initial) {
+      const el = select(k, label, options, options.includes(initial) ? initial : options[0]);
       controls.append(el);
       el.onchange = () => {
         remember({ [k]: el.value });
@@ -194,121 +415,114 @@ export function study(host, code, db) {
       return el.value;
     }
     const m = metric.value;
+    const groups = {};
+    const add = (name, row, yr, span = false) =>
+      (groups[name] ??= []).push({ ...row, year: Number(yr), span });
     if (coins) {
-      const periods = unique(all.map((r) => r.period)),
-        byAge = m === "年齡別使用金額";
-      let period = periods[0];
-      if (m === "消費類別占比") period = dimension("period", "報告期間", periods);
-      const totals = all.filter((r) => r.period === period);
-      const amount = totals.find((r) => r.label === "使用金額").value;
-      highlight = num(amount / 100000) + " 億元";
-      caption = period + " 累計使用金額（約）";
       credit = "文化部｜文化禮金重點使用報告";
-      if (["領取率", "已領取", "符合資格", "使用金額"].includes(m)) {
-        const scope = dimension("scope", "比較期間", ["年度", "第3季", "第2季", "第1季"]);
-        rows = all
-          .filter((r) => r.label === m && r.period.endsWith(scope))
-          .reverse()
-          .map((r) => ({ ...r, label: r.period }));
-        unit = rows[0].unit;
-        title = m + " · " + scope;
-        note =
-          m === "領取率"
-            ? "領取人數除以符合資格人數，四捨五入至小數點後兩位。2025 年第 2 季概況表截止日標示與期別不一致，請對照原件。"
-            : m === "使用金額"
-              ? "以各期報告公布的累計金額比較，單位為新臺幣千元。"
-              : "各年適用年齡和資格不同，季報列當年累計人數。";
-        highlight = num(rows.at(-1).value) + unit;
-        caption = rows.at(-1).period + " " + m;
-      } else {
-        rows = totals.filter((r) => r.metric === m);
-        unit = rows[0].unit;
-        title = period + " · " + m;
-        if (!byAge) rows.sort((a, b) => b.value - a.value);
-        note = byAge
-          ? "各年齡層消費總額，未除以該年齡人口。"
-          : "按各期原表列示，因四捨五入加總可能略有差異。2025 年第 2、3 季與次年比較表部分數字不同，以當期原表為準。";
-      }
       host.querySelector(".guide").innerHTML =
         "政策說明　" + db.coin_guides.map((r) => ext(r.url, r.year)).join("　");
-    } else if (part) {
-      const periods = unique(all.map((r) => r.year))
-        .sort()
-        .reverse();
-      const year =
-        m === "歷年參與率"
-          ? periods[0]
-          : dimension("period", "調查起年", m === "年齡層比較" ? periods.slice(0, 2) : periods);
-      const field =
-        m === "各類參與率" ? "" : dimension("field", "活動類型", unique(all.map((r) => r.metric)));
-      const span = (y) => y + "/" + (+y + 1);
-      rows = all
-        .filter(
-          (r) =>
-            (!field || r.metric === field) &&
-            (m === "歷年參與率" || r.year === year) &&
-            (m === "年齡層比較" ? r.group !== "全體" : r.group === "全體"),
-        )
-        .map((r) => ({ ...r, label: m === "歷年參與率" ? span(r.year) : field ? r.group : r.metric }));
-      if (!field) rows.sort((a, b) => b.value - a.value);
-      title = (m === "歷年參與率" ? "" : span(year) + " · ") + (field || m);
-      const main = field
-        ? all.find((r) => r.year === year && r.group === "全體" && r.metric === field)
-        : rows[0];
-      highlight = num(main.value) + "%";
-      caption = span(main.year) + " · " + main.metric + "（全體）";
-      note =
-        "年齡組以各組為分母。最新一期視覺藝術、節慶及博物館提要與明細有差異，採明細。" +
-        (field === "閱讀書籍"
-          ? "各期紙本、電子及有聲書範圍有變。"
-          : field === "文化藝術機構與設施"
-            ? "以 100% 減去「都沒有」，2015/16 涵蓋範圍較小。"
-            : field === "參觀博物館"
-              ? "2017/18 起增加產業博物館。"
-              : "");
-      credit = "文化部｜文化統計調查表";
-    } else {
-      if (m === "付費閱聽族群") {
-        rows = all.filter((r) => r.metric === m).map((r) => ({ ...r, approx: r.label === "輕度付費閱聽" }));
-        title = "2025 · " + m;
-        highlight = all.find((r) => r.metric === "接觸廣度").value + " 種";
-        caption = "2025 年平均每人接觸的作品形式";
-        note = "輕度族群在官方摘要中僅列約四成，四項數值不宜直接加總。";
-        credit = "文策院｜2025 年調查摘要";
+      if (m === "年齡別使用金額") {
+        rows = all.filter((r) => r.metric === m);
+        title = rows[0].period + " · " + m;
+        unit = rows[0].unit;
+        note = "各年齡層消費總額，未除以該年齡人口。";
       } else {
-        const history = m.includes("歷年"),
-          paid = m.includes("付費"),
-          base = all.filter((r) => r.metric === (paid ? "閱聽者付費率" : "接觸與參與率"));
-        const dim = history
-          ? dimension("field", "文化領域", unique(base.map((r) => r.label)))
-          : dimension(
-              "period",
-              "調查年度",
-              unique(base.map((r) => r.period))
-                .sort()
-                .reverse(),
-            );
-        rows = base
-          .filter((r) => (history ? r.label : r.period) === dim)
-          .map((r) => ({ ...r, label: history ? r.period : r.label }));
-        if (!history) rows.sort((a, b) => b.value - a.value);
-        title = dim + " · " + (paid ? "付費率" : "接觸與參與率");
-        const key = history ? rows.at(-1) : rows[0];
-        highlight = key.value + "%";
-        caption = key.label + " · " + title;
-        note =
-          (paid
-            ? "以該領域使用者為分母，Podcast 付費自 2023 年列計。"
-            : "以全體受訪者為分母，原創角色指熟悉比例。") + "表演藝術自 2021 年調查，未列數據不補零。";
-        credit = "文策院｜2024 年報告第 7 頁";
+        const wanted = params().get("period")?.split(" ")[1];
+        const scopes = ["年度", "第3季", "第2季", "第1季"];
+        const scope = dimension(
+          "scope",
+          "比較期間",
+          scopes,
+          scopes.includes(wanted) ? wanted : m === "消費類別占比" ? "第3季" : "年度",
+        );
+        title = m + " · " + (scope === "年度" ? "全年" : "截至" + scope + "累計");
+        const category = m === "消費類別占比";
+        for (const r of all
+          .filter((r) => r.period.endsWith(scope) && (category ? r.metric === m : r.label === m))
+          .reverse()) {
+          unit = r.unit;
+          add(r.label, r, r.period.slice(0, 4));
+        }
+        note = category
+          ? "各類占比依原報告列示，四捨五入後合計可能略有差異。"
+          : m === "領取率"
+            ? "領取人數除以符合資格人數。"
+            : "各年適用年齡與補助額度不同。";
+        if (scope === "第2季") note += "2025 年第 2 季概況表截止日與期別不一致。";
+        if (category && ["第2季", "第3季"].includes(scope))
+          note += "2025 年與次年比較表部分數字不同，採當期原表。";
       }
+      const last = rows?.[0].period ?? Object.values(groups)[0].at(-1).period;
+      const total = all.find((r) => r.label === "使用金額" && r.period === last);
+      highlight = num(total.value / 100000) + " 億元";
+      caption = last + " 累計使用金額（約）";
+    } else if (part) {
+      host.querySelector(".guide").innerHTML = ext(
+        "https://stat.moc.gov.tw/ImportantPointer_LatestDownload.aspx?sqno=48#page=2",
+        "2023/2024 文化參與概況 · 表 1",
+      );
+      const age = m === "年齡層比較";
+      const activity = age
+        ? dimension(
+            "activity",
+            "活動類型",
+            unique(all.filter((r) => r.group !== "全體").map((r) => r.metric)),
+            params().get("field"),
+          )
+        : null;
+      for (const r of all) {
+        if (age ? r.metric === activity && r.group !== "全體" : r.group === "全體")
+          add(age ? r.group : r.metric, r, r.year, true);
+      }
+      title = age ? activity + " · 年齡別參與率" : "歷年文化參與率";
+      note = "以調查起訖年標示，百分比以各組受訪者為分母。最新一期視覺藝術、節慶和博物館採明細表。";
+      credit = "文化部｜文化統計調查表";
+    } else if (m === "付費閱聽族群") {
+      rows = all.filter((r) => r.metric === m).map((r) => ({ ...r, approx: r.label === "輕度付費閱聽" }));
+      title = "2025 · " + m;
+      highlight = all.find((r) => r.metric === "接觸廣度").value + " 種";
+      caption = "2025 年平均每人接觸的作品形式";
+      note = "輕度族群在官方摘要中僅列約四成，四項數值不宜直接加總。";
+      credit = "文策院｜2025 年調查摘要";
+    } else {
+      const paid = m.includes("付費");
+      for (const r of all.filter((r) => r.metric === m)) add(r.label, r, r.period);
+      title = m;
+      note =
+        (paid
+          ? "以該領域使用者為分母，Podcast 付費自 2023 年列計。"
+          : "以全體受訪者為分母，原創角色指熟悉比例。") + "表演藝術自 2021 年調查，未列數據不補零。";
+      credit = "文策院｜2024 年報告第 7 頁";
     }
-    host.querySelector(".highlight").textContent = highlight;
-    host.querySelector(".metric-caption").textContent = caption;
-    graph(viz, title, rows, unit, note, credit);
+    function headline(value, label) {
+      host.querySelector(".highlight").textContent = value;
+      host.querySelector(".metric-caption").textContent = label;
+    }
+    if (highlight) headline(highlight, caption);
+    if (rows) graph(viz, title, rows, unit, note, credit);
+    else
+      histories(
+        viz,
+        controls,
+        title,
+        unit,
+        groups,
+        note,
+        credit,
+        coins ? "書店及出版業" : null,
+        (name, r) => {
+          if (!coins)
+            headline(
+              num(r.value) + unit,
+              (part ? r.year + "/" + (r.year + 1) : r.year) + " · " + name + " · " + title,
+            );
+        },
+      );
   }
+
   metric.onchange = () => {
-    remember({ type: metric.value, period: null, field: null, scope: null });
+    remember({ type: metric.value, period: null, field: null, scope: null, against: null, activity: null });
     update();
   };
   update();
