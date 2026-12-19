@@ -1,5 +1,47 @@
 # 文化治理觀察站｜專案交接文件
 
+## 2026-12-19 HPDAN-Codex｜H4 公測版與研究資料庫
+
+### 新對話從這裡開始
+
+先讀 [AGENTS.md](../AGENTS.md)，再讀本節。下方歷史紀錄中的分支、帳號、部署及審核台狀態只反映當時情況。部分舊文提到直接推 main，現行發布流程以 AGENTS.md 為準。
+
+- [公測站](https://daniel9202.github.io/culture-governance-observer-beta/) 的最近功能版本為 `73b7960`，[部署成功](https://github.com/daniel9202/culture-governance-observer-beta/actions/runs/50420667917)，已用 390px 手機寬度驗證。交接文件另有後續提交。當時 `main` 和 `staging` 均為 `b917695`，尚未上正式站。
+- 在同一台主機的「文化治理觀察站」專案接續。本次工作分支為 `codex/h4-preview`，追蹤 `origin/beta`。先執行 `git fetch origin`、`git status --short --branch` 並比對目前版本。若手機開新對話後看不到本機原檔，先確認所選主機和專案。
+- 使用者常在手機預覽。已獲准發布時提供可直接開啟的公測子頁連結。新工作需依現行規則確認發布範圍，過去的確認只適用於原次工作。未經確認不推 staging 或 main。
+- 可貼給新對話的第一句話如下。
+
+> 請用繁體中文接續文化治理觀察站。先讀最新 AGENTS.md 和 origin/beta 的 docs/PROJECT-HANDOFF.md 最上方交接，核對本機與遠端版本，簡短告訴我目前進度及待辦。先不改檔、不部署。
+
+### 版面和功能
+
+定位為台灣文化政策智庫與公共資料入口，中央與地方並重。優先讓讀者探索官方資料，暫緩自動撰寫政策觀察。H4 採加寬版面及深松綠 B2 標誌，三片重疊、右片在最前。首頁保留主題入口與研究分類，避免在首頁放互動圖表或用總筆數作為按鈕文案。
+
+- 中央按政策主題進入，地方同時提供主題和地圖。選舉追蹤另有入口。[縣市比較](https://daniel9202.github.io/culture-governance-observer-beta/#compare) 有 22 縣市、8 項指標，可選 2 至 4 縣市。共同年度為 2024 年，人均指標採同年年底戶籍人口。2025 年中央預算與全國活動暫時值另列。
+- 研究資料庫分官方報告和學術研究。各報告子頁先列資料年度、方法與視覺化，原檔連結置於下方。[文創年報](https://daniel9202.github.io/culture-governance-observer-beta/#reports-3) 僅列 6 期目錄與官方連結，尚未轉 Markdown。[學術研究](https://daniel9202.github.io/culture-governance-observer-beta/#journal) 有 CPME 9 期、72 筆書目，含編者序。另有[全站搜尋](https://daniel9202.github.io/culture-governance-observer-beta/#find)。
+- 相關前台在 `index.html`、`app.js`、`explore.js`。調整 JS 時連同 HTML 引用與模組匯入版本一起更新。保留分享篩選條件、數值表、原表連結、CSV 及 PNG 下載。
+
+### 圖表與資料口徑
+
+連續年度直接顯示折線，可再選一項比較。單期分類和排名保留長條圖。缺年留空，不補零、不跨缺口連線。日期、分母、單位和來源隨圖表呈現。
+
+| 頁面 | 已核對範圍與注意事項 |
+| --- | --- |
+| [文化幣](https://daniel9202.github.io/culture-governance-observer-beta/#reports-1) | 2023 年至 2026 年第 3 季。全年和同季分開比，季報為當年累計，不加總各季。 |
+| [消費趨勢](https://daniel9202.github.io/culture-governance-observer-beta/#reports-2) | 2020–2024 年接觸率、付費率按領域比較。2025 年付費閱聽族群獨立呈現。 |
+| [文化參與](https://daniel9202.github.io/culture-governance-observer-beta/#reports-4) | 2014/15 至 2024/25 共 10 期，27 項整體指標、13 項可分年齡，合計 374 筆。2022/23 年註明「文化部未公布該年資料」。僅限這項調查，未確認缺期原因。 |
+| [縣市財政](https://daniel9202.github.io/culture-governance-observer-beta/#local-1) | 2011–2024 年折線與最新年度排名，金額採當年價格。 |
+
+最近一次依使用者提供的[文化部概況表第 2 頁](https://stat.moc.gov.tw/ImportantPointer_LatestDownload.aspx?sqno=48#page=2)補了 14 項、70 筆參與率。2023/24 年繪畫書法類採概況表 30.0%，年度明細 E-1-13 為 25.9%，已註記差異。第 3 頁參與頻率尚未納入。
+
+### 原檔、檢查與後續工作
+
+1. 正式資料以 `data/input/` CSV 為準。報告和研究相關檔案為 `policy_reports.csv`、`participation_reports.csv`、`participation_metrics.csv`、`research_metrics.csv`、`regional_indicators.csv`、`coin_guides.csv`、`cpme_articles.csv`。執行 `npm run build` 驗證及產生 JSON 和 dist。勿夾帶只改建置日期的無關檔案。
+2. 每份報告保留兩份原檔，分別存於本機知識庫的 `40_附件/文化治理觀察站/研究報告/` 和專案的 `sources/研究報告/`。各有 38 份 PDF，含 28 份報告、6 份統計表、3 份政策說明和 1 份補充報告。兩邊的 `原檔清冊.csv` 及 SHA-256 已核對。專案原檔庫由 Git 忽略，僅在原主機可用。公開網站仍連官方，未取得轉載確認前不公開上傳原檔。排除公司資產及演藝團隊資料。
+3. HPDAN 的裝置排程每週一上午 9 點執行來源檢查及雙份核對。公開連結檢查程式為 `scripts/check_public_sources.py`。本機另以 Python 執行 `sources/研究報告/核對原檔.py --verify`。換機不會自動帶入本機腳本、原檔或排程。文策院曾有 17 個網址回傳 403，應另查一般訪客能否下載，不能直接判為失效。
+4. 後續候選工作包括人工確認公測版手機操作、核對文策院連結、評估新增參與頻率。大型年報轉檔、全文檢索、雲端後端與 Google 備份仍待規劃。以上均未排入自動發布。
+5. 節省上下文時先看本節與本次相關程式，歷史紀錄按關鍵字查找。先比對清冊雜湊，僅擷取需要的表格頁，透過程式批次核對筆數、年份、單位及重複值。使用者授權分工後，才將規則明確的重複作業交給小模型。保留原檔，來源衝突與發布由主對話把關。
+
 ## 2026-11-14 HPDAN-Codex｜比對與發布實作前檢查（尚未部署）
 
 使用者已確認新增 AR:AV 五欄（處理方式、對應原筆ID、寫入內容、更正理由、寫入commit），新增 ready_to_write、written、pending_check、not_included 四個審核狀態，accepted 顯示「待比對」。本次只讀 Sheet 追查與記錄；尚未修改 apps-script、寫入 Sheet、commit、push 或 clasp 部署。需求依遠端 beta commit `47227184d47f8aded02c0455732b974aceacab39` 的 `docs/REVIEW-CONSOLE-COMPARE.md`。
