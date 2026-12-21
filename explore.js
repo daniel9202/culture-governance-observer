@@ -156,10 +156,11 @@ function timeline(host, title, unit, series, note, credit) {
   const top = Math.ceil(high / step) * step + (high % step > step * 0.92 || high === bottom ? step : 0);
   const fmt = (x) => num(+x.toFixed(5));
   const span = series.some((s) => s.points.some((r) => r.span));
-  const date = (y) => (span ? y + "/" + String(y + 1).slice(-2) : String(y));
+  const date = (y) => (span ? `${y}–${y + 1} 期` : String(y));
+  const periodHint = "每段短橫線代表一期，統計受訪前一年的參與情形。";
   const gap = labels.filter((y) => lines.every((s) => !s.values.has(y)));
-  const missing = (year) => (span && year === 2022 ? "文化部未公布該年資料" : "未收錄");
-  const gapNote = gap.map((year) => date(year) + " 年，" + missing(year)).join("。");
+  const missing = (year) => (span && year === 2022 ? "文化部未公布該期資料" : "未收錄");
+  const gapNote = gap.map((year) => date(year) + (span ? "，" : " 年，") + missing(year)).join("。");
   const legend = lines.map((s) => s.name).join("、");
   const desc = title + "（" + unit + "） · " + legend;
   function render(width, download = false) {
@@ -168,12 +169,16 @@ function timeline(host, title, unit, series, note, credit) {
     const h = download ? 318 : narrow ? 216 : 254;
     const ticks = Array.from({ length: Math.round((top - bottom) / step) + 1 }, (_, i) => bottom + i * step);
     const left = 16 + Math.max(...ticks.map((v) => fmt(v).length)) * 7;
-    const right = w - (span ? 28 : 19),
+    const right = w - (span ? 10 : 19),
       base = h - 32;
-    const x = (y) => left + ((right - left) * (y - start)) / Math.max(end - start, 1);
+    // 跨年資料以調查期為單位，每期占一格。位置不代表實際訪問月份。
+    const pitch = (right - left) / Math.max(end - start + (span ? 1 : 0), 1);
+    const x = (year) => left + pitch * (year - start + (span ? 0.5 : 0));
     const y = (v) => base - ((base - 19) * (v - bottom)) / (top - bottom);
-    const stride = Math.ceil(((end - start) * (span ? 68 : 46)) / (right - left));
+    const stride = Math.max(1, Math.ceil((span ? 79 : 46) / pitch));
     let g = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(desc)}" font-size="12" font-family="sans-serif" fill="${ink}">`;
+    if (span && !download)
+      g += `<rect class="cursor" x="${-pitch / 2}" y="10" width="${pitch}" height="${base - 10}" fill="${colors[0]}" opacity=".09"/>`;
     for (const v of ticks) {
       g += `<path d="M${left} ${y(v)}H${right}" stroke="${ink}" opacity=".15"/><text x="${left - 9}" y="${y(v) + 4}" text-anchor="end">${fmt(v)}</text>`;
     }
@@ -181,8 +186,12 @@ function timeline(host, title, unit, series, note, credit) {
       const xx = x(yr);
       if (gap.includes(yr))
         g += `<path d="M${xx} 19V${base}" stroke="${ink}" stroke-dasharray="2 4" opacity=".45"/>`;
-      if (yr === end || ((yr - start) % stride === 0 && yr <= end - stride))
-        g += `<text x="${xx}" y="${base + 23}" text-anchor="middle">${date(yr)}</text>`;
+      if (span)
+        g += `<path d="M${xx - pitch / 2} ${base}v5 M${xx + pitch / 2} ${base}v5" stroke="${ink}" opacity=".35"/>`;
+      if (yr === end || ((yr - start) % stride === 0 && yr <= end - stride)) {
+        const labelX = span ? Math.min(w - 36, Math.max(36, xx)) : xx;
+        g += `<text x="${labelX}" y="${base + 23}" text-anchor="middle">${span ? yr + "–" + (yr + 1) : date(yr)}</text>`;
+      }
     }
     lines.forEach((s, i) => {
       let d = "",
@@ -192,13 +201,19 @@ function timeline(host, title, unit, series, note, credit) {
         if (!p) continue;
         const xx = x(yr),
           yy = y(p.value);
+        if (span) {
+          const half = pitch * 0.29;
+          d += (s.values.has(yr - 1) ? "L" : "M") + (xx - half) + " " + yy + "H" + (xx + half);
+          dots += `<path d="M${xx - half} ${yy}h${half * 2}" stroke="${colors[i]}" stroke-width="4" stroke-linecap="round"><title>${esc(s.name)} ${date(yr)}　${fmt(p.value)}${unit}</title></path>`;
+          continue;
+        }
         d += (s.values.has(yr - 1) ? "L" : "M") + xx + " " + yy;
         dots += `<circle cx="${xx}" cy="${yy}" r="${i ? 3.4 : 3.8}" fill="${i ? colors[i] : paper}" stroke="${colors[i]}" stroke-width="2"><title>${esc(s.name)} ${date(yr)}　${fmt(p.value)}${unit}</title></circle>`;
       }
       g += `<path class="series-path" stroke="${colors[i]}" stroke-width="2.5" ${i ? 'stroke-dasharray="6 4"' : ""} d="${d}" fill="none"/>${dots}`;
     });
-    if (!download) g += `<path class="cursor" stroke="${ink}" stroke-opacity=".33" d="M0 12V${base}"/>`;
-    return { svg: g + "</svg>", x, left, right, width };
+    if (!download && !span) g += `<path class="cursor" stroke="${ink}" stroke-opacity=".33" d="M0 12V${base}"/>`;
+    return { svg: g + "</svg>", x, pitch, width };
   }
   host.innerHTML = `<h3>${esc(title)} <small>（${unit}）</small></h3><div class="readout" aria-live="polite"></div><div class="timeplot" role="slider" tabindex="0" aria-label="查看各年數值" aria-valuemin="${start}" aria-valuemax="${end}"></div>${gap.length ? `<small>${gapNote}。</small>` : ""}<small>${esc(note)}</small><small>${ext(series[0].points.at(-1).source_url, credit)}　各期來源見數值表</small><div class="actions"></div><details><summary>查看數值表與出處</summary><div class="table-scroll"><table><thead><tr><th>年度</th>${lines.map((s) => `<th>${esc(s.name)}（${unit}）</th>`).join("")}</tr></thead><tbody>${labels
     .map(
@@ -213,6 +228,11 @@ function timeline(host, title, unit, series, note, credit) {
     .join("")}</tbody></table></div></details>`;
   const box = host.querySelector(".timeplot"),
     read = host.querySelector(".readout");
+  if (span) {
+    box.setAttribute("aria-label", "查看各調查期數值，統計受訪前一年");
+    host.querySelector("th").textContent = "調查期";
+    read.insertAdjacentHTML("beforebegin", `<small>${periodHint}</small>`);
+  }
   let active = end,
     plot;
   function show(yr) {
@@ -241,11 +261,7 @@ function timeline(host, title, unit, series, note, credit) {
   resize.observe(box);
   box.onpointermove = box.onpointerdown = (e) =>
     show(
-      Math.round(
-        start +
-          ((end - start) * (e.clientX - box.getBoundingClientRect().left - plot.left)) /
-            (plot.right - plot.left),
-      ),
+      Math.round(start + (e.clientX - box.getBoundingClientRect().left - plot.x(start)) / plot.pitch),
     );
   box.onkeydown = (e) => {
     const yr = { ArrowLeft: active - 1, ArrowRight: active + 1, Home: start, End: end }[e.key];
@@ -278,8 +294,9 @@ function timeline(host, title, unit, series, note, credit) {
       ctx.font = "14px sans-serif";
       ctx.fillText("文化治理觀察站　" + credit + (gap.length ? "　" + gapNote : ""), 30, 440, 740);
       ctx.font = "13px sans-serif";
-      ctx.fillText(note.slice(0, 55), 30, 468, 740);
-      ctx.fillText(note.slice(55), 30, 489, 740);
+      const caption = (span ? periodHint : "") + note;
+      ctx.fillText(caption.slice(0, 55), 30, 468, 740);
+      ctx.fillText(caption.slice(55), 30, 489, 740);
       c.toBlob((blob) => save(blob, title + "-" + legend + ".png"));
     };
     image.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(graphic.svg);
@@ -288,7 +305,7 @@ function timeline(host, title, unit, series, note, credit) {
     title: title + "-" + legend,
     download,
     raw: [
-      ["圖表", "年度", "項目", "數值", "單位", "說明", "來源"],
+      ["圖表", span ? "調查期" : "年度", "項目", "數值", "單位", "說明", "來源"],
       ...labels.flatMap((y) =>
         lines.map((s) => {
           const r = s.values.get(y);
@@ -362,9 +379,9 @@ export function study(host, code, db) {
   const about = part
     ? [
         "文化部調查民眾過去一年參與展演、參觀博物館及閱讀等情形，可按活動或年齡比較。",
-        "2014/15 至 2024/25 共 10 期。2022/23 年，文化部未公布該年資料。",
+        "2014–2015 期至 2024–2025 期，共 10 期。文化部未公布 2022–2023 期資料。",
         "15 歲以上民眾，最新一期有效樣本 7,042 人",
-        "電話訪問，依人口結構加權。年度為跨年調查期間，各類活動可複選。",
+        "電話訪問，依人口結構加權。每位受訪者回顧訪問日前一年，起訖月份隨訪問日期而異。各類活動可複選。",
       ]
     : coins
       ? [
@@ -476,7 +493,7 @@ export function study(host, code, db) {
           add(age ? r.group : r.metric, r, r.year, true);
       }
       title = age ? activity + " · 年齡別參與率" : "歷年文化參與率";
-      note = "以調查起訖年標示，百分比以各組受訪者為分母。最新一期視覺藝術、節慶和博物館採明細表。";
+      note = "百分比以各組受訪者為分母。最新一期視覺藝術、節慶和博物館採明細表。";
       credit = "文化部｜文化統計調查表";
     } else if (m === "付費閱聽族群") {
       rows = all.filter((r) => r.metric === m).map((r) => ({ ...r, approx: r.label === "輕度付費閱聽" }));
@@ -515,7 +532,7 @@ export function study(host, code, db) {
           if (!coins)
             headline(
               num(r.value) + unit,
-              (part ? r.year + "/" + (r.year + 1) : r.year) + " · " + name + " · " + title,
+              (part ? r.year + "–" + (r.year + 1) + " 期" : r.year) + " · " + name + " · " + title,
             );
         },
       );
