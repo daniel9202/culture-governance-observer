@@ -159,7 +159,7 @@ function timeline(host, title, unit, series, note, credit) {
   const date = (y) => (span ? `${y}–${y + 1} 期` : String(y));
   const periodHint = "每段短橫線代表一期，統計受訪前一年的參與情形。";
   const gap = labels.filter((y) => lines.every((s) => !s.values.has(y)));
-  const missing = (year) => (span && year === 2022 ? "文化部未公布該期資料" : "未收錄");
+  const missing = (year) => (span && year === 2022 ? "文化部未公布該年資料" : "未收錄");
   const gapNote = gap.map((year) => date(year) + (span ? "，" : " 年，") + missing(year)).join("。");
   const legend = lines.map((s) => s.name).join("、");
   const desc = title + "（" + unit + "） · " + legend;
@@ -496,12 +496,12 @@ export function study(host, code, db) {
       note = "百分比以各組受訪者為分母。最新一期視覺藝術、節慶和博物館採明細表。";
       credit = "文化部｜文化統計調查表";
     } else if (m === "付費閱聽族群") {
-      rows = all.filter((r) => r.metric === m).map((r) => ({ ...r, approx: r.label === "輕度付費閱聽" }));
+      rows = all.filter((r) => r.metric === m);
       title = "2025 · " + m;
       highlight = all.find((r) => r.metric === "接觸廣度").value + " 種";
       caption = "2025 年平均每人接觸的作品形式";
-      note = "輕度族群在官方摘要中僅列約四成，四項數值不宜直接加總。";
-      credit = "文策院｜2025 年調查摘要";
+      note = "依 13 個領域的付費閱聽行為分群，四組合計為 100%。";
+      credit = "文策院｜2025 年報告第 13 頁";
     } else {
       const paid = m.includes("付費");
       for (const r of all.filter((r) => r.metric === m)) add(r.label, r, r.period);
@@ -748,8 +748,9 @@ export async function find(host, db, reports, regions, load) {
         add("網站", title, u + ".html");
       for (const r of regions)
         add("縣市", r.city + "文化政策與議題", "region.html?city=" + encodeURIComponent(r.city));
+      add("網站", "網站架構圖", "about.html#sitemap", "網站導覽");
       for (const r of db.participation_reports) add("報告", r.title, r.report_url, r.year, "文化參與調查");
-      for (const r of reports) add("報告", r.title, r.source_url, r.series, r.edition, r.attachment_note);
+      for (const r of reports) add("報告", r.title, r.report_url || r.source_url, r.series, r.edition, r.attachment_note);
       for (const a of db.cpme_articles) add("期刊", a.title, a.url, a.authors, a.year, a.issue, a.doi);
       for (const g of db.coin_guides) add("報告", g.title, g.url, g.year);
       for (const r of unique(db.participation_metrics.map((r) => r.metric)))

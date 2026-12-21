@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1",
-  "last_updated": "2026-12-19",
-  "checked_on": "2026-12-19",
+  "last_updated": "2026-12-22",
+  "checked_on": "2026-12-22",
   "records": {
     "research_metrics": [
       {
@@ -1091,7 +1091,7 @@
         "label": "影視節目",
         "value": 97.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1100,7 +1100,7 @@
         "label": "影視節目",
         "value": 98.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1109,7 +1109,7 @@
         "label": "影視節目",
         "value": 96.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1118,7 +1118,7 @@
         "label": "影視節目",
         "value": 96.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1127,7 +1127,7 @@
         "label": "影視節目",
         "value": 96.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1136,7 +1136,7 @@
         "label": "電影院",
         "value": 66.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1145,7 +1145,7 @@
         "label": "電影院",
         "value": 54.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1154,7 +1154,7 @@
         "label": "電影院",
         "value": 60.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1163,7 +1163,7 @@
         "label": "電影院",
         "value": 60.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1172,7 +1172,7 @@
         "label": "電影院",
         "value": 64.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1181,7 +1181,7 @@
         "label": "Podcast",
         "value": 28.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1190,7 +1190,7 @@
         "label": "Podcast",
         "value": 38.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1199,7 +1199,7 @@
         "label": "Podcast",
         "value": 51.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1208,7 +1208,7 @@
         "label": "Podcast",
         "value": 43.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1217,7 +1217,7 @@
         "label": "Podcast",
         "value": 48.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1226,7 +1226,7 @@
         "label": "音樂",
         "value": 93.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1235,7 +1235,7 @@
         "label": "音樂",
         "value": 93.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1244,7 +1244,7 @@
         "label": "音樂",
         "value": 94.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1253,7 +1253,7 @@
         "label": "音樂",
         "value": 90.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1262,7 +1262,7 @@
         "label": "音樂",
         "value": 91.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1271,7 +1271,7 @@
         "label": "流行音樂展演",
         "value": 36.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1280,7 +1280,7 @@
         "label": "流行音樂展演",
         "value": 22.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1289,7 +1289,7 @@
         "label": "流行音樂展演",
         "value": 44.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1298,7 +1298,7 @@
         "label": "流行音樂展演",
         "value": 37.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1307,7 +1307,7 @@
         "label": "流行音樂展演",
         "value": 43.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1316,7 +1316,7 @@
         "label": "表演藝術",
         "value": 31.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1325,7 +1325,7 @@
         "label": "表演藝術",
         "value": 53.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1334,7 +1334,7 @@
         "label": "表演藝術",
         "value": 52.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1343,7 +1343,7 @@
         "label": "表演藝術",
         "value": 50.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1352,7 +1352,7 @@
         "label": "出版",
         "value": 84.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1361,7 +1361,7 @@
         "label": "出版",
         "value": 77.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1370,7 +1370,7 @@
         "label": "出版",
         "value": 83.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1379,7 +1379,7 @@
         "label": "出版",
         "value": 77.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1388,7 +1388,7 @@
         "label": "出版",
         "value": 77.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1397,7 +1397,7 @@
         "label": "電玩遊戲",
         "value": 74.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1406,7 +1406,7 @@
         "label": "電玩遊戲",
         "value": 73.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1415,7 +1415,7 @@
         "label": "電玩遊戲",
         "value": 76.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1424,7 +1424,7 @@
         "label": "電玩遊戲",
         "value": 71.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1433,7 +1433,7 @@
         "label": "電玩遊戲",
         "value": 74.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1442,7 +1442,7 @@
         "label": "原創角色",
         "value": 47.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1451,7 +1451,7 @@
         "label": "原創角色",
         "value": 45.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1460,7 +1460,7 @@
         "label": "原創角色",
         "value": 60.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1469,7 +1469,7 @@
         "label": "原創角色",
         "value": 53.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1478,7 +1478,7 @@
         "label": "原創角色",
         "value": 56.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1487,7 +1487,7 @@
         "label": "影視節目",
         "value": 49.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1496,7 +1496,7 @@
         "label": "影視節目",
         "value": 52.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1505,7 +1505,7 @@
         "label": "影視節目",
         "value": 60.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1514,7 +1514,7 @@
         "label": "影視節目",
         "value": 58.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1523,7 +1523,7 @@
         "label": "影視節目",
         "value": 61.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1532,7 +1532,7 @@
         "label": "電影院",
         "value": 94.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1541,7 +1541,7 @@
         "label": "電影院",
         "value": 93.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1550,7 +1550,7 @@
         "label": "電影院",
         "value": 93.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1559,7 +1559,7 @@
         "label": "電影院",
         "value": 91.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1568,7 +1568,7 @@
         "label": "電影院",
         "value": 94.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1577,7 +1577,7 @@
         "label": "Podcast",
         "value": 31.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1586,7 +1586,7 @@
         "label": "Podcast",
         "value": 40.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1595,7 +1595,7 @@
         "label": "音樂",
         "value": 41.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1604,7 +1604,7 @@
         "label": "音樂",
         "value": 34.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1613,7 +1613,7 @@
         "label": "音樂",
         "value": 40.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1622,7 +1622,7 @@
         "label": "音樂",
         "value": 40.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1631,7 +1631,7 @@
         "label": "音樂",
         "value": 41.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1640,7 +1640,7 @@
         "label": "流行音樂展演",
         "value": 66.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1649,7 +1649,7 @@
         "label": "流行音樂展演",
         "value": 67.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1658,7 +1658,7 @@
         "label": "流行音樂展演",
         "value": 71.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1667,7 +1667,7 @@
         "label": "流行音樂展演",
         "value": 82.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1676,7 +1676,7 @@
         "label": "流行音樂展演",
         "value": 88.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1685,7 +1685,7 @@
         "label": "表演藝術",
         "value": 55.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1694,7 +1694,7 @@
         "label": "表演藝術",
         "value": 60.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1703,7 +1703,7 @@
         "label": "表演藝術",
         "value": 70.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1712,7 +1712,7 @@
         "label": "表演藝術",
         "value": 78.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1721,7 +1721,7 @@
         "label": "出版",
         "value": 52.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1730,7 +1730,7 @@
         "label": "出版",
         "value": 49.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1739,7 +1739,7 @@
         "label": "出版",
         "value": 53.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1748,7 +1748,7 @@
         "label": "出版",
         "value": 62.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1757,7 +1757,7 @@
         "label": "出版",
         "value": 68.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1766,7 +1766,7 @@
         "label": "電玩遊戲",
         "value": 45.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1775,7 +1775,7 @@
         "label": "電玩遊戲",
         "value": 43.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1784,7 +1784,7 @@
         "label": "電玩遊戲",
         "value": 57.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1793,7 +1793,7 @@
         "label": "電玩遊戲",
         "value": 59.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1802,7 +1802,7 @@
         "label": "電玩遊戲",
         "value": 59.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1811,7 +1811,7 @@
         "label": "原創角色",
         "value": 63.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1820,7 +1820,7 @@
         "label": "原創角色",
         "value": 69.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1829,7 +1829,7 @@
         "label": "原創角色",
         "value": 56.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1838,7 +1838,7 @@
         "label": "原創角色",
         "value": 64.0,
         "unit": "%",
-        "source_url": "https://taicca.tw/content/book_download_file?id=78#page=7"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf#page=7"
       },
       {
         "series": "消費趨勢調查",
@@ -1847,16 +1847,16 @@
         "label": "輕度付費閱聽",
         "value": 40.0,
         "unit": "%",
-        "source_url": "https://www.taicca.tw/intelligence/industry_research/detail/84"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/6cb49a4c-22dc-3f6d-bb2f-79f49d8010d5/file.pdf#page=13"
       },
       {
         "series": "消費趨勢調查",
         "metric": "付費閱聽族群",
         "period": "2025",
         "label": "中度均衡消費",
-        "value": 26.0,
+        "value": 29.0,
         "unit": "%",
-        "source_url": "https://www.taicca.tw/intelligence/industry_research/detail/84"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/6cb49a4c-22dc-3f6d-bb2f-79f49d8010d5/file.pdf#page=13"
       },
       {
         "series": "消費趨勢調查",
@@ -1865,7 +1865,7 @@
         "label": "影音展演偏好",
         "value": 16.0,
         "unit": "%",
-        "source_url": "https://www.taicca.tw/intelligence/industry_research/detail/84"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/6cb49a4c-22dc-3f6d-bb2f-79f49d8010d5/file.pdf#page=13"
       },
       {
         "series": "消費趨勢調查",
@@ -1874,7 +1874,7 @@
         "label": "全方位重度消費",
         "value": 15.0,
         "unit": "%",
-        "source_url": "https://www.taicca.tw/intelligence/industry_research/detail/84"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/6cb49a4c-22dc-3f6d-bb2f-79f49d8010d5/file.pdf#page=13"
       },
       {
         "series": "消費趨勢調查",
@@ -1883,7 +1883,7 @@
         "label": "平均接觸作品形式",
         "value": 7.75,
         "unit": "種",
-        "source_url": "https://www.taicca.tw/intelligence/industry_research/detail/84"
+        "source_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/6cb49a4c-22dc-3f6d-bb2f-79f49d8010d5/file.pdf#page=8"
       }
     ],
     "coin_guides": [

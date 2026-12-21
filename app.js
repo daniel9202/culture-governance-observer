@@ -7,7 +7,7 @@ import {
   params,
   remember,
   study,
-} from "./explore.js?v=20261219-9";
+} from "./explore.js?v=20261222-1";
 function countyMap(g) {
   let lines = "",
     shapes = "",
@@ -108,11 +108,11 @@ async function start() {
   const [national, library, local, metrics, geometry, research] = await Promise.all(
     [
       "data/central_finance.json",
-      "data/policy_reports.json?v=20261219-8",
+      "data/policy_reports.json?v=20261222-1",
       "data/governments.json",
       "data/region_metrics.json",
       "map-geometry.json",
-      "data/research.json",
+      "data/research.json?v=20261222-1",
     ].map(loadJson),
   );
   const db = research.records;
@@ -596,7 +596,7 @@ async function start() {
     article.innerHTML = `<h1>${seriesTitles[i]}</h1>`;
     if (i !== 3) article.insertAdjacentHTML("beforeend", `<small>${stamp}</small>`);
     if (i === 3) {
-      article.innerHTML += "<p>文化內容策進院出版。依年報版本排列，點選各期可至官方頁面取得原檔。</p>";
+      article.innerHTML += "<p>文化內容策進院出版。按年報版本排列，可直接開啟官方 PDF。檔案較大，使用手機時請留意流量。</p>";
       return;
     }
     study(article, i, db);
@@ -667,8 +667,10 @@ async function start() {
               ) +
               (note ? " · " + escapeHTML(note) : "") +
               "</small></div><div>" +
-              link(u, s === "文化幣" ? "官方目錄" : s === "文化參與調查" ? "統計表" : "官方報告與下載") +
-              (f ? link(f, s === "消費趨勢調查" && y === "2020" ? "研究專頁" : "原報告") : "") +
+              (f && ["消費趨勢調查", "文創產業年報"].includes(s)
+                ? link(f, "原報告 PDF") + link(u, "官方介紹與附件")
+                : link(u, s === "文化幣" ? "官方目錄" : s === "文化參與調查" ? "統計表" : "官方報告與下載") +
+                  (f ? link(f, "原報告") : "")) +
               "</div></div>",
           )
           .join("");

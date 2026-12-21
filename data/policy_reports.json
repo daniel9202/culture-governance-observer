@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "last_updated": "2026-12-19",
+  "last_updated": "2026-12-22",
   "records": [
     {
       "series": "文化幣",
@@ -109,7 +109,7 @@
       "title": "2025年臺灣文化內容消費趨勢調查報告",
       "published_date": "2026-10-06",
       "source_url": "https://www.taicca.tw/intelligence/industry_research/detail/84",
-      "report_url": "https://research.taicca.tw/pdf/6cb49a4c-22dc-3f6d-bb2f-79f49d8010d5",
+      "report_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/6cb49a4c-22dc-3f6d-bb2f-79f49d8010d5/file.pdf",
       "attachment_note": "數據與交叉分析表 ZIP"
     },
     {
@@ -119,7 +119,7 @@
       "title": "2024年臺灣文化內容消費趨勢調查報告",
       "published_date": "2025-09-16",
       "source_url": "https://www.taicca.tw/intelligence/industry_research/detail/74",
-      "report_url": "https://taicca.tw/content/book_download_file?id=78",
+      "report_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/2a63efed-1b52-36d6-8766-8a27998c0320/file.pdf",
       "attachment_note": "原始數據與交叉分析表（見官方頁）"
     },
     {
@@ -129,7 +129,7 @@
       "title": "2023年臺灣文化內容消費趨勢調查報告",
       "published_date": "2024-08-02",
       "source_url": "https://www.taicca.tw/intelligence/industry_research/detail/14",
-      "report_url": "https://taicca.tw/files/book/1730370950670.pdf",
+      "report_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/265d5b10-88b6-3855-b788-66b1ef57d13b/file.pdf",
       "attachment_note": "原始數據與交叉分析表（見官方頁）"
     },
     {
@@ -139,7 +139,7 @@
       "title": "2022年臺灣文化內容消費趨勢調查計畫",
       "published_date": "2023-07-07",
       "source_url": "https://www.taicca.tw/intelligence/industry_research/detail/15",
-      "report_url": "https://taicca.tw/files/book/1730704674367.pdf",
+      "report_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/5a63ec1b-0842-3452-9cca-e9d7c40e1a9b/file.pdf",
       "attachment_note": "原始數據與交叉分析表（見官方頁）"
     },
     {
@@ -149,7 +149,7 @@
       "title": "2021年臺灣文化內容消費趨勢調查計畫",
       "published_date": "2022-05-23",
       "source_url": "https://www.taicca.tw/intelligence/industry_research/detail/16",
-      "report_url": "https://taicca.tw/files/book/1730704584735.pdf",
+      "report_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/pdf/a0f6cafd-ebfc-3881-8b51-07f14ec29fbc/file.pdf",
       "attachment_note": "原始數據與交叉分析表（見官方頁）"
     },
     {
@@ -159,7 +159,7 @@
       "title": "2020年臺灣文化內容消費趨勢調查計畫",
       "published_date": "2021-04-01",
       "source_url": "https://www.taicca.tw/intelligence/industry_research/detail/17",
-      "report_url": "https://research.taicca.tw/static/tc_2020",
+      "report_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/files/2020.trend_consumer.pdf",
       "attachment_note": "原始數據與交叉分析表（見官方頁）"
     },
     {
@@ -169,7 +169,7 @@
       "title": "2024臺灣文化創意產業發展年報",
       "published_date": "2026-01-30",
       "source_url": "https://www.taicca.tw/intelligence/industry_research/detail/77",
-      "report_url": "",
+      "report_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/files/creative/2024_%E8%87%BA%E7%81%A3%E6%96%87%E5%8C%96%E5%89%B5%E6%84%8F%E7%94%A2%E6%A5%AD%E7%99%BC%E5%B1%95%E5%B9%B4%E5%A0%B1.pdf",
       "attachment_note": "附錄二 ZIP"
     },
     {
@@ -179,7 +179,7 @@
       "title": "2023臺灣文化創意產業發展年報",
       "published_date": "2025-02-07",
       "source_url": "https://www.taicca.tw/intelligence/industry_research/detail/65",
-      "report_url": "",
+      "report_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/files/creative/2023_%E8%87%BA%E7%81%A3%E6%96%87%E5%8C%96%E5%89%B5%E6%84%8F%E7%94%A2%E6%A5%AD%E7%99%BC%E5%B1%95%E5%B9%B4%E5%A0%B1.pdf",
       "attachment_note": ""
     },
     {
@@ -189,7 +189,7 @@
       "title": "2022-2023臺灣文化創意產業發展年報",
       "published_date": "2024-02-28",
       "source_url": "https://www.taicca.tw/intelligence/industry_research/detail/6",
-      "report_url": "",
+      "report_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/files/creative/2022-2023_%E8%87%BA%E7%81%A3%E6%96%87%E5%8C%96%E5%89%B5%E6%84%8F%E7%94%A2%E6%A5%AD%E7%99%BC%E5%B1%95%E5%B9%B4%E5%A0%B1.pdf",
       "attachment_note": ""
     },
     {
@@ -199,7 +199,7 @@
       "title": "2022年臺灣文化創意產業發展年報",
       "published_date": "2023-03-01",
       "source_url": "https://www.taicca.tw/intelligence/industry_research/detail/7",
-      "report_url": "",
+      "report_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/files/creative/2022_%E8%87%BA%E7%81%A3%E6%96%87%E5%8C%96%E5%89%B5%E6%84%8F%E7%94%A2%E6%A5%AD%E7%99%BC%E5%B1%95%E5%B9%B4%E5%A0%B1.pdf",
       "attachment_note": ""
     },
     {
@@ -209,7 +209,7 @@
       "title": "2021年臺灣文化創意產業發展年報",
       "published_date": "2022-05-19",
       "source_url": "https://www.taicca.tw/intelligence/industry_research/detail/8",
-      "report_url": "",
+      "report_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/files/creative/2021_%E8%87%BA%E7%81%A3%E6%96%87%E5%8C%96%E5%89%B5%E6%84%8F%E7%94%A2%E6%A5%AD%E7%99%BC%E5%B1%95%E5%B9%B4%E5%A0%B1.pdf",
       "attachment_note": ""
     },
     {
@@ -219,7 +219,7 @@
       "title": "2020年臺灣文化創意產業發展年報",
       "published_date": "2021-07-16",
       "source_url": "https://www.taicca.tw/intelligence/industry_research/detail/9",
-      "report_url": "",
+      "report_url": "https://taicca.s3.ap-northeast-1.amazonaws.com/files/creative/2020_%E8%87%BA%E7%81%A3%E6%96%87%E5%8C%96%E5%89%B5%E6%84%8F%E7%94%A2%E6%A5%AD%E7%99%BC%E5%B1%95%E5%B9%B4%E5%A0%B1.pdf",
       "attachment_note": ""
     },
     {

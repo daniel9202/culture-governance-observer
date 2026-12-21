@@ -741,6 +741,9 @@ def build_central_finance():
     return records
 
 
+TAICCA_PDF_HOST = "taicca.s3.ap-northeast-1.amazonaws.com"
+
+
 def build_policy_reports():
     records = rows("policy_reports.csv")
     seen = set()
@@ -760,6 +763,8 @@ def build_policy_reports():
                 continue
             url = urlparse(row[key])
             allowed = {"twcp.moc.gov.tw", "taicca.tw", "www.taicca.tw", "research.taicca.tw"}
+            if key == "report_url" and row["series"] in ("消費趨勢調查", "文創產業年報") and url.path.endswith(".pdf"):
+                allowed.add(TAICCA_PDF_HOST)
             if conference:
                 allowed = {"themefile.culture.tw", "file.moc.gov.tw", "library.lym.gov.tw"}
                 # 全國大會手冊由主辦方透過 Drive 提供，僅接受已核對的檔案。
@@ -797,13 +802,17 @@ def build_research():
                     url = urlparse(v)
                     if url.scheme != "https" or url.hostname not in {
                         "tacps.tw", "stat.moc.gov.tw", "twcp.moc.gov.tw", "www.ris.gov.tw",
-                        "taicca.tw", "www.taicca.tw", "research.taicca.tw"
+                        "taicca.tw", "www.taicca.tw", "research.taicca.tw", TAICCA_PDF_HOST
                     }:
                         raise ValueError(f"{where} 來源非核准網站")
             if "value" in row:
                 value = row["value"] = float(row["value"])
                 if not math.isfinite(value) or value < 0 or (row["unit"] == "%" and value > 100):
                     raise ValueError(f"{where} 統計值不合理")
+    paid = [r["value"] for r in output["research_metrics"]
+            if r["series"] == "消費趨勢調查" and r["period"] == "2025" and r["metric"] == "付費閱聽族群"]
+    if len(paid) != 4 or sum(paid) != 100:
+        raise ValueError("2025 年付費閱聽族群應有四組且合計 100%")
     population = [r for r in output["regional_indicators"] if r["metric"] == "年底人口" and r["year"] == "2024"]
     by_city = {r["city"]: r["value"] for r in population}
     national = by_city.pop("全國")
@@ -848,7 +857,7 @@ if __name__ == "__main__":
     write("governments.json", build_governments())
     write("central_finance.json", build_central_finance())
     write("policy_reports.json", build_policy_reports())
-    write("research.json", build_research(), checked_on="2026-12-19")
+    write("research.json", build_research(), checked_on="2026-12-22")
     write("region_metrics.json", build_region_metrics())
     write("pledge_fulfillment.json", fulfillment)
     write("registered_candidates.json", registered, sources=registered_source)

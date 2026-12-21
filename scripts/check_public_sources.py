@@ -41,7 +41,13 @@ def check(url):
                 parser.feed(res.read(2000000).decode("utf-8", "ignore"))
                 data = json.dumps(sorted(parser.links)).encode()
             else:
-                data = res.read(1024) + str(res.headers.get("Last-Modified", "")).encode()
+                if "ImportantPointer_LatestDownload.aspx" in url:
+                    # These small reports can receive fresh Last-Modified headers without changes.
+                    data = res.read()
+                    if not data.startswith(b"%PDF"):
+                        return {"status": "PDF 格式待確認"}
+                else:
+                    data = res.read(1024) + str(res.headers.get("Last-Modified", "")).encode()
                 if url.lower().endswith(".pdf") and b"%PDF" not in data:
                     return {"status": "PDF 格式待確認"}
             return {"status": "ok", "fingerprint": hashlib.sha256(data).hexdigest()}
@@ -65,7 +71,11 @@ def collect():
                 for k in ("source_url", "report_url", "url"):
                     url = urldefrag(row.get(k) or "")[0]
                     host = urlsplit(url).hostname or ""
-                    if url.startswith("https://") and any(host == h or host.endswith("." + h) for h in ("gov.tw", "taicca.tw", "tacps.tw")):
+                    if url.startswith("https://") and (
+                        any(host == h or host.endswith("." + h) for h in ("gov.tw", "taicca.tw", "tacps.tw"))
+                        or host in ("themefile.culture.tw", "taicca.s3.ap-northeast-1.amazonaws.com")
+                        or (host == "drive.google.com" and name == "policy_reports" and "/file/d/" in url)
+                    ):
                         urls.add(url)
     return sorted(urls)
 
@@ -80,6 +90,8 @@ if __name__ == "__main__":
         if item["status"] != "ok":
             item["fingerprint"] = prev.get("fingerprint")
             print("待確認", item["status"], url)
+        elif prev.get("status") not in (None, "ok"):
+            print("連結恢復", url)
         elif prev.get("fingerprint") and prev["fingerprint"] != item["fingerprint"]:
             print("來源變更", url)
         elif old and not prev:
