@@ -33,7 +33,7 @@ export async function observe(host, key, load, existing) {
   host.innerHTML = `<a class="back" href="#${back}">← ${label}</a><h1>${title}</h1><div class="observatory"><p role="status">載入資料中…</p></div>`;
   const panel = host.lastElementChild;
   try {
-    pending ??= load("data/observatory.json?v=20261222-2");
+    pending ??= load("data/observatory.json?v=20261223-1");
     const { records, checked_on } = await pending;
     if (!panel.isConnected) return;
     panel.replaceChildren();
@@ -195,6 +195,20 @@ function institutions(host, { budget_books: books, institution_amounts: amounts 
   );
 }
 
+// 多個單位分別回應時，response_unit 以「；」分隔，response_full 每段以「【單位】」開頭。
+function replyHtml(parent) {
+  const units = parent.response_unit.split("；");
+  if (units.length < 2 || !units.every((unit) => parent.response_full.includes(`【${unit}】\n`)))
+    return `<p>${esc(parent.response_full)}</p>`;
+  return units
+    .map((unit, i) => {
+      const start = parent.response_full.indexOf(`【${unit}】\n`) + unit.length + 3;
+      const end = i + 1 < units.length ? parent.response_full.indexOf(`【${units[i + 1]}】\n`) : undefined;
+      return `<b>${esc(unit)}</b><p>${esc(parent.response_full.slice(start, end).trim())}</p>`;
+    })
+    .join("");
+}
+
 function tracking(host, { conference_tracking: records }) {
   host.innerHTML = `<p>依會議原表對照提問、政策建議與政府答覆。2021–2022 年收錄分區、專家論壇，2026 年收錄分區論壇及全國大會。辦理情形以文件發布時為準，回覆不代表已完成。</p><p class="guide">展開條目可查閱原文與頁碼。共用回應會標示原案與出處。　<a href="#conference">歷屆文件與白皮書 →</a></p>`;
   const byId = new Map(records.map((r) => [r.record_id, r]));
@@ -209,7 +223,7 @@ function tracking(host, { conference_tracking: records }) {
       const parent = reply(r);
       return `<details><summary><small>${esc([r.edition, r.stage, r.session, r.topic].filter(Boolean).join(" · "))}　＃${esc(r.source_no)}</small><b>${esc(r.text.slice(0, 68))}${r.text.length > 68 ? "…" : ""}</b></summary>
  <div class="pair"><div><h3>${esc(r.record_type)}</h3><p>${esc(r.text)}</p>${ext(r.source_url, "原表 p." + r.pdf_pages.replaceAll(";", "、"))}</div>
- <div><h3>${esc(r.response_column_label)}</h3>${r.response_unit ? `<b>${esc(r.response_unit)}</b>` : ""}${r.response_shared_with ? `<small>與第 ${esc(parent.source_no)} 案共用回應　${ext(parent.source_url, "回應原頁")}</small>` : ""}<p>${esc(parent.response_full)}</p></div></div></details>`;
+ <div><h3>${esc(r.response_column_label)}</h3>${r.response_unit && !parent.response_full.startsWith("【" + parent.response_unit.split("；")[0] + "】\n") ? `<b>${esc(r.response_unit)}</b>` : ""}${r.response_shared_with ? `<small>與第 ${esc(parent.source_no)} 案共用回應　${ext(parent.source_url, "回應原頁")}</small>` : ""}${replyHtml(parent)}</div></div></details>`;
     },
     "會議建議與回應",
   );
