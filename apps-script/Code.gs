@@ -1,5 +1,5 @@
 const SPREADSHEET_ID = '1ulT-xd19TY7TsUcC9jBjvHh30ZuUnSbja3bJp2fNh_k';
-const BUILD = '2026-11-15-2';
+const BUILD = '2026-12-23-1';
 const REVIEW_SHEET = '審核資料';
 const HEADERS = ['資料類型','收集時間','縣市','發布日期','來源名稱','來源標題','來源網址','審核狀態','AI摘要','AI分類','AI判斷理由','AI信心分數','候選人／提出者','政黨／提出者類型','職務','政策主張／具體訴求','人工備註','審核者','審核時間','發布ID'];
 function duplicateText(value) {
@@ -41,19 +41,9 @@ function getBuildInfo() {
 
 function getDashboard(filters) {
   const sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(REVIEW_SHEET);
-  const lastRow = sheet.getLastRow();
   const headers = sheet.getRange(1, 1, 1, HEADERS.length).getDisplayValues()[0];
   if (HEADERS.some((header, index) => headers[index] !== header)) throw new Error('審核資料欄位與程式版本不符。');
-  const rowCount = Math.max(lastRow - 1, 0);
-  const statusValues = rowCount ? sheet.getRange(2, 8, rowCount, 1).getDisplayValues() : [];
-  const leftValues = rowCount ? sheet.getRange(2, 1, rowCount, 7).getDisplayValues() : [];
-  const detailValues = rowCount ? sheet.getRange(2, 9, rowCount, 9).getDisplayValues() : [];
-  const rows = leftValues.map((left, index) => {
-    const row = left.concat([statusValues[index][0]], detailValues[index]);
-    const item = Object.fromEntries(HEADERS.slice(0, 17).map((header, column) => [header, row[column] || '']));
-    item.rowNumber = index + 2;
-    return item;
-  });
+  const rows = readRows_(sheet);
   addDuplicateHints(rows);
   const counts = {all: rows.length, pending: 0, accepted: 0, rejected: 0, split: 0};
   rows.forEach(row => { if (Object.prototype.hasOwnProperty.call(counts, row['審核狀態'])) counts[row['審核狀態']] += 1; });
@@ -69,7 +59,11 @@ function getDashboard(filters) {
   filtered.sort((a, b) => direction * String(a['收集時間']).localeCompare(String(b['收集時間']), 'zh-Hant', {numeric: true}));
   const offset = Math.max(0, Number(filters.offset) || 0);
   const limit = Math.min(200, Math.max(1, Number(filters.limit) || 200));
-  const items = filtered.slice(offset, offset + limit);
+  // 審核者與審核時間只用來算指紋，不送到頁面。
+  const items = filtered.slice(offset, offset + limit).map(row => {
+    const item = Object.fromEntries(HEADERS.slice(0, 17).concat('疑似重複').map(header => [header, row[header] || '']));
+    return Object.assign(item, {rowNumber: row.rowNumber, fingerprint: fingerprint_(row)});
+  });
   addPublishedUrlHints_(items);
   return {counts, items, totalFiltered: filtered.length, cities: [...new Set(rows.map(row => row['縣市']).filter(Boolean))].sort()};
 }
@@ -106,9 +100,7 @@ function saveReview(payload) {
   lock.waitLock(10000);
   try {
     const sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(REVIEW_SHEET);
-    const row = Number(payload.rowNumber);
-    if (!Number.isInteger(row) || row < 2 || row > sheet.getLastRow()) throw new Error('找不到指定資料列。');
-    if (sheet.getRange(row, 7).getDisplayValue() !== payload.sourceUrl) throw new Error('資料列已變更，請重新整理後再審核。');
+    const row = locateRow_(sheet, payload, ['pending', 'rejected']);
     // H:S is contiguous, so write the whole review in one Sheets request.
     sheet.getRange(row, 8, 1, 12).setValues([[
       payload.status,
@@ -116,40 +108,9 @@ function saveReview(payload) {
       payload.actor || '', payload.actorType || '', payload.office || '', payload.policy || '',
       payload.note || '', Session.getActiveUser().getEmail() || 'Google 審核者', new Date()
     ]]);
-    return {ok: true, rowNumber: row, status: payload.status};
+    return {ok: true, rowNumber: row, status: payload.status, fingerprint: rowFingerprint_(sheet, row)};
   } finally { lock.releaseLock(); }
 }
-
-function saveReviews(payload) {
-  if (!payload || !['accepted', 'rejected'].includes(payload.status) || !Array.isArray(payload.items) || !payload.items.length || payload.items.length > 50) {
-    throw new Error('批次審核資料不合法。');
-  }
-  const lock = LockService.getScriptLock();
-  lock.waitLock(10000);
-  try {
-    const sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(REVIEW_SHEET);
-    const items = payload.items.map(item => {
-      const row = Number(item.rowNumber);
-      if (!Number.isInteger(row) || row < 2 || row > sheet.getLastRow()) throw new Error('找不到指定資料列。');
-      if (sheet.getRange(row, 7).getDisplayValue() !== item.sourceUrl) throw new Error('有資料列已變更，請重新整理後再批次審核。');
-      return { row, item };
-    });
-    const reviewer = Session.getActiveUser().getEmail() || 'Google 審核者';
-    const reviewedAt = new Date();
-    items.forEach(({ row, item }) => {
-      sheet.getRange(row, 8, 1, 12).setValues([[
-        payload.status,
-        item.summary || '', item.category || '', item.reason || '', item.confidence || '',
-        item.actor || '', item.actorType || '', item.office || '', item.policy || '',
-        item.note || '', reviewer, reviewedAt
-      ]]);
-    });
-    return { ok: true, status: payload.status, rowNumbers: items.map(({ row }) => row) };
-  } finally {
-    lock.releaseLock();
-  }
-}
-
 
 function ensureReviewStatusValidation_(sheet) {
   const rule = SpreadsheetApp.newDataValidation()
@@ -171,9 +132,7 @@ function splitReview(payload) {
   lock.waitLock(10000);
   try {
     const sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(REVIEW_SHEET);
-    const row = Number(payload.rowNumber);
-    if (!Number.isInteger(row) || row < 2 || row > sheet.getLastRow()) throw new Error('找不到指定資料列。');
-    if (sheet.getRange(row, 7).getDisplayValue() !== payload.sourceUrl) throw new Error('資料列已變更，請重新整理後再拆分。');
+    const row = locateRow_(sheet, payload, ['pending']);
     const source = sheet.getRange(row, 1, 1, HEADERS.length).getValues()[0];
     const items = payload.items.map(item => ({
       actor: String(item.actor || '').trim(), actorType: String(item.actorType || '').trim(),
@@ -219,16 +178,26 @@ function splitReview(payload) {
 // accepted＝待比對；使用者在比對頁核准後才變成 ready_to_write，寫入 CSV 的 AI 只處理 ready_to_write。
 const REVIEW_STATUSES = ['pending', 'accepted', 'rejected', 'split', 'published', 'ready_to_write', 'written', 'pending_check', 'not_included'];
 const COMPARE_STATUSES = ['accepted', 'pending_check', 'ready_to_write', 'written', 'not_included'];
-// 新欄位放在 AR:AV（第 44–48 欄）；AF:AQ 沒有欄名但部分有資料，不能動。
-const COMPARE_HEADERS = ['處理方式', '對應原筆ID', '寫入內容', '更正理由', '寫入commit'];
+// 新欄位放在 AR:AW（第 44–49 欄）；AF:AQ 沒有欄名但部分有資料，不能動。
+const COMPARE_HEADERS = ['處理方式', '對應原筆ID', '寫入內容', '更正理由', '寫入commit', '目的資料表'];
 const COMPARE_FIRST_COLUMN = 44;
 const OPERATIONS = {
-  '新增政見': 'ready_to_write', '更新既有資料': 'ready_to_write', '只補來源': 'ready_to_write',
-  '不收錄': 'not_included', '待查': 'pending_check'
+  '新增': 'ready_to_write', '更新既有資料': 'ready_to_write', '更正': 'ready_to_write', '只補來源': 'ready_to_write',
+  '撤下': 'ready_to_write', '複核通過': 'ready_to_write', '不收錄': 'not_included', '待查': 'pending_check'
 };
-// 寫入內容只收這些 CSV 欄位；多值欄位用 CSV 寫法（topics 用 |，其他用 ||）。
-const CONTENT_FIELDS = ['policy_title', 'summary', 'policy_argument', 'concrete_proposals', 'related_statements', 'topics', 'editor_notes'];
-const BETA_JSON_URL = 'https://raw.githubusercontent.com/daniel9202/culture-governance-observer/beta/data/candidates.json';
+const NEEDS_TARGET = ['更新既有資料', '更正', '只補來源', '撤下', '複核通過'];
+const NEEDS_REASON = ['更新既有資料', '更正', '撤下'];
+const WRITES_CONTENT = ['新增', '更新既有資料', '更正', '待查'];
+// 目的資料表 → 寫入內容可用的 CSV 欄位、提出者欄位。欄位要和 Index.html 的 TABLES 一致。
+// 多值欄位用 CSV 寫法（topics 用 |，其他用 ||）。
+const TABLES = {
+  candidates: {actor: 'candidate', fields: ['policy_title', 'summary', 'policy_argument', 'concrete_proposals', 'related_statements', 'topics', 'editor_notes']},
+  civic_policy_calls: {actor: 'proposer', fields: ['proposer_type', 'summary', 'requested_action', 'topics']},
+  local_cultural_issues: {actor: 'related_actor', fields: ['title', 'issue_type', 'summary', 'topics']},
+  shared_policy_groups: {actor: 'candidates', fields: ['scope', 'candidates', 'title', 'summary', 'concrete_proposals', 'topics']}
+};
+const DEFAULT_TABLE = {'民間政策訴求': 'civic_policy_calls', '公民政策倡議': 'civic_policy_calls', '地方文化議題': 'local_cultural_issues'};
+const BETA_DATA_URL = 'https://raw.githubusercontent.com/daniel9202/culture-governance-observer/beta/data/';
 
 function reviewSheet_() {
   return SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(REVIEW_SHEET);
@@ -240,14 +209,50 @@ function compareColumns_(sheet, create) {
   const headers = sheet.getRange(1, 1, 1, lastColumn).getDisplayValues()[0];
   const map = {};
   headers.forEach((header, index) => { if (header && !(header in map)) map[header] = index + 1; });
-  const missing = COMPARE_HEADERS.filter(header => !map[header]);
-  if (missing.length && create) {
-    const target = headers.slice(COMPARE_FIRST_COLUMN - 1, COMPARE_FIRST_COLUMN - 1 + COMPARE_HEADERS.length);
-    if (target.some(Boolean)) throw new Error('AR:AV 已有其他欄名，請先確認欄位位置。');
-    sheet.getRange(1, COMPARE_FIRST_COLUMN, 1, COMPARE_HEADERS.length).setValues([COMPARE_HEADERS]);
-    COMPARE_HEADERS.forEach((header, index) => { map[header] = COMPARE_FIRST_COLUMN + index; });
-  }
+  if (create) COMPARE_HEADERS.forEach((header, index) => {
+    if (map[header]) return;
+    const column = COMPARE_FIRST_COLUMN + index;
+    if (headers[column - 1]) throw new Error('第 ' + column + ' 欄已有其他欄名「' + headers[column - 1] + '」，請先確認欄位位置。');
+    sheet.getRange(1, column).setValue(header);
+    map[header] = column;
+  });
   return map;
+}
+
+// 一列目前內容的指紋。開啟卡片時取得，存檔時重算：
+// 內容被改過就對不上，不會蓋掉別人的決定；整列移動過則依指紋找回，不會寫到別列。
+function fingerprint_(item) {
+  const text = HEADERS.slice(0, 19).concat(COMPARE_HEADERS).map(header => item[header] || '').join('\u001f');
+  return Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, text, Utilities.Charset.UTF_8));
+}
+
+function readRow_(sheet, row) {
+  const columns = sheet.getLastColumn();
+  return rowItem_(sheet.getRange(1, 1, 1, columns).getDisplayValues()[0], sheet.getRange(row, 1, 1, columns).getDisplayValues()[0], row);
+}
+
+function rowFingerprint_(sheet, row) {
+  SpreadsheetApp.flush();
+  return fingerprint_(readRow_(sheet, row));
+}
+
+function locateRow_(sheet, payload, allowed) {
+  const wanted = payload && payload.fingerprint, row = Number(payload && payload.rowNumber);
+  if (!wanted) throw new Error('頁面版本過舊，請重新整理。');
+  let item = Number.isInteger(row) && row >= 2 && row <= sheet.getLastRow() ? readRow_(sheet, row) : null;
+  if (!item || fingerprint_(item) !== wanted) {
+    const moved = readRows_(sheet).filter(other => other['來源網址'] === payload.sourceUrl && fingerprint_(other) === wanted);
+    if (moved.length !== 1) throw new Error('這筆資料已被修改，請重新整理後再處理。');
+    item = moved[0];
+  }
+  if (!allowed.includes(item['審核狀態'])) throw new Error('這筆目前是「' + item['審核狀態'] + '」，不能在這裡修改。');
+  return item.rowNumber;
+}
+
+function rowItem_(headers, row, rowNumber) {
+  const item = {rowNumber};
+  headers.forEach((header, column) => { if (header && !(header in item)) item[header] = row[column] || ''; });
+  return item;
 }
 
 function readRows_(sheet) {
@@ -255,36 +260,36 @@ function readRows_(sheet) {
   if (lastRow < 2) return [];
   const values = sheet.getRange(1, 1, lastRow, lastColumn).getDisplayValues();
   const headers = values[0];
-  return values.slice(1).map((row, index) => {
-    const item = {rowNumber: index + 2};
-    headers.forEach((header, column) => { if (header && !(header in item)) item[header] = row[column] || ''; });
-    return item;
-  });
+  return values.slice(1).map((row, index) => rowItem_(headers, row, index + 2));
 }
 
 // 公開的 beta 資料，切塊快取 10 分鐘（CacheService 單一值上限 100KB）。
-function betaRecords_() {
-  const cache = CacheService.getScriptCache();
-  const meta = cache.get('beta_records_n');
+function betaRecords_(table) {
+  if (!Object.prototype.hasOwnProperty.call(TABLES, table)) throw new Error('不支援的目的資料表：' + table);
+  const cache = CacheService.getScriptCache(), prefix = 'beta2_' + table + '_';
+  const meta = cache.get(prefix + 'n');
   if (meta) {
-    const keys = Array.from({length: Number(meta)}, (_, i) => 'beta_records_' + i);
+    const keys = Array.from({length: Number(meta)}, (_, i) => prefix + i);
     const parts = cache.getAll(keys);
     if (keys.every(key => parts[key] !== undefined)) return JSON.parse(keys.map(key => parts[key]).join(''));
   }
-  const response = UrlFetchApp.fetch(BETA_JSON_URL, {muteHttpExceptions: true});
-  if (response.getResponseCode() !== 200) throw new Error('讀不到 beta 分支的 candidates.json（HTTP ' + response.getResponseCode() + '）。');
-  const join = value => Array.isArray(value) ? value.join('||') : String(value || '');
-  const records = (JSON.parse(response.getContentText()).records || []).map(r => ({
-    id: r.id, city: r.city, office: r.office, candidate: r.candidate, party: r.party,
-    policy_title: r.policy_title || '', summary: join(r.summary), policy_argument: join(r.policy_argument),
-    concrete_proposals: join(r.concrete_proposals), related_statements: join(r.related_statements),
-    topics: Array.isArray(r.topics) ? r.topics.join('|') : String(r.topics || ''), editor_notes: join(r.editor_notes), source_url: r.source_url || '',
-    related_sources: Array.isArray(r.related_sources) ? r.related_sources : [], last_verified: r.last_verified || '',
-    correction_log: Array.isArray(r.corrections) ? r.corrections : [], content_nature: r.content_nature || ''
-  }));
+  const response = UrlFetchApp.fetch(BETA_DATA_URL + table + '.json', {muteHttpExceptions: true});
+  if (response.getResponseCode() !== 200) throw new Error('讀不到 beta 分支的 ' + table + '.json（HTTP ' + response.getResponseCode() + '）。');
+  const join = (value, mark) => Array.isArray(value) ? value.join(mark || '||') : String(value || '');
+  const config = TABLES[table];
+  const records = (JSON.parse(response.getContentText()).records || []).map(r => {
+    const record = {
+      id: r.id, city: r.city || '', office: r.office || '', actor: join(r[config.actor], '、'), party: r.party || '',
+      heading: r.policy_title || r.title || '', source_url: r.source_url || '', source_title: r.source_title || '', published_date: r.published_date || '',
+      related_sources: Array.isArray(r.related_sources) ? r.related_sources : [], last_verified: r.last_verified || '',
+      correction_log: Array.isArray(r.corrections) ? r.corrections : [], content_nature: r.content_nature || '', review_status: r.review_status || ''
+    };
+    config.fields.forEach(field => { record[field] = join(r[field], field === 'topics' || field === 'candidates' ? '|' : '||'); });
+    return record;
+  });
   const text = JSON.stringify(records), size = 25000, parts = {};
-  for (let i = 0; i * size < text.length; i++) parts['beta_records_' + i] = text.slice(i * size, (i + 1) * size);
-  try { cache.putAll(parts, 600); cache.put('beta_records_n', String(Object.keys(parts).length), 600); } catch (e) { /* 快取失敗不影響結果 */ }
+  for (let i = 0; i * size < text.length; i++) parts[prefix + i] = text.slice(i * size, (i + 1) * size);
+  try { cache.putAll(parts, 600); cache.put(prefix + 'n', String(Object.keys(parts).length), 600); } catch (e) { /* 快取失敗不影響結果 */ }
   return records;
 }
 
@@ -306,6 +311,26 @@ function parseContent_(text) {
   try { const value = JSON.parse(text); return value && typeof value === 'object' ? value : null; } catch (e) { return null; }
 }
 
+function tableOf_(row) {
+  return TABLES[row['目的資料表']] ? row['目的資料表'] : (DEFAULT_TABLE[row['資料類型']] || 'candidates');
+}
+
+// 候選人政見只列同一人；其他三張表列同縣市。依內容相似度排序。
+function existingRecords_(table, row, basis) {
+  const actor = String(row['候選人／提出者'] || '').trim(), office = normalizeOffice(row['職務']);
+  return betaRecords_(table).filter(r => {
+    if (r.id === row['對應原筆ID']) return true;
+    if (table !== 'candidates') return !row['縣市'] || r.city === row['縣市'];
+    return r.actor === actor && r.city === row['縣市'] && (!OFFICE_VALUES.includes(office) || office === '不適用' || r.office === office);
+  }).map(r => Object.assign({score: Math.round(similarity_(basis, TABLES[table].fields.map(field => r[field]).join(' ')) * 100)}, r))
+    .sort((a, b) => b.score - a.score);
+}
+
+// 比對頁改選目的資料表時，重新載入該表的既有資料。
+function getExisting(payload) {
+  return existingRecords_(payload.table, payload.row || {}, String(payload.basis || ''));
+}
+
 function getCompareDashboard(filters) {
   filters = filters || {};
   const sheet = reviewSheet_();
@@ -325,20 +350,19 @@ function getCompareDashboard(filters) {
   const offset = Math.max(0, Number(filters.offset) || 0);
   const limit = Math.min(50, Math.max(1, Number(filters.limit) || 50));
   const page = filtered.slice(offset, offset + limit);
-  const records = page.length ? betaRecords_() : [];
+  const records = page.length ? betaRecords_('candidates') : [];
   const urlIndex = {};
   records.forEach(r => [r.source_url].concat(r.related_sources).forEach(url => {
     const key = normalizeUrl_(url); if (key) (urlIndex[key] = urlIndex[key] || []).push(r.id);
   }));
   const items = page.map(row => {
     const item = Object.assign({}, row);
-    const actor = String(row['候選人／提出者'] || '').trim(), office = normalizeOffice(row['職務']);
     const content = parseContent_(row['寫入內容']) || {};
-    const basis = [content.policy_title, content.concrete_proposals, content.summary, row['政策主張／具體訴求'], row['AI摘要']].join(' ');
-    item.existing = records
-      .filter(r => r.candidate === actor && r.city === row['縣市'] && (!OFFICE_VALUES.includes(office) || office === '不適用' || r.office === office))
-      .map(r => Object.assign({score: Math.round(similarity_(basis, [r.policy_title, r.concrete_proposals, r.summary, r.topics].join(' ')) * 100)}, r))
-      .sort((a, b) => b.score - a.score);
+    const basis = Object.values(content).concat(row['政策主張／具體訴求'], row['AI摘要']).join(' ');
+    item.fingerprint = fingerprint_(row);
+    delete item['審核者'];
+    item.table = tableOf_(row);
+    item.existing = existingRecords_(item.table, row, basis);
     item.urlHits = [...new Set(urlIndex[normalizeUrl_(row['來源網址'])] || [])];
     item.content = content;
     return item;
@@ -346,31 +370,26 @@ function getCompareDashboard(filters) {
   return {counts, items, totalFiltered: filtered.length, cities: [...new Set(rows.map(row => row['縣市']).filter(Boolean))].sort()};
 }
 
-function checkRow_(sheet, payload, allowed) {
-  const row = Number(payload && payload.rowNumber);
-  if (!Number.isInteger(row) || row < 2 || row > sheet.getLastRow()) throw new Error('找不到指定資料列。');
-  if (sheet.getRange(row, 7).getDisplayValue() !== payload.sourceUrl) throw new Error('資料列已變更，請重新整理後再審核。');
-  const current = sheet.getRange(row, 8).getDisplayValue();
-  if (!allowed.includes(current)) throw new Error('這筆目前是「' + current + '」，不能在比對頁修改。');
-  return row;
-}
-
 function saveComparisonDecision(payload) {
   if (!payload || !Object.prototype.hasOwnProperty.call(OPERATIONS, payload.operation)) throw new Error('請選擇處理方式。');
-  const operation = payload.operation, targetId = String(payload.targetId || '').trim();
+  const operation = payload.operation, targetId = NEEDS_TARGET.includes(payload.operation) ? String(payload.targetId || '').trim() : '';
   const reason = String(payload.reason || '').trim(), note = String(payload.note || '').trim();
+  const table = payload.table;
+  if (!Object.prototype.hasOwnProperty.call(TABLES, table)) throw new Error('請選擇目的資料表。');
   const content = {};
-  CONTENT_FIELDS.forEach(field => { const value = String((payload.content || {})[field] || '').trim(); if (value) content[field] = value; });
-  if (operation === '新增政見' && !content.concrete_proposals && !content.summary && !content.policy_title) throw new Error('新增政見至少要有政見名稱、摘要或具體主張。');
-  if ((operation === '更新既有資料' || operation === '只補來源') && !targetId) throw new Error('請指定原筆 ID。');
-  if (operation === '更新既有資料' && !reason) throw new Error('更新既有資料要填更正理由。');
+  if (WRITES_CONTENT.includes(operation)) TABLES[table].fields.forEach(field => { const value = String((payload.content || {})[field] || '').trim(); if (value) content[field] = value; });
+  if (operation === '新增' && !['policy_title', 'title', 'summary', 'concrete_proposals', 'requested_action'].some(field => content[field])) throw new Error('新增至少要有名稱、摘要或具體內容。');
+  if (operation === '只補來源' && table !== 'candidates') throw new Error('這張資料表沒有補充來源欄位，請改用「更新既有資料」。');
+  if (operation === '複核通過' && table !== 'candidates' && table !== 'civic_policy_calls') throw new Error('這張資料表沒有複核狀態。');
+  if (NEEDS_TARGET.includes(operation) && !targetId) throw new Error('請指定原筆 ID。');
+  if (NEEDS_REASON.includes(operation) && !reason) throw new Error('「' + operation + '」要填理由。');
   if ((operation === '不收錄' || operation === '待查') && !note) throw new Error(operation === '待查' ? '請寫下待查事項。' : '請寫下不收錄的原因。');
-  if (targetId && operation !== '新增政見' && !betaRecords_().some(r => r.id === targetId)) throw new Error('beta 資料裡找不到原筆 ID：' + targetId);
+  if (targetId && !betaRecords_(table).some(r => r.id === targetId)) throw new Error('beta 資料裡找不到原筆 ID：' + targetId);
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
     const sheet = reviewSheet_();
-    const row = checkRow_(sheet, payload, ['accepted', 'pending_check', 'ready_to_write']);
+    const row = locateRow_(sheet, payload, ['accepted', 'pending_check', 'ready_to_write']);
     const columns = compareColumns_(sheet, true);
     ensureReviewStatusValidation_(sheet);
     const status = OPERATIONS[operation];
@@ -381,14 +400,15 @@ function saveComparisonDecision(payload) {
       catch (e) { throw new Error('寫入「' + label + '」欄（第 ' + column + ' 欄）失敗：' + e.message); }
     };
     put(columns['處理方式'], '處理方式', operation);
-    put(columns['對應原筆ID'], '對應原筆ID', operation === '新增政見' ? '' : targetId);
-    put(columns['寫入內容'], '寫入內容', operation !== '不收錄' && Object.keys(content).length ? JSON.stringify(content) : '');
-    put(columns['更正理由'], '更正理由', operation === '更新既有資料' ? reason : '');
+    put(columns['對應原筆ID'], '對應原筆ID', targetId);
+    put(columns['寫入內容'], '寫入內容', Object.keys(content).length ? JSON.stringify(content) : '');
+    put(columns['更正理由'], '更正理由', NEEDS_REASON.includes(operation) ? reason : '');
+    put(columns['目的資料表'], '目的資料表', table);
     if (note) put(17, '人工備註', note);
     put(18, '審核者', Session.getActiveUser().getEmail() || 'Google 審核者');
     put(19, '審核時間', new Date());
     put(8, '審核狀態', status);
-    return {ok: true, rowNumber: row, status};
+    return {ok: true, rowNumber: row, status, fingerprint: rowFingerprint_(sheet, row)};
   } finally { lock.releaseLock(); }
 }
 
@@ -398,7 +418,7 @@ function returnToSources(payload) {
   lock.waitLock(10000);
   try {
     const sheet = reviewSheet_();
-    const row = checkRow_(sheet, payload, ['accepted', 'pending_check', 'ready_to_write']);
+    const row = locateRow_(sheet, payload, ['accepted', 'pending_check', 'ready_to_write']);
     sheet.getRange(row, 8).setValue('pending');
     return {ok: true, rowNumber: row, status: 'pending'};
   } finally { lock.releaseLock(); }
@@ -408,10 +428,221 @@ function returnToSources(payload) {
 function addPublishedUrlHints_(items) {
   if (!items.length) return;
   let records;
-  try { records = betaRecords_(); } catch (e) { return; }
+  try { records = betaRecords_('candidates'); } catch (e) { return; }
   const index = {};
   records.forEach(r => [r.source_url].concat(r.related_sources).forEach(url => {
     const key = normalizeUrl_(url); if (key) (index[key] = index[key] || []).push(r.id);
   }));
   items.forEach(item => { item.urlHits = [...new Set(index[normalizeUrl_(item['來源網址'])] || [])]; });
+}
+
+// ── 批次核對（docs/REVIEW-CONSOLE-PIPELINE.md）───────────────────────────
+// 官方文件與數字整批看：匯入 scripts/audit_sources.py 產生的 report.json，逐項確認抽查清單後核准整批。
+const BATCH_SHEET = '批次核對';
+const BATCH_HEADERS = ['批次鍵', '批次ID', '資料表', '匯入時間', '總項數', '程式比對結果', '新增筆數', '修改筆數', '刪除筆數', '檔案問題', '狀態', '人工備註', '審核者', '審核時間', '寫入commit'];
+const BATCH_ITEM_SHEET = '批次核對項目';
+const BATCH_ITEM_HEADERS = ['項目鍵', '批次鍵', '類別', '資料', '欄位', '本站內容', '來源網址', '程式比對', '說明', '人工結果', '備註', '審核者', '審核時間'];
+const BATCH_GROUPS = {must: '必看', outlier: '大幅變動', weak: '抽查：程式無法確認', strong: '抽查：程式已核對'};
+
+function ensureSheet_(name, headers) {
+  const book = SpreadsheetApp.openById(SPREADSHEET_ID);
+  let sheet = book.getSheetByName(name);
+  if (!sheet) {
+    sheet = book.insertSheet(name);
+    sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
+    sheet.setFrozenRows(1);
+  }
+  const current = sheet.getRange(1, 1, 1, headers.length).getDisplayValues()[0];
+  if (headers.some((header, index) => current[index] !== header)) throw new Error('「' + name + '」分頁的欄位與程式版本不符。');
+  return sheet;
+}
+
+// 全部以純文字寫入，避免「=」開頭的內容變成公式、日期或數字被改格式。
+function appendText_(sheet, rows) {
+  if (!rows.length) return;
+  const range = sheet.getRange(sheet.getLastRow() + 1, 1, rows.length, rows[0].length);
+  range.setNumberFormat('@');
+  range.setValues(rows.map(row => row.map(value => String(value === undefined || value === null ? '' : value).slice(0, 5000))));
+}
+
+function withLock_(work) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try { return work(); } finally { lock.releaseLock(); }
+}
+
+function now_() { return Utilities.formatDate(new Date(), 'Asia/Taipei', 'yyyy-MM-dd HH:mm:ss'); }
+function reviewer_() { return Session.getActiveUser().getEmail() || 'Google 審核者'; }
+
+function importBatch(report) {
+  const id = String(report && report.batch || '').trim();
+  if (!/^B\d{8}-\d+$/.test(id)) throw new Error('批次 ID 格式應為 B 加日期與序號，例如 B20261223-1。');
+  const tables = Object.keys(report.tables || {});
+  if (!tables.length || tables.some(table => !/^[a-z_]+$/.test(table))) throw new Error('這不是抽查工具產生的 report.json。');
+  return withLock_(() => {
+    const batches = ensureSheet_(BATCH_SHEET, BATCH_HEADERS), items = ensureSheet_(BATCH_ITEM_SHEET, BATCH_ITEM_HEADERS);
+    const known = readRows_(batches).map(row => row['批次鍵']);
+    if (tables.some(table => known.includes(id + '|' + table))) throw new Error('批次 ' + id + ' 已匯入過，修正後請換新的批次 ID。');
+    const itemRows = [], batchRows = [];
+    tables.forEach(table => {
+      const result = report.tables[table], key = id + '|' + table, diff = result.diff || {};
+      let number = 0;
+      Object.keys(BATCH_GROUPS).forEach(group => ((result.review || {})[group] || []).forEach(item => {
+        number += 1;
+        itemRows.push([key + '|' + number, key, BATCH_GROUPS[group], item.key, item.field, item.value, item.source_url, item.level, item.detail, '', '', '', '']);
+      }));
+      const problems = (report.file_problems || []).concat(result.problems || []);
+      batchRows.push([key, id, table, now_(), result.total, JSON.stringify(result.levels || {}), diff.added, diff.changed, diff.deleted, problems.join('；'), 'pending', '', '', '', '']);
+    });
+    // 先寫項目再寫批次：中途失敗時不會出現沒有抽查項目、可直接核准的批次。
+    appendText_(items, itemRows);
+    appendText_(batches, batchRows);
+    return {ok: true, batches: batchRows.length, items: itemRows.length};
+  });
+}
+
+function getBatchDashboard(filters) {
+  const book = SpreadsheetApp.openById(SPREADSHEET_ID);
+  const batches = book.getSheetByName(BATCH_SHEET), items = book.getSheetByName(BATCH_ITEM_SHEET);
+  const counts = {pending: 0, approved: 0, returned: 0, written: 0};
+  if (!batches || !items) return {counts, items: [], totalFiltered: 0, cities: []};
+  const status = (filters && filters.status) in counts ? filters.status : 'pending';
+  const rows = readRows_(batches), grouped = {};
+  rows.forEach(row => { if (row['狀態'] in counts) counts[row['狀態']] += 1; });
+  readRows_(items).forEach(item => { delete item['審核者']; (grouped[item['批次鍵']] = grouped[item['批次鍵']] || []).push(item); });
+  const picked = rows.filter(row => row['狀態'] === status).reverse();
+  return {counts, totalFiltered: picked.length, cities: [], items: picked.map(row => { delete row['審核者']; return Object.assign(row, {checks: grouped[row['批次鍵']] || []}); })};
+}
+
+function findByKey_(sheet, header, key) {
+  const row = readRows_(sheet).filter(item => item[header] === key);
+  if (row.length !== 1) throw new Error('找不到「' + key + '」，請重新整理。');
+  return row[0];
+}
+
+function saveBatchChecks(payload) {
+  const checks = payload && payload.checks;
+  if (!Array.isArray(checks) || !checks.length || checks.some(c => !['正確', '有誤'].includes(c.result))) throw new Error('請標示「正確」或「有誤」。');
+  if (checks.some(c => c.result === '有誤' && !String(c.note || '').trim())) throw new Error('標示「有誤」時，請在備註寫正確內容。');
+  return withLock_(() => {
+    const batch = findByKey_(ensureSheet_(BATCH_SHEET, BATCH_HEADERS), '批次鍵', payload.key);
+    if (batch['狀態'] !== 'pending') throw new Error('這批已經處理過，不能再改抽查結果。');
+    const sheet = ensureSheet_(BATCH_ITEM_SHEET, BATCH_ITEM_HEADERS), byKey = {};
+    readRows_(sheet).forEach(item => { if (item['批次鍵'] === payload.key) byKey[item['項目鍵']] = item.rowNumber; });
+    if (checks.some(c => !byKey[c.key])) throw new Error('抽查項目已變更，請重新整理。');
+    checks.forEach(c => {
+      const range = sheet.getRange(byKey[c.key], 10, 1, 4);
+      range.setNumberFormat('@');
+      range.setValues([[c.result, String(c.note || '').trim(), reviewer_(), now_()]]);
+    });
+    return {ok: true, saved: checks.length};
+  });
+}
+
+function decideBatch(payload) {
+  if (!payload || !['approved', 'returned'].includes(payload.decision)) throw new Error('請選擇核准或退回。');
+  const note = String(payload.note || '').trim();
+  if (payload.decision === 'returned' && !note) throw new Error('請寫下退回原因。');
+  return withLock_(() => {
+    const sheet = ensureSheet_(BATCH_SHEET, BATCH_HEADERS), batch = findByKey_(sheet, '批次鍵', payload.key);
+    if (batch['狀態'] !== 'pending') throw new Error('這批已經處理過，請重新整理。');
+    if (payload.decision === 'approved') {
+      const checks = readRows_(ensureSheet_(BATCH_ITEM_SHEET, BATCH_ITEM_HEADERS)).filter(item => item['批次鍵'] === payload.key);
+      if (batch['檔案問題']) throw new Error('原檔有問題，不能核准：' + batch['檔案問題']);
+      if (!checks.length) throw new Error('這批沒有抽查項目，不能核准。');
+      if (checks.some(item => !item['人工結果'])) throw new Error('還有 ' + checks.filter(item => !item['人工結果']).length + ' 項沒看完。');
+      if (checks.some(item => item['人工結果'] === '有誤')) throw new Error('有項目標示「有誤」，請退回整批修正。');
+    }
+    const range = sheet.getRange(batch.rowNumber, 11, 1, 4);
+    range.setNumberFormat('@');
+    range.setValues([[payload.decision, note, reviewer_(), now_()]]);
+    return {ok: true, status: payload.decision};
+  });
+}
+
+// ── 複核與回報 ─────────────────────────────────────────────
+// 待複核：已在網站上、review_status 仍是「AI初審待複核」的資料。回報：讀者表單寫入的「錯誤回報」分頁。
+const REPORT_SHEET = '錯誤回報';
+const REPORT_STATE = '處理狀態';
+const FOLLOWUP_NOTE = {review: '由待複核清單送入', report: '由讀者回報送入'};
+const OPEN_STATUSES = ['accepted', 'pending_check', 'ready_to_write'];
+
+function reportRows_() {
+  const sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(REPORT_SHEET);
+  if (!sheet) return [];
+  return readRows_(sheet).map(row => {
+    const pick = prefix => { const key = Object.keys(row).find(name => name.indexOf(prefix) === 0); return key ? row[key] : ''; };
+    const text = Object.keys(row).filter(name => name !== REPORT_STATE && name !== 'rowNumber').map(name => row[name]).join('\u001f');
+    return {
+      rowNumber: row.rowNumber, time: pick('時間戳記') || pick('Timestamp'), id: pick('資料 ID'), page: pick('頁面網址'), record: pick('哪一筆資料'), type: pick('問題類型'),
+      detail: pick('說明'), evidence: pick('佐證來源網址'), hasContact: !!pick('聯絡方式'), state: row[REPORT_STATE] || '',
+      fingerprint: Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, text, Utilities.Charset.UTF_8))
+    };
+  }).filter(row => row.detail || row.type);
+}
+
+function findRecord_(id) {
+  for (const table of Object.keys(TABLES)) {
+    const record = betaRecords_(table).find(r => r.id === id);
+    if (record) return {table, record};
+  }
+  return null;
+}
+
+function getFollowups() {
+  const open = {};
+  readRows_(reviewSheet_()).forEach(row => { if (OPEN_STATUSES.includes(row['審核狀態']) && row['對應原筆ID']) open[row['對應原筆ID']] = row['審核狀態']; });
+  const reviews = [];
+  ['candidates', 'civic_policy_calls'].forEach(table => betaRecords_(table).forEach(r => {
+    if (r.review_status === 'AI初審待複核') reviews.push({table, id: r.id, city: r.city, office: r.office, actor: r.actor, heading: r.heading || r.summary.slice(0, 40), nature: r.content_nature, source_url: r.source_url, open: open[r.id] || ''});
+  }));
+  const reports = reportRows_().filter(row => !row.state).map(row => Object.assign(row, {found: !!(row.id && findRecord_(row.id)), open: open[row.id] || ''}));
+  return {counts: {reviews: reviews.filter(r => !r.open).length, reports: reports.length}, reviews, reports};
+}
+
+function setReportState_(report, state) {
+  const sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(REPORT_SHEET);
+  const current = reportRows_().filter(row => row.fingerprint === report.fingerprint && !row.state);
+  if (!current.length) throw new Error('這則回報已處理或已變更，請重新整理。');
+  const headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getDisplayValues()[0];
+  let column = headers.indexOf(REPORT_STATE) + 1;
+  if (!column) { column = headers.length + 1; sheet.getRange(1, column).setValue(REPORT_STATE); }
+  const target = current.find(row => row.rowNumber === report.rowNumber) || current[0];
+  sheet.getRange(target.rowNumber, column).setValue(state);
+}
+
+// 在「審核資料」最後新增一列，帶入目前網站內容，接著走比對頁。
+function sendToCompare(payload) {
+  const kind = payload && payload.kind;
+  if (!FOLLOWUP_NOTE[kind]) throw new Error('來源不正確。');
+  const found = findRecord_(String(payload.id || ''));
+  if (!found) throw new Error('beta 資料裡找不到這筆 ID，請先查明是哪一筆。');
+  return withLock_(() => {
+    const sheet = reviewSheet_(), {table, record} = found;
+    if (readRows_(sheet).some(row => row['對應原筆ID'] === record.id && OPEN_STATUSES.includes(row['審核狀態']))) throw new Error('這筆已在比對頁處理中。');
+    const report = kind === 'report' ? reportRows_().find(row => row.fingerprint === payload.fingerprint && !row.state) : null;
+    if (kind === 'report' && !report) throw new Error('這則回報已處理或已變更，請重新整理。');
+    const columns = compareColumns_(sheet, true), row = sheet.getLastRow() + 1;
+    const content = {};
+    TABLES[table].fields.forEach(field => { if (record[field]) content[field] = record[field]; });
+    const type = {civic_policy_calls: '民間政策訴求', local_cultural_issues: '地方文化議題'}[table] || '候選人政見';
+    const note = FOLLOWUP_NOTE[kind] + (report ? '（' + report.type + '）：' + report.detail + (report.evidence ? '｜佐證：' + report.evidence : '') : '；請對照來源原文。');
+    // 狀態最後才寫：中途失敗時這列沒有狀態，不會出現在任何清單。
+    sheet.getRange(row, 1, 1, HEADERS.length).setValues([[
+      type, new Date(), record.city, record.published_date, '', record.source_title, record.source_url, '', record.summary || '', '', '', '',
+      record.actor, record.party, record.office || '不適用', record.concrete_proposals || record.requested_action || '', "'" + note, '', '', ''
+    ]]);
+    sheet.getRange(row, columns['對應原筆ID']).setValue(record.id);
+    sheet.getRange(row, columns['寫入內容']).setValue(JSON.stringify(content));
+    sheet.getRange(row, columns['目的資料表']).setValue(table);
+    sheet.getRange(row, 8).setValue('accepted');
+    if (report) setReportState_(report, '已送比對');
+    return {ok: true, rowNumber: row};
+  });
+}
+
+function closeReport(payload) {
+  const note = String(payload && payload.note || '').trim();
+  if (!note) throw new Error('請寫下不需修改的原因。');
+  return withLock_(() => { setReportState_(payload, '不需修改：' + note); return {ok: true}; });
 }

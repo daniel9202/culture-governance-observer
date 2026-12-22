@@ -1,0 +1,170 @@
+// 在本機模擬 Google Sheet，測試 apps-script/Code.gs 的存檔保護。不連網、不碰真實資料。
+// 用法：node scripts/test_review_console.mjs
+import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import vm from 'node:vm';
+
+const read = path => fs.readFileSync(new URL('../' + path, import.meta.url), 'utf8');
+
+class Sheet {
+  constructor(name, rows) { this.name = name; this.rows = rows; }
+  getLastRow() { let n = this.rows.length; while (n && !this.rows[n - 1].some(v => v !== '' && v !== undefined)) n--; return n; }
+  getLastColumn() { return Math.max(0, ...this.rows.map(r => r.length)); }
+  getMaxRows() { return 1000; }
+  setFrozenRows() {}
+  getRange(row, col, h = 1, w = 1) {
+    const sheet = this, text = v => v instanceof Date ? v.toISOString() : v === undefined ? '' : String(v).replace(/^'/, '');
+    return {
+      getDisplayValues: () => Array.from({length: h}, (_, i) => Array.from({length: w}, (_, j) => text(sheet.rows[row - 1 + i]?.[col - 1 + j]))),
+      getValues() { return this.getDisplayValues(); },
+      getDisplayValue() { return this.getDisplayValues()[0][0]; },
+      setValue(v) { this.setValues([[v]]); },
+      setValues(values) {
+        assert.equal(values.length, h); values.forEach(v => assert.equal(v.length, w));
+        values.forEach((v, i) => { const r = sheet.rows[row - 1 + i] ??= []; v.forEach((x, j) => { while (r.length < col + j) r.push(''); r[col - 1 + j] = x; }); });
+      },
+      setNumberFormat() {}, setDataValidation() {}, copyTo() {}
+    };
+  }
+}
+
+export function createConsole() {
+  const sheets = {}, cache = {};
+  const context = vm.createContext({
+    console, URL,
+    SpreadsheetApp: {
+      openById: () => ({getSheetByName: n => sheets[n] || null, insertSheet: n => sheets[n] = new Sheet(n, [])}),
+      flush() {}, newDataValidation: () => ({requireValueInList() { return this; }, setAllowInvalid() { return this; }, build() {}}), CopyPasteType: {}
+    },
+    LockService: {getScriptLock: () => ({waitLock() {}, releaseLock() {}})},
+    Session: {getActiveUser: () => ({getEmail: () => 'tester@example.com'})},
+    CacheService: {getScriptCache: () => ({get: k => cache[k] ?? null, getAll: ks => Object.fromEntries(ks.filter(k => k in cache).map(k => [k, cache[k]])), put(k, v) { cache[k] = v; }, putAll(o) { Object.assign(cache, o); }})},
+    UrlFetchApp: {fetch: url => ({getResponseCode: () => 200, getContentText: () => read('data/' + url.split('/').pop())})},
+    Utilities: {DigestAlgorithm: {MD5: 1}, Charset: {UTF_8: 1}, computeDigest: (_, t) => crypto.createHash('md5').update(t).digest(), base64Encode: b => b.toString('base64'), formatDate: d => d.toISOString()},
+    ScriptApp: {getService: () => ({getUrl: () => 'http://localhost/dev'})}
+  });
+  vm.runInContext(read('apps-script/Code.gs'), context);
+  const headers = vm.runInContext('HEADERS', context);
+  const seed = (actor, over = {}) => { const o = {'資料類型': '候選人政見', '收集時間': '2026-12-20', '縣市': '臺北市', '來源標題': '測試來源', '來源網址': 'https://example.com/a', '審核狀態': 'pending', 'AI摘要': '摘要', '候選人／提出者': actor, '職務': '縣市議員', '政策主張／具體訴求': actor + '的主張', ...over}; return headers.map(h => o[h] || ''); };
+  sheets['審核資料'] = new Sheet('審核資料', [[...headers], seed('甲'), seed('綜合報導')]);
+  sheets['錯誤回報'] = new Sheet('錯誤回報', [['時間戳記', '資料 ID（由網站自動帶入，不用填）', '頁面網址（由網站自動帶入，不用填）', '哪一筆資料', '問題類型', '說明', '佐證來源網址', '聯絡方式']]);
+  return {sheets, seed, call: (name, ...args) => JSON.parse(JSON.stringify(vm.runInContext(name, context)(...structuredClone(args)) ?? null))};
+}
+
+function tests() {
+  const T = {};
+  const review = c => c.sheets['審核資料'].rows;
+  const split = c => {
+    const x = c.call('getDashboard', {status: 'pending'}).items.find(i => i['候選人／提出者'] === '綜合報導');
+    c.call('splitReview', {rowNumber: x.rowNumber, sourceUrl: x['來源網址'], fingerprint: x.fingerprint, items: ['乙', '丙'].map(actor => ({actor, office: '市議員', policy: actor + '的政策'}))});
+    return c.call('getCompareDashboard', {status: 'accepted'}).items;
+  };
+  const decision = (x, over) => ({rowNumber: x.rowNumber, sourceUrl: x['來源網址'], fingerprint: x.fingerprint, table: 'candidates', operation: '新增', content: {summary: '內容'}, ...over});
+  const record = JSON.parse(read('data/candidates.json')).records.find(r => r.review_status === 'AI初審待複核');
+
+  T['拆分後列移動，仍寫到正確的人'] = () => {
+    const c = createConsole(), yi = split(c).find(i => i['候選人／提出者'] === '乙');
+    review(c).splice(1, 1);
+    const r = c.call('saveComparisonDecision', decision(yi));
+    assert.equal(r.rowNumber, yi.rowNumber - 1);
+    assert.deepEqual(review(c).slice(1).map(row => [row[12], row[7]]), [['綜合報導', 'split'], ['乙', 'ready_to_write'], ['丙', 'accepted']]);
+  };
+  T['同一筆在兩個視窗處理，後存的被擋下'] = () => {
+    const c = createConsole(), yi = split(c)[0];
+    c.call('saveComparisonDecision', decision(yi));
+    assert.throws(() => c.call('saveComparisonDecision', decision(yi, {operation: '不收錄', note: 'x'})), /已被修改/);
+  };
+  T['存檔後用新指紋可以再改'] = () => {
+    const c = createConsole(), yi = split(c)[0], r = c.call('saveComparisonDecision', decision(yi));
+    assert.equal(c.call('saveComparisonDecision', decision({...yi, fingerprint: r.fingerprint}, {operation: '待查', note: '再查'})).status, 'pending_check');
+  };
+  T['舊頁面沒有指紋時擋下'] = () => { const c = createConsole(); assert.throws(() => c.call('saveReview', {rowNumber: 2, status: 'rejected', sourceUrl: 'https://example.com/a'}), /版本過舊/); };
+  T['已寫入的列不能改'] = () => {
+    const c = createConsole(); review(c)[1][7] = 'written';
+    const x = c.call('getCompareDashboard', {status: 'written'}).items[0];
+    assert.throws(() => c.call('saveComparisonDecision', decision(x)), /不能在這裡修改/);
+    assert.throws(() => c.call('returnToSources', x), /不能在這裡修改/);
+  };
+  T['接受、退回資訊蒐集'] = () => {
+    const c = createConsole(), x = c.call('getDashboard', {status: 'pending'}).items[0];
+    c.call('saveReview', {rowNumber: x.rowNumber, sourceUrl: x['來源網址'], fingerprint: x.fingerprint, status: 'accepted', office: '市議員', actor: x['候選人／提出者']});
+    const y = c.call('getCompareDashboard', {status: 'accepted'}).items[0];
+    assert.equal(c.call('returnToSources', y).status, 'pending');
+  };
+  T['審核者 email 不送到頁面'] = () => { const c = createConsole(); split(c); for (const n of ['getDashboard', 'getCompareDashboard']) assert.ok(!JSON.stringify(c.call(n, {status: 'accepted'})).includes('tester@')); };
+  T['更正與撤下必須有原筆與理由'] = () => {
+    const c = createConsole(), x = split(c)[0];
+    assert.throws(() => c.call('saveComparisonDecision', decision(x, {operation: '更正', reason: '錯字'})), /原筆 ID/);
+    assert.throws(() => c.call('saveComparisonDecision', decision(x, {operation: '撤下', targetId: record.id})), /要填理由/);
+    c.call('saveComparisonDecision', decision(x, {operation: '撤下', targetId: record.id, reason: '歸錯人'}));
+    const saved = c.call('getCompareDashboard', {status: 'ready_to_write'}).items[0];
+    assert.equal(saved['處理方式'], '撤下'); assert.equal(saved['寫入內容'], '');
+  };
+  T['民間訴求寫進自己的資料表'] = () => {
+    const c = createConsole(); review(c).push(c.seed('某團體', {'資料類型': '公民政策倡議', '縣市': '新北市', '審核狀態': 'accepted', '職務': '不適用', '來源網址': 'https://example.com/c'}));
+    const x = c.call('getCompareDashboard', {status: 'accepted'}).items[0];
+    assert.equal(x.table, 'civic_policy_calls'); assert.ok(x.existing.length);
+    c.call('saveComparisonDecision', decision(x, {table: x.table, content: {requested_action: '保存', policy_title: '不屬於這張表'}}));
+    const saved = c.call('getCompareDashboard', {status: 'ready_to_write'}).items[0];
+    assert.deepEqual(saved.content, {requested_action: '保存'}); assert.equal(saved['目的資料表'], 'civic_policy_calls');
+  };
+  T['AR:AW 已被占用時不覆蓋'] = () => { const c = createConsole(), x = split(c)[0]; review(c)[0][45] = '別的欄位'; assert.throws(() => c.call('saveComparisonDecision', decision(c.call('getCompareDashboard', {status: 'accepted'}).items.find(i => i.rowNumber === x.rowNumber))), /已有其他欄名/); };
+  T['待複核送進比對頁，不能重複送'] = () => {
+    const c = createConsole(), before = c.call('getFollowups');
+    assert.equal(before.counts.reviews, JSON.parse(read('data/candidates.json')).records.concat(JSON.parse(read('data/civic_policy_calls.json')).records).filter(r => r.review_status === 'AI初審待複核').length);
+    c.call('sendToCompare', {kind: 'review', id: record.id});
+    assert.throws(() => c.call('sendToCompare', {kind: 'review', id: record.id}), /處理中/);
+    const x = c.call('getCompareDashboard', {status: 'accepted'}).items[0];
+    assert.equal(x['對應原筆ID'], record.id);
+    c.call('saveComparisonDecision', decision(x, {operation: '複核通過', targetId: record.id}));
+    assert.equal(c.call('getFollowups').counts.reviews, before.counts.reviews - 1);
+  };
+  T['讀者回報：送比對、結案，不外送聯絡方式'] = () => {
+    const c = createConsole(), s = c.sheets['錯誤回報'];
+    s.rows.push(['2026-12-22', record.id, '', '某筆', '內容有誤', '錯字', '', 'reader@example.com'], ['2026-12-22', '', '', '', '其他', '建議', '', '']);
+    const f = c.call('getFollowups');
+    assert.equal(f.counts.reports, 2); assert.ok(!JSON.stringify(f).includes('reader@')); assert.equal(f.reports[1].found, false);
+    c.call('sendToCompare', {kind: 'report', ...f.reports[0], id: record.id, kind: 'report'});
+    assert.throws(() => c.call('closeReport', {...f.reports[1], note: ''}), /原因/);
+    c.call('closeReport', {...f.reports[1], note: '非錯誤'});
+    assert.equal(c.call('getFollowups').counts.reports, 0);
+    assert.match(c.call('getCompareDashboard', {status: 'accepted'}).items[0]['人工備註'], /讀者回報.*錯字/);
+  };
+  const report = () => ({batch: 'B20261223-1', file_problems: [], tables: {central_finance: {total: 3, levels: {cell: 3}, diff: {added: 1, changed: 0, deleted: 0}, review: {must: [{key: '2024', field: 'f', value: '=1+1', source_url: 'https://example.com', level: 'miss', detail: ''}], strong: [{key: '2023', field: 'f', value: '2', source_url: '', level: 'cell', detail: ''}]}}}});
+  T['批次：沒看完、有錯都不能核准'] = () => {
+    const c = createConsole(); c.call('importBatch', report());
+    assert.throws(() => c.call('importBatch', report()), /已匯入過/);
+    const b = c.call('getBatchDashboard', {status: 'pending'}).items[0], key = b['批次鍵'];
+    assert.equal(b.checks.length, 2);
+    assert.throws(() => c.call('decideBatch', {key, decision: 'approved'}), /2 項沒看完/);
+    assert.throws(() => c.call('saveBatchChecks', {key, checks: [{key: b.checks[0]['項目鍵'], result: '有誤'}]}), /正確內容/);
+    c.call('saveBatchChecks', {key, checks: [{key: b.checks[0]['項目鍵'], result: '有誤', note: '應為 3'}, {key: b.checks[1]['項目鍵'], result: '正確'}]});
+    assert.throws(() => c.call('decideBatch', {key, decision: 'approved'}), /退回整批/);
+    assert.throws(() => c.call('decideBatch', {key, decision: 'returned'}), /退回原因/);
+    c.call('decideBatch', {key, decision: 'returned', note: '一項錯'});
+    assert.throws(() => c.call('saveBatchChecks', {key, checks: [{key: b.checks[0]['項目鍵'], result: '正確'}]}), /已經處理過/);
+  };
+  T['批次：全部正確才核准；原檔有問題不能核准'] = () => {
+    for (const problems of [[], ['雜湊不符：a.pdf']]) {
+      const c = createConsole(); c.call('importBatch', {...report(), file_problems: problems});
+      const b = c.call('getBatchDashboard', {status: 'pending'}).items[0], key = b['批次鍵'];
+      c.call('saveBatchChecks', {key, checks: b.checks.map(x => ({key: x['項目鍵'], result: '正確'}))});
+      const approve = () => c.call('decideBatch', {key, decision: 'approved'});
+      if (problems.length) assert.throws(approve, /原檔有問題/); else assert.equal(approve().status, 'approved');
+    }
+  };
+  T['Code.gs 與 Index.html 的欄位清單一致'] = () => {
+    const names = (text, pattern) => [...text.matchAll(pattern)];
+    const server = vm.runInNewContext(read('apps-script/Code.gs').match(/const TABLES = (\{[\s\S]*?\n\});?/)[1].replace(/^/, '(') + ')');
+    const client = vm.runInNewContext('(' + read('apps-script/Index.html').match(/^const TABLES=(.*);$/m)[1] + ')');
+    for (const t of Object.keys(server)) assert.deepEqual([...client[t].fields.map(f => f[0])], [...server[t].fields]);
+    assert.equal(names(JSON.stringify(Object.keys(client)), /"/g).length, Object.keys(server).length * 2);
+  };
+  let failed = 0;
+  for (const [name, run] of Object.entries(T)) { try { run(); console.log('通過｜' + name); } catch (e) { failed++; console.log('失敗｜' + name + '\n' + e.stack); } }
+  console.log(`${Object.keys(T).length - failed}／${Object.keys(T).length} 通過`);
+  process.exitCode = failed ? 1 : 0;
+}
+
+if (process.argv[1] && import.meta.url.endsWith(encodeURI(process.argv[1].replace(/\\/g, '/').split('/').pop()))) tests();
