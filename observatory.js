@@ -1,4 +1,5 @@
 import {
+  actions,
   histories,
   params,
   remember,
@@ -8,7 +9,7 @@ import {
   ext,
   esc,
   num,
-} from "./explore.js?v=20261222-2";
+} from "./explore.js?v=20261223-3";
 
 export const sections = {
   institutions: ["文化部與所屬機構預算", "central", "中央文化政策"],
@@ -141,58 +142,386 @@ function directory(host, records, filters, placeholder, content, render, filenam
   refresh();
 }
 
-function institutions(host, { budget_books: books, institution_amounts: amounts }) {
-  host.innerHTML =
-    '<p>從文化部主管預算看各機關歲出，或查閱下方的行政法人、基金會與歷年預算書。　<a href="#central-0">全國文化財政 →</a></p>';
-  const sets = {};
-  for (const scope of ["主管歲出預算", "主管歲出決算", "行政法人支出預算"]) {
-    const rows = amounts.filter((r) => r.scope === scope);
-    const links = unique(
-      rows.map((r) =>
-        ext(
-          r.source_url,
-          scope.startsWith("主管")
-            ? `${books.find((b) => b.book_id === r.book_id).year} 年主管預算書 p.${r.page}`
-            : `${r.year} 年預算書 p.${r.page}`,
-        ),
-      ),
-    ).join("<br>");
-    sets[scope] = {
-      rows,
-      unit: "千元",
-      name: "agency",
-      value: "thousand",
-      url: "source_url",
-      links,
-      credit: "預算書原表",
-      note:
-        scope === "主管歲出預算"
-          ? "文化部主管歲出，經常門與資本門合計。選單中的文化部為本部，不含其他機關。"
-          : scope === "主管歲出決算"
-            ? "採主管預算書前年度決算欄。2023 年分項加總比原表合計 20,718,134 千元多 1 千元，照錄各項。"
-            : "目前收錄國家表演藝術中心，2025 年採修訂版。機構支出含自有財源，不能與主管歲出相加。",
-    };
-  }
-  trends(host, sets);
+// 版型元件：資料說明列、重點數字、比較表。之後的資料頁沿用同一組，標記都以 tp- 開頭。
+// 金額一律由千元換算，1 億元以上用億元，以下用萬元。CSV 保留原單位。
+const yi = (k) => (k / 1e5).toLocaleString("zh-TW", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const money = (k) => (Math.abs(k) >= 1e5 ? yi(k) + " 億元" : num(k / 10) + " 萬元");
+const signed = (n, text) => (n > 0 ? "+" : n < 0 ? "−" : "") + text;
+const change = (now, before) => ({
+  amount: signed(now - before, yi(Math.abs(now - before))),
+  rate: signed(now - before, Math.abs((now / before - 1) * 100).toFixed(1) + "%"),
+});
+function facts(host, items) {
   host.insertAdjacentHTML(
     "beforeend",
-    `<h2>法人與基金會支出預算</h2><p>2025 年各機構自編支出，單位為新臺幣千元。金額不代表文化部補助，點選金額可回查原表。</p><div class="ledger">${amounts
-      .filter((r) => r.year === "2025" && !r.scope.startsWith("主管"))
-      .sort((a, b) => b.thousand - a.thousand)
-      .map((r) => `<div><b>${esc(r.agency)}</b>${ext(r.source_url, num(+r.thousand))}</div>`)
-      .join("")}</div>
- <h2>歷年預算書</h2><p>依機關原有文件名稱區分預算案、預算和修訂版。2027 年資料仍可能調整。清冊範圍依已取得的原檔，各機構涵蓋年度不同。</p>`,
+    `<dl class="tp-facts">${items.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`,
+  );
+}
+// 把 items 依面積排進矩形，盡量接近正方形（squarified treemap）
+function tile(items, x, y, w, h) {
+  const boxes = new Map(),
+    rest = [...items];
+  let sum = rest.reduce((n, i) => n + i.value, 0);
+  while (rest.length) {
+    const scale = (w * h) / sum,
+      side = Math.min(w, h);
+    let row = [],
+      size = 0,
+      best = Infinity;
+    while (rest.length) {
+      const next = [...row, rest[0]],
+        total = size + rest[0].value,
+        depth = (total * scale) / side;
+      const worst = Math.max(
+        ...next.map((i) => {
+          const length = (i.value * scale) / depth;
+          return Math.max(length / depth, depth / length);
+        }),
+      );
+      if (worst > best) break;
+      best = worst;
+      row = next;
+      size = total;
+      rest.shift();
+    }
+    const depth = (size * scale) / side;
+    let at = 0;
+    for (const i of row) {
+      const length = (i.value * scale) / depth;
+      boxes.set(i, w >= h ? [x, y + at, depth, length] : [x + at, y, length, depth]);
+      at += length;
+    }
+    if (w >= h) {
+      x += depth;
+      w -= depth;
+    } else {
+      y += depth;
+      h -= depth;
+    }
+    sum -= size;
+  }
+  return boxes;
+}
+// 增減的分級與顏色，圖例共用
+const shifts = [
+  { label: "減少超過 10%", test: (r) => r < -0.1, fill: "#b44824", dark: true },
+  { label: "減少 1–10%", test: (r) => r < -0.01, fill: "#f0cdbd" },
+  { label: "持平 ±1%", test: (r) => r <= 0.01, fill: "#e3e5e2" },
+  { label: "增加 1–10%", test: (r) => r <= 0.1, fill: "#d6bfda" },
+  { label: "增加超過 10%", test: () => true, fill: "#7a4a80", dark: true },
+];
+// 鳥瞰圖：面積代表數值。items: { name, label, short, value, before, lead }，lead 為主體，其餘可展開
+function treemap(host, { items, total, group, before, detail }) {
+  const rest = items.filter((i) => !i.lead),
+    lead = items.find((i) => i.lead);
+  host.innerHTML = `<div class="tp-map-head"><p class="tp-sum" aria-live="polite"></p><div class="tp-map-tools"><button type="button" data-act="open"></button><button type="button" data-act="tone"></button></div></div><div class="tp-map" role="group" aria-label="各機關金額，面積代表金額"></div><p class="tp-legend"></p><div class="tp-detail" aria-live="polite"></div>`;
+  const map = host.querySelector(".tp-map"),
+    [toggle, tone] = host.querySelectorAll(".tp-map-tools button"),
+    info = host.querySelector(".tp-detail");
+  const blocks = items.map((i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.title = i.label;
+    b.setAttribute("aria-label", `${i.label} ${yi(i.value)} 億元`);
+    b.onclick = () => {
+      picked = picked === i ? null : i;
+      update();
+    };
+    map.append(b);
+    return b;
+  });
+  // 窄版放不下小區塊，先合成一塊，點選後展開
+  const bundle = document.createElement("button");
+  bundle.type = "button";
+  bundle.innerHTML = `<b>${esc(group.label)}</b><span>${yi(group.value)} 億元</span><span>點選展開 →</span>`;
+  bundle.onclick = () => {
+    toggle.click();
+    toggle.focus();
+  };
+  map.append(bundle);
+  const narrow = () => map.clientWidth <= 900;
+  let picked = items.find((i) => i.name === params().get("focus")) || null;
+  let open = params().get("view") === "sub" && !picked?.lead;
+  let shaded = params().get("color") === "change";
+  const place = () => {
+    const w = map.clientWidth,
+      h = map.clientHeight;
+    if (!w) return;
+    // 寬版主體在左、窄版主體在上；展開後主體收合
+    const wide = w > 600,
+      merged = narrow() && !open,
+      part = open ? 0 : lead.value / total.value;
+    const boxes = wide
+      ? tile(rest, w * part, 0, w * (1 - part), h)
+      : tile(rest, 0, h * part, w, h * (1 - part));
+    boxes.set(lead, wide ? [0, 0, w * part, h] : [0, 0, w, h * part]);
+    bundle.hidden = !merged;
+    const [bx, by] = wide ? [w * part, 0] : [0, h * part];
+    bundle.style.cssText = `left:${bx}px;top:${by}px;width:${w - bx - 2}px;height:${h - by - 2}px`;
+    items.forEach((i, n) => {
+      const [x, y, bw, bh] = boxes.get(i),
+        b = blocks[n],
+        gone = i.lead ? open : merged;
+      // 字級取放得下的最大值：先試全名，再試簡稱，最後才讓簡稱換行
+      const fit = (text, sizes, digits, lines = 1) => {
+        for (const size of sizes)
+          for (const [px, py] of [[11, 9], [6, 5]]) {
+            const width = bw - 4 - px * 2,
+              height = bh - 4 - py * 2;
+            if (
+              width >= Math.max(Math.ceil(text.length / lines), digits) * size &&
+              height >= size * 1.4 * (lines + 1)
+            )
+              return { size, small: px === 6 };
+          }
+      };
+      const whole = fit(i.label, i.lead ? [26, 22, 20] : [22, 20, 18, 17], 5);
+      const { size, small } = whole ||
+        fit(i.short, [20, 18, 17, 16, 15, 14], 2.8) ||
+        fit(i.short, [18, 17, 16, 15, 14], 2.8, 2) || { size: 14, small: true };
+      const full = Boolean(whole);
+      b.style.cssText = `left:${x}px;top:${y}px;width:${Math.max(0, bw - 2)}px;height:${Math.max(0, bh - 2)}px;font-size:${size}px`;
+      b.classList.toggle("is-gone", gone);
+      b.classList.toggle("is-small", small);
+      b.tabIndex = gone ? -1 : 0;
+      b.innerHTML = `<b>${esc(full ? i.label : i.short)}</b><span>${yi(i.value)}${full ? " 億元" : ""}</span>`;
+    });
+  };
+  const paint = () => {
+    const s = shifts.find((x) => x.test(group.value / group.before - 1));
+    bundle.style.background = shaded ? s.fill : "#7a4a80";
+    bundle.style.color = !shaded || s.dark ? "#fff" : "#132f37";
+    items.forEach((i, n) => {
+      const s = shifts.find((x) => x.test(i.value / i.before - 1));
+      blocks[n].style.background = shaded ? s.fill : i.lead ? "#e6d8e8" : "#7a4a80";
+      blocks[n].style.color = (shaded ? s.dark : !i.lead) ? "#fff" : "#132f37";
+      blocks[n].setAttribute("aria-pressed", i === picked);
+    });
+  };
+  const update = () => {
+    if (open && picked?.lead) picked = null;
+    if (picked && !picked.lead && narrow()) open = true;
+    const shown = open ? group : total;
+    host.querySelector(".tp-sum").innerHTML =
+      `<span>${esc(shown.label)}</span><b>${yi(shown.value)}<small>億元</small></b><span>${shown.note}</span>`;
+    toggle.textContent = open ? "← 回到整體" : `展開 ${group.label}`;
+    tone.textContent = "依增減上色";
+    tone.setAttribute("aria-pressed", shaded);
+    host.querySelector(".tp-legend").innerHTML = shaded
+      ? `<span>較 ${before} 年</span>` + shifts.map((s) => `<span><i style="background:${s.fill}"></i>${s.label}</span>`).join("")
+      : "<span>面積代表金額。點選區塊，查看該機關的增減與預算書。</span>";
+    info.hidden = !picked;
+    info.innerHTML = picked ? detail(picked) : "";
+    remember({ view: open ? "sub" : null, focus: picked?.name || null, color: shaded ? "change" : null });
+    place();
+    paint();
+  };
+  toggle.onclick = () => {
+    open = !open;
+    if (!open && narrow()) picked = null;
+    update();
+  };
+  tone.onclick = () => {
+    shaded = !shaded;
+    update();
+  };
+  update();
+  // 第一次排版不播動畫，之後展開與縮放才有過場
+  requestAnimationFrame(() => map.classList.add("is-ready"));
+  let width = map.clientWidth;
+  new ResizeObserver(() => {
+    if (map.clientWidth && map.clientWidth !== width) {
+      width = map.clientWidth;
+      place();
+      paint();
+    }
+  }).observe(map);
+}
+// rows: { name, cells: [{ html, label }], bar: 0–1 或 null, extra: html }
+function comparison(caption, heads, rows) {
+  return `<table class="tp-table" role="table"><caption>${caption}</caption><thead role="rowgroup"><tr role="row">${heads
+    .map((h) => `<th role="columnheader" scope="col">${h}</th>`)
+    .join("")}</tr></thead><tbody role="rowgroup">${rows
+    .map(
+      (r) =>
+        `<tr role="row"${r.lead ? ' class="is-lead"' : ""}><th role="rowheader" scope="row">${esc(r.name)}</th><td role="cell" class="tp-bar">${
+          r.bar === null ? "" : `<i aria-hidden="true" style="--share:${(r.bar * 100).toFixed(2)}%"></i>`
+        }</td>${r.cells
+          .map((c, i) => `<td role="cell" class="${i === r.cells.length - 1 ? "is-now" : ""}" data-label="${c.label}">${c.html}</td>`)
+          .join("")}${r.extra === undefined ? "" : `<td role="cell" class="tp-change">${r.extra}</td>`}</tr>`,
+    )
+    .join("")}</tbody></table>`;
+}
+function institutions(host, { budget_books: books, institution_amounts: amounts }) {
+  const book = new Map(books.map((b) => [b.book_id, b]));
+  const scopes = { 主管歲出預算: "預算", 主管歲出決算: "決算" };
+  const years = books.map((b) => +b.year);
+  host.innerHTML = `<p class="tp-lead">文化部及 10 個所屬機關的歲出，以及行政法人、基金會的支出預算與歷年預算書。</p>`;
+  facts(host, [
+    ["機關歲出", "預算 2024–2026 年、決算 2023–2024 年"],
+    ["預算書", `${Math.min(...years)}–${Math.max(...years)} 年，共 ${num(books.length)} 份`],
+    ["相關頁面", '<a href="#central-0">全國文化財政 →</a>'],
+  ]);
+  host.insertAdjacentHTML(
+    "beforeend",
+    `<section class="tp-section"><div class="tp-head"><h2>各機關歲出</h2><div class="tp-switch" role="group" aria-label="預算或決算">${Object.entries(
+      scopes,
+    )
+      .map(([k, v]) => `<button type="button" value="${k}">${v}</button>`)
+      .join("")}</div></div><div class="tp-body" aria-live="polite"></div><div class="tp-tools"></div></section>`,
+  );
+  const section = host.lastElementChild,
+    body = section.querySelector(".tp-body"),
+    buttons = [...section.querySelectorAll(".tp-switch button")];
+  // 區塊放不下全名時用的簡稱
+  const shortNames = {
+    影視及流行音樂產業局: "影視局",
+    文化資產局: "文資局",
+    國立傳統藝術中心: "傳藝中心",
+    國家人權博物館: "人權館",
+    國立臺灣美術館及所屬: "國美館",
+    國立臺灣工藝研究發展中心: "工藝中心",
+    國立臺灣歷史博物館: "臺史博",
+    國立臺灣博物館: "臺博館",
+    國立臺灣史前文化博物館: "史前館",
+    國立臺灣文學館: "臺文館",
+  };
+  // 預算書清冊的影視局用全名
+  const bookName = (agency) => books.find((b) => b.agency === agency || b.agency === "文化部" + agency)?.agency;
+  const drawAgencies = (scope) => {
+    for (const b of buttons) b.setAttribute("aria-pressed", b.value === scope);
+    const rows = amounts.filter((r) => r.scope === scope);
+    const span = unique(rows.map((r) => r.year)).sort();
+    const [before, now] = span.slice(-2);
+    const at = (agency, year) => rows.find((r) => r.agency === agency && r.year === year);
+    const total = (year, test = () => true) =>
+      rows.filter((r) => r.year === year && test(r)).reduce((sum, r) => sum + +r.thousand, 0);
+    const own = (r) => r.agency === "文化部",
+      sub = (r) => !own(r);
+    const against = (test) => {
+      const c = change(total(now, test), total(before, test));
+      return `較 ${before} 年 ${c.amount} 億元（${c.rate}）`;
+    };
+    const agencies = unique(rows.map((r) => r.agency)).sort(
+      (a, b) => (b === "文化部") - (a === "文化部") || at(b, now).thousand - at(a, now).thousand,
+    );
+    const widest = Math.max(...agencies.filter((a) => a !== "文化部").map((a) => +at(a, now).thousand));
+    const word = scopes[scope];
+    const sources = unique(
+      rows.map((r) => ext(r.source_url, `${book.get(r.book_id).year} 年主管預算書 p.${r.page}`)),
+    ).join("　");
+    const note =
+      scope === "主管歲出預算"
+        ? "經常門與資本門合計。合計為本站加總各機關金額。"
+        : "採主管預算書的前年度決算欄。合計為本站加總各機關金額，2023 年比原表合計 20,718,134 千元多 1 千元。";
+    body.innerHTML =
+      `<div class="tp-map-host"></div>` +
+      comparison(
+        `單位：億元。長條比較 ${now} 年所屬機關的${word}，不含文化部本部。點選金額可查原表。`,
+        ["機關", `<span class="tp-hide">${now} 年長條</span>`, ...span.map((y) => y + " 年"), `較 ${before} 年`],
+        agencies.map((a) => {
+          const c = change(+at(a, now).thousand, +at(a, before).thousand);
+          return {
+            name: a === "文化部" ? "文化部本部" : a,
+            lead: a === "文化部",
+            bar: a === "文化部" ? null : at(a, now).thousand / widest,
+            cells: span.map((y) => ({
+              label: y,
+              html: `<a href="${esc(at(a, y).source_url)}" target="_blank" rel="noopener">${yi(at(a, y).thousand)}</a>`,
+            })),
+            extra: `${c.amount}<small>${c.rate}</small>`,
+          };
+        }),
+      ) +
+      `<p class="tp-note">${note}<br>原表：${sources}</p>`;
+    treemap(body.querySelector(".tp-map-host"), {
+      before,
+      items: agencies.map((a) => ({
+        name: a,
+        label: a === "文化部" ? "文化部本部" : a,
+        short: a === "文化部" ? "文化部本部" : shortNames[a] || a,
+        value: +at(a, now).thousand,
+        before: +at(a, before).thousand,
+        lead: a === "文化部",
+      })),
+      total: { label: `${now} 年${word}合計`, value: total(now), note: against() },
+      group: {
+        label: `${agencies.length - 1} 個所屬機關`,
+        value: total(now, sub),
+        before: total(before, sub),
+        note: `占合計 ${((total(now, sub) / total(now)) * 100).toFixed(1)}%，${against(sub)}`,
+      },
+      detail: (i) => {
+        const c = change(i.value, +at(i.name, before).thousand);
+        const count = books.filter((b) => b.agency === bookName(i.name)).length;
+        return `<h3>${esc(i.label)}</h3><p>${now} 年${word} ${yi(i.value)} 億元，較 ${before} 年 ${c.amount} 億元（${c.rate}）。</p><p class="tp-links">${ext(at(i.name, now).source_url, "預算書原表")}${count ? `<button type="button" data-books="${esc(bookName(i.name))}">查看 ${count} 份預算書 ↓</button>` : "<span>預算書尚未收錄</span>"}</p>`;
+      },
+    });
+    const tools = section.querySelector(".tp-tools");
+    actions(tools, () => ({
+      title: `文化部主管各機關歲出${word}`,
+      note: `${now} 年，單位為億元。${note}`,
+      rows: [["機關", `${now} 年（億元）`], ...agencies.map((a) => [a, yi(at(a, now).thousand)])],
+      raw: [
+        ["項目", "機關", "年度", "金額", "單位", "來源"],
+        ...rows.map((r) => [scope, r.agency, r.year, r.thousand, "千元", r.source_url]),
+      ],
+    }));
+  };
+  const wanted = params().get("metric");
+  drawAgencies(Object.hasOwn(scopes, wanted) ? wanted : "主管歲出預算");
+  for (const b of buttons)
+    b.onclick = () => {
+      remember({ metric: b.value, field: null, against: null });
+      drawAgencies(b.value);
+    };
+
+  const others = amounts
+    .filter((r) => r.year === "2025" && !r.scope.startsWith("主管"))
+    .sort((a, b) => b.thousand - a.thousand);
+  host.insertAdjacentHTML(
+    "beforeend",
+    `<section class="tp-section"><div class="tp-head"><h2>行政法人與基金會支出</h2></div>${comparison(
+      "2025 年各機構自編支出預算。點選金額可查原表。",
+      ["機構", '<span class="tp-hide">2025 年長條</span>', "2025 年"],
+      others.map((r) => ({
+        name: r.agency.replace(/^財團法人/, ""),
+        bar: r.thousand / others[0].thousand,
+        cells: [
+          {
+            label: "2025",
+            html: `<a href="${esc(r.source_url)}" target="_blank" rel="noopener">${money(+r.thousand)}</a>`,
+          },
+        ],
+      })),
+    )}<p class="tp-note">金額為各機構自編支出，不代表文化部補助，也不能與上方機關歲出相加。國家表演藝術中心的支出含自有財源，2025 年採修訂版，${amounts
+      .filter((r) => r.scope === "行政法人支出預算" && r.year === "2026")
+      .map((r) => `2026 年為 ${ext(r.source_url, money(+r.thousand))}`)}。</p></section>
+<section class="tp-section tp-list"><div class="tp-head"><h2>歷年預算書</h2></div><p class="tp-note">依機關原有文件名稱區分預算案、預算和修訂版。2027 年資料仍可能調整，各機構涵蓋年度不同。</p></section>`,
   );
   directory(
-    host,
+    host.lastElementChild,
     [...books].sort((a, b) => b.year - a.year),
     { category: "所有機構類型", year: "所有年度", agency: "所有機構" },
     "搜尋機構或文件名稱",
     (r) => [r.agency, r.document, r.year].join(" "),
     (r) =>
-      `<div class="entry"><div><small>${r.year} 年 · ${esc(r.category)} · ${r.pages} 頁</small><b>${esc(r.agency)}　${esc(r.document)}</b></div><div>${ext(r.source_url, "來源")}　${ext(r.file_url, "預算書")}</div></div>`,
+      `<div class="tp-item"><b class="tp-year">${r.year}</b><div><b>${esc(r.agency)}</b><small>${esc(r.document)}・${esc(r.category)}・${r.pages} 頁</small></div><div class="tp-links">${ext(r.file_url, "預算書")}${ext(r.source_url, "來源頁")}</div></div>`,
     "預算書目錄",
   );
+  const shelf = host.lastElementChild;
+  body.onclick = (e) => {
+    const name = e.target.closest("[data-books]")?.dataset.books;
+    if (!name) return;
+    for (const el of shelf.querySelectorAll("select")) {
+      if ([...el.options].some((o) => o.value === name)) el.value = name;
+      else el.selectedIndex = 0;
+    }
+    const search = shelf.querySelector("input");
+    search.value = "";
+    search.oninput();
+    shelf.scrollIntoView();
+  };
 }
 
 // 多個單位分別回應時，response_unit 以「；」分隔，response_full 每段以「【單位】」開頭。

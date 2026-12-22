@@ -7,8 +7,8 @@ import {
   params,
   remember,
   study,
-} from "./explore.js?v=20261222-2";
-import { observe, sections } from "./observatory.js?v=20261223-1";
+} from "./explore.js?v=20261223-3";
+import { observe, sections } from "./observatory.js?v=20261223-12";
 function countyMap(g) {
   let lines = "",
     shapes = "",
@@ -214,6 +214,7 @@ async function start() {
       r.map((row) => "<tr>" + row.map((x) => "<td>" + x + "</td>").join("") + "</tr>").join("") +
       "</tbody>";
   }
+  const small = (u) => "<small>" + u.trim() + "</small>";
   const unit = () => (metric === 2 ? "%" : " 億元"),
     get = (row) => (metric === 2 ? (row[0] / row[2]) * 100 : row[metric] / 1e8),
     area = () => (city ? data[city - 1][0] : "22 縣市合計");
@@ -224,7 +225,7 @@ async function start() {
       W = h.clientWidth,
       L = 44,
       B = W < 530 ? 205 : 260,
-      R = W - 18,
+      R = W - 24,
       T = 18,
       x = (i) => L + ((R - L) * i) / 13,
       max = Math.max(...lines.flat()),
@@ -233,7 +234,7 @@ async function start() {
       y = (t) => B - (t * (B - T)) / top;
     q("#stats").innerHTML = lines
       .map(
-        (r, i) => "<section>" + labels[i] + " · " + yr[year] + "<b>" + n(r[year]) + unit() + "</b></section>",
+        (r, i) => "<section>" + labels[i] + " · " + yr[year] + "<b>" + n(r[year]) + small(unit()) + "</b></section>",
       )
       .join("");
     let z =
@@ -268,7 +269,7 @@ async function start() {
     });
     z += '<path d="M' + x(year) + " " + T + "V" + B + '" stroke="#667d7a" stroke-dasharray="3 3"/>';
     lines.forEach((r, i) => {
-      let c = i ? "#b44824" : "#006861";
+      let c = i ? "#b44824" : "#7a4a80";
       z +=
         '<polyline fill="none" stroke="' +
         c +
@@ -352,7 +353,7 @@ async function start() {
               names[metric] +
               "<b>" +
               n(r.value) +
-              unit() +
+              small(unit()) +
               "</b></section>";
             v.querySelectorAll(".line").forEach((el) =>
               el.classList.toggle("selected", el.querySelector("span").textContent === name),
@@ -376,7 +377,7 @@ async function start() {
           (grant ? "補助與配合款合計" : names[metric]) +
           "<b>" +
           n(chosen[1] + chosen[2]) +
-          (grant ? " 萬元" : unit()) +
+          small(grant ? " 萬元" : unit()) +
           "</b></section>"
         : "";
       v.innerHTML =
@@ -392,7 +393,7 @@ async function start() {
               name +
               '</span><div class="track" title="' +
               (grant ? "中央 " + n(a) + " 萬元、地方 " + n(b) + " 萬元" : n(a) + unit()) +
-              '"><div style="background:var(--t);width:' +
+              '"><div style="background:var(--viz);width:' +
               (a / max) * 100 +
               '%"></div><div style="background:var(--o);width:' +
               (b / max) * 100 +
@@ -438,10 +439,9 @@ async function start() {
     q("#stats").innerHTML =
       "<section>22 縣市合計<b>" +
       num(sum) +
-      " " +
-      u +
+      small(u) +
       "</b></section>" +
-      (active ? "<section>" + active[0] + "<b>" + num(active[1]) + " " + u + "</b></section>" : "");
+      (active ? "<section>" + active[0] + "<b>" + num(active[1]) + small(u) + "</b></section>" : "");
     v.innerHTML =
       '<div class="regions">' +
       r
@@ -939,9 +939,12 @@ async function start() {
   pick("");
   route();
   window.addEventListener("hashchange", route);
-  window.onresize = () => {
-    if (!q("#finance").hidden && !mode) trend();
-  };
+  // 視窗縮放或捲軸出現都會改變寬度，寬度不符就重畫，右側年份才不會被切
+  new ResizeObserver(() => {
+    const chart = q("#chart"),
+      drawn = chart?.querySelector("svg")?.getAttribute("width");
+    if (!q("#finance").hidden && !mode && drawn && +drawn !== chart.clientWidth) trend();
+  }).observe(q("#finance"));
 }
 start().catch((error) => {
   console.error(error);

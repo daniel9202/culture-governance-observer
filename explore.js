@@ -87,7 +87,7 @@ function png(title, rows, note) {
       const x = 204 + i * step,
         val = parseFloat(String(v).replaceAll(",", ""));
       if (j && isFinite(val)) {
-        ctx.fillStyle = i % 2 ? "#f5e2d7" : "#d7eae5";
+        ctx.fillStyle = i % 2 ? "#f5e2d7" : "#e6d8e8";
         ctx.fillRect(x, y - 17, ((step - 10) * val) / maxima[i], 24);
       }
       text(v, x + 4, y, 14, "#132f37", step - 16);
@@ -146,7 +146,7 @@ function timeline(host, title, unit, series, note, credit) {
   const style = getComputedStyle(document.body);
   const ink = style.color,
     paper = style.backgroundColor;
-  const colors = ["--t", "--o"].map((k) => style.getPropertyValue(k).trim());
+  const colors = ["--viz", "--o"].map((k) => style.getPropertyValue(k).trim());
   const values = series.flatMap((s) => s.points.map((r) => r.value));
   const high = Math.max(...values),
     low = Math.min(...values);
