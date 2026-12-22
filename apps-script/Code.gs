@@ -1,5 +1,5 @@
 const SPREADSHEET_ID = '1ulT-xd19TY7TsUcC9jBjvHh30ZuUnSbja3bJp2fNh_k';
-const BUILD = '2026-12-23-2';
+const BUILD = '2026-12-23-3';
 const REVIEW_SHEET = '審核資料';
 const HEADERS = ['資料類型','收集時間','縣市','發布日期','來源名稱','來源標題','來源網址','審核狀態','AI摘要','AI分類','AI判斷理由','AI信心分數','候選人／提出者','政黨／提出者類型','職務','政策主張／具體訴求','人工備註','審核者','審核時間','發布ID'];
 function duplicateText(value) {
@@ -272,8 +272,14 @@ function readRows_(sheet) {
   return values.slice(1).map((row, index) => rowItem_(headers, row, index + 2));
 }
 
-// 公開的 beta 資料，切塊快取 10 分鐘（CacheService 單一值上限 100KB）。
+// 同一次執行內只解析一次：比對頁每張卡片都會用到。每次呼叫伺服器都是新的執行，不會留到下一次。
+const betaMemo_ = {};
 function betaRecords_(table) {
+  return betaMemo_[table] || (betaMemo_[table] = loadBetaRecords_(table));
+}
+
+// 公開的 beta 資料，切塊快取 10 分鐘（CacheService 單一值上限 100KB）。
+function loadBetaRecords_(table) {
   if (!Object.prototype.hasOwnProperty.call(TABLES, table)) throw new Error('不支援的目的資料表：' + table);
   const cache = CacheService.getScriptCache(), prefix = 'beta2_' + table + '_';
   const meta = cache.get(prefix + 'n');
