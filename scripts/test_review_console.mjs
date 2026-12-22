@@ -8,12 +8,17 @@ import vm from 'node:vm';
 const read = path => fs.readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 
 class Sheet {
-  constructor(name, rows) { this.name = name; this.rows = rows; }
+  // 格線大小和真的 Sheet 一樣有上限，超出就報錯；預設剛好等於現有資料。
+  constructor(name, rows, maxRows = rows.length, maxColumns = Math.max(1, ...rows.map(r => r.length))) { Object.assign(this, {name, rows, maxRows, maxColumns}); }
   getLastRow() { let n = this.rows.length; while (n && !this.rows[n - 1].some(v => v !== '' && v !== undefined)) n--; return n; }
   getLastColumn() { return Math.max(0, ...this.rows.map(r => r.length)); }
-  getMaxRows() { return 1000; }
+  getMaxRows() { return Math.max(this.maxRows, this.rows.length); }
+  getMaxColumns() { return Math.max(this.maxColumns, this.getLastColumn()); }
+  insertRowsAfter(after, n) { assert.equal(after, this.getMaxRows()); this.maxRows = after + n; }
+  insertColumnsAfter(after, n) { assert.equal(after, this.getMaxColumns()); this.maxColumns = after + n; }
   setFrozenRows() {}
   getRange(row, col, h = 1, w = 1) {
+    if (row < 1 || col < 1 || row + h - 1 > this.getMaxRows() || col + w - 1 > this.getMaxColumns()) throw new Error('範圍超出工作表：' + [this.name, row, col, h, w].join());
     const sheet = this, text = v => v instanceof Date ? v.toISOString() : v === undefined ? '' : String(v).replace(/^'/, '');
     return {
       getDisplayValues: () => Array.from({length: h}, (_, i) => Array.from({length: w}, (_, j) => text(sheet.rows[row - 1 + i]?.[col - 1 + j]))),
@@ -34,7 +39,7 @@ export function createConsole() {
   const context = vm.createContext({
     console, URL,
     SpreadsheetApp: {
-      openById: () => ({getSheetByName: n => sheets[n] || null, insertSheet: n => sheets[n] = new Sheet(n, [])}),
+      openById: () => ({getSheetByName: n => sheets[n] || null, insertSheet: n => sheets[n] = new Sheet(n, [], 1000, 26)}),
       flush() {}, newDataValidation: () => ({requireValueInList() { return this; }, setAllowInvalid() { return this; }, build() {}}), CopyPasteType: {}
     },
     LockService: {getScriptLock: () => ({waitLock() {}, releaseLock() {}})},

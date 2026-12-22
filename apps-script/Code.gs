@@ -1,5 +1,5 @@
 const SPREADSHEET_ID = '1ulT-xd19TY7TsUcC9jBjvHh30ZuUnSbja3bJp2fNh_k';
-const BUILD = '2026-12-23-1';
+const BUILD = '2026-12-23-2';
 const REVIEW_SHEET = '審核資料';
 const HEADERS = ['資料類型','收集時間','縣市','發布日期','來源名稱','來源標題','來源網址','審核狀態','AI摘要','AI分類','AI判斷理由','AI信心分數','候選人／提出者','政黨／提出者類型','職務','政策主張／具體訴求','人工備註','審核者','審核時間','發布ID'];
 function duplicateText(value) {
@@ -147,6 +147,7 @@ function splitReview(payload) {
     ensureReviewStatusValidation_(sheet);
     const startRow = sheet.getLastRow() + 1;
     const lastColumn = Math.max(sheet.getLastColumn(), HEADERS.length);
+    ensureGrid_(sheet, startRow + items.length - 1, lastColumn);
     sheet.getRange(row, 1, 1, lastColumn).copyTo(sheet.getRange(startRow, 1, items.length, lastColumn), SpreadsheetApp.CopyPasteType.PASTE_FORMAT, false);
     const reviewer = Session.getActiveUser().getEmail() || 'Google 審核者';
     const reviewedAt = new Date();
@@ -199,13 +200,21 @@ const TABLES = {
 const DEFAULT_TABLE = {'民間政策訴求': 'civic_policy_calls', '公民政策倡議': 'civic_policy_calls', '地方文化議題': 'local_cultural_issues'};
 const BETA_DATA_URL = 'https://raw.githubusercontent.com/daniel9202/culture-governance-observer/beta/data/';
 
+// getRange 超出格線會直接報錯，寫到新的列或欄之前先把格線補足。
+function ensureGrid_(sheet, rows, columns) {
+  const maxRows = sheet.getMaxRows(), maxColumns = sheet.getMaxColumns();
+  if (rows > maxRows) sheet.insertRowsAfter(maxRows, rows - maxRows);
+  if (columns > maxColumns) sheet.insertColumnsAfter(maxColumns, columns - maxColumns);
+}
+
 function reviewSheet_() {
   return SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(REVIEW_SHEET);
 }
 
 // 依欄名找欄位；比對欄位不存在時建在 AR:AV（該處欄名必須是空的才寫）。
 function compareColumns_(sheet, create) {
-  const lastColumn = Math.max(sheet.getLastColumn(), COMPARE_FIRST_COLUMN + COMPARE_HEADERS.length - 1);
+  if (create) ensureGrid_(sheet, 1, COMPARE_FIRST_COLUMN + COMPARE_HEADERS.length - 1);
+  const lastColumn = sheet.getLastColumn();
   const headers = sheet.getRange(1, 1, 1, lastColumn).getDisplayValues()[0];
   const map = {};
   headers.forEach((header, index) => { if (header && !(header in map)) map[header] = index + 1; });
@@ -460,6 +469,7 @@ function ensureSheet_(name, headers) {
 // 全部以純文字寫入，避免「=」開頭的內容變成公式、日期或數字被改格式。
 function appendText_(sheet, rows) {
   if (!rows.length) return;
+  ensureGrid_(sheet, sheet.getLastRow() + rows.length, rows[0].length);
   const range = sheet.getRange(sheet.getLastRow() + 1, 1, rows.length, rows[0].length);
   range.setNumberFormat('@');
   range.setValues(rows.map(row => row.map(value => String(value === undefined || value === null ? '' : value).slice(0, 5000))));
@@ -606,7 +616,7 @@ function setReportState_(report, state) {
   if (!current.length) throw new Error('這則回報已處理或已變更，請重新整理。');
   const headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getDisplayValues()[0];
   let column = headers.indexOf(REPORT_STATE) + 1;
-  if (!column) { column = headers.length + 1; sheet.getRange(1, column).setValue(REPORT_STATE); }
+  if (!column) { column = headers.length + 1; ensureGrid_(sheet, 1, column); sheet.getRange(1, column).setValue(REPORT_STATE); }
   const target = current.find(row => row.rowNumber === report.rowNumber) || current[0];
   sheet.getRange(target.rowNumber, column).setValue(state);
 }
@@ -623,6 +633,7 @@ function sendToCompare(payload) {
     const report = kind === 'report' ? reportRows_().find(row => row.fingerprint === payload.fingerprint && !row.state) : null;
     if (kind === 'report' && !report) throw new Error('這則回報已處理或已變更，請重新整理。');
     const columns = compareColumns_(sheet, true), row = sheet.getLastRow() + 1;
+    ensureGrid_(sheet, row, 1);
     const content = {};
     TABLES[table].fields.forEach(field => { if (record[field]) content[field] = record[field]; });
     const type = {civic_policy_calls: '民間政策訴求', local_cultural_issues: '地方文化議題'}[table] || '候選人政見';
