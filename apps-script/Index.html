@@ -41,7 +41,7 @@ const v=view,a=fields(0),key=keyOf(v,a),mine=++seq,asked=epoch;
 if(!quiet){painted=false;$('loadMore').classList.add('hidden');if($('list').querySelector('article'))$('list').classList.add('updating');else{$('list').className='loading';$('list').textContent='正在載入…'}}
 $('sync').textContent=quiet?'背景更新中…':'載入中…';let data;
 try{data=await request(v,a)}catch(e){if(mine!==seq)return;$('sync').textContent='';if(quiet){stale=true;say('背景更新失敗，目前顯示的是稍早的資料：'+esc(e.message||e))}else{$('list').className='';$('list').innerHTML='<div class="empty">'+esc(e.message||e)+'</div>'}return}
-if(mine!==seq)return;$('sync').textContent='';const old=asked!==epoch;
+if(mine!==seq){if(view!==v&&!stash[v])ready[v]={key,data,at:Date.now(),stale:asked!==epoch};return}$('sync').textContent='';const old=asked!==epoch;
 if(quiet&&(old||pendingWrites[v])){stale=true;if(!pendingWrites[v])load(true);return}
 if(!quiet)paint(data,key);
 else if(JSON.stringify(data)===shownSig){loadedAt=Date.now();stale=false}
@@ -52,7 +52,7 @@ if(old)load(true);else if(!preloaded){preloaded=true;preload()}}
 async function preload(){for(const v of VIEWS){if(v===view||stash[v]||ready[v])continue;const a=Object.assign(fields(0),{status:STATUSES[v][0]||''}),asked=epoch;try{const data=await request(v,a);ready[v]={key:keyOf(v,a),data,at:Date.now(),stale:asked!==epoch}}catch(e){/* 切過去時會再載入並顯示錯誤 */}}}
 function setView(next){if(next===view&&painted){load();return}
 const list=$('list');if(painted&&next!==view){const nodes=document.createDocumentFragment();nodes.append(...list.childNodes);stash[view]={nodes,state,key:shownKey,sig:shownSig,status:$('status').value,at:loadedAt,stale,paged,y:window.scrollY}}
-view=next;seq++;painted=false;reloadLater=false;$('sync').textContent='';say('');list.className='';list.textContent='';$('loadMore').disabled=false;$('loadMore').classList.add('hidden');
+view=next;seq++;painted=false;reloadLater=false;$('sync').textContent='';say('');list.className='';list.textContent='';$('loadMore').disabled=false;$('loadMore').classList.add('hidden');$('stats').innerHTML='';$('listCount').textContent='';
 VIEWS.forEach(x=>$(x+'Tab').classList.toggle('active',next===x));['query','city','sort'].forEach(id=>$(id).disabled=!isList(next));$('status').innerHTML=STATUSES[next].map(k=>'<option value="'+k+'">'+(next==='batch'&&k==='pending'?'待核對':labels[k])+'</option>').join('');$('status').disabled=STATUSES[next].length<2;$('manualNoteFilter').disabled=next!=='sources';$('hint').textContent=HINTS[next];
 const kept=stash[next];delete stash[next];if(kept&&kept.status)$('status').value=kept.status;const key=keyOf(next,fields(0));
 if(kept){list.append(kept.nodes);state=kept.state;shownKey=kept.key;shownSig=kept.sig;loadedAt=kept.at;stale=kept.stale;paged=kept.paged;painted=true;renderStats(state.counts);if(isList(next))updateSummary();else $('listCount').textContent='';window.scrollTo(0,kept.y);const done=later[next]||[];delete later[next];done.forEach(f=>f());if(view!==next)return;if(shownKey!==key)load();else if(stale||Date.now()-loadedAt>FRESH)load(true);return}
