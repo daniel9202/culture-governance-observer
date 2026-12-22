@@ -8,7 +8,7 @@ import {
   remember,
   study,
 } from "./explore.js?v=20261222-2";
-import { observe, sections } from "./observatory.js?v=20261222-2";
+import { observe, sections } from "./observatory.js?v=20261223-1";
 function countyMap(g) {
   let lines = "",
     shapes = "",
@@ -113,7 +113,7 @@ async function start() {
       "data/governments.json",
       "data/region_metrics.json",
       "map-geometry.json",
-      "data/research.json?v=20261222-1",
+      "data/research.json?v=20261223-1",
     ].map(loadJson),
   );
   const db = research.records;
