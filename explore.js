@@ -1,3 +1,4 @@
+export { encodeCSV, save, select, ext, esc, num };
 // Hash parameters keep public Pages links portable between beta and production.
 const q = (s) => document.querySelector(s);
 const esc = (s) =>
@@ -339,7 +340,7 @@ export function histories(host, controls, title, unit, groups, note, credit, pre
     const extra = list.map((k) => caveats[k] || "").join("");
     const supplement = list.some((k) => groups[k].some((r) => r.source_url.includes("sqno=48#")));
     let context = note;
-    if (supplement) context = "補充資料採文化部《2023/2024 文化參與概況》表 1（暫時性資料）。";
+    if (supplement && unit === "%") context = "補充資料採文化部《2023/2024 文化參與概況》表 1（暫時性資料）。";
     if (list.includes("繪畫書法類"))
       context += "2023/24 年繪畫書法類採概況表 30.0%，年度明細表 E-1-13 為 25.9%。";
     onSelect?.(primary.value, groups[primary.value].at(-1));
@@ -576,7 +577,7 @@ export function compare(host, db, regions, local, initial) {
       ].map((x) => +x.toFixed(2)),
     };
   });
-  host.innerHTML = `<a class="back" href="#local">← 地方文化政策</a><h1>縣市文化資源比較</h1>
+  host.innerHTML = `<a class="back" href="#local">← 地方文化政策</a><h1>縣市文化資源比較</h1><a href="#resources">查看歷年趨勢 →</a>
  <p>2024 年共同資料年度 · 人均指標以同年 12 月底戶籍人口計算。展演場所包括學校、戶外場地等。</p>
  <div class="choices"></div><div class="study compare-layout"><div><h3>選擇 2 至 4 個縣市</h3>
  <div class="city-options"></div><p role="status"></p>
@@ -724,6 +725,11 @@ export async function find(host, db, reports, regions, load) {
         "local-3": "文化場館",
         "local-4": "藝文活動",
         "local-5": "文化資產",
+        institutions: "文化部與所屬機構預算 行政法人 基金會 預算書",
+        resources: "縣市文化資源歷年比較 人均 場地 活動",
+        tracking: "全國文化會議政策追蹤 提問 建議 政府回應 辦理情形",
+        frequency: "文化參與頻率 電影 閱讀 戲劇 博物館",
+        downloads: "資料下載中心 CSV 圖表 來源 統計方法",
         compare: "縣市比較 人均文化預算 每十萬人展演場所",
         "reports-1": "文化幣使用報告",
         "reports-2": "文化內容消費趨勢調查",

@@ -831,6 +831,80 @@ def build_research():
     return output
 
 
+def build_observatory():
+    specs = {
+        "budget_books": ("book_id", "category agency year document pages sha256 source_url file_url"),
+        "institution_amounts": ("agency scope year", "thousand book_id page source_url"),
+        "conference_tracking": ("record_id", "edition stage record_type topic source_no pdf_pages text response_column_label document source_url"),
+        "resource_history": ("city year", "budget venues events attendance_thousand budget_url venues_url events_url"),
+        "participation_frequency": ("activity year", "period value unit table source_url"),
+    }
+    hosts = set(("www.moc.gov.tw file.moc.gov.tw www.ncfta.gov.tw www.nmp.gov.tw www.nmtl.gov.tw "
+                 "www.ntmofa.gov.tw www.bamid.gov.tw www.nhrm.gov.tw www.ntm.gov.tw www.nmth.gov.tw "
+                 "www.ntcri.gov.tw tcdbdata.ntcri.gov.tw www.npac-ntch.org npac-www-file.npac-ntch.org "
+                 "mpfroc.org clab.org.tw cms.clab.org.tw www.tfaf.org.tw themefile.culture.tw "
+                 "stat.moc.gov.tw www.ris.gov.tw").split())
+    data = {}
+    for name, (identity, required) in specs.items():
+        data[name] = records = rows(name + ".csv")
+        seen = set()
+        if not records:
+            raise ValueError(name)
+        for i, r in enumerate(records, 2):
+            key = tuple(r[k] for k in identity.split())
+            if not all(key) or key in seen or not all(r[k] for k in required.split()):
+                raise ValueError(f"{name}:{i} 重複或缺少欄位")
+            seen.add(key)
+            for k, v in r.items():
+                if k.endswith("_url") and v:
+                    u = urlparse(v)
+                    if u.scheme not in ("https", "http") or u.netloc not in hosts:
+                        raise ValueError(f"{name}:{i} 非核准來源 {u.hostname}")
+                if k in ("pages", "page", "year", "value", "budget", "venues", "events", "attendance_thousand", "thousand"):
+                    if not 0 <= float(v) < 1e13:
+                        raise ValueError(f"{name}:{i} 數值異常")
+    books = {r["book_id"]: r for r in data["budget_books"]}
+    for key, book in books.items():
+        if len(book["sha256"]) != 64 or not book["sha256"].startswith(key):
+            raise ValueError(key)
+    for r in data["institution_amounts"]:
+        b = books[r["book_id"]]
+        if not 1 <= int(r["page"]) <= int(b["pages"]) or r["source_url"] != b["file_url"] + "#page=" + r["page"]:
+            raise ValueError(r["agency"])
+    # 2023 年決算分項合計較原書總計多 1 千元，保留原列值。
+    for scope, totals in [("主管歲出預算", {2024: 25918353, 2025: 27904821, 2026: 26252879}),
+                          ("主管歲出決算", {2023: 20718135, 2024: 25689621})]:
+        for year, total in totals.items():
+            items = [int(r["thousand"]) for r in data["institution_amounts"]
+                     if r["scope"] == scope and int(r["year"]) == year]
+            if len(items) != 11 or sum(items) != total:
+                raise ValueError(f"{year} {scope} 未平衡")
+    replies = {r["record_id"]: r for r in data["conference_tracking"]}
+    for key, r in replies.items():
+        parent = replies[r["response_shared_with"] or key]
+        if not parent["response_full"] or parent["document"] != r["document"]:
+            raise ValueError(key)
+    local = {(r["city"], r["year"]): r for r in rows("governments.csv")}
+    for r in data["resource_history"]:
+        if local[r["city"], r["year"]]["cultural_expenditure_budget"] != r["budget"]:
+            raise ValueError(r["city"])
+        if r["population"]:
+            if not r["population_url"] or round(int(r["budget"]) / int(r["population"]), 2) != float(r["per_capita"]):
+                raise ValueError(r["city"])
+        elif r["per_capita"] or r["population_url"]:
+            raise ValueError(r["city"])
+    for year, total in enumerate([23561236, 23375314, 23264640, 23420442, 23400220], 2020):
+        values = [int(r["population"]) for r in data["resource_history"] if int(r["year"]) == year]
+        if len(values) != 22 or sum(values) != total:
+            raise ValueError(f"{year} 年底人口")
+    for r in data["participation_frequency"]:
+        year = int(r["year"])
+        if year == 2022 or r["period"] != f"{year}–{year+1}" or r["unit"] not in ("小時／週", "次／年"):
+            raise ValueError(r["period"])
+    return data
+
+
+
 def write(name, records, **meta):
     payload = {"schema_version": "1.1", "last_updated": date.today().isoformat(), **meta, "records": records}
     (OUTPUT / name).write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -857,6 +931,7 @@ if __name__ == "__main__":
     write("governments.json", build_governments())
     write("central_finance.json", build_central_finance())
     write("policy_reports.json", build_policy_reports())
+    write("observatory.json", build_observatory(), checked_on="2026-12-22")
     write("research.json", build_research(), checked_on="2026-12-22")
     write("region_metrics.json", build_region_metrics())
     write("pledge_fulfillment.json", fulfillment)

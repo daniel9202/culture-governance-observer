@@ -1314,6 +1314,28 @@
       .study .bar {grid-template-columns:minmax(105px, 1.35fr) minmax(50px,3fr) minmax(80px,auto)}
       .study .bar:first-child i::before {background:var(--t)}
       .study .bar b {white-space:nowrap}
+      .observatory {line-height:1.8;overflow-wrap:anywhere}
+      .observatory h2 {font-size:24px;margin:24px 0 12px}
+      .observatory h3,.observatory p,.observatory .study h2 {margin:0 0 10px}
+      .observatory :is(select,input) {min-width:0;max-width:100%}
+      .observatory .choices[hidden] {display:none}
+      .observatory .study {grid-template-columns:minmax(215px,1fr) minmax(0,2.4fr);gap:4%;border-block:1px solid var(--t);padding:24px 0}
+      .observatory :is(.entry,.ledger>div) {display:flex;justify-content:space-between;gap:12px 24px;align-items:center;flex-wrap:wrap;padding:14px 0;border-top:1px solid color-mix(in srgb,var(--t) 30%,transparent)}
+      .observatory .entry>div:first-child {flex:1 1 300px}
+      .observatory :is(.entry,summary) b,.observatory small {display:block}
+      .observatory .results details {border-top:1px solid color-mix(in srgb,var(--t) 30%,transparent)}
+      .observatory .results summary {padding:16px 0;cursor:pointer}
+      .observatory .results summary small {display:inline;color:var(--t)}
+      .observatory .pair {display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:20px 0;border-top:1px dotted var(--t)}
+      .observatory .pair p {white-space:pre-line}
+      .observatory .pair h3 {color:var(--t)}
+      .observatory .pair>div+div h3 {color:var(--o)}
+      .observatory .ledger {font-variant-numeric:tabular-nums}
+      .observatory .directory {margin:20px 0;scroll-margin-top:18px}
+      @media(max-width:850px){
+        .observatory .study,.observatory .pair {grid-template-columns:minmax(0,1fr);gap:12px}
+        .observatory .entry .choices {margin:0}
+      }
       #extra h1 {font-size:clamp(26px,3vw,40px);margin:18px 0}
       #extra .city-options {display:grid;grid-template-columns:repeat(auto-fit,minmax(82px,1fr));gap:6px}
       .compare-map {margin:14px auto}
@@ -1398,7 +1420,7 @@
         <a class="back" href="#home">← 首頁</a>
         <div class="lead">
           <h1>地方文化政策</h1>
-          <p>選擇縣市，再按主題與全台比較。</p>
+          <p>選擇縣市，再按主題與全台比較。　<a href="#resources">比較縣市歷年文化資源 →</a></p>
         </div>
         <div class="atlas">
           <div>
@@ -1432,6 +1454,7 @@
         <div class="lead">
           <h1>全國文化會議</h1>
           <p>按屆次查閱會議實錄、政策建議與政府回應。文件在新分頁開啟。</p>
+          <p><a href="#tracking">比對政策建議、政府回應與辦理情形 →</a></p>
           <div id="conference-years" role="navigation" aria-label="全國文化會議屆次"></div>
         </div>
         <div class="conference-files">
@@ -1478,6 +1501,7 @@
         <div class="row archive">
           <h2>研究資料庫<small>RESEARCH LIBRARY</small></h2>
           <div class="tools">
+            <a href="#downloads">資料下載中心 ↓</a>
             <input id="search" type="search" aria-label="搜尋研究資料庫" placeholder="搜尋報告或期刊" />
           </div>
         </div>
@@ -1522,6 +1546,6 @@
       </p>
     </footer>
     <script src="nav.js?v=20261218-1"></script>
-    <script type="module" src="app.js?v=20261222-1"></script>
+    <script type="module" src="app.js?v=20261222-2"></script>
   </body>
 </html>

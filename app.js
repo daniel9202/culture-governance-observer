@@ -7,7 +7,8 @@ import {
   params,
   remember,
   study,
-} from "./explore.js?v=20261222-1";
+} from "./explore.js?v=20261222-2";
+import { observe, sections } from "./observatory.js?v=20261222-2";
 function countyMap(g) {
   let lines = "",
     shapes = "",
@@ -599,6 +600,7 @@ async function start() {
       article.innerHTML += "<p>文化內容策進院出版。按年報版本排列，可直接開啟官方 PDF。檔案較大，使用手機時請留意流量。</p>";
       return;
     }
+    if (i === 4) article.insertAdjacentHTML("beforeend", '<p><a href="#frequency">查看各類活動參與頻率與閱讀時數 →</a></p>');
     study(article, i, db);
   }
   let page = 0;
@@ -745,10 +747,12 @@ async function start() {
     );
   const centralTopics = [
     ["中央文化財政", "中央與地方的預算、決算與支出占比", "2011–2024　數據", "central-0"],
+    ["文化部與所屬機構預算", "機關歲出、法人支出與原始預算書", "2016–2027　目錄", "institutions"],
     ["中央補助", "社區營造、博物館及地方文化館的補助與配合款", "2024　數據", "central-2"],
     ["文化幣", "文化禮金季度與年度使用報告", `文化部　${countSeries(1)} 份`, "reports-1"],
     ["文化內容消費", "臺灣文化內容消費趨勢調查", `文策院　${countSeries(2)} 份`, "reports-2"],
     ["文化參與調查", "歷年參與率、年齡層與活動類型", "文化部　10 期", "reports-4"],
+    ["文化參與頻率", "觀影、閱讀、表演和博物館等 14 項活動", "文化部　6 期", "frequency"],
     ["文化創意產業", "臺灣文化創意產業發展年報", `文策院　${countSeries(3)} 份`, "reports-3"],
   ];
   q(".centralGrid").innerHTML = centralTopics
@@ -811,7 +815,7 @@ async function start() {
       cent = key === "central" || m?.[1] === "central",
       presidential = key === "presidential",
       election = key === "election" || presidential,
-      extra = ["compare", "journal", "find"].includes(key),
+      extra = Object.hasOwn(sections, key) || ["compare", "journal", "find"].includes(key),
       conference = conferenceRoutes.has(key),
       home = !(cent || local || election || conference || book || extra);
     for (const id of ["topics", "library"]) q("#" + id).hidden = !home;
@@ -834,11 +838,11 @@ async function start() {
       .forEach((a) => {
         if (
           a.hash ===
-          (book || key === "journal"
+          (book || ["journal", "downloads", "frequency"].includes(key)
             ? "#library"
-            : local || key === "compare"
+            : local || ["compare", "resources"].includes(key)
               ? "#local"
-              : cent
+              : cent || key === "institutions"
                 ? "#central"
                 : election ? "#election" : "#" + key)
         )
@@ -853,6 +857,8 @@ async function start() {
     extraPage.hidden = !extra;
     extraPage.replaceChildren();
     if (extra) {
+      if (Object.hasOwn(sections, key))
+        observe(extraPage, key, loadJson, { ...db, central: national.records, reports: library.records });
       if (key === "compare") compare(extraPage, db, regions, localData.records);
       if (key === "journal") journal(extraPage, db);
       if (key === "find")
