@@ -535,7 +535,8 @@ body.h4{--ink:#132f37;--paper:#fffefa;--surface:#fffefa;--tint:#eef5f2;--lime:#0
 .h4-brand svg{width:46px;color:var(--brand-mark)}
 .h4-brand small{display:block;margin-top:6px;font:600 10px Arial,sans-serif;letter-spacing:1.1px;color:var(--brand-caption)}
 .h4-links{display:flex;gap:2.5vw;font-weight:500}
-.h4-links a{text-decoration:none}
+.h4-links a{text-decoration:none;white-space:nowrap}
+@media(min-width:961px) and (max-width:1150px){.h4-links{gap:15px;font-size:15px}}
 .h4-links a:hover,.h4-links a[aria-current]{text-decoration:underline;text-underline-offset:7px}
 .h4-links a[aria-current]{color:var(--teal)}
 .h4 .h4-menu{color:var(--ink);border:1px solid #a1b4b3;border-radius:4px;background:#fff}

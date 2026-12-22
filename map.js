@@ -53,7 +53,7 @@ const townshipNote=city=>{
   const recorded=townshipIn(city).length,registered=townshipRegisteredIn(city).length;
   if(!registered)return '';
   return recorded
-    ?`<a class="map-detail-switch" href="mayors.html?city=${encodeURIComponent(city)}">本縣另有 ${recorded} 位縣轄市長候選人提出文化政策 →</a>`
+    ?`<a class="map-detail-switch" href="mayors.html?city=${encodeURIComponent(city)}">本縣另有 ${recorded} 位已收錄的縣轄市長候選人 →</a>`
     :`<span class="map-district-note">本縣另有 ${registered} 位縣轄市長登記參選，尚未收錄文化政策。</span>`;
 };
 const sameCandidate=(registeredName,name)=>registeredName===name||registeredName.startsWith(name);
@@ -95,7 +95,7 @@ function drawMap(){
   const insets=geometry.insets.map(inset=>{const [x,y,w,h]=inset.box,[lx,ly,anchor]=inset.label_at;return `<rect class="inset-frame" x="${x}" y="${y}" width="${w}" height="${h}"/><text class="inset-label" x="${lx}" y="${ly}" text-anchor="${anchor}">${esc(inset.label)}</text>`}).join('');
   const shapes=geometry.counties.map(county=>{
     const count=(groups.get(county.name)||[]).length;
-    return `<path class="county${county.name===activeCity?' is-active':''}${office==='mayor'&&incumbentMayor(county.name)?' is-incumbent':''}" d="${county.d}" data-city="${esc(county.name)}" tabindex="0" role="button" aria-label="${esc(county.name)}：${count?`${count} 位${OFFICES[office].label}候選人提出文化政策`:'尚未收錄'}"></path>`;
+    return `<path class="county${county.name===activeCity?' is-active':''}${office==='mayor'&&incumbentMayor(county.name)?' is-incumbent':''}" d="${county.d}" data-city="${esc(county.name)}" tabindex="0" role="button" aria-label="${esc(county.name)}：${count?`已收錄 ${count} 位${OFFICES[office].label}候選人的文化政策`:'尚未收錄'}"></path>`;
   }).join('');
   const mark=office==='councilor'?countBadge:dots;
   const markers=geometry.counties.map(county=>{
@@ -108,7 +108,7 @@ function drawMap(){
     const labelY=list.length?y+(office==='councilor'?19:17):y,labelX=align==='start'?x-5.5:align==='end'?x+5.5:x;
     return `<g class="map-marker${list.length?'':' is-empty'}" data-city="${esc(county.name)}">${leader}${list.length?mark(list,x,y,align):''}<text class="map-label" x="${labelX}" y="${labelY}" text-anchor="${textAnchor}">${esc(county.name)}</text></g>`;
   }).join('');
-  svg.innerHTML=`<title id="mapTitle">台灣各縣市${OFFICES[office].label}候選人文化政策提出情形</title>${insets}<g class="counties">${shapes}</g><g class="districts"></g><g class="district-labels"></g><path class="county-outline county-outline-hover" d=""/><path class="county-outline county-outline-active" d="${esc(geometry.counties.find(county=>county.name===activeCity)?.d||'')}"/><g class="markers">${markers}</g>`;
+  svg.innerHTML=`<title id="mapTitle">台灣各縣市${OFFICES[office].label}候選人文化政策收錄情形</title>${insets}<g class="counties">${shapes}</g><g class="districts"></g><g class="district-labels"></g><path class="county-outline county-outline-hover" d=""/><path class="county-outline county-outline-active" d="${esc(geometry.counties.find(county=>county.name===activeCity)?.d||'')}"/><g class="markers">${markers}</g>`;
   svg.querySelectorAll('.county').forEach(node=>{
     const choose=()=>selectCity(node.dataset.city);
     node.addEventListener('click',choose);
@@ -216,7 +216,7 @@ function townshipShapesFor(city){
   if(office!=='mayor'||!city)return '';
   return [...townshipShapes.values()].filter(shape=>shape.city===city).map(shape=>{
     const count=townshipCandidates(shape).length;
-    return `<path class="map-district-shape is-township${count?' has-records':''}${shape.id===activeTownship?' is-active':''}" d="${shape.d}" data-township="${esc(shape.id)}" aria-label="${esc(shape.town)}：${count?`${count} 位縣轄市長候選人提出文化政策`:'尚未收錄'}"></path>`;
+    return `<path class="map-district-shape is-township${count?' has-records':''}${shape.id===activeTownship?' is-active':''}" d="${shape.d}" data-township="${esc(shape.id)}" aria-label="${esc(shape.town)}：${count?`已收錄 ${count} 位縣轄市長候選人的文化政策`:'尚未收錄'}"></path>`;
   }).join('');
 }
 
@@ -224,7 +224,7 @@ function districtShapesFor(city){
   if(office!=='councilor'||districtLayer!=='region'||!city)return '';
   return [...districtShapes.values()].filter(shape=>shape.city===city).map(shape=>{
     const count=shapeCandidates(shape).length;
-    return `<path class="map-district-shape${count?' has-records':''}${shape.approximate?' is-approximate':''}${shape.id===activeDistrict?' is-active':''}" d="${shape.d}" data-shape="${esc(shape.id)}" aria-label="${esc(shapeLabel(shape))}：${count?`${count} 位候選人提出文化政策`:'尚未收錄'}"></path>`;
+    return `<path class="map-district-shape${count?' has-records':''}${shape.approximate?' is-approximate':''}${shape.id===activeDistrict?' is-active':''}" d="${shape.d}" data-shape="${esc(shape.id)}" aria-label="${esc(shapeLabel(shape))}：${count?`已收錄 ${count} 位候選人的文化政策`:'尚未收錄'}"></path>`;
   }).join('');
 }
 
@@ -256,7 +256,7 @@ function showTownshipTooltip(id,event){
   const list=townshipCandidates(shape),total=townshipRegistered(shape).length;
   tip.innerHTML=`<strong>${esc(shape.city)}${esc(shape.town)}</strong>`
     +`<span class="tip-source">縣轄市・不屬於縣市長選舉</span>`
-    +`<div class="tip-row is-current"><span class="tip-office">縣轄市長</span><span class="tip-count"><b>${list.length}</b> / ${total} 位已提出</span>`
+    +`<div class="tip-row is-current"><span class="tip-office">縣轄市長</span><span class="tip-count"><b>${list.length}</b> / ${total} 位已收錄</span>`
     +`<span class="tip-note">${list.length?nameList(list,6):'本市尚未收錄文化政策'}</span></div>`;
   tip.hidden=false;moveTooltip(event);
 }
@@ -294,7 +294,7 @@ function showDistrictTooltip(id,event){
   const scope=shape.districts.length===1?districtScope(shape.districts[0]):`${shape.districts.length} 個選舉區`;
   tip.innerHTML=`<strong>${esc(shape.city)}${esc(shapeLabel(shape))}</strong>`
     +`<span class="tip-source">${esc(scope)}${shape.approximate?'：公告以村里劃分，本站無村里圖資，圖形為整個鄉鎮市區':''}・應選 ${shape.seats} 席</span>`
-    +`<div class="tip-row is-current"><span class="tip-office">議員</span><span class="tip-count"><b>${list.length}</b> / ${total} 位已提出</span>`
+    +`<div class="tip-row is-current"><span class="tip-office">議員</span><span class="tip-count"><b>${list.length}</b> / ${total} 位已收錄</span>`
     +`<span class="tip-note">${list.length?nameList(list,6):'本選舉區尚未收錄文化政策'}</span></div>`;
   tip.hidden=false;moveTooltip(event);
 }
@@ -303,7 +303,7 @@ function tooltipRow(key,city,label){
   const proposed=layerProposed(key,city).length,total=layerRegistered(key,city).length,missing=unrecorded(key,city);
   const bar=`<span class="tip-bar"><span style="width:${Math.min(proposed/Math.max(total,1),1)*100}%"></span></span>`;
   const note=!total?'名冊無資料':!missing.length?'登記參選人皆已收錄':key==='mayor'?`未收錄：${nameList(missing,6)}`:`未收錄 ${missing.length} 位${districtNote(city)}`;
-  return `<div class="tip-row${key===office?' is-current':''}"><span class="tip-office">${label}</span><span class="tip-count"><b>${proposed}</b> / ${total} 位已提出</span>${bar}<span class="tip-note">${note}</span></div>`;
+  return `<div class="tip-row${key===office?' is-current':''}"><span class="tip-office">${label}</span><span class="tip-count"><b>${proposed}</b> / ${total} 位已收錄</span>${bar}<span class="tip-note">${note}</span></div>`;
 }
 // 議員：該縣市共幾個選舉區、其中幾個已有收錄的候選人（選舉區數含原住民選舉區）
 function districtNote(city){
@@ -423,7 +423,7 @@ function renderDetail(){
   const townshipLine=office==='mayor'&&!shape&&!town?townshipNote(city):'';
   const regionLink=`<a class="map-detail-link" href="${regionUrl(city)}">${esc(city)}地方頁：預算、統計與全部候選人 →</a>`;
   const foot=switchLink||incumbentNote||townshipLine?`<div class="map-detail-foot">${switchLink}${townshipLine}${incumbentNote}</div>`:'';
-  if(!city){detail.innerHTML='<p class="kicker">選擇縣市</p><h2>從地圖開始</h2><p class="map-detail-lead">點選地圖上的縣市，查看提出文化政策的候選人與政黨。</p>';return}
+  if(!city){detail.innerHTML='<p class="kicker">選擇縣市</p><h2>從地圖開始</h2><p class="map-detail-lead">點選地圖上的縣市，查看已收錄文化政策的候選人與政黨。</p>';return}
   const head=town
     ?`<p class="kicker">${esc(city)} / 縣轄市長</p><h2>${esc(town.town)}</h2>`
       +`<p class="map-detail-scope">縣轄市，不屬於縣市長選舉</p>`
@@ -436,7 +436,7 @@ function renderDetail(){
   const incumbentBlock=office==='mayor'&&!shape&&!town?(mayorIncumbents.get(city)||[]).map(incumbentCard).join(''):'';
   const electedBlock=office==='mayor'&&!shape?electedMayorBlock(city,town):'';
   detail.innerHTML=head+electedBlock+incumbentBlock+(list.length
-    ?`<p class="map-detail-lead">登記參選 ${total} 位，其中 ${list.length} 位提出文化政策，共 ${list.reduce((sum,item)=>sum+item.recordCount,0)} 筆紀錄。</p>${office==='councilor'&&!shape?districtGroups(list,city):`<div class="map-candidates">${list.map(item=>candidateCard(item,{district:!shape})).join('')}</div>`}${missingNote}${regionLink}`
+    ?`<p class="map-detail-lead">登記參選 ${total} 位，本站已收錄其中 ${list.length} 位的文化政策，共 ${list.reduce((sum,item)=>sum+item.recordCount,0)} 筆紀錄。</p>${office==='councilor'&&!shape?districtGroups(list,city):`<div class="map-candidates">${list.map(item=>candidateCard(item,{district:!shape})).join('')}</div>`}${missingNote}${regionLink}`
     :`<p class="map-detail-lead">登記參選 ${total} 位，目前尚未收錄符合口徑的文化政策。這不代表候選人沒有提出，只是本站還沒有可查核的資料。</p>${office==='mayor'&&missing.length?`<p class="map-detail-missing">登記參選人：${nameList(missing,12)}</p>`:''}${regionLink}`)+foot;
   detail.querySelector('[data-back]')?.addEventListener('click',()=>{activeDistrict='';activeTownship='';renderDistricts();renderDetail()});
   detail.querySelector('[data-switch]:not([data-back])')?.addEventListener('click',event=>setOffice(event.currentTarget.dataset.switch));
@@ -490,7 +490,7 @@ function renderLegend(){
   if(office==='councilor'){
     document.getElementById('partyLegend').innerHTML=districtLayer==='indigenous'
       ?'<span><b class="legend-count">1</b>數字＝原住民選舉區已收錄的議員人數。原住民選舉區依身分別劃分，範圍涵蓋全縣市或跨多個鄉鎮市區，與區域選舉區重疊，因此不畫界線。</span>'
-      :'<span><b class="legend-count">7</b>數字＝本站已收錄、提出文化政策的議員人數</span><span class="legend-district"><i></i>點選縣市後顯示選舉區界線，已收錄候選人的選舉區填色</span>';
+      :'<span><b class="legend-count">7</b>數字＝本站已收錄文化政策的議員候選人人數</span><span class="legend-district"><i></i>點選縣市後顯示選舉區界線，已收錄候選人的選舉區填色</span>';
     return}
   const present=new Set([...byOffice[office].values()].flat().map(item=>item.party));
   document.getElementById('partyLegend').innerHTML=partyTotals().filter(row=>present.has(row.party)).map(row=>`<span style="${partyStyle(partyInfo(row.party))}"><i></i>${esc(partyInfo(row.party).short)}</span>`).join('')+([...registered.mayor.keys()].some(incumbentMayor)?'<span class="legend-incumbent"><i></i>現任縣市長登記連任</span>':'');
