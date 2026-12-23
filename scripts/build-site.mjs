@@ -43,7 +43,7 @@ const siteFiles = [
   "regions.js", "region.html", "region.js", "candidate.html", "candidate.js",
 ];
 const dataFiles = [
-  "central_finance.json", "policy_reports.json", "research.json", "observatory.json",
+  "central_finance.json", "policy_reports.json", "research.json", "observatory.json", "central_plan.json", "conference_issues.json",
   "candidates.json", "shared_policy_groups.json", "civic_policy_calls.json", "governments.json",
   "local_cultural_issues.json", "pledge_fulfillment.json", "region_metrics.json", "registered_candidates.json", "election_districts.json", "party_colors.json",
 ];

@@ -843,7 +843,7 @@ def build_observatory():
                  "www.ntmofa.gov.tw www.bamid.gov.tw www.nhrm.gov.tw www.ntm.gov.tw www.nmth.gov.tw "
                  "www.ntcri.gov.tw tcdbdata.ntcri.gov.tw www.npac-ntch.org npac-www-file.npac-ntch.org "
                  "mpfroc.org clab.org.tw cms.clab.org.tw www.tfaf.org.tw themefile.culture.tw "
-                 "stat.moc.gov.tw www.ris.gov.tw").split())
+                 "stat.moc.gov.tw www.ris.gov.tw www.boch.gov.tw").split())
     data = {}
     for name, (identity, required) in specs.items():
         data[name] = records = rows(name + ".csv")
@@ -872,8 +872,15 @@ def build_observatory():
         if not 1 <= int(r["page"]) <= int(b["pages"]) or r["source_url"] != b["file_url"] + "#page=" + r["page"]:
             raise ValueError(r["agency"])
     # 2023 年決算分項合計較原書總計多 1 千元，保留原列值。
+    # 2021 年以前文學館、臺史博，2018 年以前人權館的經費含在文化部本部，另列範圍、不重複加總。
+    included = "主管歲出預算（含於文化部）"
+    for year in range(2016, 2024):
+        by_scope = {s: {r["agency"] for r in data["institution_amounts"] if r["scope"] == s and int(r["year"]) == year}
+                    for s in ("主管歲出預算", included)}
+        if len(by_scope["主管歲出預算"]) + len(by_scope[included]) != 11 or by_scope["主管歲出預算"] & by_scope[included]:
+            raise ValueError(f"{year} 主管歲出預算機關未齊或重複")
     for scope, totals in [("主管歲出預算", {2024: 25918353, 2025: 27904821, 2026: 26252879}),
-                          ("主管歲出決算", {2023: 20718135, 2024: 25689621})]:
+                          ("主管歲出決算", {2021: 17413154, 2022: 17401424, 2023: 20718135, 2024: 25689621})]:
         for year, total in totals.items():
             items = [int(r["thousand"]) for r in data["institution_amounts"]
                      if r["scope"] == scope and int(r["year"]) == year]
@@ -905,6 +912,76 @@ def build_observatory():
 
 
 
+POLICY_TOPICS = ["文化資產保存", "博物館與地方文化館", "文化場館建設", "地方文化與社區營造", "文化平權與多元文化",
+                 "國家語言", "藝文體驗與文化幣", "藝術創作與人才", "臺灣藝術史", "藝文工作者權益", "出版與文學",
+                 "影視與流行音樂", "公共媒體", "文創產業與投資", "文化科技", "國際交流", "兩岸交流",
+                 "人權與轉型正義", "傳統藝術與工藝", "永續與企業贊助", "文化法規與跨部會合作"]
+# 會議常談、但施政計畫沒有對應的議題
+CONFERENCE_TOPICS = ["公民參與與資訊公開", "預算與補助制度", "文化行政與中介組織"]
+
+
+def check_topics(where, value, allowed, limit=None):
+    topics = value.split("|") if value else []
+    if set(topics) - set(allowed) or len(set(topics)) != len(topics) or (limit and len(topics) > limit):
+        raise ValueError(f"{where} 議題不在清單內或重複：{value}")
+    return topics
+
+
+def check_official_page(where, row):
+    url = urlparse(row["source_url"])
+    if url.scheme != "https" or url.hostname not in {"file.moc.gov.tw", "www.moc.gov.tw", "themefile.culture.tw", "www.bamid.gov.tw",
+                                                     "www.ncfta.gov.tw", "www.nhrm.gov.tw", "www.nmp.gov.tw", "www.nmth.gov.tw",
+                                                     "www.nmtl.gov.tw", "www.ntcri.gov.tw", "www.ntm.gov.tw", "www.ntmofa.gov.tw"}:
+        raise ValueError(f"{where} 非核准來源 {url.hostname}")
+    if int(row["page"]) < 1 or url.fragment != "page=" + row["page"]:
+        raise ValueError(f"{where} 頁碼與連結不符")
+
+
+def build_policy_plans():
+    goals, budget = rows("policy_plans.csv"), rows("plan_budgets.csv")
+    for number, r in enumerate(goals, 2):
+        where = f"policy_plans.csv:{number}"
+        if not (r["year"] and r["text"] and r["item_no"]) or r["level"] not in ("主要目標", "工作項目") or r["is_draft"] not in ("", "是"):
+            raise ValueError(f"{where} 缺少欄位或層級有誤")
+        check_topics(where, r["topics"], POLICY_TOPICS + ["行政管理", "（未點名議題）"])
+        for line in filter(None, r["mentions"].split("\n")):
+            if line.partition("：")[0] not in POLICY_TOPICS:
+                raise ValueError(f"{where} 提到的議題不在清單內：{line[:20]}")
+        check_official_page(where, r)
+    for number, r in enumerate(budget, 2):
+        where = f"plan_budgets.csv:{number}"
+        if not (r["agency"] and r["item"]) or int(r["thousand"]) < 0 or not check_topics(where, r["topics"], POLICY_TOPICS + ["行政管理"]):
+            raise ValueError(f"{where} 缺少欄位或金額有誤")
+        check_official_page(where, r)
+    for year in {r["year"] for r in budget}:
+        total = sum(int(r["thousand"]) for r in rows("institution_amounts.csv") if r["scope"] == "主管歲出預算" and r["year"] == year)
+        if sum(int(r["thousand"]) for r in budget if r["year"] == year) != total:
+            raise ValueError(f"plan_budgets.csv: {year} 年合計與主管歲出預算不符")
+    return {"goals": goals, "budget": budget, "topics": POLICY_TOPICS}
+
+
+def build_conference_opinions():
+    # 與「建議與回應」重複的意見在 CSV 留空，原文一律取自 conference_tracking.csv，避免兩份不一致。
+    tracking = {r["record_id"]: r for r in rows("conference_tracking.csv")}
+    topics = [t for t in POLICY_TOPICS if t != "兩岸交流"] + CONFERENCE_TOPICS
+    records, seen = rows("conference_opinions.csv"), set()
+    for number, r in enumerate(records, 2):
+        where = f"conference_opinions.csv:{number}"
+        shared = tracking.get(r["record_id"])
+        if not r["record_id"] or r["record_id"] in seen or bool(r["text"]) == bool(shared):
+            raise ValueError(f"{where} 編號重複，或原文應留空／應填寫")
+        seen.add(r["record_id"])
+        if shared:
+            if (shared["edition"], shared["stage"]) != (r["edition"], r["stage"]):
+                raise ValueError(f"{where} 屆次或場次與建議表不同")
+            r["text"] = shared["text"].strip()
+        check_topics(where, r["issue_categories"], topics, 3)
+        check_official_page(where, r)
+    if tracking.keys() - seen:
+        raise ValueError("conference_opinions.csv: 建議表有意見未歸類")
+    return {"topics": topics, "opinions": records}
+
+
 def write(name, records, **meta):
     payload = {"schema_version": "1.1", "last_updated": date.today().isoformat(), **meta, "records": records}
     (OUTPUT / name).write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -931,8 +1008,10 @@ if __name__ == "__main__":
     write("governments.json", build_governments())
     write("central_finance.json", build_central_finance())
     write("policy_reports.json", build_policy_reports())
-    write("observatory.json", build_observatory(), checked_on="2026-12-22")
-    write("research.json", build_research(), checked_on="2026-12-22")
+    write("observatory.json", build_observatory(), checked_on="2026-12-24")
+    write("central_plan.json", build_policy_plans())
+    write("conference_issues.json", build_conference_opinions())
+    write("research.json", build_research(), checked_on="2026-12-24")
     write("region_metrics.json", build_region_metrics())
     write("pledge_fulfillment.json", fulfillment)
     write("registered_candidates.json", registered, sources=registered_source)

@@ -7,8 +7,8 @@ import {
   params,
   remember,
   study,
-} from "./explore.js?v=20261223-4";
-import { observatoryData, observe, sections } from "./observatory.js?v=20261223-14";
+} from "./explore.js?v=20261224-1";
+import { observatoryData, observe, sections } from "./observatory.js?v=20261224-5";
 function countyMap(g) {
   let lines = "",
     shapes = "",
@@ -113,7 +113,7 @@ async function start() {
       "data/governments.json",
       "data/region_metrics.json",
       "map-geometry.json",
-      "data/research.json?v=20261223-1",
+      "data/research.json?v=20261224-1",
     ].map(loadJson),
   );
   const db = research.records;
@@ -801,11 +801,11 @@ async function start() {
     ["中央補助", "", reading("核定補助", granted, "億元", 2, "", true), [["歷年補助", "subsidy"], ["各縣市比較", "central-2"]]],
     ["文化參與", "", reading("參觀博物館", museum, "%", 1, "百分點"), [["參與率調查", "reports-4"], ["參與頻率", "frequency"]]],
     ["文化消費", "", reading("文化幣領取率", coin, "%", 1, "百分點"), [["文化幣", "reports-1"], ["文化內容消費", "reports-2"], ["家庭文化支出", "household"]]],
-    ["文化產業與就業", "", reading("文化就業", jobs, "萬人", 1, "", true), [["文化就業", "employment"], ["文創產業年報", "reports-3"]]],
+    ["文化產業與就業", "", reading("文化就業", jobs, "萬人", 1, "", true), [["文化就業", "employment"], ["文創產業統計", "creative"], ["文創產業年報", "reports-3"]]],
   ];
   const policyTexts = [
-    ["施政計畫的變化", "比較文化部每年的施政目標，看哪些議題上升、哪些下降", "建構中", []],
-    ["全國文化會議", "", `${conferenceDocs.length + papers.length} 份文件`, [["建議與回應", "tracking"], ["會議實錄", "conference"], ["白皮書落實情形", "whitepaper"], ["三屆議題比較", ""]]],
+    ["施政計畫的變化", "比較文化部每年的施政目標，看哪些議題上升、哪些下降", "2013–2027 年", [["", "plans"]]],
+    ["全國文化會議", "", `${conferenceDocs.length + papers.length} 份文件`, [["建議與回應", "tracking"], ["會議實錄", "conference"], ["白皮書落實情形", "whitepaper"], ["三屆議題比較", "forums"]]],
   ];
   const entry = (title, text, links) =>
     `<h3>${links.length ? `<a href="#${links[0][1]}">${title}</a>` : title}</h3><p>${
@@ -923,7 +923,7 @@ async function start() {
             ? "#library"
             : local || ["compare", "resources"].includes(key)
               ? "#local"
-              : cent || ["institutions", "whitepaper", "subsidy", "household", "employment"].includes(key)
+              : cent || ["institutions", "plans", "forums", "whitepaper", "subsidy", "household", "employment", "creative"].includes(key)
                 ? "#central"
                 : election ? "#election" : "#" + key)
         )

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1",
-  "last_updated": "2026-12-23",
-  "checked_on": "2026-12-22",
+  "last_updated": "2026-12-24",
+  "checked_on": "2026-12-24",
   "records": {
     "budget_books": [
       {
@@ -3820,6 +3820,237 @@
         "sha256": "8f0aaabaca93c5ec204de0478db34214c97803b440fafdfdabd37f1f21056f0d",
         "source_url": "https://www.moc.gov.tw/News_Content.aspx?n=145&s=3620",
         "file_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10558/3620/0d9de26b-75b0-4615-9791-f5da663654b9.pdf"
+      },
+      {
+        "book_id": "8c02b7d9dbbfa33c",
+        "category": "文化部",
+        "agency": "文化部",
+        "year": "2016",
+        "document": "單位預算",
+        "pages": "290",
+        "sha256": "8c02b7d9dbbfa33cc044a182bc0b634a2fe874a18583f9fa2e0bcc7136e0c40f",
+        "source_url": "https://www.moc.gov.tw/News_Content.aspx?n=143&s=3447",
+        "file_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/201602/fbfe0a1e-0bfe-4ae1-9a42-ac972a5d3f6d.pdf"
+      },
+      {
+        "book_id": "19686d7037cb6aef",
+        "category": "文化部",
+        "agency": "文化部",
+        "year": "2017",
+        "document": "單位預算",
+        "pages": "278",
+        "sha256": "19686d7037cb6aef121823b8e0e045daa5d653e33d14a00609ad8e90f5831e08",
+        "source_url": "https://www.moc.gov.tw/News_Content.aspx?n=143&s=3460",
+        "file_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/201703/04dc34c3-d0cf-4acd-8a21-5d8b4e1b3d95.pdf"
+      },
+      {
+        "book_id": "947259366496bdf2",
+        "category": "文化部",
+        "agency": "文化部",
+        "year": "2018",
+        "document": "單位預算",
+        "pages": "316",
+        "sha256": "947259366496bdf2ef97e4fd8b6bbe4ea0006f3cef8c3174bff2375d343ceabf",
+        "source_url": "https://www.moc.gov.tw/News_Content.aspx?n=143&s=3489",
+        "file_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/201803/7929d46f-acec-4436-af14-aa89fc8cac57.pdf"
+      },
+      {
+        "book_id": "8c463a8c6f63859e",
+        "category": "文化部",
+        "agency": "文化部",
+        "year": "2019",
+        "document": "單位預算",
+        "pages": "279",
+        "sha256": "8c463a8c6f63859e65e388146b30b8b06cb13067ce15810f5e06749454784f39",
+        "source_url": "https://www.moc.gov.tw/News_Content.aspx?n=143&s=3511",
+        "file_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/201902/bf16c256-f83e-4775-8729-7b208ad6709d.pdf"
+      },
+      {
+        "book_id": "fb7ccfc96fb8a717",
+        "category": "文化部",
+        "agency": "文化部",
+        "year": "2020",
+        "document": "單位預算",
+        "pages": "283",
+        "sha256": "fb7ccfc96fb8a7177abd854735a2d2f4646cc03d1c9b0988e9bb453befbf0497",
+        "source_url": "https://www.moc.gov.tw/News_Content.aspx?n=143&s=3534",
+        "file_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/202003/6d803d5e-beec-4aaf-957e-c1294ff14b34.pdf"
+      },
+      {
+        "book_id": "bb7293f66a0acfa5",
+        "category": "文化部",
+        "agency": "文化部",
+        "year": "2021",
+        "document": "單位預算",
+        "pages": "284",
+        "sha256": "bb7293f66a0acfa5187421a18c15036837077597add121b78beae2223dae4f70",
+        "source_url": "https://www.moc.gov.tw/News_Content.aspx?n=143&s=3567",
+        "file_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/3567/db974250-7654-43a7-bad1-c0dc8535980d.pdf"
+      },
+      {
+        "book_id": "f1ef1b0ec0a4ae4b",
+        "category": "文化部",
+        "agency": "文化部",
+        "year": "2022",
+        "document": "單位預算",
+        "pages": "262",
+        "sha256": "f1ef1b0ec0a4ae4b95e8b2316c56436ac678171aa8a713e60c9d28077894fdae",
+        "source_url": "https://www.moc.gov.tw/News_Content.aspx?n=143&s=3603",
+        "file_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/202203/9374686e-c56c-46bd-b01e-727c4e8d3423.pdf"
+      },
+      {
+        "book_id": "dde5f87f4ef70758",
+        "category": "文化部",
+        "agency": "文化部",
+        "year": "2023",
+        "document": "單位預算",
+        "pages": "312",
+        "sha256": "dde5f87f4ef707589e8048f50df150166a509904517f2e35f59acd843a6f4b63",
+        "source_url": "https://www.moc.gov.tw/News_Content.aspx?n=143&s=103624",
+        "file_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/103624/f7d43403-e9fb-431e-b4cc-fb0ba7a08175.pdf"
+      },
+      {
+        "book_id": "17d60f9468ddf2f1",
+        "category": "文化部",
+        "agency": "文化部",
+        "year": "2024",
+        "document": "單位預算",
+        "pages": "329",
+        "sha256": "17d60f9468ddf2f1fc0a1730ae51a0b3346f46873bde0222dd36c29c13c7bbd3",
+        "source_url": "https://www.moc.gov.tw/News_Content.aspx?n=143&s=200845",
+        "file_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/200845/5605b6df-64b6-4e24-92ae-a68cc4031adf.pdf"
+      },
+      {
+        "book_id": "cb1863580f59ad5f",
+        "category": "文化部",
+        "agency": "文化部",
+        "year": "2025",
+        "document": "單位預算",
+        "pages": "431",
+        "sha256": "cb1863580f59ad5f854f872d55405315a6452659646df9a7c004c9c6473be3c5",
+        "source_url": "https://www.moc.gov.tw/News_Content.aspx?n=143&s=241129",
+        "file_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/241129/8cb4c491-aec2-4cbf-b8ec-0bd72fe91d1f.pdf"
+      },
+      {
+        "book_id": "0472ebe233eab980",
+        "category": "所屬機關",
+        "agency": "文化資產局",
+        "year": "2016",
+        "document": "單位預算",
+        "pages": "118",
+        "sha256": "0472ebe233eab980046e6018f13c565d7cff5c01d19a17044bf07c6ecb3815f9",
+        "source_url": "https://www.boch.gov.tw/home/zh-tw/informationlist_246",
+        "file_url": "https://themefile.culture.tw/file/2021-12-01/0648a00b-7c56-4cb0-b607-2423f0f8ad7d/105%E5%B9%B4%E5%BA%A6%E6%9C%AC%E5%B1%80%E5%96%AE%E4%BD%8D%E9%A0%90%E7%AE%97.pdf"
+      },
+      {
+        "book_id": "4f26feb8fbae01ac",
+        "category": "所屬機關",
+        "agency": "文化資產局",
+        "year": "2017",
+        "document": "單位預算",
+        "pages": "112",
+        "sha256": "4f26feb8fbae01ac160b098f9fb7795252ac2cae04eaeb364c7009321ca3e389",
+        "source_url": "https://www.boch.gov.tw/home/zh-tw/informationlist_246",
+        "file_url": "https://themefile.culture.tw/file/2021-12-01/4165170e-4648-4edc-a785-156a51ce572f/106%E6%B3%95%E5%AE%9A%E9%A0%90%E7%AE%97-%E5%90%88%E4%BD%B5.pdf"
+      },
+      {
+        "book_id": "36c406a1aa0f9575",
+        "category": "所屬機關",
+        "agency": "文化資產局",
+        "year": "2018",
+        "document": "單位預算",
+        "pages": "98",
+        "sha256": "36c406a1aa0f9575759f6dd9d60fe46db765452ac47b11b983b825b3877f4b7d",
+        "source_url": "https://www.boch.gov.tw/home/zh-tw/informationlist_246",
+        "file_url": "https://themefile.culture.tw/file/2021-12-01/ff568747-6a52-40eb-9057-280ff413ad20/%E5%90%88%E4%BD%B5-0227.pdf"
+      },
+      {
+        "book_id": "1a559b06db1ce837",
+        "category": "所屬機關",
+        "agency": "文化資產局",
+        "year": "2019",
+        "document": "單位預算",
+        "pages": "113",
+        "sha256": "1a559b06db1ce83759129cb7a874c53eebc67b9e9c9558e1a385e4f94d429fe4",
+        "source_url": "https://www.boch.gov.tw/home/zh-tw/informationlist_246",
+        "file_url": "https://themefile.culture.tw/file/2021-12-01/b169d895-a3ab-448e-bcbe-79a03bb75422/108%E5%B9%B4%E5%BA%A6%E6%9C%AC%E5%B1%80%E5%96%AE%E4%BD%8D%E9%A0%90%E7%AE%97.pdf"
+      },
+      {
+        "book_id": "fd1312fcf65c6183",
+        "category": "所屬機關",
+        "agency": "文化資產局",
+        "year": "2020",
+        "document": "單位預算",
+        "pages": "116",
+        "sha256": "fd1312fcf65c6183bef0b967a660612f5090a559f5cfa683117c96adf1b0cf95",
+        "source_url": "https://www.boch.gov.tw/home/zh-tw/informationlist_246",
+        "file_url": "https://themefile.culture.tw/file/2021-12-01/3f1c82f6-6482-4b9a-b877-fd19e96f62d3/109%E5%B9%B4%E5%BA%A6%E6%9C%AC%E5%B1%80%E5%96%AE%E4%BD%8D%E9%A0%90%E7%AE%97.pdf"
+      },
+      {
+        "book_id": "aea41eb453a58a09",
+        "category": "所屬機關",
+        "agency": "文化資產局",
+        "year": "2021",
+        "document": "單位預算",
+        "pages": "111",
+        "sha256": "aea41eb453a58a09bddda59eefc31497b69e5135f8c262f59f694e7c4abc784c",
+        "source_url": "https://www.boch.gov.tw/home/zh-tw/informationlist_246",
+        "file_url": "https://themefile.culture.tw/file/2021-11-30/ee0c2500-2a3d-4edd-853a-377290daa86a/110%E5%B9%B4%E5%BA%A6%E6%9C%AC%E5%B1%80%E5%96%AE%E4%BD%8D%E9%A0%90%E7%AE%97.pdf"
+      },
+      {
+        "book_id": "8449b7762e17131f",
+        "category": "所屬機關",
+        "agency": "文化資產局",
+        "year": "2022",
+        "document": "單位預算",
+        "pages": "115",
+        "sha256": "8449b7762e17131fe9fc6df7476220b411961d52d57a6ae24c54ddb5793702ac",
+        "source_url": "https://www.boch.gov.tw/home/zh-tw/informationlist_246",
+        "file_url": "https://themefile.culture.tw/file/2022-03-07/1deb7b09-8451-4ec7-9c0e-e5399ee0a19e/111%E5%B9%B4%E5%BA%A6%E6%9C%AC%E5%B1%80%E5%96%AE%E4%BD%8D%E9%A0%90%E7%AE%97(PDF%E6%AA%94).pdf"
+      },
+      {
+        "book_id": "d9eb1e045ff550e8",
+        "category": "所屬機關",
+        "agency": "文化資產局",
+        "year": "2023",
+        "document": "單位預算",
+        "pages": "120",
+        "sha256": "d9eb1e045ff550e88671390ad6c3ac4f73d05d200a99d20f75b53798570f5f7d",
+        "source_url": "https://www.boch.gov.tw/home/zh-tw/informationlist_246",
+        "file_url": "https://themefile.culture.tw/file/2023-03-10/8cc72c79-ba14-46ae-8753-d43ea66f1871/112%E5%B9%B4%E5%BA%A6%E6%9C%AC%E5%B1%80%E5%96%AE%E4%BD%8D%E9%A0%90%E7%AE%97(PDF%E6%AA%94).pdf"
+      },
+      {
+        "book_id": "b20bb3c60529b7e4",
+        "category": "所屬機關",
+        "agency": "文化資產局",
+        "year": "2024",
+        "document": "單位預算",
+        "pages": "129",
+        "sha256": "b20bb3c60529b7e471b1b24f680062177f7313f76299710f4d92d2292b3486b5",
+        "source_url": "https://www.boch.gov.tw/home/zh-tw/informationlist_246",
+        "file_url": "https://themefile.culture.tw/file/2024-02-15/9532a8a1-6a1b-4d8c-b6ad-3aeee00abc68/113%E5%B9%B4%E5%BA%A6%E6%9C%AC%E5%B1%80%E5%96%AE%E4%BD%8D%E9%A0%90%E7%AE%97(PDF%E6%AA%94).pdf"
+      },
+      {
+        "book_id": "cf1668f3aa49d2f9",
+        "category": "所屬機關",
+        "agency": "文化資產局",
+        "year": "2025",
+        "document": "單位預算",
+        "pages": "136",
+        "sha256": "cf1668f3aa49d2f9ac8822af59febecc1e227f320152a5a2697043b29ef9427e",
+        "source_url": "https://www.boch.gov.tw/home/zh-tw/informationlist_246",
+        "file_url": "https://themefile.culture.tw/file/2025-07-25/5dad3ae1-5023-411d-bc1c-ebf7f1963ece/114%E5%B9%B4%E5%BA%A6%E6%9C%AC%E5%B1%80%E5%96%AE%E4%BD%8D%E9%A0%90%E7%AE%97.pdf"
+      },
+      {
+        "book_id": "2a3165d04b268d2d",
+        "category": "所屬機關",
+        "agency": "文化資產局",
+        "year": "2026",
+        "document": "單位預算",
+        "pages": "158",
+        "sha256": "2a3165d04b268d2dc418ec646ec45a9934b33fd553c128725b4bc52a6e82c812",
+        "source_url": "https://www.boch.gov.tw/home/zh-tw/informationlist_246",
+        "file_url": "https://themefile.culture.tw/file/2026-11-03/14ced382-752c-4a97-89ab-a387242ab133/115%E5%B9%B4%E5%BA%A6%E6%96%87%E5%8C%96%E9%83%A8%E6%96%87%E5%8C%96%E8%B3%87%E7%94%A2%E5%B1%80%E5%96%AE%E4%BD%8D%E9%A0%90%E7%AE%97(PDF).pdf"
       }
     ],
     "institution_amounts": [
@@ -3830,7 +4061,8 @@
         "thousand": "17409124",
         "book_id": "f7200cf2a5f63cc0",
         "page": "34",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34",
+        "note": ""
       },
       {
         "agency": "文化部",
@@ -3839,7 +4071,8 @@
         "thousand": "17989999",
         "book_id": "f7200cf2a5f63cc0",
         "page": "34",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34",
+        "note": ""
       },
       {
         "agency": "文化部",
@@ -3848,7 +4081,8 @@
         "thousand": "13110821",
         "book_id": "f7200cf2a5f63cc0",
         "page": "34",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34",
+        "note": ""
       },
       {
         "agency": "文化資產局",
@@ -3857,7 +4091,8 @@
         "thousand": "2438161",
         "book_id": "f7200cf2a5f63cc0",
         "page": "34",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34",
+        "note": ""
       },
       {
         "agency": "文化資產局",
@@ -3866,7 +4101,8 @@
         "thousand": "3580687",
         "book_id": "f7200cf2a5f63cc0",
         "page": "34",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34",
+        "note": ""
       },
       {
         "agency": "文化資產局",
@@ -3875,7 +4111,8 @@
         "thousand": "2475258",
         "book_id": "f7200cf2a5f63cc0",
         "page": "34",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34",
+        "note": ""
       },
       {
         "agency": "影視及流行音樂產業局",
@@ -3884,7 +4121,8 @@
         "thousand": "2542691",
         "book_id": "f7200cf2a5f63cc0",
         "page": "34",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34",
+        "note": ""
       },
       {
         "agency": "影視及流行音樂產業局",
@@ -3893,7 +4131,8 @@
         "thousand": "2596840",
         "book_id": "f7200cf2a5f63cc0",
         "page": "34",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34",
+        "note": ""
       },
       {
         "agency": "影視及流行音樂產業局",
@@ -3902,7 +4141,8 @@
         "thousand": "1561202",
         "book_id": "f7200cf2a5f63cc0",
         "page": "34",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34",
+        "note": ""
       },
       {
         "agency": "國立傳統藝術中心",
@@ -3911,7 +4151,8 @@
         "thousand": "920114",
         "book_id": "f7200cf2a5f63cc0",
         "page": "34",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34",
+        "note": ""
       },
       {
         "agency": "國立傳統藝術中心",
@@ -3920,7 +4161,8 @@
         "thousand": "1028272",
         "book_id": "f7200cf2a5f63cc0",
         "page": "34",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34",
+        "note": ""
       },
       {
         "agency": "國立傳統藝術中心",
@@ -3929,7 +4171,8 @@
         "thousand": "852076",
         "book_id": "f7200cf2a5f63cc0",
         "page": "34",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34",
+        "note": ""
       },
       {
         "agency": "國立臺灣美術館及所屬",
@@ -3938,7 +4181,8 @@
         "thousand": "521373",
         "book_id": "f7200cf2a5f63cc0",
         "page": "34",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34",
+        "note": ""
       },
       {
         "agency": "國立臺灣美術館及所屬",
@@ -3947,7 +4191,8 @@
         "thousand": "672397",
         "book_id": "f7200cf2a5f63cc0",
         "page": "34",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34",
+        "note": ""
       },
       {
         "agency": "國立臺灣美術館及所屬",
@@ -3956,7 +4201,8 @@
         "thousand": "559362",
         "book_id": "f7200cf2a5f63cc0",
         "page": "34",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34",
+        "note": ""
       },
       {
         "agency": "國立臺灣工藝研究發展中心",
@@ -3965,7 +4211,8 @@
         "thousand": "544245",
         "book_id": "f7200cf2a5f63cc0",
         "page": "34",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34",
+        "note": ""
       },
       {
         "agency": "國立臺灣工藝研究發展中心",
@@ -3974,7 +4221,8 @@
         "thousand": "497654",
         "book_id": "f7200cf2a5f63cc0",
         "page": "34",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34",
+        "note": ""
       },
       {
         "agency": "國立臺灣工藝研究發展中心",
@@ -3983,7 +4231,8 @@
         "thousand": "606619",
         "book_id": "f7200cf2a5f63cc0",
         "page": "34",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34",
+        "note": ""
       },
       {
         "agency": "國立臺灣博物館",
@@ -3992,7 +4241,8 @@
         "thousand": "282048",
         "book_id": "f7200cf2a5f63cc0",
         "page": "34",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34",
+        "note": ""
       },
       {
         "agency": "國立臺灣博物館",
@@ -4001,7 +4251,8 @@
         "thousand": "309375",
         "book_id": "f7200cf2a5f63cc0",
         "page": "34",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34",
+        "note": ""
       },
       {
         "agency": "國立臺灣博物館",
@@ -4010,7 +4261,8 @@
         "thousand": "272786",
         "book_id": "f7200cf2a5f63cc0",
         "page": "34",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34",
+        "note": ""
       },
       {
         "agency": "國立臺灣史前文化博物館",
@@ -4019,7 +4271,8 @@
         "thousand": "251795",
         "book_id": "f7200cf2a5f63cc0",
         "page": "34",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34",
+        "note": ""
       },
       {
         "agency": "國立臺灣史前文化博物館",
@@ -4028,7 +4281,8 @@
         "thousand": "281293",
         "book_id": "f7200cf2a5f63cc0",
         "page": "34",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34",
+        "note": ""
       },
       {
         "agency": "國立臺灣史前文化博物館",
@@ -4037,7 +4291,8 @@
         "thousand": "256999",
         "book_id": "f7200cf2a5f63cc0",
         "page": "34",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34",
+        "note": ""
       },
       {
         "agency": "國家人權博物館",
@@ -4046,7 +4301,8 @@
         "thousand": "391323",
         "book_id": "f7200cf2a5f63cc0",
         "page": "34",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34",
+        "note": ""
       },
       {
         "agency": "國家人權博物館",
@@ -4055,7 +4311,8 @@
         "thousand": "396541",
         "book_id": "f7200cf2a5f63cc0",
         "page": "34",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34",
+        "note": ""
       },
       {
         "agency": "國家人權博物館",
@@ -4064,7 +4321,8 @@
         "thousand": "488300",
         "book_id": "f7200cf2a5f63cc0",
         "page": "34",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34",
+        "note": ""
       },
       {
         "agency": "國立臺灣歷史博物館",
@@ -4073,7 +4331,8 @@
         "thousand": "369358",
         "book_id": "f7200cf2a5f63cc0",
         "page": "34",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34",
+        "note": ""
       },
       {
         "agency": "國立臺灣歷史博物館",
@@ -4082,7 +4341,8 @@
         "thousand": "302630",
         "book_id": "f7200cf2a5f63cc0",
         "page": "34",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34",
+        "note": ""
       },
       {
         "agency": "國立臺灣歷史博物館",
@@ -4091,7 +4351,8 @@
         "thousand": "269081",
         "book_id": "f7200cf2a5f63cc0",
         "page": "34",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34",
+        "note": ""
       },
       {
         "agency": "國立臺灣文學館",
@@ -4100,7 +4361,8 @@
         "thousand": "248121",
         "book_id": "f7200cf2a5f63cc0",
         "page": "34",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34",
+        "note": ""
       },
       {
         "agency": "國立臺灣文學館",
@@ -4109,7 +4371,8 @@
         "thousand": "249133",
         "book_id": "f7200cf2a5f63cc0",
         "page": "34",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34",
+        "note": ""
       },
       {
         "agency": "國立臺灣文學館",
@@ -4118,7 +4381,8 @@
         "thousand": "265631",
         "book_id": "f7200cf2a5f63cc0",
         "page": "34",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjQxMTI3Lzc0NmJmYjllLWNhNmUtNGYxYi05NGFmLWQwZGY5Mjk3NGY2Ny5wZGY%3d&n=MTE05bm05paH5YyW6YOo5Li7566h6aCQ566XLnBkZg%3d%3d&icon=.pdf#page=34",
+        "note": ""
       },
       {
         "agency": "文化部",
@@ -4127,7 +4391,8 @@
         "thousand": "18256139",
         "book_id": "3707d362d2744089",
         "page": "36",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjY0MDU4LzlhZTEyYjkwLTUzOWYtNGU2YS05MTFlLTJmM2RhMDUxODgyZi5wZGY%3d&n=5Li7566h6aCQ566X5pu4LnBkZg%3d%3d&icon=.pdf#page=36"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjY0MDU4LzlhZTEyYjkwLTUzOWYtNGU2YS05MTFlLTJmM2RhMDUxODgyZi5wZGY%3d&n=5Li7566h6aCQ566X5pu4LnBkZg%3d%3d&icon=.pdf#page=36",
+        "note": ""
       },
       {
         "agency": "文化部",
@@ -4136,7 +4401,8 @@
         "thousand": "17269715",
         "book_id": "3707d362d2744089",
         "page": "36",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjY0MDU4LzlhZTEyYjkwLTUzOWYtNGU2YS05MTFlLTJmM2RhMDUxODgyZi5wZGY%3d&n=5Li7566h6aCQ566X5pu4LnBkZg%3d%3d&icon=.pdf#page=36"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjY0MDU4LzlhZTEyYjkwLTUzOWYtNGU2YS05MTFlLTJmM2RhMDUxODgyZi5wZGY%3d&n=5Li7566h6aCQ566X5pu4LnBkZg%3d%3d&icon=.pdf#page=36",
+        "note": ""
       },
       {
         "agency": "文化資產局",
@@ -4145,7 +4411,8 @@
         "thousand": "1135605",
         "book_id": "3707d362d2744089",
         "page": "36",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjY0MDU4LzlhZTEyYjkwLTUzOWYtNGU2YS05MTFlLTJmM2RhMDUxODgyZi5wZGY%3d&n=5Li7566h6aCQ566X5pu4LnBkZg%3d%3d&icon=.pdf#page=36"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjY0MDU4LzlhZTEyYjkwLTUzOWYtNGU2YS05MTFlLTJmM2RhMDUxODgyZi5wZGY%3d&n=5Li7566h6aCQ566X5pu4LnBkZg%3d%3d&icon=.pdf#page=36",
+        "note": ""
       },
       {
         "agency": "文化資產局",
@@ -4154,7 +4421,8 @@
         "thousand": "2426642",
         "book_id": "3707d362d2744089",
         "page": "36",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjY0MDU4LzlhZTEyYjkwLTUzOWYtNGU2YS05MTFlLTJmM2RhMDUxODgyZi5wZGY%3d&n=5Li7566h6aCQ566X5pu4LnBkZg%3d%3d&icon=.pdf#page=36"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjY0MDU4LzlhZTEyYjkwLTUzOWYtNGU2YS05MTFlLTJmM2RhMDUxODgyZi5wZGY%3d&n=5Li7566h6aCQ566X5pu4LnBkZg%3d%3d&icon=.pdf#page=36",
+        "note": ""
       },
       {
         "agency": "影視及流行音樂產業局",
@@ -4163,7 +4431,8 @@
         "thousand": "2583793",
         "book_id": "3707d362d2744089",
         "page": "36",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjY0MDU4LzlhZTEyYjkwLTUzOWYtNGU2YS05MTFlLTJmM2RhMDUxODgyZi5wZGY%3d&n=5Li7566h6aCQ566X5pu4LnBkZg%3d%3d&icon=.pdf#page=36"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjY0MDU4LzlhZTEyYjkwLTUzOWYtNGU2YS05MTFlLTJmM2RhMDUxODgyZi5wZGY%3d&n=5Li7566h6aCQ566X5pu4LnBkZg%3d%3d&icon=.pdf#page=36",
+        "note": ""
       },
       {
         "agency": "影視及流行音樂產業局",
@@ -4172,7 +4441,8 @@
         "thousand": "2490302",
         "book_id": "3707d362d2744089",
         "page": "36",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjY0MDU4LzlhZTEyYjkwLTUzOWYtNGU2YS05MTFlLTJmM2RhMDUxODgyZi5wZGY%3d&n=5Li7566h6aCQ566X5pu4LnBkZg%3d%3d&icon=.pdf#page=36"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjY0MDU4LzlhZTEyYjkwLTUzOWYtNGU2YS05MTFlLTJmM2RhMDUxODgyZi5wZGY%3d&n=5Li7566h6aCQ566X5pu4LnBkZg%3d%3d&icon=.pdf#page=36",
+        "note": ""
       },
       {
         "agency": "國立傳統藝術中心",
@@ -4181,7 +4451,8 @@
         "thousand": "1023039",
         "book_id": "3707d362d2744089",
         "page": "36",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjY0MDU4LzlhZTEyYjkwLTUzOWYtNGU2YS05MTFlLTJmM2RhMDUxODgyZi5wZGY%3d&n=5Li7566h6aCQ566X5pu4LnBkZg%3d%3d&icon=.pdf#page=36"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjY0MDU4LzlhZTEyYjkwLTUzOWYtNGU2YS05MTFlLTJmM2RhMDUxODgyZi5wZGY%3d&n=5Li7566h6aCQ566X5pu4LnBkZg%3d%3d&icon=.pdf#page=36",
+        "note": ""
       },
       {
         "agency": "國立傳統藝術中心",
@@ -4190,7 +4461,8 @@
         "thousand": "900970",
         "book_id": "3707d362d2744089",
         "page": "36",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjY0MDU4LzlhZTEyYjkwLTUzOWYtNGU2YS05MTFlLTJmM2RhMDUxODgyZi5wZGY%3d&n=5Li7566h6aCQ566X5pu4LnBkZg%3d%3d&icon=.pdf#page=36"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjY0MDU4LzlhZTEyYjkwLTUzOWYtNGU2YS05MTFlLTJmM2RhMDUxODgyZi5wZGY%3d&n=5Li7566h6aCQ566X5pu4LnBkZg%3d%3d&icon=.pdf#page=36",
+        "note": ""
       },
       {
         "agency": "國立臺灣美術館及所屬",
@@ -4199,7 +4471,8 @@
         "thousand": "720905",
         "book_id": "3707d362d2744089",
         "page": "36",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjY0MDU4LzlhZTEyYjkwLTUzOWYtNGU2YS05MTFlLTJmM2RhMDUxODgyZi5wZGY%3d&n=5Li7566h6aCQ566X5pu4LnBkZg%3d%3d&icon=.pdf#page=36"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjY0MDU4LzlhZTEyYjkwLTUzOWYtNGU2YS05MTFlLTJmM2RhMDUxODgyZi5wZGY%3d&n=5Li7566h6aCQ566X5pu4LnBkZg%3d%3d&icon=.pdf#page=36",
+        "note": ""
       },
       {
         "agency": "國立臺灣美術館及所屬",
@@ -4208,7 +4481,8 @@
         "thousand": "510041",
         "book_id": "3707d362d2744089",
         "page": "36",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjY0MDU4LzlhZTEyYjkwLTUzOWYtNGU2YS05MTFlLTJmM2RhMDUxODgyZi5wZGY%3d&n=5Li7566h6aCQ566X5pu4LnBkZg%3d%3d&icon=.pdf#page=36"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjY0MDU4LzlhZTEyYjkwLTUzOWYtNGU2YS05MTFlLTJmM2RhMDUxODgyZi5wZGY%3d&n=5Li7566h6aCQ566X5pu4LnBkZg%3d%3d&icon=.pdf#page=36",
+        "note": ""
       },
       {
         "agency": "國立臺灣工藝研究發展中心",
@@ -4217,7 +4491,8 @@
         "thousand": "518470",
         "book_id": "3707d362d2744089",
         "page": "36",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjY0MDU4LzlhZTEyYjkwLTUzOWYtNGU2YS05MTFlLTJmM2RhMDUxODgyZi5wZGY%3d&n=5Li7566h6aCQ566X5pu4LnBkZg%3d%3d&icon=.pdf#page=36"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjY0MDU4LzlhZTEyYjkwLTUzOWYtNGU2YS05MTFlLTJmM2RhMDUxODgyZi5wZGY%3d&n=5Li7566h6aCQ566X5pu4LnBkZg%3d%3d&icon=.pdf#page=36",
+        "note": ""
       },
       {
         "agency": "國立臺灣工藝研究發展中心",
@@ -4226,7 +4501,8 @@
         "thousand": "535085",
         "book_id": "3707d362d2744089",
         "page": "36",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjY0MDU4LzlhZTEyYjkwLTUzOWYtNGU2YS05MTFlLTJmM2RhMDUxODgyZi5wZGY%3d&n=5Li7566h6aCQ566X5pu4LnBkZg%3d%3d&icon=.pdf#page=36"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjY0MDU4LzlhZTEyYjkwLTUzOWYtNGU2YS05MTFlLTJmM2RhMDUxODgyZi5wZGY%3d&n=5Li7566h6aCQ566X5pu4LnBkZg%3d%3d&icon=.pdf#page=36",
+        "note": ""
       },
       {
         "agency": "國立臺灣博物館",
@@ -4235,7 +4511,8 @@
         "thousand": "316481",
         "book_id": "3707d362d2744089",
         "page": "36",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjY0MDU4LzlhZTEyYjkwLTUzOWYtNGU2YS05MTFlLTJmM2RhMDUxODgyZi5wZGY%3d&n=5Li7566h6aCQ566X5pu4LnBkZg%3d%3d&icon=.pdf#page=36"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjY0MDU4LzlhZTEyYjkwLTUzOWYtNGU2YS05MTFlLTJmM2RhMDUxODgyZi5wZGY%3d&n=5Li7566h6aCQ566X5pu4LnBkZg%3d%3d&icon=.pdf#page=36",
+        "note": ""
       },
       {
         "agency": "國立臺灣博物館",
@@ -4244,7 +4521,8 @@
         "thousand": "278161",
         "book_id": "3707d362d2744089",
         "page": "36",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjY0MDU4LzlhZTEyYjkwLTUzOWYtNGU2YS05MTFlLTJmM2RhMDUxODgyZi5wZGY%3d&n=5Li7566h6aCQ566X5pu4LnBkZg%3d%3d&icon=.pdf#page=36"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjY0MDU4LzlhZTEyYjkwLTUzOWYtNGU2YS05MTFlLTJmM2RhMDUxODgyZi5wZGY%3d&n=5Li7566h6aCQ566X5pu4LnBkZg%3d%3d&icon=.pdf#page=36",
+        "note": ""
       },
       {
         "agency": "國立臺灣史前文化博物館",
@@ -4253,7 +4531,8 @@
         "thousand": "278917",
         "book_id": "3707d362d2744089",
         "page": "36",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjY0MDU4LzlhZTEyYjkwLTUzOWYtNGU2YS05MTFlLTJmM2RhMDUxODgyZi5wZGY%3d&n=5Li7566h6aCQ566X5pu4LnBkZg%3d%3d&icon=.pdf#page=36"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjY0MDU4LzlhZTEyYjkwLTUzOWYtNGU2YS05MTFlLTJmM2RhMDUxODgyZi5wZGY%3d&n=5Li7566h6aCQ566X5pu4LnBkZg%3d%3d&icon=.pdf#page=36",
+        "note": ""
       },
       {
         "agency": "國立臺灣史前文化博物館",
@@ -4262,7 +4541,8 @@
         "thousand": "260299",
         "book_id": "3707d362d2744089",
         "page": "36",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjY0MDU4LzlhZTEyYjkwLTUzOWYtNGU2YS05MTFlLTJmM2RhMDUxODgyZi5wZGY%3d&n=5Li7566h6aCQ566X5pu4LnBkZg%3d%3d&icon=.pdf#page=36"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjY0MDU4LzlhZTEyYjkwLTUzOWYtNGU2YS05MTFlLTJmM2RhMDUxODgyZi5wZGY%3d&n=5Li7566h6aCQ566X5pu4LnBkZg%3d%3d&icon=.pdf#page=36",
+        "note": ""
       },
       {
         "agency": "國家人權博物館",
@@ -4271,7 +4551,8 @@
         "thousand": "742766",
         "book_id": "3707d362d2744089",
         "page": "36",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjY0MDU4LzlhZTEyYjkwLTUzOWYtNGU2YS05MTFlLTJmM2RhMDUxODgyZi5wZGY%3d&n=5Li7566h6aCQ566X5pu4LnBkZg%3d%3d&icon=.pdf#page=36"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjY0MDU4LzlhZTEyYjkwLTUzOWYtNGU2YS05MTFlLTJmM2RhMDUxODgyZi5wZGY%3d&n=5Li7566h6aCQ566X5pu4LnBkZg%3d%3d&icon=.pdf#page=36",
+        "note": ""
       },
       {
         "agency": "國家人權博物館",
@@ -4280,7 +4561,8 @@
         "thousand": "384947",
         "book_id": "3707d362d2744089",
         "page": "36",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjY0MDU4LzlhZTEyYjkwLTUzOWYtNGU2YS05MTFlLTJmM2RhMDUxODgyZi5wZGY%3d&n=5Li7566h6aCQ566X5pu4LnBkZg%3d%3d&icon=.pdf#page=36"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjY0MDU4LzlhZTEyYjkwLTUzOWYtNGU2YS05MTFlLTJmM2RhMDUxODgyZi5wZGY%3d&n=5Li7566h6aCQ566X5pu4LnBkZg%3d%3d&icon=.pdf#page=36",
+        "note": ""
       },
       {
         "agency": "國立臺灣歷史博物館",
@@ -4289,7 +4571,8 @@
         "thousand": "401870",
         "book_id": "3707d362d2744089",
         "page": "36",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjY0MDU4LzlhZTEyYjkwLTUzOWYtNGU2YS05MTFlLTJmM2RhMDUxODgyZi5wZGY%3d&n=5Li7566h6aCQ566X5pu4LnBkZg%3d%3d&icon=.pdf#page=36"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjY0MDU4LzlhZTEyYjkwLTUzOWYtNGU2YS05MTFlLTJmM2RhMDUxODgyZi5wZGY%3d&n=5Li7566h6aCQ566X5pu4LnBkZg%3d%3d&icon=.pdf#page=36",
+        "note": ""
       },
       {
         "agency": "國立臺灣歷史博物館",
@@ -4298,7 +4581,8 @@
         "thousand": "366391",
         "book_id": "3707d362d2744089",
         "page": "36",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjY0MDU4LzlhZTEyYjkwLTUzOWYtNGU2YS05MTFlLTJmM2RhMDUxODgyZi5wZGY%3d&n=5Li7566h6aCQ566X5pu4LnBkZg%3d%3d&icon=.pdf#page=36"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjY0MDU4LzlhZTEyYjkwLTUzOWYtNGU2YS05MTFlLTJmM2RhMDUxODgyZi5wZGY%3d&n=5Li7566h6aCQ566X5pu4LnBkZg%3d%3d&icon=.pdf#page=36",
+        "note": ""
       },
       {
         "agency": "國立臺灣文學館",
@@ -4307,7 +4591,8 @@
         "thousand": "274894",
         "book_id": "3707d362d2744089",
         "page": "36",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjY0MDU4LzlhZTEyYjkwLTUzOWYtNGU2YS05MTFlLTJmM2RhMDUxODgyZi5wZGY%3d&n=5Li7566h6aCQ566X5pu4LnBkZg%3d%3d&icon=.pdf#page=36"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjY0MDU4LzlhZTEyYjkwLTUzOWYtNGU2YS05MTFlLTJmM2RhMDUxODgyZi5wZGY%3d&n=5Li7566h6aCQ566X5pu4LnBkZg%3d%3d&icon=.pdf#page=36",
+        "note": ""
       },
       {
         "agency": "國立臺灣文學館",
@@ -4316,7 +4601,8 @@
         "thousand": "267068",
         "book_id": "3707d362d2744089",
         "page": "36",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjY0MDU4LzlhZTEyYjkwLTUzOWYtNGU2YS05MTFlLTJmM2RhMDUxODgyZi5wZGY%3d&n=5Li7566h6aCQ566X5pu4LnBkZg%3d%3d&icon=.pdf#page=36"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDcwL3JlbGZpbGUvMTA1NTcvMjY0MDU4LzlhZTEyYjkwLTUzOWYtNGU2YS05MTFlLTJmM2RhMDUxODgyZi5wZGY%3d&n=5Li7566h6aCQ566X5pu4LnBkZg%3d%3d&icon=.pdf#page=36",
+        "note": ""
       },
       {
         "agency": "財團法人中華民國電影事業發展基金會",
@@ -4325,7 +4611,8 @@
         "thousand": "186328",
         "book_id": "b09f88725142de48",
         "page": "24",
-        "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10558/3612/6d9bc6ed-1766-4bc3-8a66-2ff28c33096e.pdf#page=24"
+        "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10558/3612/6d9bc6ed-1766-4bc3-8a66-2ff28c33096e.pdf#page=24",
+        "note": ""
       },
       {
         "agency": "財團法人國家文化藝術基金會",
@@ -4334,7 +4621,8 @@
         "thousand": "590559",
         "book_id": "0d8cbf3c21be651b",
         "page": "99",
-        "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10558/3605/377f10f4-d7eb-4ede-9707-5cd4c23623b9.pdf#page=99"
+        "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10558/3605/377f10f4-d7eb-4ede-9707-5cd4c23623b9.pdf#page=99",
+        "note": ""
       },
       {
         "agency": "財團法人文化臺灣基金會",
@@ -4343,7 +4631,8 @@
         "thousand": "36991",
         "book_id": "2c821e5210ddc6c5",
         "page": "17",
-        "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10558/3616/acb3088c-9ab5-4c96-9afd-1b76329cd30b.pdf#page=17"
+        "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10558/3616/acb3088c-9ab5-4c96-9afd-1b76329cd30b.pdf#page=17",
+        "note": ""
       },
       {
         "agency": "財團法人臺法文化教育基金會",
@@ -4352,7 +4641,8 @@
         "thousand": "280",
         "book_id": "d57700850fc2ef51",
         "page": "10",
-        "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10558/3606/eb89f09a-6c44-4668-91ab-66cda7797412.pdf#page=10"
+        "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10558/3606/eb89f09a-6c44-4668-91ab-66cda7797412.pdf#page=10",
+        "note": ""
       },
       {
         "agency": "財團法人臺灣博物館文教基金會",
@@ -4361,7 +4651,8 @@
         "thousand": "17332",
         "book_id": "c942bf14a8c2c015",
         "page": "15",
-        "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10558/3608/2dc00c1f-5e84-48b3-b0f2-79ee569094d5.pdf#page=15"
+        "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10558/3608/2dc00c1f-5e84-48b3-b0f2-79ee569094d5.pdf#page=15",
+        "note": ""
       },
       {
         "agency": "財團法人臺灣歌仔戲推廣基金會",
@@ -4370,7 +4661,8 @@
         "thousand": "50172",
         "book_id": "798aac8bf49dbea6",
         "page": "10",
-        "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10558/204440/20ba7219-a32c-4a1c-825c-f5713e98be5b.pdf#page=10"
+        "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10558/204440/20ba7219-a32c-4a1c-825c-f5713e98be5b.pdf#page=10",
+        "note": ""
       },
       {
         "agency": "財團法人臺灣生活美學基金會",
@@ -4379,7 +4671,8 @@
         "thousand": "163784",
         "book_id": "37e48782981cecda",
         "page": "105",
-        "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10558/3609/9e677ac7-fbf9-4607-be73-ade039e44407.pdf#page=105"
+        "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10558/3609/9e677ac7-fbf9-4607-be73-ade039e44407.pdf#page=105",
+        "note": ""
       },
       {
         "agency": "財團法人臺灣美術基金會",
@@ -4388,7 +4681,8 @@
         "thousand": "80560",
         "book_id": "81ca243fe35f9263",
         "page": "18",
-        "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10558/3607/b30a46ca-f09d-44a9-b27a-190a94fe6297.pdf#page=18"
+        "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10558/3607/b30a46ca-f09d-44a9-b27a-190a94fe6297.pdf#page=18",
+        "note": ""
       },
       {
         "agency": "財團法人蒙藏基金會",
@@ -4397,7 +4691,8 @@
         "thousand": "1410",
         "book_id": "008055f839c14b94",
         "page": "12",
-        "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10558/3620/ef01926e-4a24-4748-9101-b251822513f4.pdf#page=12"
+        "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10558/3620/ef01926e-4a24-4748-9101-b251822513f4.pdf#page=12",
+        "note": ""
       },
       {
         "agency": "國家表演藝術中心",
@@ -4406,7 +4701,8 @@
         "thousand": "3524784",
         "book_id": "ad2d16c99cf91299",
         "page": "79",
-        "source_url": "https://npac-www-file.npac-ntch.org/npac/upload/4cbdfe6a32b4451da64254164b53431b.pdf?ts=577901#page=79"
+        "source_url": "https://npac-www-file.npac-ntch.org/npac/upload/4cbdfe6a32b4451da64254164b53431b.pdf?ts=577901#page=79",
+        "note": ""
       },
       {
         "agency": "國家表演藝術中心",
@@ -4415,7 +4711,1108 @@
         "thousand": "3447301",
         "book_id": "f8320fef0f2874e6",
         "page": "77",
-        "source_url": "https://npac-www-file.npac-ntch.org/npac/upload/c22e1cbeef574fb5b1261ca8939bb2c1.pdf?ts=577901#page=77"
+        "source_url": "https://npac-www-file.npac-ntch.org/npac/upload/c22e1cbeef574fb5b1261ca8939bb2c1.pdf?ts=577901#page=77",
+        "note": ""
+      },
+      {
+        "agency": "國家人權博物館",
+        "scope": "主管歲出決算",
+        "year": "2021",
+        "thousand": "413394",
+        "book_id": "b3261d70c8b2ddc6",
+        "page": "45",
+        "source_url": "https://www.nhrm.gov.tw/WebUPD/nhrm/Budgets_FinalAccount/%e5%9c%8b%e5%ae%b6%e4%ba%ba%e6%ac%8a%e5%8d%9a%e7%89%a9%e9%a4%a8112%e5%b9%b4%e6%b3%95%e5%ae%9a%e9%a0%90%e7%ae%97.pdf#page=45",
+        "note": ""
+      },
+      {
+        "agency": "國家人權博物館",
+        "scope": "主管歲出決算",
+        "year": "2022",
+        "thousand": "316200",
+        "book_id": "1a82c56678a6b839",
+        "page": "37",
+        "source_url": "https://www.nhrm.gov.tw/WebUPD/nhrm/Budgets_FinalAccount/%e5%9c%8b%e5%ae%b6%e4%ba%ba%e6%ac%8a%e5%8d%9a%e7%89%a9%e9%a4%a8113%e5%b9%b4%e5%ba%a6%e6%b3%95%e5%ae%9a%e9%a0%90%e7%ae%97.pdf#page=37",
+        "note": ""
+      },
+      {
+        "agency": "國家人權博物館",
+        "scope": "主管歲出預算",
+        "year": "2019",
+        "thousand": "394148",
+        "book_id": "c6ed94c10eafa4bc",
+        "page": "22",
+        "source_url": "https://www.nhrm.gov.tw/WebUPD/nhrm/Budgets_FinalAccount/108%e5%b9%b4%e5%ba%a6%e6%b3%95%e5%ae%9a%e9%a0%90%e7%ae%97%28PDF%29.pdf#page=22",
+        "note": ""
+      },
+      {
+        "agency": "國家人權博物館",
+        "scope": "主管歲出預算",
+        "year": "2020",
+        "thousand": "618803",
+        "book_id": "ef5b8ba11fabb23e",
+        "page": "29",
+        "source_url": "https://www.nhrm.gov.tw/WebUPD/nhrm/Budgets_FinalAccount/109%e5%b9%b4%e5%ba%a6%e6%b3%95%e5%ae%9a%e9%a0%90%e7%ae%97%28PDF%29.pdf#page=29",
+        "note": ""
+      },
+      {
+        "agency": "國家人權博物館",
+        "scope": "主管歲出預算",
+        "year": "2021",
+        "thousand": "470294",
+        "book_id": "4d50e2236d229211",
+        "page": "36",
+        "source_url": "https://www.nhrm.gov.tw/WebUPD/nhrm/Budgets_FinalAccount/%e4%ba%ba%e6%ac%8a%e5%8d%9a%e7%89%a9%e9%a4%a8-110%e5%b9%b4%e5%96%ae%e4%bd%8d%e9%a0%90%e7%ae%97%ef%bc%88%e6%b3%95%e5%ae%9a%ef%bc%89.pdf#page=36",
+        "note": ""
+      },
+      {
+        "agency": "國家人權博物館",
+        "scope": "主管歲出預算",
+        "year": "2022",
+        "thousand": "419970",
+        "book_id": "e62d2c6130c862fd",
+        "page": "35",
+        "source_url": "https://www.nhrm.gov.tw/WebUPD/nhrm/Budgets_FinalAccount/%e4%ba%ba%e6%ac%8a%e5%8d%9a%e7%89%a9%e9%a4%a8-111%e5%b9%b4%e6%b3%95%e5%ae%9a%e9%a0%90%e7%ae%97%e6%9b%b8%28%e5%85%ac%e5%91%8a%e7%89%88%29.pdf#page=35",
+        "note": "隔年預算書列為 428,643"
+      },
+      {
+        "agency": "國家人權博物館",
+        "scope": "主管歲出預算",
+        "year": "2023",
+        "thousand": "500298",
+        "book_id": "b3261d70c8b2ddc6",
+        "page": "45",
+        "source_url": "https://www.nhrm.gov.tw/WebUPD/nhrm/Budgets_FinalAccount/%e5%9c%8b%e5%ae%b6%e4%ba%ba%e6%ac%8a%e5%8d%9a%e7%89%a9%e9%a4%a8112%e5%b9%b4%e6%b3%95%e5%ae%9a%e9%a0%90%e7%ae%97.pdf#page=45",
+        "note": ""
+      },
+      {
+        "agency": "國家人權博物館",
+        "scope": "主管歲出預算（含於文化部）",
+        "year": "2016",
+        "thousand": "234180",
+        "book_id": "3a90e26b4e8d8f4c",
+        "page": "2",
+        "source_url": "https://www.nhrm.gov.tw/WebUPD/nhrm/Budgets_FinalAccount/105%e5%b9%b4%e6%b3%95%e5%ae%9a%e9%a0%90%e7%ae%97.pdf#page=2",
+        "note": ""
+      },
+      {
+        "agency": "國家人權博物館",
+        "scope": "主管歲出預算（含於文化部）",
+        "year": "2017",
+        "thousand": "255092",
+        "book_id": "6c13e1607793ad68",
+        "page": "2",
+        "source_url": "https://www.nhrm.gov.tw/WebUPD/nhrm/Budgets_FinalAccount/106%e6%b3%95%e5%ae%9a%e9%a0%90%e7%ae%97.pdf#page=2",
+        "note": ""
+      },
+      {
+        "agency": "國家人權博物館",
+        "scope": "主管歲出預算（含於文化部）",
+        "year": "2018",
+        "thousand": "318280",
+        "book_id": "8632486d0f4c151a",
+        "page": "2",
+        "source_url": "https://www.nhrm.gov.tw/WebUPD/nhrm/Budgets_FinalAccount/107%e6%b3%95%e5%ae%9a%e9%a0%90%e7%ae%97.pdf#page=2",
+        "note": ""
+      },
+      {
+        "agency": "國立傳統藝術中心",
+        "scope": "主管歲出決算",
+        "year": "2021",
+        "thousand": "787057",
+        "book_id": "2e666d1d4bc516f2",
+        "page": "30",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMjMwMy8zYzQxODM0NC05NjU5LTQ3YzYtYjViZC1mMDNjZDMxMmQzNTEucGRm&n=KOWCs%2biXnSkxMTLlubTms5XlrprpoJDnrpco6ZuZ6Z2i5YiX5Y2wKS5wZGY%3d#page=30",
+        "note": ""
+      },
+      {
+        "agency": "國立傳統藝術中心",
+        "scope": "主管歲出決算",
+        "year": "2022",
+        "thousand": "809765",
+        "book_id": "4049c7905ce004e1",
+        "page": "28",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDkyL3JlbGZpbGUvMTE1MDYvMjA3NjI5L2Q4MTFhYTYzLWNhNjktNDE5MS05YzQ1LTNhOTRiYjk5YmUzOC5wZGY%3d&n=MTEz5rOV5a6a6aCQ566XKOmbmemdouWIl%2bWNsCkucGRm#page=28",
+        "note": ""
+      },
+      {
+        "agency": "國立傳統藝術中心",
+        "scope": "主管歲出預算",
+        "year": "2016",
+        "thousand": "1322092",
+        "book_id": "809e5cc99a526429",
+        "page": "25",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMTYwNS80NThjZmY2Ni0wYmJiLTQ2YTgtODExMC1kNWYyODg4ZTI3M2IucGRm&n=MTA15bm05bqm5YKz6Jed5Lit5b%2bD5Zau5L2N6aCQ566X5pu4LnBkZg%3d%3d#page=25",
+        "note": "隔年預算書列為 1,217,239"
+      },
+      {
+        "agency": "國立傳統藝術中心",
+        "scope": "主管歲出預算",
+        "year": "2017",
+        "thousand": "1192765",
+        "book_id": "e39945e13fbd9d1f",
+        "page": "25",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMTcwMy9hOWUyZjU2Zi04NGI5LTQ1YzYtOTY2Zi1mYTIzMDc3ZjZiMzkucGRm&n=MTA25bm05bqm5YKz6Jed5Lit5b%2bD5Zau5L2N6aCQ566XLnBkZg%3d%3d#page=25",
+        "note": ""
+      },
+      {
+        "agency": "國立傳統藝術中心",
+        "scope": "主管歲出預算",
+        "year": "2018",
+        "thousand": "1160676",
+        "book_id": "85d429e5d8c92bcb",
+        "page": "23",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMTcwOS9iMDI5MzdiMS0xZTg4LTRmZDItYjA4Yi1mNDFkZGY0ZWZjOTIucGRm&n=MTA35bm05bqm5YKz6Jed5Lit5b%2bD5Zau5L2N6aCQ566X5qGILnBkZg%3d%3d#page=23",
+        "note": "隔年預算書列為 1,130,914"
+      },
+      {
+        "agency": "國立傳統藝術中心",
+        "scope": "主管歲出預算",
+        "year": "2019",
+        "thousand": "808229",
+        "book_id": "fd6119d14e542beb",
+        "page": "31",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMTkwMi84ZDg4YjcxZS1mYzhjLTQ0NDgtOGNjOC1iNTA0MmM3YjkxZjQucGRm&n=MTA45bm05bqm5YKz6Jed5Lit5b%2bD5Zau5L2N6aCQ566XLlBERg%3d%3d#page=31",
+        "note": ""
+      },
+      {
+        "agency": "國立傳統藝術中心",
+        "scope": "主管歲出預算",
+        "year": "2020",
+        "thousand": "1208929",
+        "book_id": "116c87b54fa52e30",
+        "page": "31",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMjAwMi9lZmExNzRjNi1jNTU1LTRhZDEtYjg3OS1hZjI1NGVhNTBhOTAucGRm&n=5ZyL56uL5YKz57Wx6Jed6KGT5Lit5b%2bDMTA55bm05rOV5a6a6aCQ566XKOmbmemdouWIl%2bWNsCkucGRm#page=31",
+        "note": ""
+      },
+      {
+        "agency": "國立傳統藝術中心",
+        "scope": "主管歲出預算",
+        "year": "2021",
+        "thousand": "808716",
+        "book_id": "0a1762b4e7e88815",
+        "page": "31",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMjEwMy9hNDEwZDVlZi1lOTkwLTQ1OTgtYjQyOC1mZGQyNjBhNGQ0NjMucGRm&n=MTEw5rOV5a6a6aCQ566XKOWFrOWRil%2fpm5npnaLliJfljbApLnBkZg%3d%3d#page=31",
+        "note": ""
+      },
+      {
+        "agency": "國立傳統藝術中心",
+        "scope": "主管歲出預算",
+        "year": "2022",
+        "thousand": "823538",
+        "book_id": "7bf8e4c411cdcad8",
+        "page": "30",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMjIwMi80NDY0M2NjNi1hMjc5LTQ1ODAtODE3Ny1hMDAzYmFmOGUwMDEucGRm&n=MTEx5bm05rOV5a6a6aCQ566XKOmbmemdouWIl%2bWNsCkucGRm#page=30",
+        "note": ""
+      },
+      {
+        "agency": "國立傳統藝術中心",
+        "scope": "主管歲出預算",
+        "year": "2023",
+        "thousand": "867294",
+        "book_id": "2e666d1d4bc516f2",
+        "page": "30",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMjMwMy8zYzQxODM0NC05NjU5LTQ3YzYtYjViZC1mMDNjZDMxMmQzNTEucGRm&n=KOWCs%2biXnSkxMTLlubTms5XlrprpoJDnrpco6ZuZ6Z2i5YiX5Y2wKS5wZGY%3d#page=30",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣博物館",
+        "scope": "主管歲出決算",
+        "year": "2021",
+        "thousand": "280380",
+        "book_id": "0bde98f98207bb59",
+        "page": "23",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMjMwMy80OGJiMTRhZC1iNDJhLTQwZTgtYWZkYS01OWJmMDE2YmY4YjEucGRm&n=5ZyL56uL6Ie654Gj5Y2a54mp6aSoMTEy5bm05bqm5Zau5L2N6aCQ566X5pu4KOWwgemdouWNsOWItykucGRm#page=23",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣博物館",
+        "scope": "主管歲出決算",
+        "year": "2022",
+        "thousand": "268351",
+        "book_id": "a3eaebf5f112fb1c",
+        "page": "23",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNTIwL3JlbGZpbGUvMTQyODYvMTk5Njg4L2JhMDZhOTg3LTg4OTItNDFlZi05ZDE5LWQ5YTQ1MDJlM2M3My5wZGY%3d&n=5ZyL56uL6Ie654Gj5Y2a54mp6aSoMTEz5bm05bqm5Zau5L2N6aCQ566XKOWQq%2bWwgemdoikucGRm&icon=.pdf#page=23",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣博物館",
+        "scope": "主管歲出預算",
+        "year": "2016",
+        "thousand": "366737",
+        "book_id": "a304a24d0180bd16",
+        "page": "22",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMjIxMC9kY2I5MTQ2YS1hOGUwLTRhZDAtODAzYi05ZDU2OTFiOWI4MjcucGRm&n=5ZyL56uL6Ie654Gj5Y2a54mp6aSoMTA25bm05bqm5Zau5L2N6aCQ566X5qGIKFBERikucGRm#page=22",
+        "note": "取自隔年預算書的上年度預算數"
+      },
+      {
+        "agency": "國立臺灣博物館",
+        "scope": "主管歲出預算",
+        "year": "2017",
+        "thousand": "394510",
+        "book_id": "619c001f9c7db816",
+        "page": "22",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMTgwMy85ZjA0ZDk0OC1kZDg5LTQ3MDktYWZkYy1jZDM1NWUwMGZiYTIucGRm&n=OWYwNGQ5NDgtZGQ4OS00NzA5LWFmZGMtY2QzNTVlMDBmYmEyLnBkZg%3d%3d&icon=.pdf#page=22",
+        "note": "取自隔年預算書的上年度預算數"
+      },
+      {
+        "agency": "國立臺灣博物館",
+        "scope": "主管歲出預算",
+        "year": "2018",
+        "thousand": "335062",
+        "book_id": "619c001f9c7db816",
+        "page": "22",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMTgwMy85ZjA0ZDk0OC1kZDg5LTQ3MDktYWZkYy1jZDM1NWUwMGZiYTIucGRm&n=OWYwNGQ5NDgtZGQ4OS00NzA5LWFmZGMtY2QzNTVlMDBmYmEyLnBkZg%3d%3d&icon=.pdf#page=22",
+        "note": "隔年預算書列為 324,690"
+      },
+      {
+        "agency": "國立臺灣博物館",
+        "scope": "主管歲出預算",
+        "year": "2019",
+        "thousand": "319286",
+        "book_id": "4e9dcb00e843dbbb",
+        "page": "20",
+        "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/201902/077a0993-2125-47ba-bc41-60fd6631d027.pdf#page=20",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣博物館",
+        "scope": "主管歲出預算",
+        "year": "2020",
+        "thousand": "325057",
+        "book_id": "74b6235c1e880765",
+        "page": "17",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMjAwMi81NzAyMmQ3OC1kZTVkLTRlMGEtOTA5My03YmY2MjQ1ZDE5ODYucGRm&n=5ZyL56uL6Ie654Gj5Y2a54mp6aSoMTA55bm05bqm5Zau5L2N6aCQ566XLnBkZg%3d%3d#page=17",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣博物館",
+        "scope": "主管歲出預算",
+        "year": "2021",
+        "thousand": "283819",
+        "book_id": "bb81496ceeda26d7",
+        "page": "21",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMjEwMy82YTI5ZDA0Ni0yN2FjLTRiZjQtYjI5OC1iOWNmZTMzOGU0NjUucGRm&n=5ZyL56uL6Ie654Gj5Y2a54mp6aSoMTEw5bm05bqm5Zau5L2N6aCQ566XLnBkZg%3d%3d#page=21",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣博物館",
+        "scope": "主管歲出預算",
+        "year": "2022",
+        "thousand": "272572",
+        "book_id": "c1369f23ae3e5d4d",
+        "page": "23",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMjIwMy82NmQ2ZmVmMS1mNDIzLTQwOWEtYTM5Yi0yYzVmYjllYTUxYzgucGRm&n=5ZyL56uL6Ie654Gj5Y2a54mp6aSoMTEx5bm05bqm5Zau5L2N6aCQ566X5pu4KOS4iuWCs%2beJiCkucGRm#page=23",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣博物館",
+        "scope": "主管歲出預算",
+        "year": "2023",
+        "thousand": "275949",
+        "book_id": "0bde98f98207bb59",
+        "page": "23",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMjMwMy80OGJiMTRhZC1iNDJhLTQwZTgtYWZkYS01OWJmMDE2YmY4YjEucGRm&n=5ZyL56uL6Ie654Gj5Y2a54mp6aSoMTEy5bm05bqm5Zau5L2N6aCQ566X5pu4KOWwgemdouWNsOWItykucGRm#page=23",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣史前文化博物館",
+        "scope": "主管歲出決算",
+        "year": "2021",
+        "thousand": "283577",
+        "book_id": "64d5f54308dcd6d6",
+        "page": "27",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMjMwMy83OThjYTI1NC02YTJkLTQ3NjUtOWUwMi0zY2YxZmJhODA4ZmYucGRm&n=KOWPsuWJjemkqCkxMTLlubTluqbllq7kvY3ms5XlrprpoJDnrpfmm7gucGRm#page=27",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣史前文化博物館",
+        "scope": "主管歲出決算",
+        "year": "2022",
+        "thousand": "253475",
+        "book_id": "ad7b5a66530f28e4",
+        "page": "29",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDk3L3JlbGZpbGUvMTE1NjkvMTkzNzExLzkwMjJjMDRiLWRmN2UtNDVhZS1iN2JjLTZkYmIxZjI2MzIyOS5wZGY%3d&n=5YWs5ZGK5qqUXyjlj7LliY3ppKgpMTEz5bm05bqm5Zau5L2N5rOV5a6a6aCQ566X5pu4LnBkZg%3d%3d#page=29",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣史前文化博物館",
+        "scope": "主管歲出預算",
+        "year": "2016",
+        "thousand": "832761",
+        "book_id": "648709c7493b6f28",
+        "page": "41",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL25tcGhpc3RvcnkvOThmODUyNDMtNGVjNS00ZDcyLWEwNDAtNjI1NDk1M2M4MjVmLnBkZg%3d%3d&n=MTA15bm05bqm5rOV5a6a6aCQ566XLnBkZg%3d%3d#page=41",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣史前文化博物館",
+        "scope": "主管歲出預算",
+        "year": "2017",
+        "thousand": "291151",
+        "book_id": "cce759db32af339b",
+        "page": "39",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL25tcGhpc3RvcnkvMTllMGYwYWUtODZhNi00M2ZjLWFlNWYtNDdiYzc4Y2I4NzIzLnBkZg%3d%3d&n=MTA25bm05bqm5rOV5a6a6aCQ566XLnBkZg%3d%3d#page=39",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣史前文化博物館",
+        "scope": "主管歲出預算",
+        "year": "2018",
+        "thousand": "249838",
+        "book_id": "f7e0988558269cb4",
+        "page": "35",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL25tcGhpc3RvcnkvZTYwMjFhOGMtMmQxMS00NTNmLTg3NDctYTM5NDU0MWM2ODFjLnBkZg%3d%3d&n=MTA35bm05bqm6aCQ566X5qGILnBkZg%3d%3d#page=35",
+        "note": "隔年預算書列為 246,541"
+      },
+      {
+        "agency": "國立臺灣史前文化博物館",
+        "scope": "主管歲出預算",
+        "year": "2019",
+        "thousand": "272908",
+        "book_id": "834f050684df52ac",
+        "page": "33",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMTkwNC8xNGQ4NTgzYi0xODBmLTQwMjEtYTQxNC1jY2I2ZTY0NGZmMGYucGRm&n=MTA45bm05bqm5rOV5a6a6aCQ566XLnBkZg%3d%3d#page=33",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣史前文化博物館",
+        "scope": "主管歲出預算",
+        "year": "2020",
+        "thousand": "269146",
+        "book_id": "c653d88db0ad9647",
+        "page": "33",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMjAwMy8zNjI1Yjk4NS02NGI0LTQyZWItYjcyYy0zYzhjN2E3OGUzOWYucGRm&n=MTA55bm05bqm5rOV5a6a6aCQ566XLnBkZg%3d%3d#page=33",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣史前文化博物館",
+        "scope": "主管歲出預算",
+        "year": "2021",
+        "thousand": "288840",
+        "book_id": "594903e41ee7bb4d",
+        "page": "21",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMjEwMy9jZDI5ZGU3Yi0zNjk5LTQ1NmUtOGM0NS02NzljODAyYWUyZTkucGRm&n=MTEw5bm05bqm5rOV5a6a6aCQ566XLnBkZg%3d%3d#page=21",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣史前文化博物館",
+        "scope": "主管歲出預算",
+        "year": "2022",
+        "thousand": "255973",
+        "book_id": "c7fbd627fcefc735",
+        "page": "24",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMjIwMy9lY2VkZjg2Yi1kMWEwLTRjMmMtOTQzZi1lNGE1MTgzMjhiZTIucGRm&n=KOWPsuWJjemkqCkxMTHlubTluqbms5XlrprpoJDnrpfmm7gucGRm#page=24",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣史前文化博物館",
+        "scope": "主管歲出預算",
+        "year": "2023",
+        "thousand": "254789",
+        "book_id": "64d5f54308dcd6d6",
+        "page": "27",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMjMwMy83OThjYTI1NC02YTJkLTQ3NjUtOWUwMi0zY2YxZmJhODA4ZmYucGRm&n=KOWPsuWJjemkqCkxMTLlubTluqbllq7kvY3ms5XlrprpoJDnrpfmm7gucGRm#page=27",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣工藝研究發展中心",
+        "scope": "主管歲出決算",
+        "year": "2021",
+        "thousand": "272158",
+        "book_id": "51e81f7cabe59006",
+        "page": "37",
+        "source_url": "https://tcdbdata.ntcri.gov.tw/upload/file/2023-11-02/18e10d2a-86ed-42d3-b4f5-dfea8618c31d/112%E5%B9%B4%E5%BA%A6%E6%B3%95%E5%AE%9A%E9%A0%90%E7%AE%97%E6%9B%B8.pdf#page=37",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣工藝研究發展中心",
+        "scope": "主管歲出決算",
+        "year": "2022",
+        "thousand": "242511",
+        "book_id": "2a233cf8a907def6",
+        "page": "53",
+        "source_url": "https://tcdbdata.ntcri.gov.tw/upload/file/2024-02-26/1e73da30-f657-4c3a-b7d5-caf36c68df26/113%E5%B9%B4%E6%B3%95%E5%AE%9A%E9%A0%90%E7%AE%97%E6%9B%B8.pdf#page=53",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣工藝研究發展中心",
+        "scope": "主管歲出預算",
+        "year": "2016",
+        "thousand": "285078",
+        "book_id": "714ba638ff80ba68",
+        "page": "26",
+        "source_url": "https://tcdbdata.ntcri.gov.tw/upload/file/2023-11-02/c6f6642d-f9a5-43b2-99d4-20d80662b7dd/105%E5%B9%B4%E5%BA%A6%E6%B3%95%E5%AE%9A%E9%A0%90%E7%AE%97%E6%9B%B8.pdf#page=26",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣工藝研究發展中心",
+        "scope": "主管歲出預算",
+        "year": "2017",
+        "thousand": "257945",
+        "book_id": "bb3fc6b50c4cdfc7",
+        "page": "26",
+        "source_url": "https://tcdbdata.ntcri.gov.tw/upload/file/2023-11-02/ca30012e-b361-4bb5-988b-6b7702fc59aa/106%E5%B9%B4%E5%BA%A6%E6%B3%95%E5%AE%9A%E9%A0%90%E7%AE%97%E6%9B%B8.pdf#page=26",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣工藝研究發展中心",
+        "scope": "主管歲出預算",
+        "year": "2018",
+        "thousand": "261232",
+        "book_id": "ec0bddcbed739903",
+        "page": "31",
+        "source_url": "https://tcdbdata.ntcri.gov.tw/upload/file/2023-11-02/d415b1b0-6340-4405-940b-f030b8debdc0/107%E5%B9%B4%E5%BA%A6%E9%A0%90%E7%AE%97%E6%A1%88%E6%9B%B8.pdf#page=31",
+        "note": "隔年預算書列為 259,054"
+      },
+      {
+        "agency": "國立臺灣工藝研究發展中心",
+        "scope": "主管歲出預算",
+        "year": "2019",
+        "thousand": "279885",
+        "book_id": "ce6dedf2297f2ad9",
+        "page": "27",
+        "source_url": "https://tcdbdata.ntcri.gov.tw/upload/file/2023-11-02/4d5975ea-238e-42db-a48e-5d1d76ef19a8/108%E5%B9%B4%E5%BA%A6%E6%B3%95%E5%AE%9A%E9%A0%90%E7%AE%97%E6%9B%B8.pdf#page=27",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣工藝研究發展中心",
+        "scope": "主管歲出預算",
+        "year": "2020",
+        "thousand": "289083",
+        "book_id": "862a72c59ca9d134",
+        "page": "31",
+        "source_url": "https://tcdbdata.ntcri.gov.tw/upload/file/2023-11-02/f5f85f79-7ffd-441a-92b9-e8a0a72a90eb/109%E5%B9%B4%E5%BA%A6%E6%B3%95%E5%AE%9A%E9%A0%90%E7%AE%97%E6%9B%B8-%E5%85%AC%E5%91%8A%E7%89%88.pdf#page=31",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣工藝研究發展中心",
+        "scope": "主管歲出預算",
+        "year": "2021",
+        "thousand": "274365",
+        "book_id": "3ac412ec867774a8",
+        "page": "35",
+        "source_url": "https://tcdbdata.ntcri.gov.tw/upload/file/2023-11-02/9774a5c5-66a3-4744-93c1-05ebe6bf2dfc/110%E5%B9%B4%E5%BA%A6%E6%B3%95%E5%AE%9A%E9%A0%90%E7%AE%97%28%E5%85%AC%E5%91%8A%E7%89%88%29.pdf#page=35",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣工藝研究發展中心",
+        "scope": "主管歲出預算",
+        "year": "2022",
+        "thousand": "244612",
+        "book_id": "c5a5876a0d0b595e",
+        "page": "37",
+        "source_url": "https://tcdbdata.ntcri.gov.tw/upload/file/2023-11-02/bb9f947c-e35c-4567-86d6-2d29b07ae3b8/111%E5%B9%B4%E5%BA%A6%E6%B3%95%E5%AE%9A%E9%A0%90%E7%AE%97.pdf#page=37",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣工藝研究發展中心",
+        "scope": "主管歲出預算",
+        "year": "2023",
+        "thousand": "616985",
+        "book_id": "51e81f7cabe59006",
+        "page": "37",
+        "source_url": "https://tcdbdata.ntcri.gov.tw/upload/file/2023-11-02/18e10d2a-86ed-42d3-b4f5-dfea8618c31d/112%E5%B9%B4%E5%BA%A6%E6%B3%95%E5%AE%9A%E9%A0%90%E7%AE%97%E6%9B%B8.pdf#page=37",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣文學館",
+        "scope": "主管歲出決算",
+        "year": "2021",
+        "thousand": "228332",
+        "book_id": "e162f8beca4291b2",
+        "page": "27",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMjMwOC80MGQ1NzEzOS1lZDZmLTQyYmItYThmOC0xMDg2MzY5ZDNmNzEucGRm&n=5paH5a246aSoMTEy5bm05rOV5a6a6aCQ566XLnBkZg%3d%3d#page=27",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣文學館",
+        "scope": "主管歲出決算",
+        "year": "2022",
+        "thousand": "240735",
+        "book_id": "c907906db0a3f6e2",
+        "page": "33",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNTA0L3JlbGZpbGUvMTMxMDcvMTk5NDU3L2JiM2QxODBhLTUyNTctNGU2My1hYTgyLTI4ZGEzOTJhNGU4Yi5wZGY%3d&n=KOWci%2beri%2biHuueBo%2baWh%2bWtuOmkqCkxMTPlubTms5XlrprpoJDnrpcucGRm#page=33",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣文學館",
+        "scope": "主管歲出預算",
+        "year": "2022",
+        "thousand": "242579",
+        "book_id": "e85ee69323c33349",
+        "page": "25",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMjIwMy9jYWNmNGNmOC0zMDZlLTRjNWEtYTk1YS0wODdhNzNmODM2YjcucGRm&n=MTEx5rOV5a6a6aCQ566X5pu477yIUERG77yJLnBkZg%3d%3d#page=25",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣文學館",
+        "scope": "主管歲出預算",
+        "year": "2023",
+        "thousand": "240944",
+        "book_id": "e162f8beca4291b2",
+        "page": "27",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMjMwOC80MGQ1NzEzOS1lZDZmLTQyYmItYThmOC0xMDg2MzY5ZDNmNzEucGRm&n=5paH5a246aSoMTEy5bm05rOV5a6a6aCQ566XLnBkZg%3d%3d#page=27",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣文學館",
+        "scope": "主管歲出預算（含於文化部）",
+        "year": "2016",
+        "thousand": "150203",
+        "book_id": "23621a0112800690",
+        "page": "3",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMjIwMy9kMzBjZWEzYi1lNzRkLTRhZGQtODgzYi1lZDY3NjUzODg2MjAucGRm&n=MTA1LeazleWumumgkOeul1BERuaqlC5wZGY%3d#page=3",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣文學館",
+        "scope": "主管歲出預算（含於文化部）",
+        "year": "2017",
+        "thousand": "158979",
+        "book_id": "e2188079c22453cc",
+        "page": "3",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMTcwMy84NzlkYzkzZS03OTExLTQ3YjMtOTAzZi0yNmZhYzVlY2MzOTAucGRm&n=MTA2LeazleWumumgkOeulyhQREYpLnBkZg%3d%3d#page=3",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣文學館",
+        "scope": "主管歲出預算（含於文化部）",
+        "year": "2018",
+        "thousand": "180947",
+        "book_id": "64371c6a944caa1c",
+        "page": "3",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMjIwMy85OTg4YjdkNS00MTdjLTQzZWQtOWY4OS02MWY0NTNkZjdlMDAucGRm&n=MTA35rOV5a6a6aCQ566XLnBkZg%3d%3d#page=3",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣文學館",
+        "scope": "主管歲出預算（含於文化部）",
+        "year": "2019",
+        "thousand": "167507",
+        "book_id": "69133040352b89eb",
+        "page": "3",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMjIwMy8zMWNiMDMxZi0zODAzLTQxZDctOTQ1Ny0zYWVjZDU5MWY5MTQucGRm&n=MTA55rOV5a6a6aCQ566XLnBkZg%3d%3d#page=3",
+        "note": "取自隔年預算書的上年度預算數"
+      },
+      {
+        "agency": "國立臺灣文學館",
+        "scope": "主管歲出預算（含於文化部）",
+        "year": "2020",
+        "thousand": "209134",
+        "book_id": "69133040352b89eb",
+        "page": "3",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMjIwMy8zMWNiMDMxZi0zODAzLTQxZDctOTQ1Ny0zYWVjZDU5MWY5MTQucGRm&n=MTA55rOV5a6a6aCQ566XLnBkZg%3d%3d#page=3",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣文學館",
+        "scope": "主管歲出預算（含於文化部）",
+        "year": "2021",
+        "thousand": "228228",
+        "book_id": "323c7fdb47ce6187",
+        "page": "3",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMjIwMy83NDUxYzhjOC1iMzczLTRmZTgtODU3NS0yNmJhNzJkNzg0NDcucGRm&n=MTEw5bm05bqm6aCQ566X5pu4LnBkZg%3d%3d#page=3",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣歷史博物館",
+        "scope": "主管歲出決算",
+        "year": "2021",
+        "thousand": "244151",
+        "book_id": "8ab14010107435c8",
+        "page": "25",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMjMwMy9jMWQxY2UwNy01ZWE2LTRkNDktOTEwZi0zYTYzNGVmMGU1ODIucGRm&n=5ZyL56uL6Ie654Gj5q235Y%2by5Y2a54mp6aSoMTEy5bm05rOV5a6a6aCQ566XLnBkZg%3d%3d#page=25",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣歷史博物館",
+        "scope": "主管歲出決算",
+        "year": "2022",
+        "thousand": "289889",
+        "book_id": "4c5d1c89a37a4bdf",
+        "page": "27",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNTI4L3JlbGZpbGUvMTMxOTQvMjAwOTkxLzUzYzY2Mzg4LWJiZjAtNGI0NC05Yjk5LTUwMjBhNjQ3MDVmNS5wZGY%3d&n=5ZyL56uL6Ie654Gj5q235Y%2by5Y2a54mp6aSoMTEz5bm05bqm5rOV5a6a6aCQ566XKFBERikucGRm#page=27",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣歷史博物館",
+        "scope": "主管歲出預算",
+        "year": "2022",
+        "thousand": "276930",
+        "book_id": "153af92acc9bfd3e",
+        "page": "25",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMjIwMy9hYjhiZTNmNi0yNzkzLTRmMDAtOTk0OC1mMzc1YWRmYzI3YTAucGRm&n=MTEx5bm0LeazleWumumgkOeuly5wZGY%3d#page=25",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣歷史博物館",
+        "scope": "主管歲出預算",
+        "year": "2023",
+        "thousand": "270775",
+        "book_id": "8ab14010107435c8",
+        "page": "25",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMjMwMy9jMWQxY2UwNy01ZWE2LTRkNDktOTEwZi0zYTYzNGVmMGU1ODIucGRm&n=5ZyL56uL6Ie654Gj5q235Y%2by5Y2a54mp6aSoMTEy5bm05rOV5a6a6aCQ566XLnBkZg%3d%3d#page=25",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣歷史博物館",
+        "scope": "主管歲出預算（含於文化部）",
+        "year": "2016",
+        "thousand": "182945",
+        "book_id": "d29e45edb31ee274",
+        "page": "3",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMTYwOC85YTk1ZmVkYS0yY2I5LTRhMjctOTY2Yy0zMjk2MzcyYzY3ODIucGRm&n=OWE5NWZlZGEtMmNiOS00YTI3LTk2NmMtMzI5NjM3MmM2NzgyLnBkZg%3d%3d#page=3",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣歷史博物館",
+        "scope": "主管歲出預算（含於文化部）",
+        "year": "2017",
+        "thousand": "194082",
+        "book_id": "fbf47f33c1de15f4",
+        "page": "3",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMTgwMy84OTQwYjQ1Ny03ZGQ3LTQ2YzAtYTNiOS1kMmMzNzU2YmE1N2IucGRm&n=MTA35bm05rOV5a6a6aCQ566XLnBkZg%3d%3d#page=3",
+        "note": "取自隔年預算書的上年度預算數"
+      },
+      {
+        "agency": "國立臺灣歷史博物館",
+        "scope": "主管歲出預算（含於文化部）",
+        "year": "2018",
+        "thousand": "221081",
+        "book_id": "fbf47f33c1de15f4",
+        "page": "3",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMTgwMy84OTQwYjQ1Ny03ZGQ3LTQ2YzAtYTNiOS1kMmMzNzU2YmE1N2IucGRm&n=MTA35bm05rOV5a6a6aCQ566XLnBkZg%3d%3d#page=3",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣歷史博物館",
+        "scope": "主管歲出預算（含於文化部）",
+        "year": "2019",
+        "thousand": "214051",
+        "book_id": "4c6604d0d7d2d94e",
+        "page": "3",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMTkwMS81NzUwMjFlMi02NTg2LTRmNWMtODMyZi03NTgwNmE4NGFjNDQucGRm&n=MTA45bm05rOV5a6a6aCQ566XLnBkZg%3d%3d#page=3",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣歷史博物館",
+        "scope": "主管歲出預算（含於文化部）",
+        "year": "2020",
+        "thousand": "227730",
+        "book_id": "c1198e9a2a85e6fb",
+        "page": "3",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMjAwMi82OGZmOTViOC1kNTA5LTRlODYtOTc5MC1jZjIxMDYyZmZjYWQucGRm&n=MTA55bm05rOV5a6a6aCQ566XLnBkZg%3d%3d#page=3",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣歷史博物館",
+        "scope": "主管歲出預算（含於文化部）",
+        "year": "2021",
+        "thousand": "228804",
+        "book_id": "52992d1fd55e342d",
+        "page": "3",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMjEwMi85ZTkyZDc2MS03YmJjLTQzM2UtODFmOC1iMjBhMmNkNzYxYTgucGRm&n=MTEw5bm05rOV5a6a6aCQ566XLnBkZg%3d%3d#page=3",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣美術館及所屬",
+        "scope": "主管歲出決算",
+        "year": "2021",
+        "thousand": "622877",
+        "book_id": "fa14c7ad84b4a465",
+        "page": "48",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDg5L3JlbGZpbGUvMTE0NTAvNjcyMTIvZTVmODRjYWMtZjA5OS00MGY5LTlkNWQtMWQxNDU0ZmMyMzNjLnBkZg%3d%3d&n=MTEy5bm05bqm5ZyL576O6aSo5Y%2bK5omA5bGs5Zau5L2N6aCQ566XLnBkZg%3d%3d#page=48",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣美術館及所屬",
+        "scope": "主管歲出決算",
+        "year": "2022",
+        "thousand": "505480",
+        "book_id": "be7ddd5f509b9284",
+        "page": "44",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDg5L3JlbGZpbGUvMTE0NTAvMTk5NTI2L2VkNmE2ODQ1LTZiM2ItNDVhNy1hMzVjLTYzN2RmYWRjZWExNC5wZGY%3d&n=5ZyL56uL6Ie654Gj576O6KGT6aSo5Y%2bK5omA5bGsMTEz5bm05bqm5Zau5L2N6aCQ566XLnBkZg%3d%3d#page=44",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣美術館及所屬",
+        "scope": "主管歲出預算",
+        "year": "2016",
+        "thousand": "658023",
+        "book_id": "9ab4264fd97d7b4b",
+        "page": "38",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMTgwMy9kNmQ2MTMxMy01ODBjLTRlODQtYmQ2YS1jNTEwMzQzNjE5YWQucGRm&n=MTA15bm05bqm5ZyL576O6aSo5Y%2bK5omA5bGs5Zau5L2N6aCQ566XLnBkZg%3d%3d#page=38",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣美術館及所屬",
+        "scope": "主管歲出預算",
+        "year": "2017",
+        "thousand": "644282",
+        "book_id": "3aeca53ca5164140",
+        "page": "38",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMTgwMy8xOTNhZTZjMy1jZjhkLTQ1NDItODM5ZS1kYTlkYTk1MmNmMzQucGRm&n=MTA25bm05bqm5ZyL576O6aSo5Y%2bK5omA5bGs5Zau5L2N6aCQ566XLnBkZg%3d%3d#page=38",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣美術館及所屬",
+        "scope": "主管歲出預算",
+        "year": "2018",
+        "thousand": "685061",
+        "book_id": "be886148bf0a8287",
+        "page": "40",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMTgwMy8yMWI3YmY5YS1iNTNiLTRlMDctYThlYy00ZGE3ZDBlMWU3Y2IucGRm&n=MTA35bm05bqm5ZyL576O6aSo5Y%2bK5omA5bGs5Zau5L2N6aCQ566X5qGILnBkZg%3d%3d#page=40",
+        "note": "隔年預算書列為 666,938"
+      },
+      {
+        "agency": "國立臺灣美術館及所屬",
+        "scope": "主管歲出預算",
+        "year": "2019",
+        "thousand": "766304",
+        "book_id": "29904b36237ac9fe",
+        "page": "48",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMTkwMi8wMmI4ZTVhYi1lMmEzLTQ4M2YtOGU4Ni0xYzVlNWYzMjUwOTUucGRm&n=MTA45bm05bqm5ZyL576O6aSo5Y%2bK5omA5bGs5Zau5L2N6aCQ566XLnBkZg%3d%3d#page=48",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣美術館及所屬",
+        "scope": "主管歲出預算",
+        "year": "2020",
+        "thousand": "711574",
+        "book_id": "f02aa99ba63cb59d",
+        "page": "54",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMjAwMi85NWI5YjMwYi0xNTQxLTQ0MGMtYWVlMi0zMDc4NDUxZDc4M2UucGRm&n=MTA55bm05bqm5ZyL576O6aSo5Y%2bK5omA5bGs5Zau5L2N6aCQ566XLnBkZg%3d%3d#page=54",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣美術館及所屬",
+        "scope": "主管歲出預算",
+        "year": "2021",
+        "thousand": "634802",
+        "book_id": "5b3df17c0c83814d",
+        "page": "58",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMjEwMy83NDYxYWQ0ZC05YTBhLTQ2MTMtOWY5NC1jOGU5MGM4YzE5MzkucGRm&n=MTEw5bm05bqm5ZyL576O6aSo5Y%2bK5omA5bGs5Zau5L2N6aCQ566XLnBkZg%3d%3d#page=58",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣美術館及所屬",
+        "scope": "主管歲出預算",
+        "year": "2022",
+        "thousand": "518089",
+        "book_id": "5c0d735f12eb7c6f",
+        "page": "46",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMjIwMi83YWY0ZmU5My1jMGU0LTQyOTgtODg4My04ZTcyNmU2NmJiYjYucGRm&n=MTEx5bm05bqm5ZyL576O6aSo5Y%2bK5omA5bGs5Zau5L2N6aCQ566XLnBkZg%3d%3d#page=46",
+        "note": ""
+      },
+      {
+        "agency": "國立臺灣美術館及所屬",
+        "scope": "主管歲出預算",
+        "year": "2023",
+        "thousand": "516558",
+        "book_id": "fa14c7ad84b4a465",
+        "page": "48",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDg5L3JlbGZpbGUvMTE0NTAvNjcyMTIvZTVmODRjYWMtZjA5OS00MGY5LTlkNWQtMWQxNDU0ZmMyMzNjLnBkZg%3d%3d&n=MTEy5bm05bqm5ZyL576O6aSo5Y%2bK5omA5bGs5Zau5L2N6aCQ566XLnBkZg%3d%3d#page=48",
+        "note": ""
+      },
+      {
+        "agency": "影視及流行音樂產業局",
+        "scope": "主管歲出決算",
+        "year": "2021",
+        "thousand": "1438951",
+        "book_id": "ca1cc8fb370e21d3",
+        "page": "32",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMjMwMy80NjA0MjYzMy01N2VkLTQxOWEtYTVkMi0xZGEyZGYwMjRkOTAucGRm&n=MTEy5bm05rOV5a6a6aCQ566X5pu4LnBkZg%3d%3d#page=32",
+        "note": ""
+      },
+      {
+        "agency": "影視及流行音樂產業局",
+        "scope": "主管歲出決算",
+        "year": "2022",
+        "thousand": "1404692",
+        "book_id": "f16c2460bb58fdb5",
+        "page": "32",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNTEwL3JlbGZpbGUvMTMwMjEvMTY3NjAxLzFjYTVlMDYyLWQ5ZTgtNDBjNC1hZmQ5LTBlM2IxNWQyOTgxNS5wZGY%3d&n=MTEz5bm05bqm5paH5YyW6YOo5b2x6KaW5Y%2bK5rWB6KGM6Z%2bz5qiC55Si5qWt5bGA5Zau5L2N6aCQ566X5qGILnBkZg%3d%3d#page=32",
+        "note": ""
+      },
+      {
+        "agency": "影視及流行音樂產業局",
+        "scope": "主管歲出預算",
+        "year": "2016",
+        "thousand": "1675886",
+        "book_id": "65967c220ecb7044",
+        "page": "14",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2JhbWlkaGlzdG9yeS8xMDXlubTluqbmlofljJbpg6jlvbHoppblj4rmtYHooYzpn7PmqILnlKLmpa3lsYDllq7kvY3poJDnrpco5rOV5a6a6aCQ566XKShQREbmqpQpLnBkZg%3d%3d&n=MTA15bm05bqm5paH5YyW6YOo5b2x6KaW5Y%2bK5rWB6KGM6Z%2bz5qiC55Si5qWt5bGA5Zau5L2N6aCQ566XKOazleWumumgkOeulykoUERG5qqUKS5wZGY%3d#page=14",
+        "note": ""
+      },
+      {
+        "agency": "影視及流行音樂產業局",
+        "scope": "主管歲出預算",
+        "year": "2017",
+        "thousand": "1805789",
+        "book_id": "3a7f4211e37a7d1a",
+        "page": "16",
+        "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/contenthistory/428743133.pdf#page=16",
+        "note": ""
+      },
+      {
+        "agency": "影視及流行音樂產業局",
+        "scope": "主管歲出預算",
+        "year": "2018",
+        "thousand": "1535936",
+        "book_id": "e445fc03c8584512",
+        "page": "32",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMTgwOS80MmUwZWQyYS1jOTRkLTQ2NzItYWVlMy1hNTI1NWU5NWJhMmEucGRm&n=MTA45bm05bqm5paH5YyW6YOo5b2x6KaW5Y%2bK5rWB6KGM6Z%2bz5qiC55Si5qWt5bGA5Zau5L2N6aCQ566X5qGILnBkZg%3d%3d#page=32",
+        "note": "取自隔年預算書的上年度預算數"
+      },
+      {
+        "agency": "影視及流行音樂產業局",
+        "scope": "主管歲出預算",
+        "year": "2019",
+        "thousand": "1713542",
+        "book_id": "79fde9f6e6e42f29",
+        "page": "34",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMjAwMi85ZWIzMGIxNS02NzE3LTRjZDUtOWE0MC1hYWIxOGYzMDlhYTgucGRm&n=MTA55bm05bqm5rOV5a6a6aCQ566XLnBkZg%3d%3d#page=34",
+        "note": "取自隔年預算書的上年度預算數"
+      },
+      {
+        "agency": "影視及流行音樂產業局",
+        "scope": "主管歲出預算",
+        "year": "2020",
+        "thousand": "1658464",
+        "book_id": "79fde9f6e6e42f29",
+        "page": "34",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMjAwMi85ZWIzMGIxNS02NzE3LTRjZDUtOWE0MC1hYWIxOGYzMDlhYTgucGRm&n=MTA55bm05bqm5rOV5a6a6aCQ566XLnBkZg%3d%3d#page=34",
+        "note": ""
+      },
+      {
+        "agency": "影視及流行音樂產業局",
+        "scope": "主管歲出預算",
+        "year": "2021",
+        "thousand": "1476941",
+        "book_id": "2afc98f8b6dff042",
+        "page": "34",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMjEwMy9jZjYwOWJkOS02ZDkxLTRiNGUtYjg4OS02M2Q5NmM0MzZhYTEucGRm&n=MTEw5bm05b2x6KaW5bGA5rOV5a6a6aCQ566XLnBkZg%3d%3d#page=34",
+        "note": ""
+      },
+      {
+        "agency": "影視及流行音樂產業局",
+        "scope": "主管歲出預算",
+        "year": "2022",
+        "thousand": "1459497",
+        "book_id": "ca1cc8fb370e21d3",
+        "page": "32",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMjMwMy80NjA0MjYzMy01N2VkLTQxOWEtYTVkMi0xZGEyZGYwMjRkOTAucGRm&n=MTEy5bm05rOV5a6a6aCQ566X5pu4LnBkZg%3d%3d#page=32",
+        "note": "取自隔年預算書的上年度預算數"
+      },
+      {
+        "agency": "影視及流行音樂產業局",
+        "scope": "主管歲出預算",
+        "year": "2023",
+        "thousand": "1588860",
+        "book_id": "ca1cc8fb370e21d3",
+        "page": "32",
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMjMwMy80NjA0MjYzMy01N2VkLTQxOWEtYTVkMi0xZGEyZGYwMjRkOTAucGRm&n=MTEy5bm05rOV5a6a6aCQ566X5pu4LnBkZg%3d%3d#page=32",
+        "note": "隔年預算書列為 1,583,860"
+      },
+      {
+        "agency": "文化資產局",
+        "scope": "主管歲出決算",
+        "year": "2021",
+        "thousand": "1874556",
+        "book_id": "d9eb1e045ff550e8",
+        "page": "32",
+        "source_url": "https://themefile.culture.tw/file/2023-03-10/8cc72c79-ba14-46ae-8753-d43ea66f1871/112%E5%B9%B4%E5%BA%A6%E6%9C%AC%E5%B1%80%E5%96%AE%E4%BD%8D%E9%A0%90%E7%AE%97(PDF%E6%AA%94).pdf#page=32",
+        "note": ""
+      },
+      {
+        "agency": "文化資產局",
+        "scope": "主管歲出決算",
+        "year": "2022",
+        "thousand": "2084189",
+        "book_id": "b20bb3c60529b7e4",
+        "page": "32",
+        "source_url": "https://themefile.culture.tw/file/2024-02-15/9532a8a1-6a1b-4d8c-b6ad-3aeee00abc68/113%E5%B9%B4%E5%BA%A6%E6%9C%AC%E5%B1%80%E5%96%AE%E4%BD%8D%E9%A0%90%E7%AE%97(PDF%E6%AA%94).pdf#page=32",
+        "note": ""
+      },
+      {
+        "agency": "文化資產局",
+        "scope": "主管歲出預算",
+        "year": "2016",
+        "thousand": "1338664",
+        "book_id": "0472ebe233eab980",
+        "page": "31",
+        "source_url": "https://themefile.culture.tw/file/2021-12-01/0648a00b-7c56-4cb0-b607-2423f0f8ad7d/105%E5%B9%B4%E5%BA%A6%E6%9C%AC%E5%B1%80%E5%96%AE%E4%BD%8D%E9%A0%90%E7%AE%97.pdf#page=31",
+        "note": ""
+      },
+      {
+        "agency": "文化資產局",
+        "scope": "主管歲出預算",
+        "year": "2017",
+        "thousand": "2567992",
+        "book_id": "4f26feb8fbae01ac",
+        "page": "29",
+        "source_url": "https://themefile.culture.tw/file/2021-12-01/4165170e-4648-4edc-a785-156a51ce572f/106%E6%B3%95%E5%AE%9A%E9%A0%90%E7%AE%97-%E5%90%88%E4%BD%B5.pdf#page=29",
+        "note": ""
+      },
+      {
+        "agency": "文化資產局",
+        "scope": "主管歲出預算",
+        "year": "2018",
+        "thousand": "1428854",
+        "book_id": "36c406a1aa0f9575",
+        "page": "23",
+        "source_url": "https://themefile.culture.tw/file/2021-12-01/ff568747-6a52-40eb-9057-280ff413ad20/%E5%90%88%E4%BD%B5-0227.pdf#page=23",
+        "note": ""
+      },
+      {
+        "agency": "文化資產局",
+        "scope": "主管歲出預算",
+        "year": "2019",
+        "thousand": "1413459",
+        "book_id": "1a559b06db1ce837",
+        "page": "28",
+        "source_url": "https://themefile.culture.tw/file/2021-12-01/b169d895-a3ab-448e-bcbe-79a03bb75422/108%E5%B9%B4%E5%BA%A6%E6%9C%AC%E5%B1%80%E5%96%AE%E4%BD%8D%E9%A0%90%E7%AE%97.pdf#page=28",
+        "note": ""
+      },
+      {
+        "agency": "文化資產局",
+        "scope": "主管歲出預算",
+        "year": "2020",
+        "thousand": "2427291",
+        "book_id": "fd1312fcf65c6183",
+        "page": "28",
+        "source_url": "https://themefile.culture.tw/file/2021-12-01/3f1c82f6-6482-4b9a-b877-fd19e96f62d3/109%E5%B9%B4%E5%BA%A6%E6%9C%AC%E5%B1%80%E5%96%AE%E4%BD%8D%E9%A0%90%E7%AE%97.pdf#page=28",
+        "note": ""
+      },
+      {
+        "agency": "文化資產局",
+        "scope": "主管歲出預算",
+        "year": "2021",
+        "thousand": "1951180",
+        "book_id": "aea41eb453a58a09",
+        "page": "28",
+        "source_url": "https://themefile.culture.tw/file/2021-11-30/ee0c2500-2a3d-4edd-853a-377290daa86a/110%E5%B9%B4%E5%BA%A6%E6%9C%AC%E5%B1%80%E5%96%AE%E4%BD%8D%E9%A0%90%E7%AE%97.pdf#page=28",
+        "note": ""
+      },
+      {
+        "agency": "文化資產局",
+        "scope": "主管歲出預算",
+        "year": "2022",
+        "thousand": "2129435",
+        "book_id": "8449b7762e17131f",
+        "page": "32",
+        "source_url": "https://themefile.culture.tw/file/2022-03-07/1deb7b09-8451-4ec7-9c0e-e5399ee0a19e/111%E5%B9%B4%E5%BA%A6%E6%9C%AC%E5%B1%80%E5%96%AE%E4%BD%8D%E9%A0%90%E7%AE%97(PDF%E6%AA%94).pdf#page=32",
+        "note": ""
+      },
+      {
+        "agency": "文化資產局",
+        "scope": "主管歲出預算",
+        "year": "2023",
+        "thousand": "2522937",
+        "book_id": "d9eb1e045ff550e8",
+        "page": "32",
+        "source_url": "https://themefile.culture.tw/file/2023-03-10/8cc72c79-ba14-46ae-8753-d43ea66f1871/112%E5%B9%B4%E5%BA%A6%E6%9C%AC%E5%B1%80%E5%96%AE%E4%BD%8D%E9%A0%90%E7%AE%97(PDF%E6%AA%94).pdf#page=32",
+        "note": ""
+      },
+      {
+        "agency": "文化部",
+        "scope": "主管歲出決算",
+        "year": "2021",
+        "thousand": "10967721",
+        "book_id": "dde5f87f4ef70758",
+        "page": "55",
+        "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/103624/f7d43403-e9fb-431e-b4cc-fb0ba7a08175.pdf#page=55",
+        "note": ""
+      },
+      {
+        "agency": "文化部",
+        "scope": "主管歲出決算",
+        "year": "2022",
+        "thousand": "10986137",
+        "book_id": "17d60f9468ddf2f1",
+        "page": "55",
+        "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/200845/5605b6df-64b6-4e24-92ae-a68cc4031adf.pdf#page=55",
+        "note": ""
+      },
+      {
+        "agency": "文化部",
+        "scope": "主管歲出預算",
+        "year": "2016",
+        "thousand": "10156904",
+        "book_id": "8c02b7d9dbbfa33c",
+        "page": "48",
+        "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/201602/fbfe0a1e-0bfe-4ae1-9a42-ac972a5d3f6d.pdf#page=48",
+        "note": ""
+      },
+      {
+        "agency": "文化部",
+        "scope": "主管歲出預算",
+        "year": "2017",
+        "thousand": "11697887",
+        "book_id": "19686d7037cb6aef",
+        "page": "50",
+        "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/201703/04dc34c3-d0cf-4acd-8a21-5d8b4e1b3d95.pdf#page=50",
+        "note": ""
+      },
+      {
+        "agency": "文化部",
+        "scope": "主管歲出預算",
+        "year": "2018",
+        "thousand": "12241554",
+        "book_id": "947259366496bdf2",
+        "page": "44",
+        "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/201803/7929d46f-acec-4436-af14-aa89fc8cac57.pdf#page=44",
+        "note": ""
+      },
+      {
+        "agency": "文化部",
+        "scope": "主管歲出預算",
+        "year": "2019",
+        "thousand": "13776939",
+        "book_id": "8c463a8c6f63859e",
+        "page": "48",
+        "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/201902/bf16c256-f83e-4775-8729-7b208ad6709d.pdf#page=48",
+        "note": ""
+      },
+      {
+        "agency": "文化部",
+        "scope": "主管歲出預算",
+        "year": "2020",
+        "thousand": "11920467",
+        "book_id": "fb7ccfc96fb8a717",
+        "page": "52",
+        "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/202003/6d803d5e-beec-4aaf-957e-c1294ff14b34.pdf#page=52",
+        "note": ""
+      },
+      {
+        "agency": "文化部",
+        "scope": "主管歲出預算",
+        "year": "2021",
+        "thousand": "11447397",
+        "book_id": "bb7293f66a0acfa5",
+        "page": "52",
+        "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/3567/db974250-7654-43a7-bad1-c0dc8535980d.pdf#page=52",
+        "note": ""
+      },
+      {
+        "agency": "文化部",
+        "scope": "主管歲出預算",
+        "year": "2022",
+        "thousand": "11102172",
+        "book_id": "f1ef1b0ec0a4ae4b",
+        "page": "57",
+        "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/202203/9374686e-c56c-46bd-b01e-727c4e8d3423.pdf#page=57",
+        "note": ""
+      },
+      {
+        "agency": "文化部",
+        "scope": "主管歲出預算",
+        "year": "2023",
+        "thousand": "12770226",
+        "book_id": "dde5f87f4ef70758",
+        "page": "55",
+        "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/103624/f7d43403-e9fb-431e-b4cc-fb0ba7a08175.pdf#page=55",
+        "note": ""
       }
     ],
     "conference_tracking": [
@@ -7131,7 +8528,7 @@
         "text": "AI 朗讀與有聲書應用於台灣文學時，如何維持其獨特性？以本土語言創作的作品是否都有對應的AI語音模組？自媒體創作者為節省成本多使用免費開源模組，恐形成優勢語言霸權。並請教朗讀模型的資金來源、取得方式，以及如何保障作品完整性與權益；AI產出仍需創作者、配音員收尾，實務上已出現以「AI 就能做」為由壓低工時與價格的情形，這是現在進行式的問題。",
         "response_unit": "文化部人文及出版司；教育部；客家委員會；原住民族委員會",
         "response_column_label": "補充意見及辦理情形",
-        "response_full": "【文化部人文及出版司】\n1. AI 技術發展與應用應兼顧不同語言之特色及使用需求，避免因語言科技資源落差而限縮本土語言之應用機會。本部推動馬祖語及臺灣手語語料庫建置，教育部、客家委員會及原住民族委員會則分別推動臺灣台語、臺灣客語及原住民族語言之語料資源建置，逐步充實國家語言基礎資源，做為後續 AI 語言技術及其他語言科技發展與應用基礎。2. 本部將持續充實國家語言語料資源，並推動 AI 語言技術之研發與應用，拓展各國家語言於數位環境中之使用機會，縮小不同語言間之科技資源落差，促進語言平權及多樣性發展。3. AI 衝擊創作/配音產業薪資、作品權益等實務問題，本部已持續蒐集藝文產業及藝文工作者意見，並參考國內外趨勢，進行整體研議，期能協助保障 AI 時代藝文工作者權益。\n\n【教育部】\n1. 本部以建置臺灣台語、臺灣客語線上辭典及臺灣台語語音語料庫等為主要推動業務，做為公、私部門自行研發語音技術與AI 發展之基礎。2. AI 語音模組於臺灣文學、有聲書及自媒體等領域的創作應用，文化部已有「文化部語言友善環境及創作應用與推廣補助作業要點」等相關機制予以支持。\n\n【客家委員會】\n1. 本會重視 AI 朗讀及有聲書技術應用於臺灣文學之發展，惟本土語言作品涉及特殊詞彙、地方慣用語及不同腔調，現階段尚非所有語言及腔調均有相應之 AI 語音模組，亦難以完整呈現作品原有之語言韻味與情感。本會近年持續結合客語配音員，以真人錄製方式推動客家文學有聲書，並透過講客廣播電臺及客家公共傳播基金會等資源，推廣經典名著、繪本及客語出版品之有聲化，拓展客語文學傳播管道。2. 有關 AI 語音模組建置、資金來源、取得方式及授權機制，涉及技術研發、語料整合及智慧財產權等事項，後續將視技術發展、經費及授權條件，持續精進，務求本土語言語音資源之均衡發展，兼顧作品完整性、著作權及創作者、配音員之勞動權益，避免因技術導入而不合理壓低製作成本及工作報酬。\n\n【原住民族委員會】\n原住民族語言政策已推動 16 族語 AI 翻譯研發、語言資料庫建置及數位應用，並透過族語節目製播、人才培訓及跨國節目製播拓展傳播管道。將持續充實多元語言語料及AI技術，並重視語言特色與文化脈絡，建立作品完整性、著作權及創作者、配音員合理報酬等保障機制，避免技術被用來壓低專業人力的工時與報酬，確保科技應用與文化創作永續發展。",
+        "response_full": "【文化部人文及出版司】\r\n1. AI 技術發展與應用應兼顧不同語言之特色及使用需求，避免因語言科技資源落差而限縮本土語言之應用機會。本部推動馬祖語及臺灣手語語料庫建置，教育部、客家委員會及原住民族委員會則分別推動臺灣台語、臺灣客語及原住民族語言之語料資源建置，逐步充實國家語言基礎資源，做為後續 AI 語言技術及其他語言科技發展與應用基礎。2. 本部將持續充實國家語言語料資源，並推動 AI 語言技術之研發與應用，拓展各國家語言於數位環境中之使用機會，縮小不同語言間之科技資源落差，促進語言平權及多樣性發展。3. AI 衝擊創作/配音產業薪資、作品權益等實務問題，本部已持續蒐集藝文產業及藝文工作者意見，並參考國內外趨勢，進行整體研議，期能協助保障 AI 時代藝文工作者權益。\r\n\r\n【教育部】\r\n1. 本部以建置臺灣台語、臺灣客語線上辭典及臺灣台語語音語料庫等為主要推動業務，做為公、私部門自行研發語音技術與AI 發展之基礎。2. AI 語音模組於臺灣文學、有聲書及自媒體等領域的創作應用，文化部已有「文化部語言友善環境及創作應用與推廣補助作業要點」等相關機制予以支持。\r\n\r\n【客家委員會】\r\n1. 本會重視 AI 朗讀及有聲書技術應用於臺灣文學之發展，惟本土語言作品涉及特殊詞彙、地方慣用語及不同腔調，現階段尚非所有語言及腔調均有相應之 AI 語音模組，亦難以完整呈現作品原有之語言韻味與情感。本會近年持續結合客語配音員，以真人錄製方式推動客家文學有聲書，並透過講客廣播電臺及客家公共傳播基金會等資源，推廣經典名著、繪本及客語出版品之有聲化，拓展客語文學傳播管道。2. 有關 AI 語音模組建置、資金來源、取得方式及授權機制，涉及技術研發、語料整合及智慧財產權等事項，後續將視技術發展、經費及授權條件，持續精進，務求本土語言語音資源之均衡發展，兼顧作品完整性、著作權及創作者、配音員之勞動權益，避免因技術導入而不合理壓低製作成本及工作報酬。\r\n\r\n【原住民族委員會】\r\n原住民族語言政策已推動 16 族語 AI 翻譯研發、語言資料庫建置及數位應用，並透過族語節目製播、人才培訓及跨國節目製播拓展傳播管道。將持續充實多元語言語料及AI技術，並重視語言特色與文化脈絡，建立作品完整性、著作權及創作者、配音員合理報酬等保障機制，避免技術被用來壓低專業人力的工時與報酬，確保科技應用與文化創作永續發展。",
         "response_shared_with": "",
         "cross_ref": "",
         "document": "2026 全國大會意見回復彙整表",
@@ -7185,7 +8582,7 @@
         "text": "（以臺灣客語問候）動畫《KPop 獵魔女團》風靡各國兒童，BTS擔任聯合國代表帶動全球學韓文，那麼代表台灣的文化是什麼？文化從出生落地即開始，建議善用客語、台語等台灣多元語言，透過串流平台向國際發聲，如同觀眾聽不懂《阿凡達》、《水行俠》的語言，仍能感受其文化張力",
         "response_unit": "文化部影視及流行音樂發展司、人文及出版司；客家委員會；原住民族委員會",
         "response_column_label": "補充意見及辦理情形",
-        "response_full": "【文化部影視及流行音樂發展司、人文及出版司】\n本部依據「國家語言整體發展方案」，持續推動國家語言之保存、復振、發展及傳承，並透過支持國家語言文化創作、出版、影視影音內容製播及相關推廣活動，鼓勵產業開發多元題材及 IP 跨域發展，將國家語言融入多元文化內容，拓展語言使用場域。例如支持公視基金會製播台語多元影音內容，包含時代劇《鹽水大飯店》於 Netflix平台播出，以擴散台語文化價值。另持續培植影視產業人才、完善影視科技技術創新，並整合投資、補助及租稅優惠等策略，鼓勵民間資金投入、國際合資合製與海外布局，打造具國際競爭力之臺灣影視內容，提升臺灣多元語言文化之能見度，增加國內外民眾接觸臺灣語言文化之機會。\n\n【客家委員會】\n1. 本會持續以客家文化為創作核心，推動客家影視及多元原創內容，近年作品屢獲國內外獎項肯定，如戲劇《茶金》、《星空下的黑潮島嶼》及兒少動畫《肉肉的宇宙冒險：大森山的秘密》等，並透過Netflix 及海外平台播映，拓展國際觀眾。此外，亦透過臺法日、臺韓等跨國合作，將客家飲食、傳統工藝及文化元素融入影視與動畫創作，轉化為國際觀眾易於理解的文化語言。2. 未來將持續透過跨國合製、原創IP 開發、多語版本製作及海外平台授權等方式，結合客語及臺灣多元文化特色，拓展國際傳播管道，讓國際觀眾透過影視作品感受臺灣文化的多元性與獨特魅力，提升臺灣文化之國際能見度與影響力。\n\n【原住民族委員會】\n1. 文化傳承應從日常生活開始，語言更是文化認同與情感連結的重要媒介，原住民族語言政策已推動族語數位資源建置、音樂節目製播，以及跨國族語節目製作，提供多元文化傳播的基礎。本會並積極透過「國家語言整體發展方案」推動族語影視內容主流化與國際化；以臺灣首部全泰雅語 2D 冒險動畫《Hata la 異世界》為例，該作結合國際主流的「奇幻冒險」類型與泰雅文化世界觀，榮獲電視金鐘獎入圍肯定，證明優質本土語言作品能跨越語言隔閡傳遞文化張力。2. 本會將持續推動族語動畫及影視 IP 參與海外市場展、國際兒少影展與串流平台（OTT），讓世界透過南島原創故事看見臺灣文化實力。另配合內容產製成果，透過主題策展、展演及教育推廣活動，結合作品導讀與文化背景介紹，增進兒少及青年對原住民族語言與文化的理解；串接相關影音平台及線上資源，依推廣對象搭配多語輔助資訊，延伸作品的接觸管道與學習運用，促進國內外觀眾持續認識原住民族文化。",
+        "response_full": "【文化部影視及流行音樂發展司、人文及出版司】\r\n本部依據「國家語言整體發展方案」，持續推動國家語言之保存、復振、發展及傳承，並透過支持國家語言文化創作、出版、影視影音內容製播及相關推廣活動，鼓勵產業開發多元題材及 IP 跨域發展，將國家語言融入多元文化內容，拓展語言使用場域。例如支持公視基金會製播台語多元影音內容，包含時代劇《鹽水大飯店》於 Netflix平台播出，以擴散台語文化價值。另持續培植影視產業人才、完善影視科技技術創新，並整合投資、補助及租稅優惠等策略，鼓勵民間資金投入、國際合資合製與海外布局，打造具國際競爭力之臺灣影視內容，提升臺灣多元語言文化之能見度，增加國內外民眾接觸臺灣語言文化之機會。\r\n\r\n【客家委員會】\r\n1. 本會持續以客家文化為創作核心，推動客家影視及多元原創內容，近年作品屢獲國內外獎項肯定，如戲劇《茶金》、《星空下的黑潮島嶼》及兒少動畫《肉肉的宇宙冒險：大森山的秘密》等，並透過Netflix 及海外平台播映，拓展國際觀眾。此外，亦透過臺法日、臺韓等跨國合作，將客家飲食、傳統工藝及文化元素融入影視與動畫創作，轉化為國際觀眾易於理解的文化語言。2. 未來將持續透過跨國合製、原創IP 開發、多語版本製作及海外平台授權等方式，結合客語及臺灣多元文化特色，拓展國際傳播管道，讓國際觀眾透過影視作品感受臺灣文化的多元性與獨特魅力，提升臺灣文化之國際能見度與影響力。\r\n\r\n【原住民族委員會】\r\n1. 文化傳承應從日常生活開始，語言更是文化認同與情感連結的重要媒介，原住民族語言政策已推動族語數位資源建置、音樂節目製播，以及跨國族語節目製作，提供多元文化傳播的基礎。本會並積極透過「國家語言整體發展方案」推動族語影視內容主流化與國際化；以臺灣首部全泰雅語 2D 冒險動畫《Hata la 異世界》為例，該作結合國際主流的「奇幻冒險」類型與泰雅文化世界觀，榮獲電視金鐘獎入圍肯定，證明優質本土語言作品能跨越語言隔閡傳遞文化張力。2. 本會將持續推動族語動畫及影視 IP 參與海外市場展、國際兒少影展與串流平台（OTT），讓世界透過南島原創故事看見臺灣文化實力。另配合內容產製成果，透過主題策展、展演及教育推廣活動，結合作品導讀與文化背景介紹，增進兒少及青年對原住民族語言與文化的理解；串接相關影音平台及線上資源，依推廣對象搭配多語輔助資訊，延伸作品的接觸管道與學習運用，促進國內外觀眾持續認識原住民族文化。",
         "response_shared_with": "",
         "cross_ref": "",
         "document": "2026 全國大會意見回復彙整表",
@@ -7239,7 +8636,7 @@
         "text": "本次大會要回顧過去十年的文化發展，並提出2030願景。我想以兩個具體案件，請文化部說明重大文化投資的資訊公開，以及歷屆民間建議的後續處理。請主辦單位收受這份書面提問，納入本次大會的發言紀錄及意見彙整資料，並保留文化部的答覆與尚待回覆事項。1.第一，國家兒童未來館興建計畫。立法院預算中心 114年度評估報告記載，本案總經費為164億9,466 萬元，期程至民國119年。請確認最新核定版本，並提供歷次修正與各年度預算執行情形。支撐這筆總經費的展示需求與空間規模，依據哪一版核定文件？目前哪些內容已經定案，哪些仍在規劃？尚未定案的部分，可能如何影響建築設計、總經費與完成期程？請公開已完成或核定的設計、展示內容、軟硬體項目及分項經費，並就立法院評估報告提出的進度、財務評估與票價問題，逐項提供改善情形與依據。未完成的事項，請列明預定完成日期。2.第二，2017年全國文化會議相關民間建議的處理情形。（亦於現場提問）2017 年全國文化會議相關民間建議的處理情形。請查明當年全國文化會議及相關論壇，是否曾收到或收錄以「土地漲價歸公」相關財源挹注「文化發展基金」的建議，以及文化部當時如何回應。如有這項建議，請說明目前究竟是未啟動、研議中、已完成評估，或已決定不採行，並提供相應的研究、函詢及處理紀錄。若決定不採行，請說明何時、依據什麼理由作成決定；若確認未曾辦理，也請說明收到建議後如何處理。如以現行基金或其他跨部會合作作為答覆，請指出它們與這項特定財源建議的具體關係。未查得紀錄與確認未曾辦理，也請分別說明。最後，請文化部今天明確回答是否同意將以上案列為本次大會的後續回應事項提供可公開資料的網址？",
         "response_unit": "國家兒童未來館籌備處；文化部綜合規劃司、文化發展基金管理會(同1題號)",
         "response_column_label": "補充意見及辦理情形",
-        "response_full": "【國家兒童未來館籌備處】\n行政院於 110 年 8 月核定「國家兒童未來館興建計畫」，114 年 6 月 24 日核定修正案，總經費 164 億 9,466 萬元，計畫期程至 119 年。目前已完成建築規劃，持續辦理工程發包及後續施工相關作業，並同步推進展示設計。財務評估已配合基本設計成果，重新檢討營運模式、參觀人次及收支成本；票價相關法定程序則將於開館前依規定辦理。\n\n【文化部綜合規劃司、文化發展基金管理會(同1題號)】\n查《文化基本法》於108年6月5日公布施行，該法第 24條第2項規定，文化部應設置文化發展基金，辦理文化發展及公共媒體等相關事項。復查行政院業於 111 年12月28日訂定發布「文化發展基金收支保管及運用辦法」，明定文化發展基金財源包括公有建築物及重大公共工程興辦機關（構）繳納之公共藝術辦理或剩餘經費收入、受贈收入、本基金孳息收入、政府循預算程序之撥款及其他有關收入等。考量現行法規已明定文化發展基金之財源及相關規範，尚無修訂之必要。",
+        "response_full": "【國家兒童未來館籌備處】\r\n行政院於 110 年 8 月核定「國家兒童未來館興建計畫」，114 年 6 月 24 日核定修正案，總經費 164 億 9,466 萬元，計畫期程至 119 年。目前已完成建築規劃，持續辦理工程發包及後續施工相關作業，並同步推進展示設計。財務評估已配合基本設計成果，重新檢討營運模式、參觀人次及收支成本；票價相關法定程序則將於開館前依規定辦理。\r\n\r\n【文化部綜合規劃司、文化發展基金管理會(同1題號)】\r\n查《文化基本法》於108年6月5日公布施行，該法第 24條第2項規定，文化部應設置文化發展基金，辦理文化發展及公共媒體等相關事項。復查行政院業於 111 年12月28日訂定發布「文化發展基金收支保管及運用辦法」，明定文化發展基金財源包括公有建築物及重大公共工程興辦機關（構）繳納之公共藝術辦理或剩餘經費收入、受贈收入、本基金孳息收入、政府循預算程序之撥款及其他有關收入等。考量現行法規已明定文化發展基金之財源及相關規範，尚無修訂之必要。",
         "response_shared_with": "",
         "cross_ref": "1",
         "document": "2026 全國大會意見回復彙整表",
@@ -7329,7 +8726,7 @@
         "text": "中小學學校是影響兒少的重要場域，礙於教師面臨當代教育困境，難以將心力投入於文化扎根，如何連結體制教育現場與學校外部文化工作者的協作關係，產生有效的媒合機制？",
         "response_unit": "教育部；文化部藝術發展司",
         "response_column_label": "補充意見及辦理情形",
-        "response_full": "【教育部】\n1. 中小學是兒少接觸在地文化的重要場域，文化扎根不宜僅仰賴個別教師自行尋找文化工作者或額外規劃活動。本部透過本土教育及藝術教育相關計畫，結合地方政府、學校、文化團體與專業工作者，提供經費、人才與課程支持，促進外部文化資源與學校既有課程及教師專業相互結合，逐步建立具持續性的合作模式。2. 在本土教育推動方面，本部依「教育部國民及學前教育署推動國民小學及國民中學本土教育補助要點」，補助地方政府辦理本土文化教材研發、教師研習、教學社群及親師生文化活動，並支持設置本土教育網站、建立人才庫與蒐整在地文化資源。學校得結合在地產業業師、文化館所、地方文史及藝文團體，辦理入校教學、場域參訪、傳統藝文展演與文化體驗；地方政府亦可透過本土教育推動及課程輔導機制，協助學校掌握可運用的文化工作者、教學資源及合作管道，減少教師個別尋訪與規劃的負擔。3. 在原住民族教育及傳統藝術傳承方面，本部持續透過委託國立大學辦理課程及教學輔導，協助學校與部落、耆老及原住民族文史工作者建立聯繫，並視課程需求邀請相關人員參與規劃或協助教學，讓在地文化知識及生活經驗融入學習內容。另本部推動「藝師藝有－鼓勵學校延聘在地文化工作者或傳統藝師實施計畫」，提供長期教學、藝師接班及傳藝初探等合作方案，其中「傳藝初探啟蒙方案」亦開放非藝術才能班申請，支持在地文化工作者、傳統藝師與學校藝術教師協同教學，擴大一般學生接觸傳統文化的機會。4. 在藝術及美感教育推動方面，本部持續補助全國 22 縣市辦理學校「藝術與美感深耕計畫」，優先支持偏遠、資源不足、師資缺乏及離島地區學校，並鼓勵學校邀請藝術家或專業藝文團體與教師協同教學。114年共798所國民中小學參與，藉由外部專業資源挹注，落實藝術教育之推動，支持學校發展在地特色課程。5. 為兼顧課程品質及學生權益，校外人士入校協助教學，仍應依「校外人士協助高級中等以下學校教學或活動注意事項」辦理人員查詢、課程與教材審查及事前溝通，並由原授課教師維持教學主體責任。後續本部將持續引導地方政府運用既有資源盤點、人才庫、教師社群及課程輔導機制，協助學校媒合適切的文化工作者，並鼓勵形成可供參考的合作課程經驗，使文化專業能持續進入校園，同時減輕教師額外行政負擔。\n\n【文化部藝術發展司】\n本部透過「青少年育成基地計畫」及「文化體驗藝術入校」計畫，持續提供青少年多元藝文參與及文化體驗機會。其中，「青少年育成基地計畫」由國立新竹、彰化、臺南及臺東生活美學館以所在地為推動據點，辦理藝文體驗、戲劇工作坊、工藝設計、數位藝術創作、偶戲體驗及入校展演等多元活動；另透過「文化體驗藝術入校」計畫，補助藝文團隊及文化工作者進入校園，辦理文化體驗內容研發、與學校教師共創交流，並運用教育部「藝拍即合」平台協助供需媒合，同時藉由實地觀課、藝文團隊交流及經驗分享等方式，增進藝文工作者對教學現場及學生需求之理解。透過在地藝文培育與校園文化體驗雙軌推動，提升青少年藝文參與，並促進地方藝文發展、藝文人才培育及觀眾養成。",
+        "response_full": "【教育部】\r\n1. 中小學是兒少接觸在地文化的重要場域，文化扎根不宜僅仰賴個別教師自行尋找文化工作者或額外規劃活動。本部透過本土教育及藝術教育相關計畫，結合地方政府、學校、文化團體與專業工作者，提供經費、人才與課程支持，促進外部文化資源與學校既有課程及教師專業相互結合，逐步建立具持續性的合作模式。2. 在本土教育推動方面，本部依「教育部國民及學前教育署推動國民小學及國民中學本土教育補助要點」，補助地方政府辦理本土文化教材研發、教師研習、教學社群及親師生文化活動，並支持設置本土教育網站、建立人才庫與蒐整在地文化資源。學校得結合在地產業業師、文化館所、地方文史及藝文團體，辦理入校教學、場域參訪、傳統藝文展演與文化體驗；地方政府亦可透過本土教育推動及課程輔導機制，協助學校掌握可運用的文化工作者、教學資源及合作管道，減少教師個別尋訪與規劃的負擔。3. 在原住民族教育及傳統藝術傳承方面，本部持續透過委託國立大學辦理課程及教學輔導，協助學校與部落、耆老及原住民族文史工作者建立聯繫，並視課程需求邀請相關人員參與規劃或協助教學，讓在地文化知識及生活經驗融入學習內容。另本部推動「藝師藝有－鼓勵學校延聘在地文化工作者或傳統藝師實施計畫」，提供長期教學、藝師接班及傳藝初探等合作方案，其中「傳藝初探啟蒙方案」亦開放非藝術才能班申請，支持在地文化工作者、傳統藝師與學校藝術教師協同教學，擴大一般學生接觸傳統文化的機會。4. 在藝術及美感教育推動方面，本部持續補助全國 22 縣市辦理學校「藝術與美感深耕計畫」，優先支持偏遠、資源不足、師資缺乏及離島地區學校，並鼓勵學校邀請藝術家或專業藝文團體與教師協同教學。114年共798所國民中小學參與，藉由外部專業資源挹注，落實藝術教育之推動，支持學校發展在地特色課程。5. 為兼顧課程品質及學生權益，校外人士入校協助教學，仍應依「校外人士協助高級中等以下學校教學或活動注意事項」辦理人員查詢、課程與教材審查及事前溝通，並由原授課教師維持教學主體責任。後續本部將持續引導地方政府運用既有資源盤點、人才庫、教師社群及課程輔導機制，協助學校媒合適切的文化工作者，並鼓勵形成可供參考的合作課程經驗，使文化專業能持續進入校園，同時減輕教師額外行政負擔。\r\n\r\n【文化部藝術發展司】\r\n本部透過「青少年育成基地計畫」及「文化體驗藝術入校」計畫，持續提供青少年多元藝文參與及文化體驗機會。其中，「青少年育成基地計畫」由國立新竹、彰化、臺南及臺東生活美學館以所在地為推動據點，辦理藝文體驗、戲劇工作坊、工藝設計、數位藝術創作、偶戲體驗及入校展演等多元活動；另透過「文化體驗藝術入校」計畫，補助藝文團隊及文化工作者進入校園，辦理文化體驗內容研發、與學校教師共創交流，並運用教育部「藝拍即合」平台協助供需媒合，同時藉由實地觀課、藝文團隊交流及經驗分享等方式，增進藝文工作者對教學現場及學生需求之理解。透過在地藝文培育與校園文化體驗雙軌推動，提升青少年藝文參與，並促進地方藝文發展、藝文人才培育及觀眾養成。",
         "response_shared_with": "",
         "cross_ref": "",
         "document": "2026 全國大會意見回復彙整表",
@@ -7509,7 +8906,7 @@
         "text": "代替家長問一個問題:母語保存的責任,現在被隱性地放在家庭身上——但家長面對的是一個真實的兩難『學母語會不會排擠孩子學優勢語言的時間?』。這個焦慮不是家長不重視文化，是他們沒有被說服『多學母語不會犧牲競爭力』。政府有沒有把「化解家長的競爭力焦慮」當成母語政策的一部分？還是預設家長自己會克服這個焦慮？否則母語政策永遠只能依靠有文化自覺的少數家庭支撐，推不進主流。",
         "response_unit": "文化部人文及出版司；教育部；客家委員會；原住民族委員會",
         "response_column_label": "補充意見及辦理情形",
-        "response_full": "【文化部人文及出版司】\n本部依「國家語言整體發展方案」持續推動國家語言保存、發展及傳承，除重視家庭語言傳承，亦致力於營造支持國家語言學習及使用之友善環境。本部透過「培育台語家庭計畫」，結合地方政府、圖書館及民間團體，辦理親子共學、台語說故事及文化體驗等活動，鼓勵家庭將台語融入日常生活；另持續拓展國家語言使用場域，提升國家語言之能見度及實際使用機會，增進社會大眾對國家語言價值之認識，營造有利於家庭語言傳承之環境，並提升家庭參與語言傳承之意願。\n\n【教育部】\n1. 依據十二年國民基本教育課程綱要及「國民中小學開設本土語文課程應注意事項」，國小及國中一、二年級開設本土語文課程，並依學生選習意願規劃語別及師資；國中三年級亦得於彈性學習課程安排相關課程。教育部透過制度化課程、教學支援人員培訓、教師專業增能及教材資源，維護學生選習本土語文的權益，而非完全依賴家庭額外投入時間與費用。2. 為使母語學習不侷限於單一課堂，本部推動國民中小學臺灣台語及閩東語沉浸式教學，鼓勵有意願的學校於適合的學習領域、彈性學習課程及生活活動中循序運用本土語文，並結合在地走讀、社團、營隊及文化體驗，讓學生在學習既有課程內容時自然練習母語。114學年度共補助2,000 萬元，支持124校、997班辦理，受益學生超過2萬3,000名；另提供教師增能培訓、到校諮詢及輔導支持，協助學校兼顧課程內容與語言學習。3. 考量部分學校受語別需求分散或師資不足影響，本部亦推動本土語文直播共學，運用線上同步教學及數位教材，增加學生在原校學習母語的機會。114 學年度計有276所國民中小學、794班、5,609名學生參與，並配合每月教師線上共備及專業研習，強化教學品質與資源可近性，減少家長必須自行尋求校外學習管道的情形。4. 除透過學校教育推動本土語文學習外，為提升公務人員、學校行政及教育人員，以及一般民眾對本土語言價值之意識與認同，本部持續辦理本土語言意識培力宣講人員培訓及數位教材開發，並透過部屬機關（構）、地方政府及民間團體等單位辦理相關課程，期使家長及社會大眾對本土語言保存及推展有更多瞭解與支持。5. 為進一步推展家庭親子共學母語，增進家人關係與家庭功能，本部訂定「教育部補助辦理親子共學母語實施計畫」，由學校、公共圖書館及民間團體等單位延聘具相關合格證照或專長之人員擔任講師，規劃於課餘及假日期間辦理研習、課程、培訓、研討會、講座、讀書會、親子活動及故事繪本等多元型態之母語共學課程，強化孩童與家族長輩間之情感交流，並促進族群融合，培養尊重及欣賞多元文化之態度。6. 家庭亦是母語生活化的重要場域，本部持續支持學校結合親子共學、寒暑期活動及文化體驗，讓家庭依自身條件自願參與，並透過教學成果分享、親師溝通及學習經驗交流，協助家長了解本土語文如何與其他課程妥適安排。後續將參酌學校實施情形及家長意見，精進課程與教學支持，降低學習負擔疑慮，讓母語傳承由少數家庭的自發投入，逐步成為更多學生能在學校獲得的教育機會。\n\n【客家委員會】\n本會理解家長對母語學習是否影響孩子優勢語言學習及未來競爭力之疑慮，特編撰「寶寶的第1本語言啟蒙手冊」，透過語言發展及母語、雙語與多語學習研究，說明母語學習有助於其他語言學習及認知能力發展，降低家長對母語學習影響競爭力之疑慮。未來將持續推廣家庭客語學習資源，鼓勵家長將客語融入日常親子互動，共同營造母語傳承環境。\n\n【原住民族委員會】\n1. 本會依據原住民族語言發展法，強化族語政策落實於家庭化、部落化及生活化。為此，本會持續推動原住民族語言推廣人員設置計畫，透過語推人員深入各部落（社區）族語家庭，協助族人將族語融入日常生活，使族語學習不侷限於額外安排的正式課程，而能透過生活互動自然累積語言能力。2. 此外，族語學習與其他語言學習並非相互排斥。透過語推人員之在地服務及族語學習資源之推廣，進一步培養更多年輕優秀族人，進而擴大部落（社區）就業市場，營造族語多元使用環境之方向精進，使族語傳承成為政府、家庭及社區共同推動的工作。",
+        "response_full": "【文化部人文及出版司】\r\n本部依「國家語言整體發展方案」持續推動國家語言保存、發展及傳承，除重視家庭語言傳承，亦致力於營造支持國家語言學習及使用之友善環境。本部透過「培育台語家庭計畫」，結合地方政府、圖書館及民間團體，辦理親子共學、台語說故事及文化體驗等活動，鼓勵家庭將台語融入日常生活；另持續拓展國家語言使用場域，提升國家語言之能見度及實際使用機會，增進社會大眾對國家語言價值之認識，營造有利於家庭語言傳承之環境，並提升家庭參與語言傳承之意願。\r\n\r\n【教育部】\r\n1. 依據十二年國民基本教育課程綱要及「國民中小學開設本土語文課程應注意事項」，國小及國中一、二年級開設本土語文課程，並依學生選習意願規劃語別及師資；國中三年級亦得於彈性學習課程安排相關課程。教育部透過制度化課程、教學支援人員培訓、教師專業增能及教材資源，維護學生選習本土語文的權益，而非完全依賴家庭額外投入時間與費用。2. 為使母語學習不侷限於單一課堂，本部推動國民中小學臺灣台語及閩東語沉浸式教學，鼓勵有意願的學校於適合的學習領域、彈性學習課程及生活活動中循序運用本土語文，並結合在地走讀、社團、營隊及文化體驗，讓學生在學習既有課程內容時自然練習母語。114學年度共補助2,000 萬元，支持124校、997班辦理，受益學生超過2萬3,000名；另提供教師增能培訓、到校諮詢及輔導支持，協助學校兼顧課程內容與語言學習。3. 考量部分學校受語別需求分散或師資不足影響，本部亦推動本土語文直播共學，運用線上同步教學及數位教材，增加學生在原校學習母語的機會。114 學年度計有276所國民中小學、794班、5,609名學生參與，並配合每月教師線上共備及專業研習，強化教學品質與資源可近性，減少家長必須自行尋求校外學習管道的情形。4. 除透過學校教育推動本土語文學習外，為提升公務人員、學校行政及教育人員，以及一般民眾對本土語言價值之意識與認同，本部持續辦理本土語言意識培力宣講人員培訓及數位教材開發，並透過部屬機關（構）、地方政府及民間團體等單位辦理相關課程，期使家長及社會大眾對本土語言保存及推展有更多瞭解與支持。5. 為進一步推展家庭親子共學母語，增進家人關係與家庭功能，本部訂定「教育部補助辦理親子共學母語實施計畫」，由學校、公共圖書館及民間團體等單位延聘具相關合格證照或專長之人員擔任講師，規劃於課餘及假日期間辦理研習、課程、培訓、研討會、講座、讀書會、親子活動及故事繪本等多元型態之母語共學課程，強化孩童與家族長輩間之情感交流，並促進族群融合，培養尊重及欣賞多元文化之態度。6. 家庭亦是母語生活化的重要場域，本部持續支持學校結合親子共學、寒暑期活動及文化體驗，讓家庭依自身條件自願參與，並透過教學成果分享、親師溝通及學習經驗交流，協助家長了解本土語文如何與其他課程妥適安排。後續將參酌學校實施情形及家長意見，精進課程與教學支持，降低學習負擔疑慮，讓母語傳承由少數家庭的自發投入，逐步成為更多學生能在學校獲得的教育機會。\r\n\r\n【客家委員會】\r\n本會理解家長對母語學習是否影響孩子優勢語言學習及未來競爭力之疑慮，特編撰「寶寶的第1本語言啟蒙手冊」，透過語言發展及母語、雙語與多語學習研究，說明母語學習有助於其他語言學習及認知能力發展，降低家長對母語學習影響競爭力之疑慮。未來將持續推廣家庭客語學習資源，鼓勵家長將客語融入日常親子互動，共同營造母語傳承環境。\r\n\r\n【原住民族委員會】\r\n1. 本會依據原住民族語言發展法，強化族語政策落實於家庭化、部落化及生活化。為此，本會持續推動原住民族語言推廣人員設置計畫，透過語推人員深入各部落（社區）族語家庭，協助族人將族語融入日常生活，使族語學習不侷限於額外安排的正式課程，而能透過生活互動自然累積語言能力。2. 此外，族語學習與其他語言學習並非相互排斥。透過語推人員之在地服務及族語學習資源之推廣，進一步培養更多年輕優秀族人，進而擴大部落（社區）就業市場，營造族語多元使用環境之方向精進，使族語傳承成為政府、家庭及社區共同推動的工作。",
         "response_shared_with": "",
         "cross_ref": "",
         "document": "2026 全國大會意見回復彙整表",
@@ -7545,7 +8942,7 @@
         "text": "青年署社區參與行動需以個人或團體提案，高中生課業繁重難以投入。建議邀請青少年共同協辦或主持在地文化節慶，使其理解活動的規劃與執行，提升公共參與，並由文化部與教育部共同推動。",
         "response_unit": "文化部文化資源司、藝術發展司；教育部青年發展署；其他機關政府",
         "response_column_label": "補充意見及辦理情形",
-        "response_full": "【文化部文化資源司、藝術發展司】\n1. 本部持續透過青年培力、地方文化及社區營造等相關政策，鼓勵青年認識地方文化並參與公共事務，逐步累積地方參與及實踐經驗。2. 為支持藝術節慶結合國際展演資源，提升展演品質及國際能見度，本部自 115年起推動「國際藝術節慶展演提升計畫」，補助藝文團體及以從事藝文推廣為目的之財團法人、社團法人及行政法人。對於有興趣參與地方文化及文化節慶之青少年，可透過參與主題活動、周邊活動或加入活動志工等方式，增加文化參與及公共參與機會。3. 青少年參與地方文化活動及與學校教育、相關部會資源連結等建議，將做為後續推動相關政策及跨域交流之參考，並持續關注不同年齡層參與地方文化之多元可能。\n\n【教育部青年發展署】\n1. 本署「青年社區參與行動2.0 Changemaker」以 18-35歲青年為對象，採團隊提案方式辦理。該年齡規定考量如下：(1) 我國民法成年年齡為18歲。計畫執行多涉及契約簽訂、補助經費受領及核銷等事項，提案人應成年具完全行為能力，以獨立承擔相關活動之權利義務。(2) 社區行動及節慶活動多涉及公共場域人員安全、保險、場地借用及對外協調等事項，由成年人負責，責任歸屬較為明確。(3) 該計畫定位為鼓勵青年返留鄉投入地方事務，與高中階段以學習為主的性質有所區隔。2. 考量高中學生多未滿 18 歲，且課業負擔較重，較難以個人或團隊身分另行投入提案執行。惟為兼顧學生學業及公共參與機會，青年署鼓勵高中生以個人身分自由參與相關組織辦理之地方文化節慶活動。\n\n【其他機關政府】\n各地方政府透過校園藝術教育、青少年培力及地方文化活動參與等方式，鼓勵青少年投入文化事務，說明如下:1. 臺中市結合學校課程及藝術家資源，透過「藝術家到校」計畫及傳統藝術課程，提供學生藝術實作、成果展演及活動籌辦機會。2. 桃園市規劃於 116 年度首辦「青少年社造培訓班」，培育青年參與社區營造及公共事務的能力，青年事務局則透過補助機制支持青年團隊自主提案。3. 基隆市結合學校及青年團體參與鷄籠中元祭、基隆國際海洋老鷹嘉年華等地方節慶，透過活動協力、展演及文化推廣，深化青年在地認同與公共參與。4. 屏東縣透過恆春半島民謠傳習計畫、社區營造點及百大文化基地等，鼓勵青年參與在地文化傳承及活動策劃。5. 連江縣則結合馬祖擺暝文化祭、秋慶民俗活動及馬祖國際藝術島，安排青年參與活動企劃、導覽、影像紀錄、社群宣傳及現場執行，促進青年認識與參與地方文化。",
+        "response_full": "【文化部文化資源司、藝術發展司】\r\n1. 本部持續透過青年培力、地方文化及社區營造等相關政策，鼓勵青年認識地方文化並參與公共事務，逐步累積地方參與及實踐經驗。2. 為支持藝術節慶結合國際展演資源，提升展演品質及國際能見度，本部自 115年起推動「國際藝術節慶展演提升計畫」，補助藝文團體及以從事藝文推廣為目的之財團法人、社團法人及行政法人。對於有興趣參與地方文化及文化節慶之青少年，可透過參與主題活動、周邊活動或加入活動志工等方式，增加文化參與及公共參與機會。3. 青少年參與地方文化活動及與學校教育、相關部會資源連結等建議，將做為後續推動相關政策及跨域交流之參考，並持續關注不同年齡層參與地方文化之多元可能。\r\n\r\n【教育部青年發展署】\r\n1. 本署「青年社區參與行動2.0 Changemaker」以 18-35歲青年為對象，採團隊提案方式辦理。該年齡規定考量如下：(1) 我國民法成年年齡為18歲。計畫執行多涉及契約簽訂、補助經費受領及核銷等事項，提案人應成年具完全行為能力，以獨立承擔相關活動之權利義務。(2) 社區行動及節慶活動多涉及公共場域人員安全、保險、場地借用及對外協調等事項，由成年人負責，責任歸屬較為明確。(3) 該計畫定位為鼓勵青年返留鄉投入地方事務，與高中階段以學習為主的性質有所區隔。2. 考量高中學生多未滿 18 歲，且課業負擔較重，較難以個人或團隊身分另行投入提案執行。惟為兼顧學生學業及公共參與機會，青年署鼓勵高中生以個人身分自由參與相關組織辦理之地方文化節慶活動。\r\n\r\n【其他機關政府】\r\n各地方政府透過校園藝術教育、青少年培力及地方文化活動參與等方式，鼓勵青少年投入文化事務，說明如下:1. 臺中市結合學校課程及藝術家資源，透過「藝術家到校」計畫及傳統藝術課程，提供學生藝術實作、成果展演及活動籌辦機會。2. 桃園市規劃於 116 年度首辦「青少年社造培訓班」，培育青年參與社區營造及公共事務的能力，青年事務局則透過補助機制支持青年團隊自主提案。3. 基隆市結合學校及青年團體參與鷄籠中元祭、基隆國際海洋老鷹嘉年華等地方節慶，透過活動協力、展演及文化推廣，深化青年在地認同與公共參與。4. 屏東縣透過恆春半島民謠傳習計畫、社區營造點及百大文化基地等，鼓勵青年參與在地文化傳承及活動策劃。5. 連江縣則結合馬祖擺暝文化祭、秋慶民俗活動及馬祖國際藝術島，安排青年參與活動企劃、導覽、影像紀錄、社群宣傳及現場執行，促進青年認識與參與地方文化。",
         "response_shared_with": "",
         "cross_ref": "",
         "document": "2026 全國大會意見回復彙整表",
@@ -7743,7 +9140,7 @@
         "text": "最近鍘美藝術節興起一波民間自發的傳統表演藝術復振的機會，對於未來文化資產的傳承與社造是否能有所啟發？",
         "response_unit": "文化部文化資源司、藝術發展司、文化資產局；客家委員會；原住民族委員會；其他機關政府",
         "response_column_label": "補充意見及辦理情形",
-        "response_full": "【文化部文化資源司、藝術發展司、文化資產局】\n1. 「鍘美藝術節」由民間自主發起，展現地方社群對傳統表演藝術的認同、參與熱忱及自主傳承能量，凸顯民間自發行動對傳統藝術復振及文化資產永續發展的重要性。傳統表演藝術源於民間，透過多元展演形式融入民眾日常生活，不僅能拓展藝文參與人口，亦有助於凝聚地方情感與文化認同。2. 未來本部將持續透過文化資產保存、傳統藝術扶植及社區營造等政策，串聯地方政府、學校、民間團體、社區及青年力量，促進傳統藝術與地方生活、社會議題相互結合，鼓勵民間自主參與及跨域合作，讓傳統藝術從保存推廣進一步融入當代生活，擴大社會參與，促進文化資產的世代傳承與永續發展。\n\n【客家委員會】\n1. 「鍘美藝術節」透過民間自發力量，結合地方文化與社會參與，展現傳統表演藝術保存及創新的可能性，亦凸顯地方社群在文化傳承中的重要角色。2. 本會透過客家節慶、藝文展演及文化推廣，結合在地藝文團體，辦理客家八音、客語劇團及採茶戲等展演，並進行山歌、歌謠及傳統樂曲之蒐整與保存，促進客家文化傳承。3. 未來將持續借鏡民間自主參與、創意發想精神，透過公私協力及跨世代合作，鼓勵地方社群共同投入，促進傳統藝術融入當代生活，延續文化資產生命力。\n\n【原住民族委員會】\n1. 民間自發推動藝術節，對未來文化資產傳承與社區營造的重要啟發，在於以在地社群為文化傳承的主體。族人透過活動籌備，共同整理歌謠、尋訪耆老、帶領青年學習，所累積的除了展演成果，也包括文化知識的傳遞、世代關係的連結，以及社區自主推動事務的能力。2. 對原住民族而言，傳統樂舞與族語、祭儀、歷史記憶及生活方式密切相連。因此，活動後續的關鍵，在於讓這些累積持續留在地方，包括依部落共識整理留存文化紀錄、將排練經驗銜接為日常傳習，並鼓勵青年持續參與，由族人共同決定文化保存、詮釋及運用的方式，讓活動帶動的能量延續於部落生活。3. 這類民間自主實踐，也可作為後續文化保存、人才培育及資源整合的參考。推動重點在於尊重部落文化主體性與傳統規範，依在地需求連結既有資源及專業協力，並關注傳習是否持續、青年能否穩定參與，以及文化紀錄是否回到部落運用，使文化資產傳承與社區營造相互支持。\n\n【其他機關政府】\n1. 整體意見:「 鍘美藝術節」展現民間自主參與傳統表演藝術復振的能量，顯示傳統文化透過當代轉譯、社群參與及融入地方生活，能重新凝聚民眾認同，並帶動文化資產傳承與社區營造。未來各地方政府將持續結合民間團體、學校及在地社群，鼓勵自主參與傳統藝術復振，讓文化資產從保存走向日常實踐，促進世代傳承及地方文化永續發展。2. 新竹縣運用網路社群及當代議題吸引青年參與，並透過劇團扶植、校園推廣及常態性展演，將短期活動熱度轉化為長期文化養分。3. 桃園市運用民間自主力量及文化治理協力，透過傳統藝術活化、地方創生及世代交流，促進文化傳承。4. 基隆市自 2025 年起辦理「復古搖滾 藝曲鷄籠」，集結在地無形文化資產保存團體及跨縣市軒社共同演出，讓傳統音樂融入日常生活。5. 屏東縣強調結合有形文化資產場域與無形文化資產，推動歌仔戲、布袋戲、恆春及滿州民謠，以及原住民族歌謠歌樂展演，並結合社區營造及社區劇場，促進傳統藝術傳承。6. 高雄市持續爭取相關補助，協助傳統表演藝術團體培育人才及傳承技藝。7. 雲林縣強調培育傳統表演藝術欣賞人口，並鼓勵民間團體及在地居民自主參與文化保存。8. 臺南市透過藝陣扎根計畫、社區營造計畫及青年文化行動獎勵計畫，串聯宮廟、藝陣團隊、學校及社區組織，推動校園教育、地方傳習及民間自主文化行動。9. 嘉義市透過國際管樂節，安排青年參與活動宣傳、影像紀錄及國際團隊接待，並提供培訓與實務參與機會。10. 連江縣結合各村廟傳承的鼓板樂及擺暝文化，透過社區補助、行政協助、資源媒合、展演平台及文化紀錄，支持民間自主扎根。11. 金門縣透過藝術演出、修復成果展示及文化講座，並結合駐村藝術家以光影演出轉譯洋樓歷史記憶，促進文化資產活化。12. 新北市依《文化資產保存法》相關規定辦理傳統表演藝術保存維護計畫，並結合保存者、藝師及在地社群推動展演、傳習課程及校園推廣。13. 臺中市持續辦理傳統藝術巡演，透過表演藝術連結文化資產與社區參與，並融入創意美感，提升民眾對傳統藝術的認識與欣賞。",
+        "response_full": "【文化部文化資源司、藝術發展司、文化資產局】\r\n1. 「鍘美藝術節」由民間自主發起，展現地方社群對傳統表演藝術的認同、參與熱忱及自主傳承能量，凸顯民間自發行動對傳統藝術復振及文化資產永續發展的重要性。傳統表演藝術源於民間，透過多元展演形式融入民眾日常生活，不僅能拓展藝文參與人口，亦有助於凝聚地方情感與文化認同。2. 未來本部將持續透過文化資產保存、傳統藝術扶植及社區營造等政策，串聯地方政府、學校、民間團體、社區及青年力量，促進傳統藝術與地方生活、社會議題相互結合，鼓勵民間自主參與及跨域合作，讓傳統藝術從保存推廣進一步融入當代生活，擴大社會參與，促進文化資產的世代傳承與永續發展。\r\n\r\n【客家委員會】\r\n1. 「鍘美藝術節」透過民間自發力量，結合地方文化與社會參與，展現傳統表演藝術保存及創新的可能性，亦凸顯地方社群在文化傳承中的重要角色。2. 本會透過客家節慶、藝文展演及文化推廣，結合在地藝文團體，辦理客家八音、客語劇團及採茶戲等展演，並進行山歌、歌謠及傳統樂曲之蒐整與保存，促進客家文化傳承。3. 未來將持續借鏡民間自主參與、創意發想精神，透過公私協力及跨世代合作，鼓勵地方社群共同投入，促進傳統藝術融入當代生活，延續文化資產生命力。\r\n\r\n【原住民族委員會】\r\n1. 民間自發推動藝術節，對未來文化資產傳承與社區營造的重要啟發，在於以在地社群為文化傳承的主體。族人透過活動籌備，共同整理歌謠、尋訪耆老、帶領青年學習，所累積的除了展演成果，也包括文化知識的傳遞、世代關係的連結，以及社區自主推動事務的能力。2. 對原住民族而言，傳統樂舞與族語、祭儀、歷史記憶及生活方式密切相連。因此，活動後續的關鍵，在於讓這些累積持續留在地方，包括依部落共識整理留存文化紀錄、將排練經驗銜接為日常傳習，並鼓勵青年持續參與，由族人共同決定文化保存、詮釋及運用的方式，讓活動帶動的能量延續於部落生活。3. 這類民間自主實踐，也可作為後續文化保存、人才培育及資源整合的參考。推動重點在於尊重部落文化主體性與傳統規範，依在地需求連結既有資源及專業協力，並關注傳習是否持續、青年能否穩定參與，以及文化紀錄是否回到部落運用，使文化資產傳承與社區營造相互支持。\r\n\r\n【其他機關政府】\r\n1. 整體意見:「 鍘美藝術節」展現民間自主參與傳統表演藝術復振的能量，顯示傳統文化透過當代轉譯、社群參與及融入地方生活，能重新凝聚民眾認同，並帶動文化資產傳承與社區營造。未來各地方政府將持續結合民間團體、學校及在地社群，鼓勵自主參與傳統藝術復振，讓文化資產從保存走向日常實踐，促進世代傳承及地方文化永續發展。2. 新竹縣運用網路社群及當代議題吸引青年參與，並透過劇團扶植、校園推廣及常態性展演，將短期活動熱度轉化為長期文化養分。3. 桃園市運用民間自主力量及文化治理協力，透過傳統藝術活化、地方創生及世代交流，促進文化傳承。4. 基隆市自 2025 年起辦理「復古搖滾 藝曲鷄籠」，集結在地無形文化資產保存團體及跨縣市軒社共同演出，讓傳統音樂融入日常生活。5. 屏東縣強調結合有形文化資產場域與無形文化資產，推動歌仔戲、布袋戲、恆春及滿州民謠，以及原住民族歌謠歌樂展演，並結合社區營造及社區劇場，促進傳統藝術傳承。6. 高雄市持續爭取相關補助，協助傳統表演藝術團體培育人才及傳承技藝。7. 雲林縣強調培育傳統表演藝術欣賞人口，並鼓勵民間團體及在地居民自主參與文化保存。8. 臺南市透過藝陣扎根計畫、社區營造計畫及青年文化行動獎勵計畫，串聯宮廟、藝陣團隊、學校及社區組織，推動校園教育、地方傳習及民間自主文化行動。9. 嘉義市透過國際管樂節，安排青年參與活動宣傳、影像紀錄及國際團隊接待，並提供培訓與實務參與機會。10. 連江縣結合各村廟傳承的鼓板樂及擺暝文化，透過社區補助、行政協助、資源媒合、展演平台及文化紀錄，支持民間自主扎根。11. 金門縣透過藝術演出、修復成果展示及文化講座，並結合駐村藝術家以光影演出轉譯洋樓歷史記憶，促進文化資產活化。12. 新北市依《文化資產保存法》相關規定辦理傳統表演藝術保存維護計畫，並結合保存者、藝師及在地社群推動展演、傳習課程及校園推廣。13. 臺中市持續辦理傳統藝術巡演，透過表演藝術連結文化資產與社區參與，並融入創意美感，提升民眾對傳統藝術的認識與欣賞。",
         "response_shared_with": "",
         "cross_ref": "",
         "document": "2026 全國大會意見回復彙整表",
@@ -7905,7 +9302,7 @@
         "text": "我是青少年代表之一，同時也是阿美族，對於文化傳承這部分，最有感觸的是語言傳承的部分，語言，是文化中不可或缺的一部分，但在現在這個時代，族語、我們的母語、我們的傳統語言正在消失，我在學校是學習阿美族語，但阿美族語的學生，只有 10 個，不是沒有阿美族，而是大家對於學習自己母語的學習欲望正在下降。過去曾經經歷一段時間，原住民不敢發聲，沒有權利發聲，但到了現在，當我們可以開口時，那個開口的欲望早已消失。原住民沒有消失，只是之前學習，之前那個開口的勇氣消失了。希望文化部可以鼓勵原住民開口，讓我們有勇氣開口，讓我們可以讓自己的語言、自己的文化傳承下去。",
         "response_unit": "文化部人文及出版司；原住民族委員會",
         "response_column_label": "補充意見及辦理情形",
-        "response_full": "【文化部人文及出版司】\n本部依《國家語言發展法》及「國家語言整體發展方案」，結合原住民族委員會、教育部及客家委員會等相關部會，共同推動國家語言發展。除支持國家語言文化創作及推廣活動，亦持續推動語言友善環境營造，鼓勵於文化場館、公共空間及日常生活中增加國家語言之使用機會，讓民眾不僅有機會學習自己的語言，也能在生活中自在使用。未來將持續透過「國家語言整體發展方案（116年至120年）」，結合相關部會資源，拓展國家語言使用場域，營造鼓勵民眾開口使用母語之友善環境，促進語言活力及世代傳承。\n\n【原住民族委員會】\n1. 向下扎根與家庭沉浸：透過族語保母、族語托育與沉浸式幼兒園，讓母語回歸家庭與日常對話，消除世代隔閡，重塑家庭對族語價值的認同。2. 營造多元友善的發聲空間：推動公私領域族語示範標示、代表會口譯環境，並透過影音節目、音樂製播、戲劇及單詞競賽，讓族語走入現代大眾視野，提升能見度與光榮感。3. 完善終身學習與專業支持：結合直播共學、大專學分班、數位教材及 AI 語料研發，並落實認證連結公費生、原民特考等就業機會，讓說族語成為被看重、具前景的專業能力。",
+        "response_full": "【文化部人文及出版司】\r\n本部依《國家語言發展法》及「國家語言整體發展方案」，結合原住民族委員會、教育部及客家委員會等相關部會，共同推動國家語言發展。除支持國家語言文化創作及推廣活動，亦持續推動語言友善環境營造，鼓勵於文化場館、公共空間及日常生活中增加國家語言之使用機會，讓民眾不僅有機會學習自己的語言，也能在生活中自在使用。未來將持續透過「國家語言整體發展方案（116年至120年）」，結合相關部會資源，拓展國家語言使用場域，營造鼓勵民眾開口使用母語之友善環境，促進語言活力及世代傳承。\r\n\r\n【原住民族委員會】\r\n1. 向下扎根與家庭沉浸：透過族語保母、族語托育與沉浸式幼兒園，讓母語回歸家庭與日常對話，消除世代隔閡，重塑家庭對族語價值的認同。2. 營造多元友善的發聲空間：推動公私領域族語示範標示、代表會口譯環境，並透過影音節目、音樂製播、戲劇及單詞競賽，讓族語走入現代大眾視野，提升能見度與光榮感。3. 完善終身學習與專業支持：結合直播共學、大專學分班、數位教材及 AI 語料研發，並落實認證連結公費生、原民特考等就業機會，讓說族語成為被看重、具前景的專業能力。",
         "response_shared_with": "",
         "cross_ref": "",
         "document": "2026 全國大會意見回復彙整表",
@@ -8193,7 +9590,7 @@
         "text": "今年初赴美洲旅行六個月，當地民眾多不知道台灣，常猜測為日本或中國，顯示台灣國際知名度偏低。這次很多政策討論達到國際化的方法，但缺乏根本解方，即英文能力；建議在兒少及青年階段即接觸英語環境、建立雙語能力，以更快速與他國交流並產生共鳴。",
         "response_unit": "教育部；國家發展會",
         "response_column_label": "補充意見及辦理情形",
-        "response_full": "【教育部】\n1. 英語溝通能力有助於兒少及青年與不同國家民眾交流、理解多元文化，也有助於向國際介紹臺灣。依十二年國民基本教育課程綱要，英語文自國小三年級起納入部定課程，國小三、四年級每週1節、五、六年級每週 2節，並於國中及高中階段持續培養聽、說、讀、寫與跨文化溝通能力；各校亦得依校本特色及學生需求，於彈性學習或校訂課程規劃英語應用、國際理解及文化交流相關學習活動。2. 在課堂教學方面，本部國教署鼓勵英語教師循序增加課堂英語使用與學生互動機會，透過情境對話、討論及口語表達活動，提升學生實際使用英語的能力；並辦理教師專業增能、教學研習及海外短期進修，協助教師精進溝通導向教學。另自110 年起引進外籍英語教學人員，與本國教師共同備課及協同教學，增加學生與不同文化背景者自然互動、表達想法的機會。3. 在校園環境方面，本部國教署推動「雙語生活化校園計畫」，鼓勵學校依條件規劃英語晨讀、英語角、雙語主持、校園導覽、藝文展演及營隊等活動，讓英語不只出現在課本與考試中。114 學年度全國已有 1,049 所國民中小學參與雙語生活化校園計畫；高級中等學校另有271校參與校園雙語生活化學習計畫。相關措施並鼓勵結合學校所在社區及在地文化特色，讓學生有機會運用英語介紹家鄉與臺灣生活。4. 在數位及個別化學習方面，本部國教署持續優化酷英（Cool English）平臺，提供聽力、口說、閱讀及互動式學習資源；113 年10月啟用「I Want to Test My English」英語自主檢測系統，免費提供學生自主檢測聽、說、讀、寫能力，並結合診斷結果及對應學習資源，供學生調整學習方向、教師掌握學習需求，增加課堂以外的自主練習機會。5. 在實際交流方面，本部國教署辦理偏遠地區國小英語遠距教學學伴計畫，透過大學生遠距陪伴增加偏遠及非山非市學生的英語學習機會；本部亦推動國際學伴計畫，媒合國內外大學生與國中小學生視訊互動。另透過國外校際合作、跨國姊妹校及線上文化交流等方式，鼓勵學生與海外同儕分享日常生活、節慶、在地文化及臺灣特色，讓語言能力實際轉化為跨文化溝通與國際參與經驗。6. 本部已核定「2026－2032 年雙語教育計畫」，將持續透過提升英語課教學品質、充實外籍英語教學人力、推動校園雙語生活化、學伴及數位學習等措施，擴大不同地區與背景學生接觸及使用英語的機會；同時強調語言只是交流工具，仍須結合對臺灣文化的理解與表達能力，才能讓學生與國際對話，也向國際介紹臺灣。\n\n【國家發展會】\n為推動雙語政策，本會自 110 年起與教育部共同執行「2030 雙語政策計畫(110-114年)」，並取得初步成果。自 115 年起，續由本會及教育部分別就友善雙語環境及雙語教育兩大面向精進雙語政策。其中民眾所提建議，涉及雙語教育範疇，後續教育部將透過「2026–2032雙語教育計畫」，持續優化雙語教育。",
+        "response_full": "【教育部】\r\n1. 英語溝通能力有助於兒少及青年與不同國家民眾交流、理解多元文化，也有助於向國際介紹臺灣。依十二年國民基本教育課程綱要，英語文自國小三年級起納入部定課程，國小三、四年級每週1節、五、六年級每週 2節，並於國中及高中階段持續培養聽、說、讀、寫與跨文化溝通能力；各校亦得依校本特色及學生需求，於彈性學習或校訂課程規劃英語應用、國際理解及文化交流相關學習活動。2. 在課堂教學方面，本部國教署鼓勵英語教師循序增加課堂英語使用與學生互動機會，透過情境對話、討論及口語表達活動，提升學生實際使用英語的能力；並辦理教師專業增能、教學研習及海外短期進修，協助教師精進溝通導向教學。另自110 年起引進外籍英語教學人員，與本國教師共同備課及協同教學，增加學生與不同文化背景者自然互動、表達想法的機會。3. 在校園環境方面，本部國教署推動「雙語生活化校園計畫」，鼓勵學校依條件規劃英語晨讀、英語角、雙語主持、校園導覽、藝文展演及營隊等活動，讓英語不只出現在課本與考試中。114 學年度全國已有 1,049 所國民中小學參與雙語生活化校園計畫；高級中等學校另有271校參與校園雙語生活化學習計畫。相關措施並鼓勵結合學校所在社區及在地文化特色，讓學生有機會運用英語介紹家鄉與臺灣生活。4. 在數位及個別化學習方面，本部國教署持續優化酷英（Cool English）平臺，提供聽力、口說、閱讀及互動式學習資源；113 年10月啟用「I Want to Test My English」英語自主檢測系統，免費提供學生自主檢測聽、說、讀、寫能力，並結合診斷結果及對應學習資源，供學生調整學習方向、教師掌握學習需求，增加課堂以外的自主練習機會。5. 在實際交流方面，本部國教署辦理偏遠地區國小英語遠距教學學伴計畫，透過大學生遠距陪伴增加偏遠及非山非市學生的英語學習機會；本部亦推動國際學伴計畫，媒合國內外大學生與國中小學生視訊互動。另透過國外校際合作、跨國姊妹校及線上文化交流等方式，鼓勵學生與海外同儕分享日常生活、節慶、在地文化及臺灣特色，讓語言能力實際轉化為跨文化溝通與國際參與經驗。6. 本部已核定「2026－2032 年雙語教育計畫」，將持續透過提升英語課教學品質、充實外籍英語教學人力、推動校園雙語生活化、學伴及數位學習等措施，擴大不同地區與背景學生接觸及使用英語的機會；同時強調語言只是交流工具，仍須結合對臺灣文化的理解與表達能力，才能讓學生與國際對話，也向國際介紹臺灣。\r\n\r\n【國家發展會】\r\n為推動雙語政策，本會自 110 年起與教育部共同執行「2030 雙語政策計畫(110-114年)」，並取得初步成果。自 115 年起，續由本會及教育部分別就友善雙語環境及雙語教育兩大面向精進雙語政策。其中民眾所提建議，涉及雙語教育範疇，後續教育部將透過「2026–2032雙語教育計畫」，持續優化雙語教育。",
         "response_shared_with": "",
         "cross_ref": "",
         "document": "2026 全國大會意見回復彙整表",

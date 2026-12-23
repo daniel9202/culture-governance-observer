@@ -68,3 +68,27 @@
 2026-11-18 使用者核准：`ballot_source_url` 另允許 `https://eebulletin.cec.gov.tw/` 官方選舉公報實際網址；此規則擴充下段原有的網域限制。公報來源同樣必須核對原文、號次與登記名冊，掃描型公報須先回報使用者決定是否進行 OCR 與逐筆原圖核對。
 
 候選人號次資料，一位候選人一列。欄位：`city`、`office`（只收 `縣市長`、`縣市議員`）、`district`、`candidate`（四者必須與 `registered_candidates.csv` 完全相符）、`ballot_number`（正整數）、`ballot_source_title`、`ballot_source_url`（地方選委會實際公告或附件 URL，必須以 `https://web.cec.gov.tw/` 開頭）、`ballot_as_of`（公告或製表日期）。同一選區內號次不可重複。輸出為 `ballot_numbers.json`，來源在檔案層級以 `sources` 與 `source_id` 去重記錄；尚未取得的名冊候選人只警告，不補猜號次。
+
+## `policy_plans.csv`
+
+文化部歷年施政計畫逐條原文：`year`、`level`（`主要目標` 或 `工作項目`）、`item_no`、`text`、`detail`、`topics`、`mentions`、`is_draft`、`page`、`source_url`。
+
+- `text`、`detail` 照原文。`topics`、`mentions` 是本站歸類，多個議題以 `|` 分隔，只能用 `scripts/build_data.py` 的 `POLICY_TOPICS`，另可用 `行政管理` 與 `（未點名議題）`。
+- `mentions` 一行一個議題，格式為「議題：原文片段」。草案年度的 `is_draft` 填 `是`。
+- `source_url` 須以 `#page=頁碼` 結尾，與 `page` 一致。
+
+## `plan_budgets.csv`
+
+預算書分支計畫對照議題：`year`、`agency`、`program`、`item`、`thousand`（千元）、`topics`、`note`、`page`、`source_url`。同年合計須等於 `institution_amounts.csv` 的主管歲出預算，不符時建置失敗。
+
+## `conference_opinions.csv`
+
+三屆全國文化會議意見與議題：`record_id`、`edition`、`stage`、`topic`、`item`、`venue`、`text`、`issue_categories`、`page`、`source_url`。
+
+- `record_id` 已在 `conference_tracking.csv` 的，`text` 留空，建置時帶入該表原文；更正原文只改 `conference_tracking.csv`。
+- `issue_categories` 是本站歸類，最多三個，以 `|` 分隔。看不出議題時留空。
+- 不收錄發言者姓名，`venue` 只寫場次。
+
+## `institution_amounts.csv` 的 `note` 與 `scope`
+
+`note` 記錄數字取自隔年預算書，或隔年書列數不同。`scope` 為 `主管歲出預算（含於文化部）` 的列，經費已含在文化部本部，加總時不計。
