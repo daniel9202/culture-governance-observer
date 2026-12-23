@@ -359,6 +359,7 @@ npm run build
 | 2026-11-15 | `41d4362` | `2026-11-15-1` | clasp push 至測試部署（@HEAD） | 「審核資料」已轉成表格，審核狀態欄是有類型欄位，程式設定下拉驗證會失敗並擋下核准；改為失敗時略過，狀態照樣寫入。分支 `review-compare`，尚未進 beta。由 HPDAN-Claude 推送。正式部署仍為第 14 版。 |
 | 2026-11-15 | `2c67748` | `2026-11-15-2` | clasp push 至測試部署（@HEAD） | 比對核准改為逐欄寫入，失敗時錯誤訊息指出欄名與欄號；審核狀態最後才寫，中途失敗不會留下內容不完整的 ready_to_write。用於查出表格中哪個有類型欄位拒絕寫入。分支 `review-compare`。由 HPDAN-Claude 推送。正式部署仍為第 14 版。 |
 | 2026-12-23 | `66a1cbc` | `2026-12-23-2` | clasp push 至測試部署（@HEAD） | 新增內容指紋存檔保護、目的資料表（AW 欄，第一次比對核准時建立）、批次核對、複核與回報；寫入前先補足 Sheet 格線。推送前線上版本與 `2c67748` 相同，推送後抓回核對三個檔案一致。整份 Sheet 已先備份成 xlsx，放在 HPDAN 的 `backups/`（不進 git）。分支 `review-pipeline`，尚未進 beta。由 HPDAN-Claude 推送。正式部署仍為第 14 版。尚未用真實 Sheet 實測。 |
+| 2026-12-23 | `1d7c371` | `2026-12-23-4` | clasp push 至測試部署（@HEAD） | 切分頁立即顯示、背景更新；比對頁送出前由程式檢查名冊、原文、日期與重複（規則見 `docs/REVIEW-CONSOLE-PIPELINE.md`）；沒有原文時不再顯示為照貼。推送前線上版本與 `66a1cbc` 相同，推送後抓回核對三個檔案一致。分支 `review-pipeline`，尚未進 beta。由 HPDAN-Claude 推送。正式部署仍為第 14 版。尚未用真實 Sheet 實測。 |
 **第 14 版的已知小問題**：頁首只顯示「版本 2026-10-26-1」，少了「｜測試部署」或「｜正式部署」。`Index.html` 是拿 `ScriptApp.getService().getUrl()` 的結尾與瀏覽器網址列的結尾比對，兩者同為 `/dev` 或同為 `/exec` 才標示；實測從 `/dev` 開啟時該 API 回的是 `/exec`，比對不上就留白。版本號本身正確，不影響功能，下次改審核台時一併修。
 
 第 12 版的內容：`Index.html` 由「1 個基底 ＋ 3 層覆寫 ＋ `doGet()` 注入」壓成單層；頁首顯示 BUILD 與部署別；清單改為分頁並顯示「顯示 N／共 M」；審核後就地更新統計與移除單卡；加收集時間排序；職務改下拉（縣市長／縣市議員／不適用），資料類型為民間政策訴求時標籤改「提出者身分」；`getDashboard` 改讀三段指定範圍而非全表 `getDataRange()`；`scripts/google_review_pipeline.py` 的 AI schema `office` 由自由字串改為 enum。
