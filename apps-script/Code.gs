@@ -1,5 +1,5 @@
 const SPREADSHEET_ID = '1ulT-xd19TY7TsUcC9jBjvHh30ZuUnSbja3bJp2fNh_k';
-const BUILD = '2026-12-23-3';
+const BUILD = '2026-12-23-4';
 const REVIEW_SHEET = '審核資料';
 const HEADERS = ['資料類型','收集時間','縣市','發布日期','來源名稱','來源標題','來源網址','審核狀態','AI摘要','AI分類','AI判斷理由','AI信心分數','候選人／提出者','政黨／提出者類型','職務','政策主張／具體訴求','人工備註','審核者','審核時間','發布ID'];
 function duplicateText(value) {
@@ -62,7 +62,8 @@ function getDashboard(filters) {
   // 審核者與審核時間只用來算指紋，不送到頁面。
   const items = filtered.slice(offset, offset + limit).map(row => {
     const item = Object.fromEntries(HEADERS.slice(0, 17).concat('疑似重複').map(header => [header, row[header] || '']));
-    return Object.assign(item, {rowNumber: row.rowNumber, fingerprint: fingerprint_(row)});
+    ['原文對照', '政見名稱', '政策論述'].forEach(header => { item[header] = row[header] || ''; });
+    return Object.assign(item, {rowNumber: row.rowNumber, fingerprint: fingerprint_(row), table: tableOf_(row), roster: rosterFor_(row)});
   });
   addPublishedUrlHints_(items);
   return {counts, items, totalFiltered: filtered.length, cities: [...new Set(rows.map(row => row['縣市']).filter(Boolean))].sort()};
@@ -207,6 +208,52 @@ function ensureGrid_(sheet, rows, columns) {
   if (columns > maxColumns) sheet.insertColumnsAfter(maxColumns, columns - maxColumns);
 }
 
+// >>> 共用檢查（Code.gs 與 Index.html 必須逐字相同，由 scripts/test_review_console.mjs 核對）
+// level：pass 通過｜note 提醒｜confirm 程式無法判斷，要人確認｜reason 不符，要寫理由｜block 不能送出
+function cleanText(text) { return String(text || '').replace(/\|\|/g, '').replace(/\s+/g, ''); }
+function splitPieces(text) { return String(text || '').split(/\|\||(?<=[。；！？\n])/).map(s => s.trim()).filter(Boolean); }
+function inText(sentence, text) { const t = cleanText(text); return sentence.split(/…+|\.{3,}/).map(cleanText).filter(f => f.length >= 2).every(f => t.includes(f)); }
+// 存下的原文如果就是主張本身，比對一定會過，不能當成證據。
+function isCopy(source, claim) { return cleanText(source) === cleanText(claim); }
+function matchRoster(roster, name) {
+  const actor = cleanText(name), all = roster || [];
+  if (!actor) return [];
+  const exact = all.filter(r => cleanText(r.candidate) === actor);
+  return exact.length ? exact : all.filter(r => cleanText(r.candidate).startsWith(actor));
+}
+function rosterParty(party) { return !party || party === '無' ? '無黨籍' : party; }
+function runChecks(i) {
+  const out = [], add = (name, level, text) => out.push({name, level, text}), op = i.operation || '新增', c = i.content || {}, old = i.record || {};
+  if (!['新增', '更新既有資料', '更正'].includes(op)) return out;
+  if (i.table === 'candidates' && op === '新增') {
+    const found = matchRoster(i.roster, i.actor);
+    if (!i.roster) add('名冊', 'confirm', '讀不到中選會名冊，請自行核對姓名與政黨');
+    else if (found.length === 1) add('名冊', 'pass', found[0].candidate + '｜' + found[0].office + '｜' + rosterParty(found[0].party));
+    else add('名冊', 'reason', found.length ? '名冊中有 ' + found.length + ' 位符合，請確認是哪一位' : i.city + '名冊中沒有「' + (i.actor || '（空白）') + '」');
+  }
+  [['concrete_proposals', '具體主張', 'reason'], ['requested_action', '具體要求', 'confirm'], ['policy_title', '政見名稱', 'confirm']].forEach(([key, label, level]) => {
+    const added = splitPieces(c[key]).filter(p => !inText(p, old[key]));
+    if (!added.length) return;
+    if (!cleanText(i.source)) { add(label, 'confirm', '沒有存來源原文，程式無法比對'); return; }
+    const missing = added.filter(p => !inText(p, i.source) && !(key === 'policy_title' && inText(p, i.sourceTitle)));
+    if (missing.length) add(label, level, '存下的原文裡找不到：' + missing.map(p => '「' + (p.length > 40 ? p.slice(0, 40) + '…' : p) + '」').join('、'));
+    else if (key !== 'policy_title' && isCopy(i.source, i.claim)) add(label, 'confirm', '存下的原文就是這段主張，程式看不出有沒有抄錯');
+    else add(label, 'pass', '每一句都在存下的原文裡');
+  });
+  const merged = key => c[key] || old[key], argument = cleanText(merged('policy_argument'));
+  if (cleanText(c.policy_argument) && ['summary', 'concrete_proposals'].some(key => cleanText(merged(key)).includes(argument))) add('政策論述', 'block', '和摘要或具體主張重複，請清空');
+  if (op === '新增' && i.table === 'candidates') {
+    if (!cleanText(c.summary)) add('摘要', 'block', '必填');
+    if (!cleanText(i.date) && !String(c.editor_notes || '').includes('來源頁面沒有發布日期')) add('發布日期', 'block', '沒有發布日期；來源頁確實沒有寫時，編輯備註要註明「來源頁面沒有發布日期」');
+  }
+  if (op === '新增' && cleanText(c.concrete_proposals)) {
+    const same = (i.existing || []).find(r => splitPieces(c.concrete_proposals).every(p => inText(p, r.concrete_proposals)));
+    if (same) add('重複', 'reason', '具體主張已全部收錄在 ' + same.id);
+  }
+  return out;
+}
+// <<< 共用檢查
+
 function reviewSheet_() {
   return SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(REVIEW_SHEET);
 }
@@ -273,6 +320,7 @@ function readRows_(sheet) {
 }
 
 // 同一次執行內只解析一次：比對頁每張卡片都會用到。每次呼叫伺服器都是新的執行，不會留到下一次。
+const ROSTER = 'registered_candidates';
 const betaMemo_ = {};
 function betaRecords_(table) {
   return betaMemo_[table] || (betaMemo_[table] = loadBetaRecords_(table));
@@ -280,7 +328,7 @@ function betaRecords_(table) {
 
 // 公開的 beta 資料，切塊快取 10 分鐘（CacheService 單一值上限 100KB）。
 function loadBetaRecords_(table) {
-  if (!Object.prototype.hasOwnProperty.call(TABLES, table)) throw new Error('不支援的目的資料表：' + table);
+  if (table !== ROSTER && !Object.prototype.hasOwnProperty.call(TABLES, table)) throw new Error('不支援的目的資料表：' + table);
   const cache = CacheService.getScriptCache(), prefix = 'beta2_' + table + '_';
   const meta = cache.get(prefix + 'n');
   if (meta) {
@@ -293,6 +341,7 @@ function loadBetaRecords_(table) {
   const join = (value, mark) => Array.isArray(value) ? value.join(mark || '||') : String(value || '');
   const config = TABLES[table];
   const records = (JSON.parse(response.getContentText()).records || []).map(r => {
+    if (table === ROSTER) return {city: r.city, office: r.office, candidate: r.candidate, party: r.party};
     const record = {
       id: r.id, city: r.city || '', office: r.office || '', actor: join(r[config.actor], '、'), party: r.party || '',
       heading: r.policy_title || r.title || '', source_url: r.source_url || '', source_title: r.source_title || '', published_date: r.published_date || '',
@@ -319,6 +368,11 @@ function similarity_(a, b) {
   if (!ka.length) return 0;
   const hit = ka.filter(k => gb[k]).length;
   return hit / Math.sqrt(ka.length * Math.max(Object.keys(gb).length, 1));
+}
+
+// 中選會名冊中同縣市、姓名相符的人；讀不到名冊時回傳 null，由檢查結果請人確認。
+function rosterFor_(row) {
+  try { return matchRoster(betaRecords_(ROSTER).filter(r => r.city === row['縣市']), row['候選人／提出者']); } catch (e) { return null; }
 }
 
 function parseContent_(text) {
@@ -380,6 +434,7 @@ function getCompareDashboard(filters) {
     item.existing = existingRecords_(item.table, row, basis);
     item.urlHits = [...new Set(urlIndex[normalizeUrl_(row['來源網址'])] || [])];
     item.content = content;
+    item.roster = rosterFor_(row);
     return item;
   });
   return {counts, items, totalFiltered: filtered.length, cities: [...new Set(rows.map(row => row['縣市']).filter(Boolean))].sort()};
@@ -405,6 +460,18 @@ function saveComparisonDecision(payload) {
   try {
     const sheet = reviewSheet_();
     const row = locateRow_(sheet, payload, ['accepted', 'pending_check', 'ready_to_write']);
+    const current = readRow_(sheet, row), roster = rosterFor_(current);
+    const checks = runChecks({
+      table, operation, content, roster, city: current['縣市'], actor: current['候選人／提出者'], date: current['發布日期'],
+      source: current['原文對照'], claim: current['政策主張／具體訴求'], sourceTitle: current['來源標題'],
+      record: targetId ? betaRecords_(table).find(r => r.id === targetId) : null,
+      existing: operation === '新增' ? existingRecords_(table, current, '') : []
+    });
+    const at = level => checks.filter(c => c.level === level).map(c => c.name + '：' + c.text).join('；');
+    const exception = String(payload.exception || '').trim();
+    if (at('block')) throw new Error('還不能送出。' + at('block'));
+    if (at('reason') && exception.length < 4) throw new Error('檢查不符，請修正或寫下例外理由。' + at('reason'));
+    if (at('confirm') && payload.confirmed !== true) throw new Error('請先打開來源核對並勾選確認。' + at('confirm'));
     const columns = compareColumns_(sheet, true);
     ensureReviewStatusValidation_(sheet);
     const status = OPERATIONS[operation];
@@ -419,7 +486,16 @@ function saveComparisonDecision(payload) {
     put(columns['寫入內容'], '寫入內容', Object.keys(content).length ? JSON.stringify(content) : '');
     put(columns['更正理由'], '更正理由', NEEDS_REASON.includes(operation) ? reason : '');
     put(columns['目的資料表'], '目的資料表', table);
-    if (note) put(17, '人工備註', note);
+    // 名冊已確定是誰時，政黨與職務以中選會為準（AGENTS.md「資料規則」）。
+    if (operation === '新增' && table === 'candidates' && roster && roster.length === 1) {
+      put(14, '政黨／提出者類型', rosterParty(roster[0].party));
+      put(15, '職務', roster[0].office);
+    }
+    // 檢查紀錄接在人工備註後面；重新送出時換掉舊紀錄，保留原本的備註。
+    const base = note || current['人工備註'].replace(/〔檢查〕.*$/, '');
+    const record = [at('confirm') && '已開來源核對', at('reason') && '例外：' + exception].filter(Boolean).join('；');
+    const remark = base + (record ? '〔檢查〕' + record : '');
+    if (remark !== current['人工備註']) put(17, '人工備註', remark);
     put(18, '審核者', Session.getActiveUser().getEmail() || 'Google 審核者');
     put(19, '審核時間', new Date());
     put(8, '審核狀態', status);

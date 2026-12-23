@@ -51,7 +51,7 @@ export function createConsole() {
   });
   vm.runInContext(read('apps-script/Code.gs'), context);
   const headers = vm.runInContext('HEADERS', context);
-  const seed = (actor, over = {}) => { const o = {'資料類型': '候選人政見', '收集時間': '2026-12-20', '縣市': '臺北市', '來源標題': '測試來源', '來源網址': 'https://example.com/a', '審核狀態': 'pending', 'AI摘要': '摘要', '候選人／提出者': actor, '職務': '縣市議員', '政策主張／具體訴求': actor + '的主張', ...over}; return headers.map(h => o[h] || ''); };
+  const seed = (actor, over = {}) => { const o = {'資料類型': '候選人政見', '收集時間': '2026-12-20', '縣市': '臺北市', '發布日期': '2026-12-01', '來源標題': '測試來源', '來源網址': 'https://example.com/a', '審核狀態': 'pending', 'AI摘要': '摘要', '候選人／提出者': actor, '職務': '縣市議員', '政策主張／具體訴求': actor + '的主張', ...over}; return headers.map(h => o[h] || ''); };
   sheets['審核資料'] = new Sheet('審核資料', [[...headers], seed('甲'), seed('綜合報導')]);
   sheets['錯誤回報'] = new Sheet('錯誤回報', [['時間戳記', '資料 ID（由網站自動帶入，不用填）', '頁面網址（由網站自動帶入，不用填）', '哪一筆資料', '問題類型', '說明', '佐證來源網址', '聯絡方式']]);
   return {sheets, seed, call: (name, ...args) => JSON.parse(JSON.stringify(vm.runInContext(name, context)(...structuredClone(args)) ?? null))};
@@ -65,7 +65,7 @@ function tests() {
     c.call('splitReview', {rowNumber: x.rowNumber, sourceUrl: x['來源網址'], fingerprint: x.fingerprint, items: ['乙', '丙'].map(actor => ({actor, office: '市議員', policy: actor + '的政策'}))});
     return c.call('getCompareDashboard', {status: 'accepted'}).items;
   };
-  const decision = (x, over) => ({rowNumber: x.rowNumber, sourceUrl: x['來源網址'], fingerprint: x.fingerprint, table: 'candidates', operation: '新增', content: {summary: '內容'}, ...over});
+  const decision = (x, over) => ({rowNumber: x.rowNumber, sourceUrl: x['來源網址'], fingerprint: x.fingerprint, table: 'candidates', operation: '新增', content: {summary: '內容'}, exception: '測試用假名，不在名冊', confirmed: true, ...over});
   const record = JSON.parse(read('data/candidates.json')).records.find(r => r.review_status === 'AI初審待複核');
 
   T['拆分後列移動，仍寫到正確的人'] = () => {
@@ -135,6 +135,49 @@ function tests() {
     c.call('closeReport', {...f.reports[1], note: '非錯誤'});
     assert.equal(c.call('getFollowups').counts.reports, 0);
     assert.match(c.call('getCompareDashboard', {status: 'accepted'}).items[0]['人工備註'], /讀者回報.*錯字/);
+  };
+  // 用名冊裡真的有的人，加上不同的來源原文，測新增時的把關。
+  const person = JSON.parse(read('data/registered_candidates.json')).records.find(r => r.party === '無' && r.city === '臺北市');
+  const ready = (over = {}, source) => {
+    const c = createConsole(), rows = review(c); rows.push(c.seed(person.candidate, {'審核狀態': 'accepted', '政黨／提出者類型': '候選人', '職務': '不適用', '政策主張／具體訴求': '推動閒置空間活化。', '人工備註': '原有備註', ...over}));
+    if (source !== undefined) { while (rows[0].length < 30) rows[0].push(''); rows[0][29] = '原文對照'; rows[3][29] = source; }
+    const x = c.call('getCompareDashboard', {status: 'accepted'}).items[0];
+    return {c, x, row: () => review(c)[3], save: more => c.call('saveComparisonDecision', decision(x, {exception: '', confirmed: false, content: {summary: '摘要', concrete_proposals: '推動閒置空間活化。'}, ...more}))};
+  };
+  T['把關：原文相符可直接送出，政黨與職務依名冊'] = () => {
+    const r = ready({}, '他表示，將推動閒置空間活化。並增加經費。'); r.save();
+    assert.equal(r.row()[7], 'ready_to_write'); assert.equal(r.row()[13], '無黨籍'); assert.equal(r.row()[14], person.office); assert.equal(r.row()[16], '原有備註');
+  };
+  T['把關：改寫原文要寫例外理由，並留下紀錄'] = () => {
+    const r = ready({}, '他表示，將推動閒置空間再利用。'); assert.throws(() => r.save(), /找不到：「推動閒置空間活化。」/); assert.throws(() => r.save({confirmed: true, exception: '好'}), /例外理由/);
+    assert.equal(r.row()[7], 'accepted');
+    const saved = r.save({exception: '原頁圖片上的字句'}); assert.equal(r.row()[16], '原有備註〔檢查〕例外：原頁圖片上的字句');
+    r.c.call('saveComparisonDecision', decision({...r.x, fingerprint: saved.fingerprint}, {content: {summary: '摘要', concrete_proposals: '推動閒置空間活化。'}, exception: '第二次的理由'}));
+    assert.equal(r.row()[16], '原有備註〔檢查〕例外：第二次的理由');
+  };
+  T['把關：沒有原文、原文就是主張時，不能算通過'] = () => {
+    for (const source of [undefined, '', '推動閒置空間活化。']) { const r = ready({}, source); assert.throws(() => r.save(), /勾選確認/); r.save({confirmed: true}); assert.match(r.row()[16], /已開來源核對/); }
+  };
+  T['把關：不在名冊、缺日期、論述重複'] = () => {
+    const source = '將推動閒置空間活化。另有說明。';
+    assert.throws(() => ready({'候選人／提出者': '查無此人'}, source).save(), /名冊中沒有/);
+    assert.throws(() => ready({'發布日期': ''}, source).save({exception: '例外也不行', confirmed: true}), /發布日期/);
+    ready({'發布日期': ''}, source).save({content: {summary: '摘要', concrete_proposals: '推動閒置空間活化。', editor_notes: '來源頁面沒有發布日期'}});
+    assert.throws(() => ready({}, source).save({content: {summary: '推動閒置空間活化。', policy_argument: '閒置空間活化'}}), /請清空/);
+  };
+  T['把關：已收錄的主張不能無理由重複新增；更新時沿用的舊句不用重驗'] = () => {
+    const old = JSON.parse(read('data/candidates.json')).records.find(r => r.concrete_proposals.length && r.office !== '縣轄市長'), text = old.concrete_proposals.join('||');
+    const over = {'縣市': old.city, '候選人／提出者': old.candidate, '職務': old.office, '政策主張／具體訴求': text};
+    assert.throws(() => ready(over, '前言。' + text).save({content: {summary: '摘要', concrete_proposals: text}}), /已全部收錄在/);
+    ready(over, '完全不同的新報導').save({operation: '更新既有資料', targetId: old.id, reason: '補充', content: {concrete_proposals: text}});
+  };
+  T['把關：不收錄、待查、只補來源不受影響'] = () => {
+    for (const more of [{operation: '不收錄', note: '非文化'}, {operation: '待查', note: '再查'}]) ready({'候選人／提出者': '查無此人', '發布日期': ''}).save(more);
+    ready({}).save({operation: '只補來源', targetId: record.id});
+  };
+  T['Code.gs 與 Index.html 的共用檢查逐字相同'] = () => {
+    const part = path => read(path).replace(/\r\n/g, '\n').match(/\/\/ >>> 共用檢查[\s\S]*?\/\/ <<< 共用檢查/)[0];
+    assert.equal(part('apps-script/Index.html'), part('apps-script/Code.gs'));
   };
   const report = () => ({batch: 'B20261223-1', file_problems: [], tables: {central_finance: {total: 3, levels: {cell: 3}, diff: {added: 1, changed: 0, deleted: 0}, review: {must: [{key: '2024', field: 'f', value: '=1+1', source_url: 'https://example.com', level: 'miss', detail: ''}], strong: [{key: '2023', field: 'f', value: '2', source_url: '', level: 'cell', detail: ''}]}}}});
   T['批次：沒看完、有錯都不能核准'] = () => {
