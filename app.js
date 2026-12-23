@@ -8,7 +8,7 @@ import {
   remember,
   study,
 } from "./explore.js?v=20261224-3";
-import { observatoryData, observe, sections } from "./observatory.js?v=20261224-7";
+import { observatoryData, observe, sections } from "./observatory.js?v=20261224-8";
 function countyMap(g) {
   let lines = "",
     shapes = "",
@@ -781,7 +781,7 @@ async function start() {
   // 每個入口：[名稱, 說明, 數字, [[子頁, 連結], …]]；第一個子頁也是名稱的連結；連結留空＝建構中
   const openData = [
     ["中央文化財政", "文化支出與總預算的比較", reading("占總預算", yr.map((y, i) => [y, (central[i][0] / central[i][2]) * 100]), "%", 2, "百分點"), [["", "central-0"]]],
-    ["文化部與所屬機構預算", "各機關歲出與歷年預算書", "", [["", "institutions"]]],
+    ["文化部與所屬機構預算", "各機關歲出與歷年預算書，2026 年含改列的地方補助", "", [["", "institutions"]]],
     ["中央補助", "", reading("核定補助", granted, "億元", 2, "", true), [["歷年補助", "subsidy"], ["各縣市比較", "central-2"]]],
     ["文化參與", "", reading("參觀博物館", museum, "%", 1, "百分點"), [["參與率調查", "reports-4"], ["參與頻率", "frequency"]]],
     ["文化消費", "", reading("文化幣領取率", coin, "%", 1, "百分點"), [["文化幣", "reports-1"], ["文化內容消費", "reports-2"], ["家庭文化支出", "household"]]],
@@ -826,7 +826,7 @@ async function start() {
       .then(({ records }) => {
         const sums = {};
         for (const r of records.institution_amounts)
-          if (r.scope === "主管歲出預算") sums[r.year] = (sums[r.year] || 0) + +r.thousand / 1e5;
+          if (r.scope === "主管歲出預算" || r.scope.startsWith("一般性補助款")) sums[r.year] = (sums[r.year] || 0) + +r.thousand / 1e5;
         q('#hub-central [href="#institutions"]')
           .closest("article")
           .insertAdjacentHTML("beforeend", reading("歲出預算", Object.entries(sums).sort(), "億元", 2, "", true));

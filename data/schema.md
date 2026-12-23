@@ -79,7 +79,7 @@
 
 ## `plan_budgets.csv`
 
-預算書分支計畫對照議題：`year`、`agency`、`program`、`item`、`thousand`（千元）、`topics`、`note`、`page`、`source_url`。同年合計須等於 `institution_amounts.csv` 的主管歲出預算，不符時建置失敗。
+預算書分支計畫對照議題：`year`、`agency`、`program`、`item`、`thousand`（千元）、`topics`、`note`、`page`、`source_url`。同年合計須等於 `institution_amounts.csv` 的主管歲出預算加一般性補助款，不符時建置失敗。
 
 ## `conference_opinions.csv`
 
@@ -91,4 +91,4 @@
 
 ## `institution_amounts.csv` 的 `note` 與 `scope`
 
-`note` 記錄數字取自隔年預算書，或隔年書列數不同。`scope` 為 `主管歲出預算（含於文化部）` 的列，經費已含在文化部本部，加總時不計。
+`note` 記錄數字取自隔年預算書，或隔年書列數不同。`scope` 為 `主管歲出預算（含於文化部）` 的列，經費已含在文化部本部，加總時不計。`一般性補助款（主管歲出外）` 為 2026 年起改列直轄市及縣市政府項下的地方補助，與 `主管歲出預算` 相加才能和前幾年比較。

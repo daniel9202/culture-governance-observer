@@ -36,7 +36,7 @@ function download(records, title) {
 }
 let pending;
 // 完整資料檔只抓一次，入口頁與各主題頁共用
-export const observatoryData = (load) => (pending ??= load("data/observatory.json?v=20261224-1").catch((error) => {
+export const observatoryData = (load) => (pending ??= load("data/observatory.json?v=20261224-2").catch((error) => {
     pending = null;
     throw error;
   }));
@@ -49,7 +49,7 @@ export async function observe(host, key, load, existing) {
     if (!panel.isConnected) return;
     panel.replaceChildren();
     const render = { institutions, plans, forums, subsidy, household, employment, creative, tracking, resources, frequency, downloads };
-    const plan = "data/central_plan.json?v=20261224-2",
+    const plan = "data/central_plan.json?v=20261224-3",
       issues = "data/conference_issues.json?v=20261224-2";
     const own = { plans: [plan], forums: [issues], downloads: [plan, issues] }[key] || [];
     const extra = Object.assign({}, ...(await Promise.all(own.map((file) => load(file)))).map((d) => d.records));
@@ -367,7 +367,19 @@ function comparison(caption, heads, rows) {
     )
     .join("")}</tbody></table>`;
 }
-function institutions(host, { budget_books: books, institution_amounts: amounts }) {
+function institutions(host, { budget_books: books, institution_amounts: raw }) {
+  // 2026 年起部分地方補助改列一般性補助款，加回各機關才能和前幾年比較；原始列照樣保留供下載
+  const moved = raw.filter((r) => r.scope.startsWith("一般性補助款")),
+    movedYi = (list) => (list.reduce((sum, r) => sum + +r.thousand, 0) / 1e5).toFixed(2),
+    movedOf = (agency, year) => moved.filter((r) => r.agency === agency && r.year === year),
+    amounts = raw
+      .filter((r) => !moved.includes(r))
+      .map((r) =>
+        r.scope === "主管歲出預算"
+          ? { ...r, thousand: String(movedOf(r.agency, r.year).reduce((sum, m) => sum + +m.thousand, +r.thousand)) }
+          : r,
+      ),
+    movedNote = `2026 年起，部分給地方政府的補助改列在「直轄市及縣市政府一般性補助款」，不算在文化部主管歲出內，共 ${movedYi(moved)} 億元。為了和前幾年比較，這裡加回原機關：${moved.map((r) => `${r.agency} ${yi(r.thousand)} 億元`).join("、")}。`;
   const book = new Map(books.map((b) => [b.book_id, b]));
   const scopes = { 主管歲出預算: "預算", 主管歲出決算: "決算" };
   const years = books.map((b) => +b.year);
@@ -428,9 +440,12 @@ function institutions(host, { budget_books: books, institution_amounts: amounts 
     ).join("　");
     const note =
       scope === "主管歲出預算"
-        ? "經常門與資本門合計。合計為本站加總各機關金額。"
+        ? "經常門與資本門合計。合計為本站加總各機關金額，2026 年含改列的地方補助。"
         : "採主管預算書的前年度決算欄。合計為本站加總各機關金額，2023 年比原表合計 20,718,134 千元多 1 千元。";
     body.innerHTML =
+      (scope === "主管歲出預算"
+        ? `<p class="tp-moved">${movedNote}預算書上的主管歲出原為 ${yi(total(now) - moved.reduce((sum, r) => sum + +r.thousand, 0))} 億元。　${moved.map((r) => ext(r.source_url, `${r.agency} p.${r.page}`)).join("　")}</p>`
+        : "") +
       `<div class="tp-map-host"></div>` +
       comparison(
         `單位：億元。長條比較 ${now} 年所屬機關的${word}，不含文化部本部。點選金額可查原表。`,
@@ -470,7 +485,7 @@ function institutions(host, { budget_books: books, institution_amounts: amounts 
       detail: (i) => {
         const c = change(i.value, +at(i.name, before).thousand);
         const count = books.filter((b) => b.agency === bookName(i.name)).length;
-        return `<h3>${esc(i.label)}</h3><p>${now} 年${word} ${yi(i.value)} 億元，較 ${before} 年 ${c.amount} 億元（${c.rate}）。</p><p class="tp-links">${ext(at(i.name, now).source_url, "預算書原表")}${count ? `<button type="button" data-books="${esc(bookName(i.name))}">查看 ${count} 份預算書 ↓</button>` : "<span>預算書尚未收錄</span>"}</p>`;
+        return `<h3>${esc(i.label)}</h3><p>${now} 年${word} ${yi(i.value)} 億元，較 ${before} 年 ${c.amount} 億元（${c.rate}）。</p><p class="tp-links">${ext(at(i.name, now).source_url, "預算書原表")}${scope === "主管歲出預算" ? movedOf(i.name, now).map((r) => ext(r.source_url, `改列的地方補助 ${yi(r.thousand)} 億元`)).join("") : ""}${count ? `<button type="button" data-books="${esc(bookName(i.name))}">查看 ${count} 份預算書 ↓</button>` : "<span>預算書尚未收錄</span>"}</p>`;
       },
     });
     const tools = section.querySelector(".tp-tools");
@@ -511,7 +526,7 @@ function institutions(host, { budget_books: books, institution_amounts: amounts 
       note:
         "合計為本站加總，未調整物價。" +
         (scope === "主管歲出預算"
-          ? "採各年度預算書當年編列的數字，和官方統計表的主管預算有 0.2% 到 2.8% 的差異，原因待查。文學館、臺史博 2021 年以前和人權館 2018 年以前的經費含在文化部本部，合計不重複計算。"
+          ? "採各年度預算書當年編列的數字，和官方統計表的主管預算有 0.2% 到 2.8% 的差異，原因待查。文學館、臺史博 2021 年以前和人權館 2018 年以前的經費含在文化部本部，合計不重複計算。2026 年含改列一般性補助款的 " + movedYi(moved) + " 億元。"
           : "採預算書的前年度決算欄。"),
       credit: "文化部及所屬機關預算書",
       links: "每一年的原表連結在圖表下方的「查看數值表與出處」。",
@@ -695,8 +710,8 @@ function plans(host, { goals, budget, topics }) {
     <p>2025 年四項目標中，「生活的文化」和「思想的文化」沒有點名議題，不少議題因此降了一層。${[...draft].map((y) => `${y} 年是草案，內容可能再改。`).join("")}</p>
     <p>只讀「年度施政目標」這一段，不含後面的重要計畫清單。預算、人力等行政目標不列入。</p>
     <h2>預算怎麼對上議題</h2>
-    <p>${final} 年文化部主管歲出 ${total(budget).toFixed(1)} 億元，依預算書的分支計畫對到議題。所屬機關整個機關歸一個議題，例如文化資產局歸文化資產保存。興建計畫歸文化場館建設，博物館的日常營運歸博物館。金額大不代表比較重要，場館和機關的固定開支本來就高。</p>
-    <p>不含文化發展基金，也不含另外編在地方政府項下的一般性補助款。</p>
+    <p>${final} 年文化部主管歲出，加上改列在一般性補助款的地方補助，共 ${total(budget).toFixed(1)} 億元，依預算書的分支計畫對到議題。所屬機關自己的歲出整個歸一個議題，例如文化資產局歸文化資產保存。興建計畫歸文化場館建設，博物館的日常營運歸博物館。金額大不代表比較重要，場館和機關的固定開支本來就高。</p>
+    <p>不含文化發展基金。</p>
     <details><summary>沒有歸到單一議題的經費：跨議題 ${yi(total(cross))} 億元、行政管理 ${yi(total(admin))} 億元</summary>${items([...cross, ...admin])}</details></div>`;
   function items(list) {
     return `<ul class="plan-budget">${list

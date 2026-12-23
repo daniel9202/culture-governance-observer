@@ -880,11 +880,12 @@ def build_observatory():
         if len(by_scope["主管歲出預算"]) + len(by_scope[included]) != 11 or by_scope["主管歲出預算"] & by_scope[included]:
             raise ValueError(f"{year} 主管歲出預算機關未齊或重複")
     for scope, totals in [("主管歲出預算", {2024: 25918353, 2025: 27904821, 2026: 26252879}),
+                          ("一般性補助款（主管歲出外）", {2026: 2386843}),
                           ("主管歲出決算", {2021: 17413154, 2022: 17401424, 2023: 20718135, 2024: 25689621})]:
         for year, total in totals.items():
             items = [int(r["thousand"]) for r in data["institution_amounts"]
                      if r["scope"] == scope and int(r["year"]) == year]
-            if len(items) != 11 or sum(items) != total:
+            if len(items) != (3 if scope.startswith("一般性") else 11) or sum(items) != total:
                 raise ValueError(f"{year} {scope} 未平衡")
     replies = {r["record_id"]: r for r in data["conference_tracking"]}
     for key, r in replies.items():
@@ -954,9 +955,9 @@ def build_policy_plans():
             raise ValueError(f"{where} 缺少欄位或金額有誤")
         check_official_page(where, r)
     for year in {r["year"] for r in budget}:
-        total = sum(int(r["thousand"]) for r in rows("institution_amounts.csv") if r["scope"] == "主管歲出預算" and r["year"] == year)
+        total = sum(int(r["thousand"]) for r in rows("institution_amounts.csv") if r["scope"] in ("主管歲出預算", "一般性補助款（主管歲出外）") and r["year"] == year)
         if sum(int(r["thousand"]) for r in budget if r["year"] == year) != total:
-            raise ValueError(f"plan_budgets.csv: {year} 年合計與主管歲出預算不符")
+            raise ValueError(f"plan_budgets.csv: {year} 年合計與主管歲出預算加一般性補助款不符")
     return {"goals": goals, "budget": budget, "topics": POLICY_TOPICS}
 
 
