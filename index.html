@@ -1063,56 +1063,47 @@
           min-height: 44px;
         }
       }
-      .hub-jump {
+      .hub-tabs {
         display: flex;
+        justify-content: flex-start;
         gap: 28px;
-        margin-bottom: 38px;
+        margin-bottom: 24px;
         padding: 0;
         border-radius: 0;
         border-bottom: 1px solid #cad6d3;
         background: none;
       }
-      .hub-jump button {
-        padding: 10px 0;
-        border: 0;
-        background: none;
+      .hub-tabs a {
+        padding: 10px 2px;
         color: var(--t);
-        font: inherit;
         font-weight: 600;
-        cursor: pointer;
       }
-      #central-hub h2 {
-        margin: 0;
-        font:
-          800 27px/1.4 "Noto Serif TC",
-          serif;
+      .hub-tabs [aria-current] {
+        box-shadow: inset 0 -3px var(--t);
       }
       #central-hub section > p {
         margin: 2px 0 20px;
         color: #476169;
-      }
-      #hub-text {
-        margin-top: 60px;
       }
       .hub-rows {
         border-top: 1px solid var(--t);
       }
       .hub-rows article {
         display: grid;
-        grid-template-columns: 1fr 140px 190px;
+        grid-template-columns: 1fr 190px;
         gap: 34px;
         align-items: center;
         min-height: 104px;
         padding: 12px 0;
         border-bottom: 1px solid #d6dfdc;
       }
-      .hub-entry h3 {
+      .hub-entry h2 {
         margin: 0;
         font:
           700 21px/1.45 "Noto Serif TC",
           serif;
       }
-      .hub-entry h3 a {
+      .hub-entry h2 a {
         color: var(--t);
       }
       .hub-entry p {
@@ -1142,18 +1133,6 @@
         text-decoration-color: currentColor;
         text-underline-offset: 5px;
       }
-      .hub-rows svg {
-        display: block;
-        width: 140px;
-      }
-      .hub-rows path {
-        fill: none;
-        stroke: var(--viz);
-        stroke-width: 2;
-      }
-      .hub-rows circle {
-        fill: var(--viz);
-      }
       .hub-rows article > p {
         margin: 0;
         line-height: 1.4;
@@ -1181,16 +1160,12 @@
       }
       .hub-texts {
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
         gap: 18px;
       }
       .hub-texts > * {
         padding: 22px 24px;
         background: #eff5f2;
-      }
-      .hub-texts > .pending {
-        background: none;
-        box-shadow: inset 0 0 0 1px #d6dfdc;
       }
       .hub-texts small {
         float: right;
@@ -1205,14 +1180,8 @@
         display: none;
       }
       @media (max-width: 720px) {
-        .hub-jump {
-          margin-bottom: 26px;
-        }
-        #central-hub h2 {
-          font-size: 23px;
-        }
-        #hub-text {
-          margin-top: 42px;
+        .hub-tabs {
+          margin-bottom: 20px;
         }
         .hub-rows article {
           grid-template-columns: 1fr 138px;
@@ -1220,10 +1189,7 @@
           min-height: 0;
           padding: 14px 0;
         }
-        .hub-rows article > em {
-          display: none;
-        }
-        .hub-entry h3 {
+        .hub-entry h2 {
           font-size: 18px;
         }
         .hub-entry p a,
@@ -1769,7 +1735,7 @@
             ><small>LOCAL</small><b>地方文化政策</b><span>縣市地圖與地方文化主題</span><i>→</i></a
           ><a href="#election"
             ><small>ELECTIONS</small><b>大選政見追蹤</b><span>候選人文化政見與現任追蹤</span><i>→</i></a
-          ><a href="#conference"
+          ><a href="#meetings"
             ><small>CONFERENCE</small><b>全國文化會議</b><span>歷屆實錄、政策建議與回應</span><i>→</i></a
           >
         </div>
@@ -1778,7 +1744,7 @@
         <a class="back" href="#home">← 首頁</a>
         <div class="lead">
           <h1>中央文化政策</h1>
-          <p>查公開資料的最新數字與變化，或從政策文件看政府在談什麼。</p>
+          <p>看文化統計的最新數字、政府的施政重點，以及全國文化會議談了什麼。</p>
         </div>
         <div id="central-hub"></div>
       </section>
@@ -1912,6 +1878,6 @@
       </p>
     </footer>
     <script src="nav.js?v=20261218-1"></script>
-    <script type="module" src="app.js?v=20261224-5"></script>
+    <script type="module" src="app.js?v=20261224-8"></script>
   </body>
 </html>

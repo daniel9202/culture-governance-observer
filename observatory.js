@@ -9,7 +9,7 @@ import {
   ext,
   esc,
   num,
-} from "./explore.js?v=20261224-1";
+} from "./explore.js?v=20261224-3";
 
 export const sections = {
   institutions: ["文化部與所屬機構預算", "central", "中央文化政策"],
@@ -17,9 +17,9 @@ export const sections = {
   household: ["家庭文化支出", "central", "中央文化政策"],
   employment: ["文化就業", "central", "中央文化政策"],
   creative: ["文創產業統計", "central", "中央文化政策"],
-  plans: ["施政計畫的變化", "central", "中央文化政策"],
-  forums: ["三屆會議的議題比較", "central", "中央文化政策"],
-  tracking: ["全國文化會議政策追蹤", "conference", "全國文化會議"],
+  plans: ["施政計畫的變化", "policy", "政策內容"],
+  forums: ["三屆會議的議題比較", "meetings", "全國文化會議"],
+  tracking: ["全國文化會議政策追蹤", "meetings", "全國文化會議"],
   resources: ["縣市文化資源歷年比較", "local", "地方文化政策"],
   frequency: ["文化參與頻率", "reports-4", "文化參與調查"],
   downloads: ["資料下載中心", "library", "研究資料庫"],

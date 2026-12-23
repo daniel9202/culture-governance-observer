@@ -718,7 +718,8 @@ export async function find(host, db, reports, regions, load) {
       const add = (cat, title, url, ...extra) =>
         items.push({ cat, title, url, data: [cat, title, ...extra] });
       for (const [id, title] of Object.entries({
-        central: "中央文化政策",
+        central: "中央文化政策 統計",
+        policy: "中央文化政策 政策內容 施政計畫 白皮書",
         local: "地方文化政策與縣市地圖",
         "central-0": "中央文化預決算 年度趨勢",
         "central-2": "中央補助與地方配合款",
@@ -744,7 +745,8 @@ export async function find(host, db, reports, regions, load) {
         "reports-4": "民眾文化參與及消費調查",
         journal: "CPME 學術研究",
         election: "大選政見追蹤",
-        conference: "全國文化會議",
+        meetings: "全國文化會議",
+        conference: "全國文化會議 實錄 手冊 文件",
       }))
         add("主題", title, "#" + id);
       for (const [u, title] of Object.entries({
