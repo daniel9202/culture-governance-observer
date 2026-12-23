@@ -9,10 +9,13 @@ import {
   ext,
   esc,
   num,
-} from "./explore.js?v=20261223-3";
+} from "./explore.js?v=20261223-4";
 
 export const sections = {
   institutions: ["文化部與所屬機構預算", "central", "中央文化政策"],
+  subsidy: ["歷年中央補助", "central", "中央文化政策"],
+  household: ["家庭文化支出", "central", "中央文化政策"],
+  employment: ["文化就業", "central", "中央文化政策"],
   tracking: ["全國文化會議政策追蹤", "conference", "全國文化會議"],
   resources: ["縣市文化資源歷年比較", "local", "地方文化政策"],
   frequency: ["文化參與頻率", "reports-4", "文化參與調查"],
@@ -29,23 +32,26 @@ function download(records, title) {
   );
 }
 let pending;
+// 完整資料檔只抓一次，入口頁與各主題頁共用
+export const observatoryData = (load) => (pending ??= load("data/observatory.json?v=20261223-1").catch((error) => {
+    pending = null;
+    throw error;
+  }));
 export async function observe(host, key, load, existing) {
   const [title, back, label] = sections[key];
   host.innerHTML = `<a class="back" href="#${back}">← ${label}</a><h1>${title}</h1><div class="observatory"><p role="status">載入資料中…</p></div>`;
   const panel = host.lastElementChild;
   try {
-    pending ??= load("data/observatory.json?v=20261223-1");
-    const { records, checked_on } = await pending;
+    const { records, checked_on } = await observatoryData(load);
     if (!panel.isConnected) return;
     panel.replaceChildren();
-    const render = { institutions, tracking, resources, frequency, downloads };
+    const render = { institutions, subsidy, household, employment, tracking, resources, frequency, downloads };
     render[key](panel, { ...existing, ...records });
     panel.insertAdjacentHTML(
       "beforeend",
       `<p class="guide">資料核對日　${esc(checked_on)}　${key === "downloads" ? "" : '<a href="#downloads">下載完整資料 →</a>'}</p>`,
     );
   } catch (error) {
-    pending = null;
     console.error(error);
     panel.textContent = "資料載入失敗，請重新整理或稍後再試。";
   }
@@ -60,7 +66,7 @@ function trends(host, options) {
   const metric = select("metric", "指標", Object.keys(options));
   box.querySelector(".choices").append(metric);
   const draw = () => {
-    const { rows, unit, name, value, url, note, credit, links, preferred, span } = options[metric.value];
+    const { rows, unit, name, value, url, note, credit, links, preferred, span, split } = options[metric.value];
     const groups = Object.create(null);
     for (const r of rows)
       (groups[r[name]] ??= []).push({
@@ -68,6 +74,7 @@ function trends(host, options) {
         value: +r[value],
         source_url: r[url],
         span,
+        split: +r.year === split,
         note: r.table || note,
       });
     const controls = box.querySelector("figure .choices");
@@ -615,6 +622,97 @@ function frequency(host, { participation_frequency: rows }) {
   }
   trends(host, sets);
 }
+const byPeriod = (rows, series, metric) =>
+  rows.filter((r) => r.series === series && r.metric === metric).map((r) => ({ ...r, year: r.period }));
+function subsidy(host, { regional_indicators: rows, research_metrics: metrics }) {
+  host.innerHTML =
+    '<p>文化部每年核定給各縣市的社區營造與地方文化館補助。可以選全國或單一縣市，再加入第二個比較。　<a href="#central-2">查看 2024 年各縣市比較 →</a></p>';
+  const sets = {};
+  for (const [label, metric, extra] of [
+    ["兩類計畫合計", "核定補助", "2019 年增加的幾乎都在地方文化館，該計畫自 2018 年起由前瞻基礎建設編列。"],
+    ["社區營造", "社區營造核定補助", ""],
+    ["地方文化館", "博物館及地方文化館核定補助", "2019 年的增加發生在這一類，自 2018 年起由前瞻基礎建設編列。"],
+    ["地方配合款", "地方配合款", "地方政府配合兩類計畫編列的經費，官方表自 2016 年起列出。"],
+  ])
+    sets[label] = {
+      rows: rows
+        .filter((r) => r.metric === metric)
+        .map((r) => ({ ...r, wan: r.value / 10 }))
+        .sort((a, b) => (b.city === "全國") - (a.city === "全國")),
+      unit: "萬元",
+      name: "city",
+      value: "wan",
+      url: "source_url",
+      preferred: "全國",
+      split: 2016,
+      note:
+        "核定金額，不是實際撥款，也未調整物價。" +
+        (metric === "地方配合款" ? "" : "2016 年起換了補助計畫，前後不連線。") +
+        extra,
+      credit: "文化部《文化統計》",
+      links: ext(rows.find((r) => r.metric === metric).source_url, "2025 文化統計"),
+    };
+  const budget = byPeriod(metrics, "社區營造預算", "預算金額").map((r) => ({ ...r, wan: r.value / 10 }));
+  sets["文化部編列的預算"] = {
+    rows: budget,
+    unit: "萬元",
+    name: "label",
+    value: "wan",
+    url: "source_url",
+    preferred: "合計",
+    note: "文化部為這兩類計畫編列的年度預算，和核定給縣市的補助是不同的統計，不能直接相減。2018 年採文化統計年報修正後的數字。",
+    credit: "文化部文化統計網",
+    links: ext(budget[0].source_url, "文化部統計原表"),
+  };
+  trends(host, sets);
+}
+function household(host, { research_metrics: rows }) {
+  host.innerHTML =
+    "<p>平均每戶家庭一年花在休閒、文化及教育的金額。這是官方的合計分類，包含教育和通訊，不能當成純文化花費。</p>";
+  const spend = byPeriod(rows, "家庭文化支出", "每戶支出").filter((r) => r.label !== "家庭消費支出"),
+    share = byPeriod(rows, "家庭文化支出", "占家庭消費支出"),
+    common = {
+      name: "label",
+      value: "value",
+      url: "source_url",
+      credit: "文化部文化統計網",
+      links: ext(spend[0].source_url, "文化部統計原表"),
+    };
+  trends(host, {
+    合計占家庭消費支出: { ...common, rows: share, unit: "%", note: "休閒、文化及教育合計，占家庭全年消費支出的比例。" },
+    合計金額: {
+      ...common,
+      rows: spend.filter((r) => r.label.endsWith("合計")),
+      unit: "元",
+      note: "每戶全年平均，當年價格，未調整物價。",
+    },
+    各分項金額: {
+      ...common,
+      rows: spend.filter((r) => !r.label.endsWith("合計")),
+      unit: "元",
+      preferred: "娛樂消遣及文化服務",
+      split: 2024,
+      note: "每戶全年平均，當年價格，未調整物價。2024 年官方調整分項分類，和前一年不能直接比，線條斷開。",
+    },
+  });
+}
+function employment(host, { research_metrics: rows }) {
+  host.innerHTML =
+    "<p>文化相關產業的就業人數。官方統計包含運動、娛樂及休閒服務業，不包含創意生活產業。</p>";
+  const people = byPeriod(rows, "文化就業", "就業人數"),
+    common = {
+      name: "label",
+      value: "value",
+      url: "source_url",
+      preferred: "合計",
+      credit: "文化部文化統計網",
+      links: ext(people[0].source_url, "文化部統計原表"),
+    };
+  trends(host, {
+    就業人數: { ...common, rows: people, unit: "人", note: "2022 年合計採文化統計年報修正後的數字，與七個行業加總相符。" },
+    占全國總就業: { ...common, rows: byPeriod(rows, "文化就業", "占全國總就業"), unit: "%", note: "文化相關產業就業人數占全國就業人數的比例。" },
+  });
+}
 function downloads(host, d) {
   host.innerHTML =
     "<p>整份資料以 UTF-8 CSV 提供，每列保留來源。進入圖表頁可選擇比較項目，下載圖表 PNG 或目前選取的數值。原始報告請從各系列頁查閱。</p>";
@@ -675,6 +773,24 @@ function downloads(host, d) {
       d.research_metrics.filter((r) => r.series === "消費趨勢調查"),
       "reports-2",
       "採文策院歷年調查，依指標、年度、類別與單位分列。",
+    ],
+    [
+      "社區營造與地方館預算",
+      d.research_metrics.filter((r) => r.series === "社區營造預算"),
+      "subsidy",
+      "文化部編列的年度預算，單位千元，另附占文化部總預算比例。",
+    ],
+    [
+      "家庭文化支出",
+      d.research_metrics.filter((r) => r.series === "家庭文化支出"),
+      "household",
+      "每戶全年平均支出，單位為元。官方合計包含教育與通訊。",
+    ],
+    [
+      "文化就業",
+      d.research_metrics.filter((r) => r.series === "文化就業"),
+      "employment",
+      "依行業分列的就業人數，與占全國就業的比例。",
     ],
     ["研究報告目錄", d.reports, "library", "依出版系列、資料期間及文件分列，含官方原始連結。", true],
     [

@@ -208,7 +208,8 @@ function timeline(host, title, unit, series, note, credit) {
           dots += `<path d="M${xx - half} ${yy}h${half * 2}" stroke="${colors[i]}" stroke-width="4" stroke-linecap="round"><title>${esc(s.name)} ${date(yr)}　${fmt(p.value)}${unit}</title></path>`;
           continue;
         }
-        d += (s.values.has(yr - 1) ? "L" : "M") + xx + " " + yy;
+        // split：計畫或分類在這年改變，前後不連線
+        d += (s.values.has(yr - 1) && !p.split ? "L" : "M") + xx + " " + yy;
         dots += `<circle cx="${xx}" cy="${yy}" r="${i ? 3.4 : 3.8}" fill="${i ? colors[i] : paper}" stroke="${colors[i]}" stroke-width="2"><title>${esc(s.name)} ${date(yr)}　${fmt(p.value)}${unit}</title></circle>`;
       }
       g += `<path class="series-path" stroke="${colors[i]}" stroke-width="2.5" ${i ? 'stroke-dasharray="6 4"' : ""} d="${d}" fill="none"/>${dots}`;
@@ -726,6 +727,9 @@ export async function find(host, db, reports, regions, load) {
         "local-4": "藝文活動",
         "local-5": "文化資產",
         institutions: "文化部與所屬機構預算 行政法人 基金會 預算書",
+        subsidy: "中央補助 歷年補助 社區營造 地方文化館 地方配合款",
+        household: "家庭文化支出 文化消費 休閒 教育 書報雜誌 旅遊",
+        employment: "文化就業 就業人數 出版 表演 設計 影視 產業",
         resources: "縣市文化資源歷年比較 人均 場地 活動",
         tracking: "全國文化會議政策追蹤 提問 建議 政府回應 辦理情形",
         frequency: "文化參與頻率 電影 閱讀 戲劇 博物館",

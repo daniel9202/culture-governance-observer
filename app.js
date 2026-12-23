@@ -7,8 +7,8 @@ import {
   params,
   remember,
   study,
-} from "./explore.js?v=20261223-3";
-import { observe, sections } from "./observatory.js?v=20261223-12";
+} from "./explore.js?v=20261223-4";
+import { observatoryData, observe, sections } from "./observatory.js?v=20261223-14";
 function countyMap(g) {
   let lines = "",
     shapes = "",
@@ -486,7 +486,7 @@ async function start() {
     q("#finance .notes details").open = false;
     q("#finance h1").textContent = tabs[i];
     document
-      .querySelectorAll("nav button")
+      .querySelectorAll("#finance nav button")
       .forEach((x, j) => x.setAttribute("aria-pressed", i === +x.dataset.index));
     sel(
       topics[i - 3].map((t) => t[0]),
@@ -515,7 +515,7 @@ async function start() {
     q("#finance .notes details").open = false;
     q("#finance .notes details").hidden = i === 3;
     document
-      .querySelectorAll("nav button")
+      .querySelectorAll("#finance nav button")
       .forEach((x, j) => x.setAttribute("aria-pressed", i === +x.dataset.index));
     if (!i) sel(["22 縣市合計", ...data.map((r) => r[0])], city, "地方範圍", (j) => (city = j));
     if (i === 1) {
@@ -745,22 +745,101 @@ async function start() {
           "</g></svg>",
       ),
     );
-  const centralTopics = [
-    ["中央文化財政", "中央與地方的預算、決算與支出占比", "2011–2024　數據", "central-0"],
-    ["文化部與所屬機構預算", "機關歲出、法人支出與原始預算書", "2016–2027　目錄", "institutions"],
-    ["中央補助", "社區營造、博物館及地方文化館的補助與配合款", "2024　數據", "central-2"],
-    ["文化幣", "文化禮金季度與年度使用報告", `文化部　${countSeries(1)} 份`, "reports-1"],
-    ["文化內容消費", "臺灣文化內容消費趨勢調查", `文策院　${countSeries(2)} 份`, "reports-2"],
-    ["文化參與調查", "歷年參與率、年齡層與活動類型", "文化部　10 期", "reports-4"],
-    ["文化參與頻率", "觀影、閱讀、表演和博物館等 14 項活動", "文化部　6 期", "frequency"],
-    ["文化創意產業", "臺灣文化創意產業發展年報", `文策院　${countSeries(3)} 份`, "reports-3"],
-  ];
-  q(".centralGrid").innerHTML = centralTopics
-    .map(
-      ([t, d, s, id]) =>
-        '<a href="#' + id + '"><i>→</i><small>' + s + "</small><b>" + t + "</b><span>" + d + "</span></a>",
+  // 中央入口分兩塊：公開資料（最新數字與前一期的差別）、政策內容（文件的整理與分析）
+  // points：[年度標示, 數值]，缺年填 null，折線會斷開
+  const spark = (points) => {
+    const values = points.map((p) => p[1]),
+      known = values.filter((t) => t != null),
+      low = Math.min(...known),
+      range = Math.max(...known) - low || 1,
+      x = (i) => 4 + (i * 132) / (values.length - 1),
+      y = (t) => 32 - ((t - low) / range) * 26;
+    let d = "";
+    values.forEach((t, i) => {
+      if (t != null) d += (i && values[i - 1] != null ? "L" : "M") + x(i).toFixed(1) + " " + y(t).toFixed(1);
+    });
+    return `<svg viewBox="0 0 140 38" aria-hidden="true"><path d="${d}"/><circle cx="${x(values.length - 1)}" cy="${y(values.at(-1))}" r="3.5"/></svg>`;
+  };
+  const signed = (x, digits) => (x > 0 ? "+" : x < 0 ? "−" : "±") + Math.abs(x).toFixed(digits);
+  // relative：以百分比表示增減；否則是百分點或原單位的差
+  const reading = (label, points, unit, digits, gap, relative) => {
+    const [[before, old], [now, value]] = points.filter((p) => p[1] != null).slice(-2),
+      diff = relative ? (value / old - 1) * 100 : value - old;
+    return `<em>${spark(points)}</em><p><small>${label}，${now}</small><strong>${value.toFixed(digits)}<u>${unit}</u></strong><small>較${String(before).length > 4 ? "前一期" : ` ${before} 年`} ${signed(diff, relative ? 1 : digits)}${relative ? "%" : " " + gap}</small></p>`;
+  };
+  const metric1 = (rows, keep, label) => rows.filter(keep).map((r) => [label(r), +r.value]);
+  // 參與調查缺 2022 年度，補空值讓折線斷開
+  const museum = metric1(
+    db.participation_metrics,
+    (r) => r.metric === "參觀博物館" && r.group === "全體",
+    (r) => `${r.year}–${+r.year + 1}`,
+  ).sort();
+  museum.splice(museum.findIndex((p) => p[0] > "2022"), 0, ["2022–2023", null]);
+  const coin = metric1(
+      db.research_metrics,
+      (r) => r.series === "文化幣" && r.label === "領取率" && r.period.endsWith("年度"),
+      (r) => r.period.slice(0, 4),
+    ).sort(),
+    granted = metric1(
+      db.regional_indicators,
+      (r) => r.city === "全國" && r.metric === "核定補助" && +r.year > 2015,
+      (r) => r.year,
     )
-    .join("");
+      .sort()
+      .map(([year, thousand]) => [year, thousand / 1e5]),
+    jobs = metric1(
+      db.research_metrics,
+      (r) => r.series === "文化就業" && r.metric === "就業人數" && r.label === "合計",
+      (r) => r.period,
+    )
+      .sort()
+      .map(([year, people]) => [year, people / 1e4]);
+  // 每個入口：[名稱, 說明, 數字, [[子頁, 連結], …]]；第一個子頁也是名稱的連結；連結留空＝建構中
+  const openData = [
+    ["中央文化財政", "文化支出與總預算的比較", reading("占總預算", yr.map((y, i) => [y, (central[i][0] / central[i][2]) * 100]), "%", 2, "百分點"), [["", "central-0"]]],
+    ["文化部與所屬機構預算", "各機關歲出與歷年預算書", "", [["", "institutions"]]],
+    ["中央補助", "", reading("核定補助", granted, "億元", 2, "", true), [["歷年補助", "subsidy"], ["各縣市比較", "central-2"]]],
+    ["文化參與", "", reading("參觀博物館", museum, "%", 1, "百分點"), [["參與率調查", "reports-4"], ["參與頻率", "frequency"]]],
+    ["文化消費", "", reading("文化幣領取率", coin, "%", 1, "百分點"), [["文化幣", "reports-1"], ["文化內容消費", "reports-2"], ["家庭文化支出", "household"]]],
+    ["文化產業與就業", "", reading("文化就業", jobs, "萬人", 1, "", true), [["文化就業", "employment"], ["文創產業年報", "reports-3"]]],
+  ];
+  const policyTexts = [
+    ["施政計畫的變化", "比較文化部每年的施政目標，看哪些議題上升、哪些下降", "建構中", []],
+    ["全國文化會議", "", `${conferenceDocs.length + papers.length} 份文件`, [["建議與回應", "tracking"], ["會議實錄", "conference"], ["白皮書落實情形", "whitepaper"], ["三屆議題比較", ""]]],
+  ];
+  const entry = (title, text, links) =>
+    `<h3>${links.length ? `<a href="#${links[0][1]}">${title}</a>` : title}</h3><p>${
+      links.length > 1 ? links.map(([name, id]) => (id ? `<a href="#${id}">${name}</a>` : `<span>${name}<i>建構中</i></span>`)).join("") : text
+    }</p>`;
+  q("#central-hub").innerHTML =
+    `<nav class="hub-jump" aria-label="本頁內容"><button type="button" value="hub-data">公開資料</button><button type="button" value="hub-text">政策內容</button></nav>
+    <section id="hub-data"><h2>公開資料</h2><p>政府統計與調查的最新數字，以及和前一期的差別。</p><div class="hub-rows">` +
+    openData
+      .map(([t, d, figure, links]) => `<article><div class="hub-entry">${entry(t, d, links)}</div>${figure}</article>`)
+      .join("") +
+    `</div></section><section id="hub-text"><h2>政策內容</h2><p>從施政計畫和會議紀錄的文字，看政策在談什麼、怎麼改變。</p><div class="hub-texts">` +
+    policyTexts
+      .map(([t, d, s, links]) => `<article class="hub-entry${links.length ? "" : " pending"}"><small>${s}</small>${entry(t, d, links)}</article>`)
+      .join("") +
+    "</div></section>";
+  q(".hub-jump").onclick = (e) =>
+    e.target.value && q("#" + e.target.value).scrollIntoView({ behavior: "smooth" });
+  // 機構金額在較大的資料檔裡，進入這頁才載入；載入失敗時連結仍可點
+  let hubReady;
+  const fillHub = () =>
+    (hubReady ??= observatoryData(loadJson)
+      .then(({ records }) => {
+        const sums = {};
+        for (const r of records.institution_amounts)
+          if (r.scope === "主管歲出預算") sums[r.year] = (sums[r.year] || 0) + +r.thousand / 1e5;
+        q('#hub-data [href="#institutions"]')
+          .closest("article")
+          .insertAdjacentHTML("beforeend", reading("歲出預算", Object.entries(sums).sort(), "億元", 2, "", true));
+      })
+      .catch((error) => {
+        console.error(error);
+        hubReady = null;
+      }));
   const county = q("#county"),
     map = q("#taiwan"),
     num4 = (x) => x.toLocaleString("zh-TW");
@@ -816,7 +895,8 @@ async function start() {
       presidential = key === "presidential",
       election = key === "election" || presidential,
       extra = Object.hasOwn(sections, key) || ["compare", "journal", "find"].includes(key),
-      conference = conferenceRoutes.has(key),
+      whitepaper = key === "whitepaper",
+      conference = conferenceRoutes.has(key) || whitepaper,
       home = !(cent || local || election || conference || book || extra);
     for (const id of ["topics", "library"]) q("#" + id).hidden = !home;
     q("#election").hidden = !election;
@@ -830,6 +910,7 @@ async function start() {
       }
     }
     q("#national").hidden = key !== "central";
+    if (key === "central") fillHub();
     q("#local").hidden = key !== "local";
     q("#finance").hidden = !m;
     q("#bookback").hidden = !book;
@@ -842,7 +923,7 @@ async function start() {
             ? "#library"
             : local || ["compare", "resources"].includes(key)
               ? "#local"
-              : cent || key === "institutions"
+              : cent || ["institutions", "whitepaper", "subsidy", "household", "employment"].includes(key)
                 ? "#central"
                 : election ? "#election" : "#" + key)
         )
@@ -851,7 +932,15 @@ async function start() {
       });
     series = book ? +book[1] : 0;
     showFeature(series);
-    if (conference) showConference(key);
+    q("#conference").classList.toggle("papers-only", whitepaper);
+    q("#conference .back").href = whitepaper ? "#central" : "#home";
+    q("#conference .back").textContent = whitepaper ? "← 中央文化政策" : "← 首頁";
+    q("#conference h1").textContent = whitepaper ? "文化政策白皮書落實情形" : "全國文化會議";
+    q("#conference .lead p").textContent = whitepaper
+      ? "文化部公布的白皮書執行情形，文件在新分頁開啟。"
+      : "按屆次查閱會議實錄、政策建議與政府回應。文件在新分頁開啟。";
+    if (whitepaper) document.title = "文化政策白皮書落實情形｜文化治理觀察站";
+    else if (conference) showConference(key);
     if (election) document.title = q("#election-tabs [aria-current]").textContent + "｜大選政見追蹤｜文化治理觀察站";
     const extraPage = q("#extra");
     extraPage.hidden = !extra;
@@ -894,13 +983,13 @@ async function start() {
       q("#finance .back").href = local ? "#local" : "#central";
       q("#finance .back").textContent = local ? "← 地方文化政策" : "← 中央文化政策";
       q(".eyebrow").textContent = local ? "地方文化政策　/　LOCAL" : "中央文化政策　/　NATIONAL";
-      q("nav").replaceChildren();
+      q("#finance nav").replaceChildren();
       for (const j of local ? [1, 2, 3, 4, 5] : [0, 2]) {
         let b = document.createElement("button");
         b.textContent = j === 0 ? "中央財政" : tabs[j];
         b.dataset.index = j;
         b.onclick = () => (location.hash = (local ? "local-" : "central-") + j);
-        q("nav").append(b);
+        q("#finance nav").append(b);
       }
       const state = params();
       const pickIndex = (name, max) => {
