@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "last_updated": "2026-11-17",
+  "last_updated": "2026-12-23",
   "records": [
     {
       "id": "candidate-chiayi-mayor-tsai-yi-yu-forestry-culture-001",
@@ -8725,14 +8725,16 @@
         "影視文化",
         "社區營造",
         "地方走讀",
-        "文化觀光"
+        "文化觀光",
+        "歷史文化"
       ],
       "topic_categories": [
         "原住民族文化",
         "語言與族群",
         "影視與流行音樂",
         "地方文化與社區營造",
-        "文化觀光"
+        "文化觀光",
+        "文化資產"
       ],
       "topic_subcategories": [],
       "summary": "文化觀光三大政見：「世界的阿里山」、「嘉義文藝復興與百村小旅行」、「台語文教育與數位導覽」。",
@@ -8746,7 +8748,8 @@
         "推動「百村小旅行」，18鄉鎮市社區、文史團體、廟宇及創作者提出企畫，縣府協助故事採集與創作，串聯故宮南院、北回歸線及東石、布袋海線資源，讓各地都有發展觀光的機會。",
         "推動縣府與中正大學合作，培育台語師資、發展地方教材及社區課程，從地名、童謠到庄頭故事，讓孩子認識自己的文化根源。",
         "整合地方故事、台語語音及活動資訊，導入「慢遊嘉義」平台，選定示範景點發展數位孿生，提升旅遊體驗，更打算推動「一機走透透」數位導覽。",
-        "……這次3大主軸的目標，是讓旅客看完大景點之後，願意走進嘉義的庄頭，文化觀光不應只是口號，而要轉化為地方發展的實際動能，為嘉義開創不同於以往的發展路線."
+        "……這次3大主軸的目標，是讓旅客看完大景點之後，願意走進嘉義的庄頭，文化觀光不應只是口號，而要轉化為地方發展的實際動能，為嘉義開創不同於以往的發展路線.",
+        "已與民進黨嘉義市長參選人王美惠溝通，未來縣市228紀念活動應該合辦且輪流主辦，展現團結。"
       ],
       "related_statements": [],
       "field_sources": {
@@ -8760,6 +8763,10 @@
           {
             "title": "中時新聞網｜蔡易餘提文化觀光3大政見 喊18鄉鎮市都有自己招牌 - 中時新聞網",
             "url": "https://www.chinatimes.com/realtimenews/20261019003554-260407"
+          },
+          {
+            "title": "中央社｜吳品叡提寵物友善政見 蔡易餘以百村小旅行串起歷史故事",
+            "url": "https://www.cna.com.tw/news/aipl/202611090143.aspx"
           }
         ],
         "related_statements": [
@@ -8772,15 +8779,19 @@
       "published_date": "2026-10-19",
       "source_title": "中時新聞網｜蔡易餘提文化觀光3大政見 喊18鄉鎮市都有自己招牌 - 中時新聞網",
       "source_url": "https://www.chinatimes.com/realtimenews/20261019003554-260407",
-      "related_sources": [],
+      "related_sources": [
+        "https://www.cna.com.tw/news/aipl/202611090143.aspx"
+      ],
       "source_type": "新聞／公開網頁",
-      "last_verified": "2026-10-26",
+      "last_verified": "2026-12-23",
       "proposer_role": "候選人",
       "content_nature": "本屆競選政見",
       "role_evidence": "中選會 115 年候選人登記名冊",
       "office_category": "",
       "current_office": "",
-      "corrections": []
+      "corrections": [
+        "2026-12-23｜補入228紀念活動合辦的主張（中央社 2026-11-09）。"
+      ]
     },
     {
       "id": "candidate-auto-06b565049375",
@@ -10569,7 +10580,9 @@
       "topic_subcategories": [],
       "summary": "蔣萬安指出，臺北市近年積極推動客家文化走入生活、邁向國際，並展現具體成果。",
       "policy_argument": "",
-      "concrete_proposals": [],
+      "concrete_proposals": [
+        "蔣萬安進一步提到，客聚具備攝影棚、錄音室與料理廚房，希望讓年輕人能製作影音內容、推廣客家美食與文化，並將客家文化與產業接軌……"
+      ],
       "related_statements": [],
       "field_sources": {
         "policy_argument": [
@@ -10580,8 +10593,8 @@
         ],
         "concrete_proposals": [
           {
-            "title": "PChome Online 新聞｜臺北客家義民嘉年華 蔣萬安挑擔進場祭拜義民爺 用客語祝平安 - PChome Online 新聞",
-            "url": "https://news.pchome.com.tw/living/morenews/20261025/index-79294270291580350009.html"
+            "title": "臺北市政府｜臺北客家育成中心揭牌 蔣萬安期盼打造客家創意新平臺",
+            "url": "https://www.gov.taipei/News_Content.aspx?n=2044902FC839D045&s=989C659C1FFB618C&sms=72544237BBE4C5F6"
           }
         ],
         "related_statements": [
@@ -10594,15 +10607,19 @@
       "published_date": "2026-10-25",
       "source_title": "PChome Online 新聞｜臺北客家義民嘉年華 蔣萬安挑擔進場祭拜義民爺 用客語祝平安 - PChome Online 新聞",
       "source_url": "https://news.pchome.com.tw/living/morenews/20261025/index-79294270291580350009.html",
-      "related_sources": [],
+      "related_sources": [
+        "https://www.gov.taipei/News_Content.aspx?n=2044902FC839D045&s=989C659C1FFB618C&sms=72544237BBE4C5F6"
+      ],
       "source_type": "新聞報導",
-      "last_verified": "2026-10-26",
+      "last_verified": "2026-12-23",
       "proposer_role": "候選人",
       "content_nature": "公職政績",
       "role_evidence": "中選會 115 年候選人登記名冊",
       "office_category": "首長",
       "current_office": "現任臺北市長",
-      "corrections": []
+      "corrections": [
+        "2026-12-23｜補入臺北客家育成中心施政內容（臺北市政府 2026-07-13）。"
+      ]
     },
     {
       "id": "candidate-auto-b9f67d85b4c8",
@@ -10693,7 +10710,8 @@
         "客家文化",
         "原住民族文化",
         "宗教文化",
-        "文化產業"
+        "文化產業",
+        "圖書館"
       ],
       "topic_categories": [
         "地方文化與社區營造",
@@ -10704,7 +10722,8 @@
         "客家文化",
         "原住民族文化",
         "民俗節慶",
-        "文化產業與文創"
+        "文化產業與文創",
+        "閱讀與圖書館"
       ],
       "topic_subcategories": [],
       "summary": "推動舊城再生，串聯台中車站、綠川、柳川、台中州廳、國漫館及周邊景點，打造中城文化觀光廊帶。",
@@ -10717,7 +10736,8 @@
         "推動地方創生與在地特色產業發展，結合大甲媽祖等宗教文化特色，發展海線文化觀光經濟。",
         "持續升級漁港及碼頭設施，推廣海域休閒活動，串聯海岸風光、漁村文化與休閒產業，打造大安溪南北兩側 15 公里黃金海岸。",
         "結合文創與地方創生，輔導糕餅、木藝、漆藝等在地特色產業轉型升級，打造豐原文化 IP。",
-        "打造后豐觀光廊帶，整合后豐鐵馬道、后里馬場、中社花市、月眉糖廠及麗寶樂園等觀光資源，發展低碳樂活觀光。"
+        "打造后豐觀光廊帶，整合后豐鐵馬道、后里馬場、中社花市、月眉糖廠及麗寶樂園等觀光資源，發展低碳樂活觀光。",
+        "縮小城鄉教育落差，編列專款升級既有圖書館軟硬體設備；推動校園雙語及數位資訊教育，提升學習資源與教育品質。"
       ],
       "related_statements": [],
       "field_sources": {
@@ -10745,7 +10765,7 @@
       "source_url": "https://a-chun.tw/future",
       "related_sources": [],
       "source_type": "候選人官網",
-      "last_verified": "2026-11-08",
+      "last_verified": "2026-12-23",
       "proposer_role": "候選人",
       "content_nature": "本屆競選政見",
       "role_evidence": "中選會 115 年候選人登記名冊",
@@ -10753,7 +10773,8 @@
       "current_office": "",
       "corrections": [
         "2026-11-08｜依使用者指定與官網中西區內容，僅保留第2、3項，來源類型更正為候選人官網。",
-        "2026-11-08｜依使用者指定補入山城、甲安埔、豐后六項官網政見；山城第4項依指定範圍節錄，略去後半子句以刪節號標示。"
+        "2026-11-08｜依使用者指定補入山城、甲安埔、豐后六項官網政見；山城第4項依指定範圍節錄，略去後半子句以刪節號標示。",
+        "2026-12-23｜補入山城第2項圖書館主張（官網同頁）。"
       ]
     },
     {
@@ -12198,17 +12219,22 @@
       "source_outlet": "",
       "topics": [
         "地方文化",
-        "文化活動"
+        "文化活動",
+        "表演藝術",
+        "文化場館"
       ],
       "topic_categories": [
         "地方文化與社區營造",
-        "文化平權與參與"
+        "文化平權與參與",
+        "表演藝術",
+        "文化場館"
       ],
       "topic_subcategories": [],
       "summary": "王如經提出串聯朴子文化、打造海區藝文兩項政見。",
       "policy_argument": "",
       "concrete_proposals": [
-        "並提出升級農畜產業、改善交通水患、串聯朴子文化、打造全民運動、打造海區藝文、強化教育資源、完善照顧服務、拓展都市商機及營造低碳綠地等8大政見。"
+        "並提出升級農畜產業、改善交通水患、串聯朴子文化、打造全民運動、打造海區藝文、強化教育資源、完善照顧服務、拓展都市商機及營造低碳綠地等8大政見。",
+        "……未來將爭取表演藝術中心落腳朴子，帶動文化與觀光共榮。"
       ],
       "related_statements": [],
       "field_sources": {
@@ -12222,6 +12248,10 @@
           {
             "title": "自由時報｜王如經回鍋再戰朴子市長 民進黨力拚重返執政 - 自由時報",
             "url": "https://news.ltn.com.tw/news/politics/breakingnews/5560700"
+          },
+          {
+            "title": "三立新聞網｜王如經拋9政見搶攻朴子市長！賴清德到場力挺：再拚嘉義黃金10年",
+            "url": "https://www.setn.com/news/1914159"
           }
         ],
         "related_statements": [
@@ -12234,15 +12264,19 @@
       "published_date": "2026-09-02",
       "source_title": "自由時報｜王如經回鍋再戰朴子市長 民進黨力拚重返執政 - 自由時報",
       "source_url": "https://news.ltn.com.tw/news/politics/breakingnews/5560700",
-      "related_sources": [],
+      "related_sources": [
+        "https://www.setn.com/news/1914159"
+      ],
       "source_type": "新聞／公開網頁",
-      "last_verified": "2026-10-26",
+      "last_verified": "2026-12-23",
       "proposer_role": "候選人",
       "content_nature": "本屆競選政見",
       "role_evidence": "中選會 115 年候選人登記名冊",
       "office_category": "",
       "current_office": "",
-      "corrections": []
+      "corrections": [
+        "2026-12-23｜補入爭取表演藝術中心的主張（三立新聞網 2026-09-28）。"
+      ]
     },
     {
       "id": "candidate-auto-3aa97dac5da8",
@@ -17969,6 +18003,2381 @@
       "related_sources": [],
       "source_type": "選舉公報",
       "last_verified": "2026-11-17",
+      "proposer_role": "候選人",
+      "content_nature": "本屆競選政見",
+      "role_evidence": "https://web.cec.gov.tw/central/article/65213",
+      "office_category": "",
+      "current_office": "",
+      "corrections": []
+    },
+    {
+      "id": "candidate-bulletin-2026-f0bf43aa99640c03",
+      "city": "嘉義市",
+      "office": "縣市長",
+      "candidate": "王美惠",
+      "party": "民主進步黨",
+      "publish_id": "bulletin-20261117-f0bf43aa99640c03",
+      "review_status": "人工審核",
+      "editor_notes": [
+        "來源頁面沒有發布日期；公報公告日期待查，未以投票日、下載日或PDF建立時間代填。公報政見已與原檔畫面逐字對照；僅移除版面換行與條次，未改原詞。同一原句或段落包含文化及其他領域內容；文化分類僅指相關部分。"
+      ],
+      "public_note": "",
+      "policy_title": "文化觀光・城市品牌",
+      "official_topic": "",
+      "official_subtopic": "",
+      "source_outlet": "",
+      "topics": [
+        "文化觀光",
+        "地方文化"
+      ],
+      "topic_categories": [
+        "文化觀光",
+        "地方文化與社區營造"
+      ],
+      "topic_subcategories": [],
+      "summary": "成立跨域文化觀光發展推動委員會，以木都歷史、林業文化、美食及特色街區為核心，串聯森林鐵路與山海觀光。",
+      "policy_argument": "",
+      "concrete_proposals": [
+        "成立跨域文化觀光發展推動委員會，以木都歷史、林業文化、美食及特色街區為核心，串聯森林鐵路與山海觀光。"
+      ],
+      "related_statements": [],
+      "field_sources": {
+        "policy_argument": [
+          {
+            "title": "臺灣省嘉義市第12屆市長選舉選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/嘉義市市長.pdf"
+          }
+        ],
+        "concrete_proposals": [
+          {
+            "title": "臺灣省嘉義市第12屆市長選舉選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/嘉義市市長.pdf"
+          }
+        ],
+        "related_statements": [
+          {
+            "title": "臺灣省嘉義市第12屆市長選舉選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/嘉義市市長.pdf"
+          }
+        ]
+      },
+      "published_date": "",
+      "source_title": "臺灣省嘉義市第12屆市長選舉選舉公報",
+      "source_url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/嘉義市市長.pdf",
+      "related_sources": [],
+      "source_type": "選舉公報",
+      "last_verified": "2026-12-23",
+      "proposer_role": "候選人",
+      "content_nature": "本屆競選政見",
+      "role_evidence": "https://web.cec.gov.tw/central/article/65213",
+      "office_category": "",
+      "current_office": "",
+      "corrections": []
+    },
+    {
+      "id": "candidate-bulletin-2026-94f73646236b9ed9",
+      "city": "基隆市",
+      "office": "縣市長",
+      "candidate": "謝國樑",
+      "party": "中國國民黨",
+      "publish_id": "bulletin-20261117-94f73646236b9ed9",
+      "review_status": "人工審核",
+      "editor_notes": [
+        "來源頁面沒有發布日期；公報公告日期待查，未以投票日、下載日或PDF建立時間代填。公報政見已與原檔畫面逐字對照；僅移除版面換行與條次，未改原詞。"
+      ],
+      "public_note": "",
+      "policy_title": "",
+      "official_topic": "",
+      "official_subtopic": "",
+      "source_outlet": "",
+      "topics": [
+        "圖書館"
+      ],
+      "topic_categories": [
+        "閱讀與圖書館"
+      ],
+      "topic_subcategories": [],
+      "summary": "基隆市立田徑場、基隆市立總圖書館全面翻新、對外開放",
+      "policy_argument": "",
+      "concrete_proposals": [
+        "基隆市立田徑場、基隆市立總圖書館全面翻新、對外開放"
+      ],
+      "related_statements": [],
+      "field_sources": {
+        "policy_argument": [
+          {
+            "title": "臺灣省基隆市第20屆市長選舉選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/基隆市市長.pdf"
+          }
+        ],
+        "concrete_proposals": [
+          {
+            "title": "臺灣省基隆市第20屆市長選舉選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/基隆市市長.pdf"
+          }
+        ],
+        "related_statements": [
+          {
+            "title": "臺灣省基隆市第20屆市長選舉選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/基隆市市長.pdf"
+          }
+        ]
+      },
+      "published_date": "",
+      "source_title": "臺灣省基隆市第20屆市長選舉選舉公報",
+      "source_url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/基隆市市長.pdf",
+      "related_sources": [],
+      "source_type": "選舉公報",
+      "last_verified": "2026-12-23",
+      "proposer_role": "候選人",
+      "content_nature": "本屆競選政見",
+      "role_evidence": "https://web.cec.gov.tw/central/article/65213",
+      "office_category": "",
+      "current_office": "",
+      "corrections": []
+    },
+    {
+      "id": "candidate-bulletin-2026-2d08efdc96e49163",
+      "city": "基隆市",
+      "office": "縣市長",
+      "candidate": "謝國樑",
+      "party": "中國國民黨",
+      "publish_id": "bulletin-20261117-2d08efdc96e49163",
+      "review_status": "人工審核",
+      "editor_notes": [
+        "來源頁面沒有發布日期；公報公告日期待查，未以投票日、下載日或PDF建立時間代填。公報政見已與原檔畫面逐字對照；僅移除版面換行與條次，未改原詞。同一原句或段落包含文化及其他領域內容；文化分類僅指相關部分。"
+      ],
+      "public_note": "",
+      "policy_title": "",
+      "official_topic": "",
+      "official_subtopic": "",
+      "source_outlet": "",
+      "topics": [
+        "文化觀光",
+        "藝文節慶"
+      ],
+      "topic_categories": [
+        "文化觀光",
+        "藝文節慶"
+      ],
+      "topic_subcategories": [],
+      "summary": "持續舉辦基隆特色「壽司季」、「滷肉飯節」，推廣基隆海鮮與小吃文化；結合基隆山、海、港特色，串聯獅球嶺、劉銘傳隧道、砲台等景點，結合鎖管季、愛嶼搖滾、海洋老鷹嘉年華等活動推展文化觀光",
+      "policy_argument": "",
+      "concrete_proposals": [
+        "持續舉辦基隆特色「壽司季」、「滷肉飯節」，推廣基隆海鮮與小吃文化；結合基隆山、海、港特色，串聯獅球嶺、劉銘傳隧道、砲台等景點，結合鎖管季、愛嶼搖滾、海洋老鷹嘉年華等活動推展文化觀光"
+      ],
+      "related_statements": [],
+      "field_sources": {
+        "policy_argument": [
+          {
+            "title": "臺灣省基隆市第20屆市長選舉選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/基隆市市長.pdf"
+          }
+        ],
+        "concrete_proposals": [
+          {
+            "title": "臺灣省基隆市第20屆市長選舉選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/基隆市市長.pdf"
+          }
+        ],
+        "related_statements": [
+          {
+            "title": "臺灣省基隆市第20屆市長選舉選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/基隆市市長.pdf"
+          }
+        ]
+      },
+      "published_date": "",
+      "source_title": "臺灣省基隆市第20屆市長選舉選舉公報",
+      "source_url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/基隆市市長.pdf",
+      "related_sources": [],
+      "source_type": "選舉公報",
+      "last_verified": "2026-12-23",
+      "proposer_role": "候選人",
+      "content_nature": "本屆競選政見",
+      "role_evidence": "https://web.cec.gov.tw/central/article/65213",
+      "office_category": "",
+      "current_office": "",
+      "corrections": []
+    },
+    {
+      "id": "candidate-bulletin-2026-6ab8c54570296032",
+      "city": "宜蘭縣",
+      "office": "縣市長",
+      "candidate": "林國漳",
+      "party": "民主進步黨",
+      "publish_id": "bulletin-20261117-6ab8c54570296032",
+      "review_status": "人工審核",
+      "editor_notes": [
+        "來源頁面沒有發布日期；公報公告日期待查，未以投票日、下載日或PDF建立時間代填。公報政見已與原檔畫面逐字對照；僅移除版面換行與條次，未改原詞。同一原句或段落包含文化及其他領域內容；文化分類僅指相關部分。"
+      ],
+      "public_note": "",
+      "policy_title": "",
+      "official_topic": "",
+      "official_subtopic": "",
+      "source_outlet": "",
+      "topics": [
+        "客家文化",
+        "原住民族文化",
+        "新住民文化"
+      ],
+      "topic_categories": [
+        "客家文化",
+        "原住民族文化",
+        "語言與族群"
+      ],
+      "topic_subcategories": [],
+      "summary": "文化共榮：推動客家、原住民及新住民文化節慶及傳承活動",
+      "policy_argument": "",
+      "concrete_proposals": [
+        "文化共榮：推動客家、原住民及新住民文化節慶及傳承活動"
+      ],
+      "related_statements": [],
+      "field_sources": {
+        "policy_argument": [
+          {
+            "title": "臺灣省宜蘭縣第二十屆縣長選舉 議會第二十一屆議員選舉第一、十一、十二選舉區 選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/宜蘭縣縣長.pdf"
+          }
+        ],
+        "concrete_proposals": [
+          {
+            "title": "臺灣省宜蘭縣第二十屆縣長選舉 議會第二十一屆議員選舉第一、十一、十二選舉區 選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/宜蘭縣縣長.pdf"
+          }
+        ],
+        "related_statements": [
+          {
+            "title": "臺灣省宜蘭縣第二十屆縣長選舉 議會第二十一屆議員選舉第一、十一、十二選舉區 選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/宜蘭縣縣長.pdf"
+          }
+        ]
+      },
+      "published_date": "",
+      "source_title": "臺灣省宜蘭縣第二十屆縣長選舉 議會第二十一屆議員選舉第一、十一、十二選舉區 選舉公報",
+      "source_url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/宜蘭縣縣長.pdf",
+      "related_sources": [],
+      "source_type": "選舉公報",
+      "last_verified": "2026-12-23",
+      "proposer_role": "候選人",
+      "content_nature": "本屆競選政見",
+      "role_evidence": "https://web.cec.gov.tw/central/article/65213",
+      "office_category": "",
+      "current_office": "",
+      "corrections": []
+    },
+    {
+      "id": "candidate-bulletin-2026-cc428af55c823a72",
+      "city": "屏東縣",
+      "office": "縣市長",
+      "candidate": "周春米",
+      "party": "民主進步黨",
+      "publish_id": "bulletin-20261117-cc428af55c823a72",
+      "review_status": "人工審核",
+      "editor_notes": [
+        "來源頁面沒有發布日期；公報公告日期待查，未以投票日、下載日或PDF建立時間代填。公報政見已與原檔畫面逐字對照；僅移除版面換行與條次，未改原詞。同一原句或段落包含文化及其他領域內容；文化分類僅指相關部分。"
+      ],
+      "public_note": "",
+      "policy_title": "教育扎根，文化永續",
+      "official_topic": "",
+      "official_subtopic": "",
+      "source_outlet": "",
+      "topics": [
+        "藝文活動",
+        "原住民族文化",
+        "客家文化"
+      ],
+      "topic_categories": [
+        "文化平權與參與",
+        "原住民族文化",
+        "客家文化"
+      ],
+      "topic_subcategories": [],
+      "summary": "持續深化屏東文化品牌，強化場館及藝文演出，傳承推廣原鄉與客家文化，讓屏東成為國際視野與在地靈魂兼具的文化之都。",
+      "policy_argument": "",
+      "concrete_proposals": [
+        "持續深化屏東文化品牌，強化場館及藝文演出，傳承推廣原鄉與客家文化，讓屏東成為國際視野與在地靈魂兼具的文化之都。"
+      ],
+      "related_statements": [],
+      "field_sources": {
+        "policy_argument": [
+          {
+            "title": "臺灣省屏東縣第二十屆縣長選舉選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/屏東縣縣長.pdf"
+          }
+        ],
+        "concrete_proposals": [
+          {
+            "title": "臺灣省屏東縣第二十屆縣長選舉選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/屏東縣縣長.pdf"
+          }
+        ],
+        "related_statements": [
+          {
+            "title": "臺灣省屏東縣第二十屆縣長選舉選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/屏東縣縣長.pdf"
+          }
+        ]
+      },
+      "published_date": "",
+      "source_title": "臺灣省屏東縣第二十屆縣長選舉選舉公報",
+      "source_url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/屏東縣縣長.pdf",
+      "related_sources": [],
+      "source_type": "選舉公報",
+      "last_verified": "2026-12-23",
+      "proposer_role": "候選人",
+      "content_nature": "本屆競選政見",
+      "role_evidence": "https://web.cec.gov.tw/central/article/65213",
+      "office_category": "",
+      "current_office": "",
+      "corrections": []
+    },
+    {
+      "id": "candidate-bulletin-2026-98c04321c2e991d7",
+      "city": "彰化縣",
+      "office": "縣市長",
+      "candidate": "陳素月",
+      "party": "民主進步黨",
+      "publish_id": "bulletin-20261117-98c04321c2e991d7",
+      "review_status": "人工審核",
+      "editor_notes": [
+        "來源頁面沒有發布日期；公報公告日期待查，未以投票日、下載日或PDF建立時間代填。公報政見已與原檔畫面逐字對照；僅移除版面換行與條次，未改原詞。同一原句或段落包含文化及其他領域內容；文化分類僅指相關部分。"
+      ],
+      "public_note": "",
+      "policy_title": "宜居彰化｜青銀共好，世代共享新彰化",
+      "official_topic": "",
+      "official_subtopic": "",
+      "source_outlet": "",
+      "topics": [
+        "文化場館"
+      ],
+      "topic_categories": [
+        "文化場館"
+      ],
+      "topic_subcategories": [],
+      "summary": "建構建縣300年文化館群；推動彰東擴大都市計畫與彰化交流道特定區計畫；推動明道大學轉型中醫藥園區；升級「全齡共融公園2.0」。",
+      "policy_argument": "",
+      "concrete_proposals": [
+        "建構建縣300年文化館群；推動彰東擴大都市計畫與彰化交流道特定區計畫；推動明道大學轉型中醫藥園區；升級「全齡共融公園2.0」。"
+      ],
+      "related_statements": [],
+      "field_sources": {
+        "policy_argument": [
+          {
+            "title": "臺灣省彰化縣第二十屆縣長選舉選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/彰化縣縣長.pdf"
+          }
+        ],
+        "concrete_proposals": [
+          {
+            "title": "臺灣省彰化縣第二十屆縣長選舉選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/彰化縣縣長.pdf"
+          }
+        ],
+        "related_statements": [
+          {
+            "title": "臺灣省彰化縣第二十屆縣長選舉選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/彰化縣縣長.pdf"
+          }
+        ]
+      },
+      "published_date": "",
+      "source_title": "臺灣省彰化縣第二十屆縣長選舉選舉公報",
+      "source_url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/彰化縣縣長.pdf",
+      "related_sources": [],
+      "source_type": "選舉公報",
+      "last_verified": "2026-12-23",
+      "proposer_role": "候選人",
+      "content_nature": "本屆競選政見",
+      "role_evidence": "https://web.cec.gov.tw/central/article/65213",
+      "office_category": "",
+      "current_office": "",
+      "corrections": []
+    },
+    {
+      "id": "candidate-bulletin-2026-a6fadce259360d63",
+      "city": "彰化縣",
+      "office": "縣市長",
+      "candidate": "陳素月",
+      "party": "民主進步黨",
+      "publish_id": "bulletin-20261117-a6fadce259360d63",
+      "review_status": "人工審核",
+      "editor_notes": [
+        "來源頁面沒有發布日期；公報公告日期待查，未以投票日、下載日或PDF建立時間代填。公報政見已與原檔畫面逐字對照；僅移除版面換行與條次，未改原詞。同一原句或段落包含文化及其他領域內容；文化分類僅指相關部分。"
+      ],
+      "public_note": "",
+      "policy_title": "觀光文化｜讓彰化邁向國際文化慢旅首都",
+      "official_topic": "",
+      "official_subtopic": "",
+      "source_outlet": "",
+      "topics": [
+        "文化觀光",
+        "文化資產"
+      ],
+      "topic_categories": [
+        "文化觀光",
+        "文化資產"
+      ],
+      "topic_subcategories": [],
+      "summary": "建置彰化PASS平台；推動鹿港歷史風景區再生；打造南東螺、北烏溪雙水岸觀光廊帶；活化舊城鐵道文化。",
+      "policy_argument": "",
+      "concrete_proposals": [
+        "建置彰化PASS平台；推動鹿港歷史風景區再生；打造南東螺、北烏溪雙水岸觀光廊帶；活化舊城鐵道文化。"
+      ],
+      "related_statements": [],
+      "field_sources": {
+        "policy_argument": [
+          {
+            "title": "臺灣省彰化縣第二十屆縣長選舉選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/彰化縣縣長.pdf"
+          }
+        ],
+        "concrete_proposals": [
+          {
+            "title": "臺灣省彰化縣第二十屆縣長選舉選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/彰化縣縣長.pdf"
+          }
+        ],
+        "related_statements": [
+          {
+            "title": "臺灣省彰化縣第二十屆縣長選舉選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/彰化縣縣長.pdf"
+          }
+        ]
+      },
+      "published_date": "",
+      "source_title": "臺灣省彰化縣第二十屆縣長選舉選舉公報",
+      "source_url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/彰化縣縣長.pdf",
+      "related_sources": [],
+      "source_type": "選舉公報",
+      "last_verified": "2026-12-23",
+      "proposer_role": "候選人",
+      "content_nature": "本屆競選政見",
+      "role_evidence": "https://web.cec.gov.tw/central/article/65213",
+      "office_category": "",
+      "current_office": "",
+      "corrections": []
+    },
+    {
+      "id": "candidate-bulletin-2026-af7713a14cf4b963",
+      "city": "新竹縣",
+      "office": "縣市長",
+      "candidate": "鄭朝方",
+      "party": "民主進步黨",
+      "publish_id": "bulletin-20261117-af7713a14cf4b963",
+      "review_status": "人工審核",
+      "editor_notes": [
+        "來源頁面沒有發布日期；公報公告日期待查，未以投票日、下載日或PDF建立時間代填。公報政見已與原檔畫面逐字對照；僅移除版面換行與條次，未改原詞。同一原句或段落包含文化及其他領域內容；文化分類僅指相關部分。"
+      ],
+      "public_note": "",
+      "policy_title": "多元共好",
+      "official_topic": "",
+      "official_subtopic": "",
+      "source_outlet": "",
+      "topics": [
+        "客家文化",
+        "原住民族文化"
+      ],
+      "topic_categories": [
+        "客家文化",
+        "原住民族文化"
+      ],
+      "topic_subcategories": [],
+      "summary": "以創新方式傳承客家、原住民文化傳承，形成產業。",
+      "policy_argument": "",
+      "concrete_proposals": [
+        "以創新方式傳承客家、原住民文化傳承，形成產業。"
+      ],
+      "related_statements": [],
+      "field_sources": {
+        "policy_argument": [
+          {
+            "title": "臺灣省新竹縣第二十屆縣長選舉選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/新竹縣縣長.pdf"
+          }
+        ],
+        "concrete_proposals": [
+          {
+            "title": "臺灣省新竹縣第二十屆縣長選舉選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/新竹縣縣長.pdf"
+          }
+        ],
+        "related_statements": [
+          {
+            "title": "臺灣省新竹縣第二十屆縣長選舉選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/新竹縣縣長.pdf"
+          }
+        ]
+      },
+      "published_date": "",
+      "source_title": "臺灣省新竹縣第二十屆縣長選舉選舉公報",
+      "source_url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/新竹縣縣長.pdf",
+      "related_sources": [],
+      "source_type": "選舉公報",
+      "last_verified": "2026-12-23",
+      "proposer_role": "候選人",
+      "content_nature": "本屆競選政見",
+      "role_evidence": "https://web.cec.gov.tw/central/article/65213",
+      "office_category": "",
+      "current_office": "",
+      "corrections": []
+    },
+    {
+      "id": "candidate-bulletin-2026-4ded50fa05348d05",
+      "city": "新竹縣",
+      "office": "縣市長",
+      "candidate": "鄭朝方",
+      "party": "民主進步黨",
+      "publish_id": "bulletin-20261117-4ded50fa05348d05",
+      "review_status": "人工審核",
+      "editor_notes": [
+        "來源頁面沒有發布日期；公報公告日期待查，未以投票日、下載日或PDF建立時間代填。公報政見已與原檔畫面逐字對照；僅移除版面換行與條次，未改原詞。同一原句或段落包含文化及其他領域內容；文化分類僅指相關部分。"
+      ],
+      "public_note": "",
+      "policy_title": "文化觀光產業運動",
+      "official_topic": "",
+      "official_subtopic": "",
+      "source_outlet": "",
+      "topics": [
+        "文化觀光",
+        "藝文節慶"
+      ],
+      "topic_categories": [
+        "文化觀光",
+        "藝文節慶"
+      ],
+      "topic_subcategories": [],
+      "summary": "發展客庄、原鄉、山林、海岸、鐵道與老街，13鄉鎮特色觀光。並量身打造旗艦型馬拉松、海洋音樂祭及文化品牌活動。",
+      "policy_argument": "",
+      "concrete_proposals": [
+        "發展客庄、原鄉、山林、海岸、鐵道與老街，13鄉鎮特色觀光。並量身打造旗艦型馬拉松、海洋音樂祭及文化品牌活動。"
+      ],
+      "related_statements": [],
+      "field_sources": {
+        "policy_argument": [
+          {
+            "title": "臺灣省新竹縣第二十屆縣長選舉選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/新竹縣縣長.pdf"
+          }
+        ],
+        "concrete_proposals": [
+          {
+            "title": "臺灣省新竹縣第二十屆縣長選舉選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/新竹縣縣長.pdf"
+          }
+        ],
+        "related_statements": [
+          {
+            "title": "臺灣省新竹縣第二十屆縣長選舉選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/新竹縣縣長.pdf"
+          }
+        ]
+      },
+      "published_date": "",
+      "source_title": "臺灣省新竹縣第二十屆縣長選舉選舉公報",
+      "source_url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/新竹縣縣長.pdf",
+      "related_sources": [],
+      "source_type": "選舉公報",
+      "last_verified": "2026-12-23",
+      "proposer_role": "候選人",
+      "content_nature": "本屆競選政見",
+      "role_evidence": "https://web.cec.gov.tw/central/article/65213",
+      "office_category": "",
+      "current_office": "",
+      "corrections": []
+    },
+    {
+      "id": "candidate-bulletin-2026-96df4181a8875e67",
+      "city": "桃園市",
+      "office": "縣市長",
+      "candidate": "張善政",
+      "party": "中國國民黨",
+      "publish_id": "bulletin-20261117-96df4181a8875e67",
+      "review_status": "人工審核",
+      "editor_notes": [
+        "來源頁面沒有發布日期；公報公告日期待查，未以投票日、下載日或PDF建立時間代填。公報政見已與原檔畫面逐字對照；僅移除版面換行與條次，未改原詞。同一原句或段落包含文化及其他領域內容；文化分類僅指相關部分。"
+      ],
+      "public_note": "",
+      "policy_title": "質感城市，生活升級",
+      "official_topic": "",
+      "official_subtopic": "",
+      "source_outlet": "",
+      "topics": [
+        "藝文活動"
+      ],
+      "topic_categories": [
+        "文化平權與參與"
+      ],
+      "topic_subcategories": [],
+      "summary": "推動大型巨蛋與國際級藝文活動，打造運動設施、改善公園與公共空間，串聯山海城景觀特色。讓桃園不只適合工作與居住，更成為具備人文休閒生活、值得觀光停留的城市。",
+      "policy_argument": "",
+      "concrete_proposals": [
+        "推動大型巨蛋與國際級藝文活動，打造運動設施、改善公園與公共空間，串聯山海城景觀特色。讓桃園不只適合工作與居住，更成為具備人文休閒生活、值得觀光停留的城市。"
+      ],
+      "related_statements": [],
+      "field_sources": {
+        "policy_argument": [
+          {
+            "title": "桃園市第4屆市長選舉選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/03直轄市長/115年/桃園市市長.pdf"
+          }
+        ],
+        "concrete_proposals": [
+          {
+            "title": "桃園市第4屆市長選舉選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/03直轄市長/115年/桃園市市長.pdf"
+          }
+        ],
+        "related_statements": [
+          {
+            "title": "桃園市第4屆市長選舉選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/03直轄市長/115年/桃園市市長.pdf"
+          }
+        ]
+      },
+      "published_date": "",
+      "source_title": "桃園市第4屆市長選舉選舉公報",
+      "source_url": "https://bulletin.cec.gov.tw/01選舉公報/03直轄市長/115年/桃園市市長.pdf",
+      "related_sources": [],
+      "source_type": "選舉公報",
+      "last_verified": "2026-12-23",
+      "proposer_role": "候選人",
+      "content_nature": "本屆競選政見",
+      "role_evidence": "https://web.cec.gov.tw/central/article/65213",
+      "office_category": "",
+      "current_office": "",
+      "corrections": []
+    },
+    {
+      "id": "candidate-bulletin-2026-be1100a1047a19f1",
+      "city": "澎湖縣",
+      "office": "縣市長",
+      "candidate": "陳振中",
+      "party": "中國國民黨",
+      "publish_id": "bulletin-20261117-be1100a1047a19f1",
+      "review_status": "人工審核",
+      "editor_notes": [
+        "來源頁面沒有發布日期；公報公告日期待查，未以投票日、下載日或PDF建立時間代填。公報政見已與原檔畫面逐字對照；僅移除版面換行與條次，未改原詞。同一原句或段落包含文化及其他領域內容；文化分類僅指相關部分。"
+      ],
+      "public_note": "",
+      "policy_title": "深耕教育文化",
+      "official_topic": "",
+      "official_subtopic": "",
+      "source_outlet": "",
+      "topics": [
+        "文化資產",
+        "地方文化"
+      ],
+      "topic_categories": [
+        "文化資產",
+        "地方文化與社區營造"
+      ],
+      "topic_subcategories": [],
+      "summary": "減輕教師行政負擔，發放遠距指導津貼；建立全縣數位共學雲端學校；深耕地方民俗與環境美學；將石滬、古厝、軍事遺址等轉化為具產值的資產。",
+      "policy_argument": "",
+      "concrete_proposals": [
+        "減輕教師行政負擔，發放遠距指導津貼；建立全縣數位共學雲端學校；深耕地方民俗與環境美學；將石滬、古厝、軍事遺址等轉化為具產值的資產。"
+      ],
+      "related_statements": [],
+      "field_sources": {
+        "policy_argument": [
+          {
+            "title": "臺灣省澎湖縣第20屆縣長選舉選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/澎湖縣縣長.pdf"
+          }
+        ],
+        "concrete_proposals": [
+          {
+            "title": "臺灣省澎湖縣第20屆縣長選舉選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/澎湖縣縣長.pdf"
+          }
+        ],
+        "related_statements": [
+          {
+            "title": "臺灣省澎湖縣第20屆縣長選舉選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/澎湖縣縣長.pdf"
+          }
+        ]
+      },
+      "published_date": "",
+      "source_title": "臺灣省澎湖縣第20屆縣長選舉選舉公報",
+      "source_url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/澎湖縣縣長.pdf",
+      "related_sources": [],
+      "source_type": "選舉公報",
+      "last_verified": "2026-12-23",
+      "proposer_role": "候選人",
+      "content_nature": "本屆競選政見",
+      "role_evidence": "https://web.cec.gov.tw/central/article/65213",
+      "office_category": "",
+      "current_office": "",
+      "corrections": []
+    },
+    {
+      "id": "candidate-bulletin-2026-382a2f2c3e7b7656",
+      "city": "臺東縣",
+      "office": "縣市長",
+      "candidate": "吳秀華",
+      "party": "中國國民黨",
+      "publish_id": "bulletin-20261117-382a2f2c3e7b7656",
+      "review_status": "人工審核",
+      "editor_notes": [
+        "來源頁面沒有發布日期；公報公告日期待查，未以投票日、下載日或PDF建立時間代填。公報政見已與原檔畫面逐字對照；僅移除版面換行與條次，未改原詞。同一原句或段落包含文化及其他領域內容；文化分類僅指相關部分。"
+      ],
+      "public_note": "",
+      "policy_title": "共榮原鄉",
+      "official_topic": "",
+      "official_subtopic": "",
+      "source_outlet": "",
+      "topics": [
+        "原住民族文化",
+        "族語傳承"
+      ],
+      "topic_categories": [
+        "原住民族文化"
+      ],
+      "topic_subcategories": [],
+      "summary": "一部落一聚會所、守護族人土地權益、振興族語文化扎根、爭取戶戶有自來水、韌性防災守護族人家園、推動部落共管同創未來。",
+      "policy_argument": "",
+      "concrete_proposals": [
+        "一部落一聚會所、守護族人土地權益、振興族語文化扎根、爭取戶戶有自來水、韌性防災守護族人家園、推動部落共管同創未來。"
+      ],
+      "related_statements": [],
+      "field_sources": {
+        "policy_argument": [
+          {
+            "title": "臺灣省臺東縣第20屆縣長選舉 選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/臺東縣縣長.pdf"
+          }
+        ],
+        "concrete_proposals": [
+          {
+            "title": "臺灣省臺東縣第20屆縣長選舉 選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/臺東縣縣長.pdf"
+          }
+        ],
+        "related_statements": [
+          {
+            "title": "臺灣省臺東縣第20屆縣長選舉 選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/臺東縣縣長.pdf"
+          }
+        ]
+      },
+      "published_date": "",
+      "source_title": "臺灣省臺東縣第20屆縣長選舉 選舉公報",
+      "source_url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/臺東縣縣長.pdf",
+      "related_sources": [],
+      "source_type": "選舉公報",
+      "last_verified": "2026-12-23",
+      "proposer_role": "候選人",
+      "content_nature": "本屆競選政見",
+      "role_evidence": "https://web.cec.gov.tw/central/article/65213",
+      "office_category": "",
+      "current_office": "",
+      "corrections": []
+    },
+    {
+      "id": "candidate-bulletin-2026-05baf3b9d795590b",
+      "city": "臺東縣",
+      "office": "縣市長",
+      "candidate": "吳秀華",
+      "party": "中國國民黨",
+      "publish_id": "bulletin-20261117-05baf3b9d795590b",
+      "review_status": "人工審核",
+      "editor_notes": [
+        "來源頁面沒有發布日期；公報公告日期待查，未以投票日、下載日或PDF建立時間代填。公報政見已與原檔畫面逐字對照；僅移除版面換行與條次，未改原詞。同一原句或段落包含文化及其他領域內容；文化分類僅指相關部分。"
+      ],
+      "public_note": "",
+      "policy_title": "繽紛觀光",
+      "official_topic": "",
+      "official_subtopic": "",
+      "source_outlet": "",
+      "topics": [
+        "文化觀光",
+        "部落文化"
+      ],
+      "topic_categories": [
+        "文化觀光",
+        "原住民族文化"
+      ],
+      "topic_subcategories": [],
+      "summary": "打造四季旅遊品牌，結合運動、藝文、節慶、部落文化，拓展國際觀光。改善對外交通、縣內接駁及離島運輸，打造觀光新亮點。",
+      "policy_argument": "",
+      "concrete_proposals": [
+        "打造四季旅遊品牌，結合運動、藝文、節慶、部落文化，拓展國際觀光。改善對外交通、縣內接駁及離島運輸，打造觀光新亮點。"
+      ],
+      "related_statements": [],
+      "field_sources": {
+        "policy_argument": [
+          {
+            "title": "臺灣省臺東縣第20屆縣長選舉 選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/臺東縣縣長.pdf"
+          }
+        ],
+        "concrete_proposals": [
+          {
+            "title": "臺灣省臺東縣第20屆縣長選舉 選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/臺東縣縣長.pdf"
+          }
+        ],
+        "related_statements": [
+          {
+            "title": "臺灣省臺東縣第20屆縣長選舉 選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/臺東縣縣長.pdf"
+          }
+        ]
+      },
+      "published_date": "",
+      "source_title": "臺灣省臺東縣第20屆縣長選舉 選舉公報",
+      "source_url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/臺東縣縣長.pdf",
+      "related_sources": [],
+      "source_type": "選舉公報",
+      "last_verified": "2026-12-23",
+      "proposer_role": "候選人",
+      "content_nature": "本屆競選政見",
+      "role_evidence": "https://web.cec.gov.tw/central/article/65213",
+      "office_category": "",
+      "current_office": "",
+      "corrections": []
+    },
+    {
+      "id": "candidate-bulletin-2026-d57c2f1d6f05f86b",
+      "city": "金門縣",
+      "office": "縣市長",
+      "candidate": "陳玉珍",
+      "party": "中國國民黨",
+      "publish_id": "bulletin-20261117-d57c2f1d6f05f86b",
+      "review_status": "人工審核",
+      "editor_notes": [
+        "來源頁面沒有發布日期；公報公告日期待查，未以投票日、下載日或PDF建立時間代填。公報政見已與原檔畫面逐字對照；僅移除版面換行與條次，未改原詞。原文為連續段落，只收與文化相關的這一句。"
+      ],
+      "public_note": "",
+      "policy_title": "",
+      "official_topic": "",
+      "official_subtopic": "",
+      "source_outlet": "",
+      "topics": [
+        "文化產業"
+      ],
+      "topic_categories": [
+        "文化產業與文創"
+      ],
+      "topic_subcategories": [],
+      "summary": "為了改變金門青年創業的不便，玉珍未來將強化青年新創及文創的輔導，成立基金，增加資源。",
+      "policy_argument": "",
+      "concrete_proposals": [
+        "為了改變金門青年創業的不便，玉珍未來將強化青年新創及文創的輔導，成立基金，增加資源。"
+      ],
+      "related_statements": [],
+      "field_sources": {
+        "policy_argument": [
+          {
+            "title": "福建省金門縣第9屆縣長、縣議員選舉 選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/金門縣縣長.pdf"
+          }
+        ],
+        "concrete_proposals": [
+          {
+            "title": "福建省金門縣第9屆縣長、縣議員選舉 選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/金門縣縣長.pdf"
+          }
+        ],
+        "related_statements": [
+          {
+            "title": "福建省金門縣第9屆縣長、縣議員選舉 選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/金門縣縣長.pdf"
+          }
+        ]
+      },
+      "published_date": "",
+      "source_title": "福建省金門縣第9屆縣長、縣議員選舉 選舉公報",
+      "source_url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/金門縣縣長.pdf",
+      "related_sources": [],
+      "source_type": "選舉公報",
+      "last_verified": "2026-12-23",
+      "proposer_role": "候選人",
+      "content_nature": "本屆競選政見",
+      "role_evidence": "https://web.cec.gov.tw/central/article/65213",
+      "office_category": "",
+      "current_office": "",
+      "corrections": []
+    },
+    {
+      "id": "candidate-auto-8c617600a995",
+      "city": "新北市",
+      "office": "縣市長",
+      "candidate": "李四川",
+      "party": "中國國民黨",
+      "publish_id": "candidate-auto-8c617600a995",
+      "review_status": "人工審核",
+      "editor_notes": [
+        "五大觀光政見只收與文化相關的兩項，自行車道、步道與周遊券未收。"
+      ],
+      "public_note": "",
+      "policy_title": "青春山海線2.0",
+      "official_topic": "",
+      "official_subtopic": "",
+      "source_outlet": "聯合報",
+      "topics": [
+        "文化觀光",
+        "藝文節慶"
+      ],
+      "topic_categories": [
+        "文化觀光",
+        "藝文節慶"
+      ],
+      "topic_subcategories": [],
+      "summary": "推動水金九舊坑道台車，舉辦雙北河岸煙火節。",
+      "policy_argument": "",
+      "concrete_proposals": [
+        "李四川表示，假日九份觀光常塞車，未來規劃瑞芳火車站周邊設置纜車站直達九份，旅客免塞車就可飽覽山海美景，另推動水金九舊坑道台車，舊礦坑道與台車軌道規劃復駛，結合當地十三層遺址及黃金博物館，推展山城深度旅遊。",
+        "第三方案是打造河岸遊船觀光，推動串聯忠孝碼頭、大稻埕碼頭與淡水河岸等，另要舉辦雙北河岸煙火節，結合台北「大稻埕煙火節」，由雙北共同打造大型河岸煙火盛會，打造北台灣最期待的夏夜盛會。"
+      ],
+      "related_statements": [],
+      "field_sources": {
+        "policy_argument": [
+          {
+            "title": "聯合報｜推九份纜車等五大觀光政見 業者讚揚李四川熟稔市政規畫",
+            "url": "https://udn.com/news/story/124652/9726789"
+          }
+        ],
+        "concrete_proposals": [
+          {
+            "title": "聯合報｜推九份纜車等五大觀光政見 業者讚揚李四川熟稔市政規畫",
+            "url": "https://udn.com/news/story/124652/9726789"
+          }
+        ],
+        "related_statements": [
+          {
+            "title": "聯合報｜推九份纜車等五大觀光政見 業者讚揚李四川熟稔市政規畫",
+            "url": "https://udn.com/news/story/124652/9726789"
+          }
+        ]
+      },
+      "published_date": "2026-09-01",
+      "source_title": "聯合報｜推九份纜車等五大觀光政見 業者讚揚李四川熟稔市政規畫",
+      "source_url": "https://udn.com/news/story/124652/9726789",
+      "related_sources": [],
+      "source_type": "新聞報導",
+      "last_verified": "2026-12-23",
+      "proposer_role": "候選人",
+      "content_nature": "本屆競選政見",
+      "role_evidence": "中選會 115 年候選人登記名冊",
+      "office_category": "",
+      "current_office": "",
+      "corrections": []
+    },
+    {
+      "id": "candidate-auto-f99ae9265dd2",
+      "city": "新北市",
+      "office": "縣市長",
+      "candidate": "李四川",
+      "party": "中國國民黨",
+      "publish_id": "candidate-auto-f99ae9265dd2",
+      "review_status": "人工審核",
+      "editor_notes": [
+        "報導寫「每人每年600元」；候選人官網寫每年規劃15萬份、抽籤發放。兩處說法不同，各自照原文保留。"
+      ],
+      "public_note": "",
+      "policy_title": "文化幣政策",
+      "official_topic": "",
+      "official_subtopic": "",
+      "source_outlet": "聯合報",
+      "topics": [
+        "文化近用"
+      ],
+      "topic_categories": [
+        "文化平權與參與"
+      ],
+      "topic_subcategories": [],
+      "summary": "每人每年600元文化幣，可用於文化相關場所，上任第一年執行。",
+      "policy_argument": "",
+      "concrete_proposals": [
+        "李四川表示，上任第一年將推動敬老卡每月600點，其中300點可作為現金使用，讓長輩到超商購物；另提出每人每年600元文化幣，可用於文化相關場所，這些政策都會在第一年執行。"
+      ],
+      "related_statements": [],
+      "field_sources": {
+        "policy_argument": [
+          {
+            "title": "聯合報｜當選支票敢不敢開？李四川允推大小巨蛋 蘇巧慧百日推都更局",
+            "url": "https://udn.com/vote2026/story/124652/9876599"
+          }
+        ],
+        "concrete_proposals": [
+          {
+            "title": "聯合報｜當選支票敢不敢開？李四川允推大小巨蛋 蘇巧慧百日推都更局",
+            "url": "https://udn.com/vote2026/story/124652/9876599"
+          }
+        ],
+        "related_statements": [
+          {
+            "title": "聯合報｜當選支票敢不敢開？李四川允推大小巨蛋 蘇巧慧百日推都更局",
+            "url": "https://udn.com/vote2026/story/124652/9876599"
+          }
+        ]
+      },
+      "published_date": "2026-11-13",
+      "source_title": "聯合報｜當選支票敢不敢開？李四川允推大小巨蛋 蘇巧慧百日推都更局",
+      "source_url": "https://udn.com/vote2026/story/124652/9876599",
+      "related_sources": [],
+      "source_type": "新聞報導",
+      "last_verified": "2026-12-23",
+      "proposer_role": "候選人",
+      "content_nature": "本屆競選政見",
+      "role_evidence": "中選會 115 年候選人登記名冊",
+      "office_category": "",
+      "current_office": "",
+      "corrections": []
+    },
+    {
+      "id": "candidate-auto-269890b81b08",
+      "city": "新竹市",
+      "office": "縣市議員",
+      "candidate": "宋品瑩",
+      "party": "台灣民眾黨",
+      "publish_id": "candidate-auto-269890b81b08",
+      "review_status": "人工審核",
+      "editor_notes": [
+        "出自民眾黨七位市議員及參選人的共同政見記者會，只收本人的個別主張。"
+      ],
+      "public_note": "",
+      "policy_title": "兒童藝術節、風城藝術節每年固定在關埔地區辦理專場活動",
+      "official_topic": "",
+      "official_subtopic": "",
+      "source_outlet": "聯合報",
+      "topics": [
+        "藝文節慶",
+        "兒童藝文"
+      ],
+      "topic_categories": [
+        "藝文節慶",
+        "文化教育"
+      ],
+      "topic_subcategories": [],
+      "summary": "爭取兒童藝術節、風城藝術節每年固定在關埔地區辦理專場活動。",
+      "policy_argument": "",
+      "concrete_proposals": [
+        "東區市議員宋品瑩指出，她將爭取兒童藝術節、風城藝術節每年固定在關埔地區辦理專場活動，讓快速發展的關埔地區除了住宅與商業機能，也能擁有穩定且具有城市品牌特色的藝文活動，讓孩子不用離開生活圈，就有更多接觸文化與藝術的機會。"
+      ],
+      "related_statements": [],
+      "field_sources": {
+        "policy_argument": [
+          {
+            "title": "聯合報｜東區青少年館、校園藝文、多元特色活動 竹市民眾黨開共同政見記者會",
+            "url": "https://udn.com/news/story/7324/9743630"
+          }
+        ],
+        "concrete_proposals": [
+          {
+            "title": "聯合報｜東區青少年館、校園藝文、多元特色活動 竹市民眾黨開共同政見記者會",
+            "url": "https://udn.com/news/story/7324/9743630"
+          }
+        ],
+        "related_statements": [
+          {
+            "title": "聯合報｜東區青少年館、校園藝文、多元特色活動 竹市民眾黨開共同政見記者會",
+            "url": "https://udn.com/news/story/7324/9743630"
+          }
+        ]
+      },
+      "published_date": "2026-09-09",
+      "source_title": "聯合報｜東區青少年館、校園藝文、多元特色活動 竹市民眾黨開共同政見記者會",
+      "source_url": "https://udn.com/news/story/7324/9743630",
+      "related_sources": [],
+      "source_type": "新聞報導",
+      "last_verified": "2026-12-23",
+      "proposer_role": "候選人",
+      "content_nature": "本屆競選政見",
+      "role_evidence": "中選會 115 年候選人登記名冊",
+      "office_category": "",
+      "current_office": "",
+      "corrections": []
+    },
+    {
+      "id": "candidate-auto-35cc04ec56bd",
+      "city": "新竹市",
+      "office": "縣市議員",
+      "candidate": "蔡文盛",
+      "party": "台灣民眾黨",
+      "publish_id": "candidate-auto-35cc04ec56bd",
+      "review_status": "人工審核",
+      "editor_notes": [
+        "出自民眾黨七位市議員及參選人的共同政見記者會，只收本人的個別主張。"
+      ],
+      "public_note": "",
+      "policy_title": "增加藝文團體補助",
+      "official_topic": "",
+      "official_subtopic": "",
+      "source_outlet": "民眾新聞網",
+      "topics": [
+        "藝文團體",
+        "影視文化"
+      ],
+      "topic_categories": [
+        "表演藝術",
+        "影視與流行音樂"
+      ],
+      "topic_subcategories": [],
+      "summary": "爭取增加藝文團體補助，並鼓勵影視劇組及藝文團隊來到新竹市拍攝、創作與演出。",
+      "policy_argument": "",
+      "concrete_proposals": [
+        "蔡文盛指出，未來將爭取增加藝文團體補助，並鼓勵影視劇組及藝文團隊來到新竹市拍攝、創作與演出，透過補助及行政協助降低創作團隊進入新竹市的門檻，讓新竹成為更多創作者願意停留、創作及展演的城市，進一步帶動藝文產業與城市觀光。"
+      ],
+      "related_statements": [],
+      "field_sources": {
+        "policy_argument": [
+          {
+            "title": "民眾新聞網｜竹市民眾黨7選將提十大藝文政見 承諾讓藝文走進社區、校園與城市生活",
+            "url": "https://mypeoplevol.com/2026/local/110781"
+          }
+        ],
+        "concrete_proposals": [
+          {
+            "title": "民眾新聞網｜竹市民眾黨7選將提十大藝文政見 承諾讓藝文走進社區、校園與城市生活",
+            "url": "https://mypeoplevol.com/2026/local/110781"
+          }
+        ],
+        "related_statements": [
+          {
+            "title": "民眾新聞網｜竹市民眾黨7選將提十大藝文政見 承諾讓藝文走進社區、校園與城市生活",
+            "url": "https://mypeoplevol.com/2026/local/110781"
+          }
+        ]
+      },
+      "published_date": "2026-09-09",
+      "source_title": "民眾新聞網｜竹市民眾黨7選將提十大藝文政見 承諾讓藝文走進社區、校園與城市生活",
+      "source_url": "https://mypeoplevol.com/2026/local/110781",
+      "related_sources": [],
+      "source_type": "新聞報導",
+      "last_verified": "2026-12-23",
+      "proposer_role": "候選人",
+      "content_nature": "本屆競選政見",
+      "role_evidence": "中選會 115 年候選人登記名冊",
+      "office_category": "",
+      "current_office": "",
+      "corrections": []
+    },
+    {
+      "id": "candidate-auto-e11addf543db",
+      "city": "新竹縣",
+      "office": "縣轄市長",
+      "candidate": "曾聖凱",
+      "party": "民主進步黨",
+      "publish_id": "candidate-auto-e11addf543db",
+      "review_status": "人工審核",
+      "editor_notes": [
+        "集會所、活動中心與健康課程的主張未收。"
+      ],
+      "public_note": "",
+      "policy_title": "500公尺竹北生活圈",
+      "official_topic": "",
+      "official_subtopic": "",
+      "source_outlet": "自由時報",
+      "topics": [
+        "客家文化",
+        "地方走讀",
+        "傳統藝術"
+      ],
+      "topic_categories": [
+        "客家文化",
+        "地方文化與社區營造",
+        "文化觀光",
+        "文化資產"
+      ],
+      "topic_subcategories": [],
+      "summary": "推動「500公尺竹北生活圈」，讓竹北在快速發展的同時，兼具文化深度與城市溫度。",
+      "policy_argument": "",
+      "concrete_proposals": [
+        "他主張未來應整合新瓦屋歷史脈絡與街區特色，定期舉辦包含客家飲食、傳統工藝、地方走讀與青年創意的週末主題市集，並完善交通引導、行人動線與周邊接駁，在兼顧居民生活品質的前提下，為在地商圈注入豐沛的人流與商機。"
+      ],
+      "related_statements": [],
+      "field_sources": {
+        "policy_argument": [
+          {
+            "title": "自由時報｜曾聖凱拋「500公尺生活圈」 打造有溫度的竹北",
+            "url": "https://news.ltn.com.tw/news/politics/breakingnews/5580957"
+          }
+        ],
+        "concrete_proposals": [
+          {
+            "title": "自由時報｜曾聖凱拋「500公尺生活圈」 打造有溫度的竹北",
+            "url": "https://news.ltn.com.tw/news/politics/breakingnews/5580957"
+          }
+        ],
+        "related_statements": [
+          {
+            "title": "自由時報｜曾聖凱拋「500公尺生活圈」 打造有溫度的竹北",
+            "url": "https://news.ltn.com.tw/news/politics/breakingnews/5580957"
+          }
+        ]
+      },
+      "published_date": "2026-09-21",
+      "source_title": "自由時報｜曾聖凱拋「500公尺生活圈」 打造有溫度的竹北",
+      "source_url": "https://news.ltn.com.tw/news/politics/breakingnews/5580957",
+      "related_sources": [],
+      "source_type": "新聞報導",
+      "last_verified": "2026-12-23",
+      "proposer_role": "候選人",
+      "content_nature": "本屆競選政見",
+      "role_evidence": "中選會 115 年候選人登記名冊",
+      "office_category": "",
+      "current_office": "",
+      "corrections": []
+    },
+    {
+      "id": "candidate-auto-693eb27c2712",
+      "city": "新竹縣",
+      "office": "縣市長",
+      "candidate": "鄭朝方",
+      "party": "民主進步黨",
+      "publish_id": "candidate-auto-693eb27c2712",
+      "review_status": "人工審核",
+      "editor_notes": [],
+      "public_note": "",
+      "policy_title": "客庄「散步京都」",
+      "official_topic": "",
+      "official_subtopic": "",
+      "source_outlet": "中央社",
+      "topics": [
+        "文化觀光",
+        "客家文化",
+        "舊城活化"
+      ],
+      "topic_categories": [
+        "文化觀光",
+        "客家文化",
+        "文化空間與城市再生"
+      ],
+      "topic_subcategories": [],
+      "summary": "以牛欄河串聯老街、古橋等景點，打造客庄「散步京都」。",
+      "policy_argument": "",
+      "concrete_proposals": [
+        "鄭朝方指出，觀光規劃將以牛欄河為軸，串聯東安古橋、老街巷弄、太和宮、文人巷及第一戲院，並評估延伸至羅屋書院的半日遊路線，同時盤點停車、假日車流與無障礙空間，兼顧觀光與居民日常。"
+      ],
+      "related_statements": [],
+      "field_sources": {
+        "policy_argument": [
+          {
+            "title": "中央社｜鄭朝方設關西競選服務處 提水岸慢遊與綠色交通",
+            "url": "https://www.cna.com.tw/news/aipl/202610170088.aspx"
+          }
+        ],
+        "concrete_proposals": [
+          {
+            "title": "中央社｜鄭朝方設關西競選服務處 提水岸慢遊與綠色交通",
+            "url": "https://www.cna.com.tw/news/aipl/202610170088.aspx"
+          }
+        ],
+        "related_statements": [
+          {
+            "title": "中央社｜鄭朝方設關西競選服務處 提水岸慢遊與綠色交通",
+            "url": "https://www.cna.com.tw/news/aipl/202610170088.aspx"
+          }
+        ]
+      },
+      "published_date": "2026-10-17",
+      "source_title": "中央社｜鄭朝方設關西競選服務處 提水岸慢遊與綠色交通",
+      "source_url": "https://www.cna.com.tw/news/aipl/202610170088.aspx",
+      "related_sources": [],
+      "source_type": "新聞報導",
+      "last_verified": "2026-12-23",
+      "proposer_role": "候選人",
+      "content_nature": "本屆競選政見",
+      "role_evidence": "中選會 115 年候選人登記名冊",
+      "office_category": "",
+      "current_office": "",
+      "corrections": []
+    },
+    {
+      "id": "candidate-auto-05f13339c0c7",
+      "city": "新竹縣",
+      "office": "縣市長",
+      "candidate": "鄭朝方",
+      "party": "民主進步黨",
+      "publish_id": "candidate-auto-05f13339c0c7",
+      "review_status": "人工審核",
+      "editor_notes": [],
+      "public_note": "",
+      "policy_title": "公共鋼琴",
+      "official_topic": "",
+      "official_subtopic": "",
+      "source_outlet": "中央社",
+      "topics": [
+        "文化參與",
+        "音樂"
+      ],
+      "topic_categories": [
+        "文化平權與參與",
+        "表演藝術"
+      ],
+      "topic_subcategories": [],
+      "summary": "在全縣13鄉鎮市合適公共場域設置鋼琴，提供民眾自由彈奏。",
+      "policy_argument": "",
+      "concrete_proposals": [
+        "鄭朝方今天透過文字說明，提出設置「公共鋼琴」政見，規劃在全縣13鄉鎮市合適公共場域設置鋼琴，提供民眾自由彈奏。",
+        "公共鋼琴將依各鄉鎮市空間條件及維護需求規劃設置，並結合在地學校、社區及藝文團體，提供兒童、長者及音樂愛好者公開演奏機會，讓客家歌謠、原住民族傳統音樂及現代創作融入日常公共空間。"
+      ],
+      "related_statements": [],
+      "field_sources": {
+        "policy_argument": [
+          {
+            "title": "中央社｜徐欣瑩與蔣萬安合體看板亮相 鄭朝方推設公共鋼琴",
+            "url": "https://www.cna.com.tw/news/aipl/202611110269.aspx"
+          }
+        ],
+        "concrete_proposals": [
+          {
+            "title": "中央社｜徐欣瑩與蔣萬安合體看板亮相 鄭朝方推設公共鋼琴",
+            "url": "https://www.cna.com.tw/news/aipl/202611110269.aspx"
+          }
+        ],
+        "related_statements": [
+          {
+            "title": "中央社｜徐欣瑩與蔣萬安合體看板亮相 鄭朝方推設公共鋼琴",
+            "url": "https://www.cna.com.tw/news/aipl/202611110269.aspx"
+          }
+        ]
+      },
+      "published_date": "2026-11-11",
+      "source_title": "中央社｜徐欣瑩與蔣萬安合體看板亮相 鄭朝方推設公共鋼琴",
+      "source_url": "https://www.cna.com.tw/news/aipl/202611110269.aspx",
+      "related_sources": [],
+      "source_type": "新聞報導",
+      "last_verified": "2026-12-23",
+      "proposer_role": "候選人",
+      "content_nature": "本屆競選政見",
+      "role_evidence": "中選會 115 年候選人登記名冊",
+      "office_category": "",
+      "current_office": "",
+      "corrections": []
+    },
+    {
+      "id": "candidate-auto-a8416c4d8e7c",
+      "city": "苗栗縣",
+      "office": "縣轄市長",
+      "candidate": "曾玟學",
+      "party": "無黨籍",
+      "publish_id": "candidate-auto-a8416c4d8e7c",
+      "review_status": "人工審核",
+      "editor_notes": [],
+      "public_note": "",
+      "policy_title": "城市新藍圖–文化再生",
+      "official_topic": "",
+      "official_subtopic": "",
+      "source_outlet": "自由時報",
+      "topics": [
+        "舊城活化",
+        "圖書館",
+        "客家文化",
+        "民俗節慶"
+      ],
+      "topic_categories": [
+        "文化空間與城市再生",
+        "閱讀與圖書館",
+        "客家文化",
+        "民俗節慶"
+      ],
+      "topic_subcategories": [],
+      "summary": "要讓城市的歷史與現代生活相互結合，營造更豐富的藝文環境。",
+      "policy_argument": "",
+      "concrete_proposals": [
+        "曾玟學指出，第一項為活化舊城區，打造藝文聚落與青年創業基地，未來計畫將舊城區的社區環境整理及老屋修復，保留原有特色，提供給文創工作者及青年創業團隊進駐。",
+        "同時結合在地商家，舉辦創意市集，吸引民眾重新走進舊城區，讓原先已沒落的社區空間發揮更多功能。",
+        "他將持續推動頭份市立圖書館改建案，並評估於人口密集及新興發展區增設圖書館。同時定期舉辦各式親子及藝文活動。",
+        "未來將重新舉辦四月八踩街遊行，邀請社區、學校及在地團體組隊參與。同時結合校園教育及文化體驗活動，讓年輕世代有更多機會認識頭份的地方歷史與客庄文化，逐步將「四月八」打造為具有頭份特色的城市文化品牌。"
+      ],
+      "related_statements": [],
+      "field_sources": {
+        "policy_argument": [
+          {
+            "title": "自由時報｜頭份舊城活化、圖書館改建 曾玟學公布文化再生藍圖",
+            "url": "https://news.ltn.com.tw/news/politics/breakingnews/5610086"
+          }
+        ],
+        "concrete_proposals": [
+          {
+            "title": "自由時報｜頭份舊城活化、圖書館改建 曾玟學公布文化再生藍圖",
+            "url": "https://news.ltn.com.tw/news/politics/breakingnews/5610086"
+          }
+        ],
+        "related_statements": [
+          {
+            "title": "自由時報｜頭份舊城活化、圖書館改建 曾玟學公布文化再生藍圖",
+            "url": "https://news.ltn.com.tw/news/politics/breakingnews/5610086"
+          }
+        ]
+      },
+      "published_date": "2026-10-18",
+      "source_title": "自由時報｜頭份舊城活化、圖書館改建 曾玟學公布文化再生藍圖",
+      "source_url": "https://news.ltn.com.tw/news/politics/breakingnews/5610086",
+      "related_sources": [],
+      "source_type": "新聞報導",
+      "last_verified": "2026-12-23",
+      "proposer_role": "候選人",
+      "content_nature": "本屆競選政見",
+      "role_evidence": "中選會 115 年候選人登記名冊",
+      "office_category": "",
+      "current_office": "",
+      "corrections": []
+    },
+    {
+      "id": "candidate-auto-5926df813f3b",
+      "city": "苗栗縣",
+      "office": "縣市長",
+      "candidate": "鍾東錦",
+      "party": "中國國民黨",
+      "publish_id": "candidate-auto-5926df813f3b",
+      "review_status": "人工審核",
+      "editor_notes": [
+        "同篇報導列出的任內政績未收。"
+      ],
+      "public_note": "",
+      "policy_title": "客語生活化",
+      "official_topic": "",
+      "official_subtopic": "",
+      "source_outlet": "客新聞",
+      "topics": [
+        "客語",
+        "客家文化",
+        "產業文化"
+      ],
+      "topic_categories": [
+        "客家文化",
+        "文化資產"
+      ],
+      "topic_subcategories": [],
+      "summary": "擴大推動客語為通行語，扎根全客語幼托，營造友善公共客語環境。",
+      "policy_argument": "",
+      "concrete_proposals": [
+        "接續任內政績，鍾東錦以「苗栗崛起，領航山城｜邁向觀光科技新都心」為競選主軸，延續客家大縣施政，深耕本土文化，在客家政見上則融入「五宜全方位幸福城市」藍圖，提出「客語生活化」擴大推動客語為通行語，扎根全客語幼托，營造友善公共客語環境；針對產業則是著力在地重要木雕、陶瓷產業的轉型，透過跨國交流、人才培育與多元展覽，結合慢城理念推進客家語言文化的傳承、工藝美學產業的創新及文化觀光。"
+      ],
+      "related_statements": [],
+      "field_sources": {
+        "policy_argument": [
+          {
+            "title": "客新聞｜選戰客家／鍾東錦擴大全客語公托 力推苗栗木陶慢城經濟",
+            "url": "https://hakkanews.tw/2026/10/28/309160/"
+          }
+        ],
+        "concrete_proposals": [
+          {
+            "title": "客新聞｜選戰客家／鍾東錦擴大全客語公托 力推苗栗木陶慢城經濟",
+            "url": "https://hakkanews.tw/2026/10/28/309160/"
+          }
+        ],
+        "related_statements": [
+          {
+            "title": "客新聞｜選戰客家／鍾東錦擴大全客語公托 力推苗栗木陶慢城經濟",
+            "url": "https://hakkanews.tw/2026/10/28/309160/"
+          }
+        ]
+      },
+      "published_date": "2026-10-28",
+      "source_title": "客新聞｜選戰客家／鍾東錦擴大全客語公托 力推苗栗木陶慢城經濟",
+      "source_url": "https://hakkanews.tw/2026/10/28/309160/",
+      "related_sources": [],
+      "source_type": "新聞報導",
+      "last_verified": "2026-12-23",
+      "proposer_role": "候選人",
+      "content_nature": "本屆競選政見",
+      "role_evidence": "中選會 115 年候選人登記名冊",
+      "office_category": "",
+      "current_office": "",
+      "corrections": []
+    },
+    {
+      "id": "candidate-auto-6269447969ec",
+      "city": "宜蘭縣",
+      "office": "縣市長",
+      "candidate": "林國漳",
+      "party": "民主進步黨",
+      "publish_id": "candidate-auto-6269447969ec",
+      "review_status": "人工審核",
+      "editor_notes": [
+        "只收與文化相關的兩項。"
+      ],
+      "public_note": "",
+      "policy_title": "五星童年・兒童夢土",
+      "official_topic": "五星童年・兒童夢土",
+      "official_subtopic": "",
+      "source_outlet": "",
+      "topics": [
+        "閱讀",
+        "兒童藝文",
+        "藝文節慶"
+      ],
+      "topic_categories": [
+        "閱讀與圖書館",
+        "文化教育",
+        "藝文節慶"
+      ],
+      "topic_subcategories": [],
+      "summary": "兒童空間、校園環境、醫療接送、托育量能倍增，減輕家長負擔。",
+      "policy_argument": "",
+      "concrete_proposals": [
+        "延續「吃飯讀冊免錢」；學校藏書量 8 年倍增。",
+        "宜蘭綠色博覽會、國際童玩藝術節：設籍縣內 12 歲以下兒童免門票入園。"
+      ],
+      "related_statements": [],
+      "field_sources": {
+        "policy_argument": [
+          {
+            "title": "林國漳政見網站｜宜蘭大歌廳①次看全部",
+            "url": "https://linkuochang2026.github.io/yilan-policy-map/"
+          }
+        ],
+        "concrete_proposals": [
+          {
+            "title": "林國漳政見網站｜宜蘭大歌廳①次看全部",
+            "url": "https://linkuochang2026.github.io/yilan-policy-map/"
+          }
+        ],
+        "related_statements": [
+          {
+            "title": "林國漳政見網站｜宜蘭大歌廳①次看全部",
+            "url": "https://linkuochang2026.github.io/yilan-policy-map/"
+          }
+        ]
+      },
+      "published_date": "2026-04-03",
+      "source_title": "林國漳政見網站｜宜蘭大歌廳①次看全部",
+      "source_url": "https://linkuochang2026.github.io/yilan-policy-map/",
+      "related_sources": [],
+      "source_type": "候選人官網",
+      "last_verified": "2026-12-23",
+      "proposer_role": "候選人",
+      "content_nature": "本屆競選政見",
+      "role_evidence": "中選會 115 年候選人登記名冊",
+      "office_category": "",
+      "current_office": "",
+      "corrections": []
+    },
+    {
+      "id": "candidate-auto-6bef5f4c6ef5",
+      "city": "宜蘭縣",
+      "office": "縣市長",
+      "candidate": "林國漳",
+      "party": "民主進步黨",
+      "publish_id": "candidate-auto-6bef5f4c6ef5",
+      "review_status": "人工審核",
+      "editor_notes": [
+        "來源頁面沒有發布日期。同一主題的台語、歌仔戲與客語項目尚未收錄。"
+      ],
+      "public_note": "",
+      "policy_title": "母語政策",
+      "official_topic": "母語政策",
+      "official_subtopic": "",
+      "source_outlet": "",
+      "topics": [
+        "族語傳承",
+        "原住民族文化"
+      ],
+      "topic_categories": [
+        "原住民族文化"
+      ],
+      "topic_subcategories": [],
+      "summary": "台語、客語、原住民族語與新住民語言，在學校與生活裡一起被重視、被傳承。",
+      "policy_argument": "",
+      "concrete_proposals": [
+        "原住民族語：「原住民族語保母獎助計畫」結合原鄉托育合作社，另外支持原住民文化學校的祭儀教育。"
+      ],
+      "related_statements": [],
+      "field_sources": {
+        "policy_argument": [
+          {
+            "title": "林國漳政見網站｜宜蘭大歌廳①次看全部",
+            "url": "https://linkuochang2026.github.io/yilan-policy-map/"
+          }
+        ],
+        "concrete_proposals": [
+          {
+            "title": "林國漳政見網站｜宜蘭大歌廳①次看全部",
+            "url": "https://linkuochang2026.github.io/yilan-policy-map/"
+          }
+        ],
+        "related_statements": [
+          {
+            "title": "林國漳政見網站｜宜蘭大歌廳①次看全部",
+            "url": "https://linkuochang2026.github.io/yilan-policy-map/"
+          }
+        ]
+      },
+      "published_date": "",
+      "source_title": "林國漳政見網站｜宜蘭大歌廳①次看全部",
+      "source_url": "https://linkuochang2026.github.io/yilan-policy-map/",
+      "related_sources": [],
+      "source_type": "候選人官網",
+      "last_verified": "2026-12-23",
+      "proposer_role": "候選人",
+      "content_nature": "本屆競選政見",
+      "role_evidence": "中選會 115 年候選人登記名冊",
+      "office_category": "",
+      "current_office": "",
+      "corrections": []
+    },
+    {
+      "id": "candidate-auto-c7dd68c25fcc",
+      "city": "宜蘭縣",
+      "office": "縣市長",
+      "candidate": "林國漳",
+      "party": "民主進步黨",
+      "publish_id": "candidate-auto-c7dd68c25fcc",
+      "review_status": "人工審核",
+      "editor_notes": [
+        "只收與文化相關的一項。"
+      ],
+      "public_note": "",
+      "policy_title": "宜蘭新美力：新住民四大面向",
+      "official_topic": "宜蘭新美力：新住民四大面向",
+      "official_subtopic": "",
+      "source_outlet": "",
+      "topics": [
+        "新住民文化"
+      ],
+      "topic_categories": [
+        "語言與族群"
+      ],
+      "topic_subcategories": [],
+      "summary": "從補助到培力，讓新住民成為公共事務的共同決策者。",
+      "policy_argument": "",
+      "concrete_proposals": [
+        "文化溯根：「返鄉不只是旅行」計畫，補助新二代回父母原鄉交流，每案最高 10 萬元。"
+      ],
+      "related_statements": [],
+      "field_sources": {
+        "policy_argument": [
+          {
+            "title": "林國漳政見網站｜宜蘭大歌廳①次看全部",
+            "url": "https://linkuochang2026.github.io/yilan-policy-map/"
+          }
+        ],
+        "concrete_proposals": [
+          {
+            "title": "林國漳政見網站｜宜蘭大歌廳①次看全部",
+            "url": "https://linkuochang2026.github.io/yilan-policy-map/"
+          }
+        ],
+        "related_statements": [
+          {
+            "title": "林國漳政見網站｜宜蘭大歌廳①次看全部",
+            "url": "https://linkuochang2026.github.io/yilan-policy-map/"
+          }
+        ]
+      },
+      "published_date": "2026-01-11",
+      "source_title": "林國漳政見網站｜宜蘭大歌廳①次看全部",
+      "source_url": "https://linkuochang2026.github.io/yilan-policy-map/",
+      "related_sources": [],
+      "source_type": "候選人官網",
+      "last_verified": "2026-12-23",
+      "proposer_role": "候選人",
+      "content_nature": "本屆競選政見",
+      "role_evidence": "中選會 115 年候選人登記名冊",
+      "office_category": "",
+      "current_office": "",
+      "corrections": []
+    },
+    {
+      "id": "candidate-auto-b4fb0a0c6326",
+      "city": "澎湖縣",
+      "office": "縣市議員",
+      "candidate": "陳佩真",
+      "party": "無黨籍",
+      "publish_id": "candidate-auto-b4fb0a0c6326",
+      "review_status": "人工審核",
+      "editor_notes": [
+        "來源是縣政總質詢的發言，屬問政紀錄，不是本屆競選政見。"
+      ],
+      "public_note": "",
+      "policy_title": "一島一特色",
+      "official_topic": "",
+      "official_subtopic": "",
+      "source_outlet": "自由時報",
+      "topics": [
+        "地方文化",
+        "公共藝術"
+      ],
+      "topic_categories": [
+        "地方文化與社區營造",
+        "視覺藝術"
+      ],
+      "topic_subcategories": [],
+      "summary": "建議在將軍島碼頭牆面等公共設施融入珊瑚及將軍在地文化意象。",
+      "policy_argument": "",
+      "concrete_proposals": [
+        "其中，將軍島以珊瑚文化著稱，建議在碼頭牆面等公共設施融入珊瑚及將軍在地文化意象，並將現有城市色彩從「白天景觀」延伸至「夜間光環境觀光」，營造更具辨識度的島嶼特色。"
+      ],
+      "related_statements": [],
+      "field_sources": {
+        "policy_argument": [
+          {
+            "title": "自由時報｜澎湖縣議會移師七美、望安視察 議員建言離島建設",
+            "url": "https://news.ltn.com.tw/news/Penghu/breakingnews/5581491"
+          }
+        ],
+        "concrete_proposals": [
+          {
+            "title": "自由時報｜澎湖縣議會移師七美、望安視察 議員建言離島建設",
+            "url": "https://news.ltn.com.tw/news/Penghu/breakingnews/5581491"
+          }
+        ],
+        "related_statements": [
+          {
+            "title": "自由時報｜澎湖縣議會移師七美、望安視察 議員建言離島建設",
+            "url": "https://news.ltn.com.tw/news/Penghu/breakingnews/5581491"
+          }
+        ]
+      },
+      "published_date": "2026-09-21",
+      "source_title": "自由時報｜澎湖縣議會移師七美、望安視察 議員建言離島建設",
+      "source_url": "https://news.ltn.com.tw/news/Penghu/breakingnews/5581491",
+      "related_sources": [],
+      "source_type": "新聞報導",
+      "last_verified": "2026-12-23",
+      "proposer_role": "現任議員",
+      "content_nature": "公職政績",
+      "role_evidence": "https://news.ltn.com.tw/news/Penghu/breakingnews/5581491",
+      "office_category": "民意代表",
+      "current_office": "現任澎湖縣議員",
+      "corrections": []
+    },
+    {
+      "id": "candidate-auto-0203c96907dd",
+      "city": "高雄市",
+      "office": "縣市議員",
+      "candidate": "陳麗珍",
+      "party": "中國國民黨",
+      "publish_id": "candidate-auto-0203c96907dd",
+      "review_status": "人工審核",
+      "editor_notes": [
+        "來源頁面沒有發布日期。來源是議會官網的議員個人頁，不是本屆競選文宣，依現行做法歸公職政績。"
+      ],
+      "public_note": "",
+      "policy_title": "",
+      "official_topic": "",
+      "official_subtopic": "",
+      "source_outlet": "",
+      "topics": [
+        "眷村文化",
+        "文化地景"
+      ],
+      "topic_categories": [
+        "文化資產"
+      ],
+      "topic_subcategories": [],
+      "summary": "爭取左營海軍眷村文化景觀整體規劃。",
+      "policy_argument": "",
+      "concrete_proposals": [
+        "爭取左營海軍眷村文化景觀整體規劃，增加興建社會住宅，老舊社區住宅維護。"
+      ],
+      "related_statements": [],
+      "field_sources": {
+        "policy_argument": [
+          {
+            "title": "高雄市議會｜本屆議員－陳麗珍",
+            "url": "https://www.kcc.gov.tw/MemberInfo_New.aspx?n=39&sms=9028&msn=2184"
+          }
+        ],
+        "concrete_proposals": [
+          {
+            "title": "高雄市議會｜本屆議員－陳麗珍",
+            "url": "https://www.kcc.gov.tw/MemberInfo_New.aspx?n=39&sms=9028&msn=2184"
+          }
+        ],
+        "related_statements": [
+          {
+            "title": "高雄市議會｜本屆議員－陳麗珍",
+            "url": "https://www.kcc.gov.tw/MemberInfo_New.aspx?n=39&sms=9028&msn=2184"
+          }
+        ]
+      },
+      "published_date": "",
+      "source_title": "高雄市議會｜本屆議員－陳麗珍",
+      "source_url": "https://www.kcc.gov.tw/MemberInfo_New.aspx?n=39&sms=9028&msn=2184",
+      "related_sources": [],
+      "source_type": "議會官方網站",
+      "last_verified": "2026-12-23",
+      "proposer_role": "現任議員",
+      "content_nature": "公職政績",
+      "role_evidence": "https://www.kcc.gov.tw/MemberInfo_New.aspx?n=39&sms=9028&msn=2184",
+      "office_category": "民意代表",
+      "current_office": "現任高雄市議員",
+      "corrections": []
+    },
+    {
+      "id": "candidate-auto-632b182289f5",
+      "city": "基隆市",
+      "office": "縣市議員",
+      "candidate": "秦鉦",
+      "party": "中國國民黨",
+      "publish_id": "candidate-auto-632b182289f5",
+      "review_status": "人工審核",
+      "editor_notes": [
+        "來源頁面沒有發布日期。來源是議會官網的議員個人頁，不是本屆競選文宣，依現行做法歸公職政績。"
+      ],
+      "public_note": "",
+      "policy_title": "",
+      "official_topic": "",
+      "official_subtopic": "",
+      "source_outlet": "",
+      "topics": [
+        "文化觀光",
+        "圖書館",
+        "文化場館",
+        "歷史文化"
+      ],
+      "topic_categories": [
+        "文化觀光",
+        "閱讀與圖書館",
+        "文化場館",
+        "文化資產"
+      ],
+      "topic_subcategories": [],
+      "summary": "成立基隆市第二座文化中心。",
+      "policy_argument": "",
+      "concrete_proposals": [
+        "【曠宇天開古道縱走風景區】把( 劉銘傳隧道)，( 獅球嶺砲台) 與( 獅嶺匝雲) 結合，推出用一天去體驗山林古道，山海美食和歷史古蹟的國運美食健康之旅。",
+        "【安樂圖書藝文大樓】成立基隆市第二座文化中心。這將會是一棟嶄新設計的公民生活大樓，結合了圖書、文藝、休閒、學習與服務的社群公共空間。"
+      ],
+      "related_statements": [],
+      "field_sources": {
+        "policy_argument": [
+          {
+            "title": "基隆市議會｜秦鉦議員",
+            "url": "https://www.kmc.gov.tw/index.php/mac/mi/klal/295-klal-07"
+          }
+        ],
+        "concrete_proposals": [
+          {
+            "title": "基隆市議會｜秦鉦議員",
+            "url": "https://www.kmc.gov.tw/index.php/mac/mi/klal/295-klal-07"
+          }
+        ],
+        "related_statements": [
+          {
+            "title": "基隆市議會｜秦鉦議員",
+            "url": "https://www.kmc.gov.tw/index.php/mac/mi/klal/295-klal-07"
+          }
+        ]
+      },
+      "published_date": "",
+      "source_title": "基隆市議會｜秦鉦議員",
+      "source_url": "https://www.kmc.gov.tw/index.php/mac/mi/klal/295-klal-07",
+      "related_sources": [],
+      "source_type": "議會官方網站",
+      "last_verified": "2026-12-23",
+      "proposer_role": "現任議員",
+      "content_nature": "公職政績",
+      "role_evidence": "https://www.kmc.gov.tw/index.php/mac/mi/klal/295-klal-07",
+      "office_category": "民意代表",
+      "current_office": "現任基隆市議員",
+      "corrections": []
+    },
+    {
+      "id": "candidate-bulletin-2026-86e0814f71d72fdd",
+      "city": "嘉義市",
+      "office": "縣市長",
+      "candidate": "王美惠",
+      "party": "民主進步黨",
+      "publish_id": "bulletin-20261117-86e0814f71d72fdd",
+      "review_status": "人工審核",
+      "editor_notes": [
+        "來源頁面沒有發布日期；公報公告日期待查，未以投票日、下載日或PDF建立時間代填。公報政見已與原檔畫面逐字對照；僅移除版面換行與條次，未改原詞。同一原句或段落包含文化及其他領域內容；文化分類僅指相關部分。公報原文即為「幼兒園書館」，疑為「幼兒圖書館」之誤，照原文保留。"
+      ],
+      "public_note": "",
+      "policy_title": "教育扎根・國際接軌",
+      "official_topic": "",
+      "official_subtopic": "",
+      "source_outlet": "",
+      "topics": [
+        "圖書館",
+        "藝文活動"
+      ],
+      "topic_categories": [
+        "閱讀與圖書館",
+        "文化平權與參與"
+      ],
+      "topic_subcategories": [],
+      "summary": "加碼育兒補助與營養午餐經費，增加國中小外語學習能量，補助學童全民英檢報名費，支持青年出國參賽及表演，建置幼兒園書館及社區運動據點。",
+      "policy_argument": "",
+      "concrete_proposals": [
+        "加碼育兒補助與營養午餐經費，增加國中小外語學習能量，補助學童全民英檢報名費，支持青年出國參賽及表演，建置幼兒園書館及社區運動據點。"
+      ],
+      "related_statements": [],
+      "field_sources": {
+        "policy_argument": [
+          {
+            "title": "臺灣省嘉義市第12屆市長選舉選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/嘉義市市長.pdf"
+          }
+        ],
+        "concrete_proposals": [
+          {
+            "title": "臺灣省嘉義市第12屆市長選舉選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/嘉義市市長.pdf"
+          }
+        ],
+        "related_statements": [
+          {
+            "title": "臺灣省嘉義市第12屆市長選舉選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/嘉義市市長.pdf"
+          }
+        ]
+      },
+      "published_date": "",
+      "source_title": "臺灣省嘉義市第12屆市長選舉選舉公報",
+      "source_url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/嘉義市市長.pdf",
+      "related_sources": [],
+      "source_type": "選舉公報",
+      "last_verified": "2026-12-23",
+      "proposer_role": "候選人",
+      "content_nature": "本屆競選政見",
+      "role_evidence": "https://web.cec.gov.tw/central/article/65213",
+      "office_category": "",
+      "current_office": "",
+      "corrections": []
+    },
+    {
+      "id": "candidate-bulletin-2026-612af7cc57b7ad49",
+      "city": "嘉義縣",
+      "office": "縣市長",
+      "candidate": "蔡易餘",
+      "party": "民主進步黨",
+      "publish_id": "bulletin-20261117-612af7cc57b7ad49",
+      "review_status": "人工審核",
+      "editor_notes": [
+        "來源頁面沒有發布日期；公報公告日期待查，未以投票日、下載日或PDF建立時間代填。公報政見已與原檔畫面逐字對照；僅移除版面換行與條次，未改原詞。同一原句或段落包含文化及其他領域內容；文化分類僅指相關部分。"
+      ],
+      "public_note": "",
+      "policy_title": "魅力觀光 » 文化觀光",
+      "official_topic": "",
+      "official_subtopic": "",
+      "source_outlet": "",
+      "topics": [
+        "文化觀光",
+        "原住民族文化"
+      ],
+      "topic_categories": [
+        "文化觀光",
+        "原住民族文化"
+      ],
+      "topic_subcategories": [],
+      "summary": "打造「世界的阿里山」國際品牌，推廣原鄉文化、森鐵區間車、纜車及溫泉，串聯故宮南院、北回歸線、黃金海岸線計畫，發展山海平原多元遊程。推動十八鄉鎮「百村小旅行」，建立數位孿生導覽帶動深度旅遊。",
+      "policy_argument": "",
+      "concrete_proposals": [
+        "打造「世界的阿里山」國際品牌，推廣原鄉文化、森鐵區間車、纜車及溫泉，串聯故宮南院、北回歸線、黃金海岸線計畫，發展山海平原多元遊程。推動十八鄉鎮「百村小旅行」，建立數位孿生導覽帶動深度旅遊。"
+      ],
+      "related_statements": [],
+      "field_sources": {
+        "policy_argument": [
+          {
+            "title": "臺灣省嘉義縣第20屆縣長選舉選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/嘉義縣縣長.pdf"
+          }
+        ],
+        "concrete_proposals": [
+          {
+            "title": "臺灣省嘉義縣第20屆縣長選舉選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/嘉義縣縣長.pdf"
+          }
+        ],
+        "related_statements": [
+          {
+            "title": "臺灣省嘉義縣第20屆縣長選舉選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/嘉義縣縣長.pdf"
+          }
+        ]
+      },
+      "published_date": "",
+      "source_title": "臺灣省嘉義縣第20屆縣長選舉選舉公報",
+      "source_url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/嘉義縣縣長.pdf",
+      "related_sources": [],
+      "source_type": "選舉公報",
+      "last_verified": "2026-12-23",
+      "proposer_role": "候選人",
+      "content_nature": "本屆競選政見",
+      "role_evidence": "https://web.cec.gov.tw/central/article/65213",
+      "office_category": "",
+      "current_office": "",
+      "corrections": []
+    },
+    {
+      "id": "candidate-bulletin-2026-3b1e521b6c229164",
+      "city": "宜蘭縣",
+      "office": "縣市長",
+      "candidate": "林國漳",
+      "party": "民主進步黨",
+      "publish_id": "bulletin-20261117-3b1e521b6c229164",
+      "review_status": "人工審核",
+      "editor_notes": [
+        "來源頁面沒有發布日期；公報公告日期待查，未以投票日、下載日或PDF建立時間代填。公報政見已與原檔畫面逐字對照；僅移除版面換行與條次，未改原詞。同一原句或段落包含文化及其他領域內容；文化分類僅指相關部分。"
+      ],
+      "public_note": "",
+      "policy_title": "",
+      "official_topic": "",
+      "official_subtopic": "",
+      "source_outlet": "",
+      "topics": [
+        "文化資產",
+        "文化教育"
+      ],
+      "topic_categories": [
+        "文化資產",
+        "文化教育"
+      ],
+      "topic_subcategories": [],
+      "summary": "文化治縣：活化文資、強化文化教育，爭取臺灣設計展",
+      "policy_argument": "",
+      "concrete_proposals": [
+        "文化治縣：活化文資、強化文化教育，爭取臺灣設計展"
+      ],
+      "related_statements": [],
+      "field_sources": {
+        "policy_argument": [
+          {
+            "title": "臺灣省宜蘭縣第二十屆縣長選舉 議會第二十一屆議員選舉第一、十一、十二選舉區 選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/宜蘭縣縣長.pdf"
+          }
+        ],
+        "concrete_proposals": [
+          {
+            "title": "臺灣省宜蘭縣第二十屆縣長選舉 議會第二十一屆議員選舉第一、十一、十二選舉區 選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/宜蘭縣縣長.pdf"
+          }
+        ],
+        "related_statements": [
+          {
+            "title": "臺灣省宜蘭縣第二十屆縣長選舉 議會第二十一屆議員選舉第一、十一、十二選舉區 選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/宜蘭縣縣長.pdf"
+          }
+        ]
+      },
+      "published_date": "",
+      "source_title": "臺灣省宜蘭縣第二十屆縣長選舉 議會第二十一屆議員選舉第一、十一、十二選舉區 選舉公報",
+      "source_url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/宜蘭縣縣長.pdf",
+      "related_sources": [],
+      "source_type": "選舉公報",
+      "last_verified": "2026-12-23",
+      "proposer_role": "候選人",
+      "content_nature": "本屆競選政見",
+      "role_evidence": "https://web.cec.gov.tw/central/article/65213",
+      "office_category": "",
+      "current_office": "",
+      "corrections": []
+    },
+    {
+      "id": "candidate-bulletin-2026-1ec8fdde0ec8e62b",
+      "city": "新竹縣",
+      "office": "縣市長",
+      "candidate": "鄭朝方",
+      "party": "民主進步黨",
+      "publish_id": "bulletin-20261117-1ec8fdde0ec8e62b",
+      "review_status": "人工審核",
+      "editor_notes": [
+        "來源頁面沒有發布日期；公報公告日期待查，未以投票日、下載日或PDF建立時間代填。公報政見已與原檔畫面逐字對照；僅移除版面換行與條次，未改原詞。同一原句或段落包含文化及其他領域內容；文化分類僅指相關部分。"
+      ],
+      "public_note": "",
+      "policy_title": "規劃國際級藝術家演出、優質藝文活動與各項專項運動場域",
+      "official_topic": "",
+      "official_subtopic": "",
+      "source_outlet": "",
+      "topics": [
+        "表演藝術",
+        "國際文化交流"
+      ],
+      "topic_categories": [
+        "表演藝術",
+        "國際與兩岸交流"
+      ],
+      "topic_subcategories": [],
+      "summary": "未來將以國際級藝人與團隊，為新竹縣民帶來頂尖的藝術饗宴。",
+      "policy_argument": "",
+      "concrete_proposals": [
+        "未來將以國際級藝人與團隊，為新竹縣民帶來頂尖的藝術饗宴。",
+        "升級13鄉鎮的文化活動，打造專項運動場館，並導入運動美學與風雨球場館，如竹北星際風雨籃球場、匹克球場等等，未來星際系列將在其他12鄉鎮閃耀展開。"
+      ],
+      "related_statements": [],
+      "field_sources": {
+        "policy_argument": [
+          {
+            "title": "臺灣省新竹縣第二十屆縣長選舉選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/新竹縣縣長.pdf"
+          }
+        ],
+        "concrete_proposals": [
+          {
+            "title": "臺灣省新竹縣第二十屆縣長選舉選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/新竹縣縣長.pdf"
+          }
+        ],
+        "related_statements": [
+          {
+            "title": "臺灣省新竹縣第二十屆縣長選舉選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/新竹縣縣長.pdf"
+          }
+        ]
+      },
+      "published_date": "",
+      "source_title": "臺灣省新竹縣第二十屆縣長選舉選舉公報",
+      "source_url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/新竹縣縣長.pdf",
+      "related_sources": [],
+      "source_type": "選舉公報",
+      "last_verified": "2026-12-23",
+      "proposer_role": "候選人",
+      "content_nature": "本屆競選政見",
+      "role_evidence": "https://web.cec.gov.tw/central/article/65213",
+      "office_category": "",
+      "current_office": "",
+      "corrections": []
+    },
+    {
+      "id": "candidate-bulletin-2026-dbf2885df9f4efe7",
+      "city": "臺中市",
+      "office": "縣市長",
+      "candidate": "何欣純",
+      "party": "民主進步黨",
+      "publish_id": "bulletin-20261117-dbf2885df9f4efe7",
+      "review_status": "人工審核",
+      "editor_notes": [
+        "來源頁面沒有發布日期；公報公告日期待查，未以投票日、下載日或PDF建立時間代填。公報政見已與原檔畫面逐字對照；僅移除版面換行與條次，未改原詞。同一原句或段落包含文化及其他領域內容；文化分類僅指相關部分。"
+      ],
+      "public_note": "",
+      "policy_title": "世界舞台，「台中感性」我驕傲",
+      "official_topic": "",
+      "official_subtopic": "",
+      "source_outlet": "",
+      "topics": [
+        "文化觀光",
+        "舊城活化"
+      ],
+      "topic_categories": [
+        "文化觀光",
+        "文化空間與城市再生"
+      ],
+      "topic_subcategories": [],
+      "summary": "串聯台中車站、綠川、柳川、州廳及國漫館，打造中城文化觀光廊帶",
+      "policy_argument": "",
+      "concrete_proposals": [
+        "串聯台中車站、綠川、柳川、州廳及國漫館，打造中城文化觀光廊帶"
+      ],
+      "related_statements": [],
+      "field_sources": {
+        "policy_argument": [
+          {
+            "title": "臺中市第5屆市長 臺中市議會第5屆議員選舉選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/03直轄市長/115年/臺中市市長.pdf"
+          }
+        ],
+        "concrete_proposals": [
+          {
+            "title": "臺中市第5屆市長 臺中市議會第5屆議員選舉選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/03直轄市長/115年/臺中市市長.pdf"
+          }
+        ],
+        "related_statements": [
+          {
+            "title": "臺中市第5屆市長 臺中市議會第5屆議員選舉選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/03直轄市長/115年/臺中市市長.pdf"
+          }
+        ]
+      },
+      "published_date": "",
+      "source_title": "臺中市第5屆市長 臺中市議會第5屆議員選舉選舉公報",
+      "source_url": "https://bulletin.cec.gov.tw/01選舉公報/03直轄市長/115年/臺中市市長.pdf",
+      "related_sources": [],
+      "source_type": "選舉公報",
+      "last_verified": "2026-12-23",
+      "proposer_role": "候選人",
+      "content_nature": "本屆競選政見",
+      "role_evidence": "https://web.cec.gov.tw/central/article/65213",
+      "office_category": "",
+      "current_office": "",
+      "corrections": []
+    },
+    {
+      "id": "candidate-bulletin-2026-ac390e5a4adaf28e",
+      "city": "金門縣",
+      "office": "縣市長",
+      "candidate": "陳玉珍",
+      "party": "中國國民黨",
+      "publish_id": "bulletin-20261117-ac390e5a4adaf28e",
+      "review_status": "人工審核",
+      "editor_notes": [
+        "來源頁面沒有發布日期；公報公告日期待查，未以投票日、下載日或PDF建立時間代填。公報政見已與原檔畫面逐字對照；僅移除版面換行與條次，未改原詞。同一原句或段落包含文化及其他領域內容；文化分類僅指相關部分。"
+      ],
+      "public_note": "",
+      "policy_title": "",
+      "official_topic": "",
+      "official_subtopic": "",
+      "source_outlet": "",
+      "topics": [
+        "文化傳承",
+        "多元語言"
+      ],
+      "topic_categories": [
+        "文化資產",
+        "語言與族群"
+      ],
+      "topic_subcategories": [],
+      "summary": "持續降低師生比、投注更多特殊教育資源，同時重視金門傳統民俗技藝與金門話傳承。",
+      "policy_argument": "",
+      "concrete_proposals": [
+        "持續降低師生比、投注更多特殊教育資源，同時重視金門傳統民俗技藝與金門話傳承。"
+      ],
+      "related_statements": [],
+      "field_sources": {
+        "policy_argument": [
+          {
+            "title": "福建省金門縣第9屆縣長、縣議員選舉 選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/金門縣縣長.pdf"
+          }
+        ],
+        "concrete_proposals": [
+          {
+            "title": "福建省金門縣第9屆縣長、縣議員選舉 選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/金門縣縣長.pdf"
+          }
+        ],
+        "related_statements": [
+          {
+            "title": "福建省金門縣第9屆縣長、縣議員選舉 選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/金門縣縣長.pdf"
+          }
+        ]
+      },
+      "published_date": "",
+      "source_title": "福建省金門縣第9屆縣長、縣議員選舉 選舉公報",
+      "source_url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/金門縣縣長.pdf",
+      "related_sources": [],
+      "source_type": "選舉公報",
+      "last_verified": "2026-12-23",
+      "proposer_role": "候選人",
+      "content_nature": "本屆競選政見",
+      "role_evidence": "https://web.cec.gov.tw/central/article/65213",
+      "office_category": "",
+      "current_office": "",
+      "corrections": []
+    },
+    {
+      "id": "candidate-bulletin-2026-179dbb58b8aa3e9a",
+      "city": "金門縣",
+      "office": "縣市長",
+      "candidate": "陳玉珍",
+      "party": "中國國民黨",
+      "publish_id": "bulletin-20261117-179dbb58b8aa3e9a",
+      "review_status": "人工審核",
+      "editor_notes": [
+        "來源頁面沒有發布日期；公報公告日期待查，未以投票日、下載日或PDF建立時間代填。公報政見已與原檔畫面逐字對照；僅移除版面換行與條次，未改原詞。同一原句或段落包含文化及其他領域內容；文化分類僅指相關部分。"
+      ],
+      "public_note": "",
+      "policy_title": "",
+      "official_topic": "",
+      "official_subtopic": "",
+      "source_outlet": "",
+      "topics": [
+        "表演藝術",
+        "文化觀光"
+      ],
+      "topic_categories": [
+        "表演藝術",
+        "文化觀光"
+      ],
+      "topic_subcategories": [],
+      "summary": "在觀光方面，除既有觀光路線外，玉珍還會打造四季運動觀光品牌及推動追星演唱會觀光及打造夜間觀光場所，讓大家來金門觀光更有趣。",
+      "policy_argument": "",
+      "concrete_proposals": [
+        "在觀光方面，除既有觀光路線外，玉珍還會打造四季運動觀光品牌及推動追星演唱會觀光及打造夜間觀光場所，讓大家來金門觀光更有趣。"
+      ],
+      "related_statements": [],
+      "field_sources": {
+        "policy_argument": [
+          {
+            "title": "福建省金門縣第9屆縣長、縣議員選舉 選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/金門縣縣長.pdf"
+          }
+        ],
+        "concrete_proposals": [
+          {
+            "title": "福建省金門縣第9屆縣長、縣議員選舉 選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/金門縣縣長.pdf"
+          }
+        ],
+        "related_statements": [
+          {
+            "title": "福建省金門縣第9屆縣長、縣議員選舉 選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/金門縣縣長.pdf"
+          }
+        ]
+      },
+      "published_date": "",
+      "source_title": "福建省金門縣第9屆縣長、縣議員選舉 選舉公報",
+      "source_url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/金門縣縣長.pdf",
+      "related_sources": [],
+      "source_type": "選舉公報",
+      "last_verified": "2026-12-23",
+      "proposer_role": "候選人",
+      "content_nature": "本屆競選政見",
+      "role_evidence": "https://web.cec.gov.tw/central/article/65213",
+      "office_category": "",
+      "current_office": "",
+      "corrections": []
+    },
+    {
+      "id": "candidate-bulletin-2026-b4fe343c8a860ad0",
+      "city": "高雄市",
+      "office": "縣市長",
+      "candidate": "賴瑞隆",
+      "party": "民主進步黨",
+      "publish_id": "bulletin-20261117-b4fe343c8a860ad0",
+      "review_status": "人工審核",
+      "editor_notes": [
+        "來源頁面沒有發布日期；公報公告日期待查，未以投票日、下載日或PDF建立時間代填。公報政見已與原檔畫面逐字對照；僅移除版面換行與條次，未改原詞。同一原句或段落包含文化及其他領域內容；文化分類僅指相關部分。"
+      ],
+      "public_note": "",
+      "policy_title": "最友善：宜居樂活高雄",
+      "official_topic": "",
+      "official_subtopic": "",
+      "source_outlet": "",
+      "topics": [
+        "多元文化",
+        "藝文活動"
+      ],
+      "topic_categories": [
+        "語言與族群",
+        "文化平權與參與"
+      ],
+      "topic_subcategories": [],
+      "summary": "雙語教育預算倍增、AI學習、教師國際培力及行政減壓，建構安心校園；發揚台語、客語、眷村、原住民及新住民文化。支持多元藝術創作、體育、動物友善、性別友善；強化偏鄉醫療資源、弱勢照顧、淨零環境、防災韌性，兼顧國際競爭力與城市底蘊。",
+      "policy_argument": "",
+      "concrete_proposals": [
+        "雙語教育預算倍增、AI學習、教師國際培力及行政減壓，建構安心校園；發揚台語、客語、眷村、原住民及新住民文化。支持多元藝術創作、體育、動物友善、性別友善；強化偏鄉醫療資源、弱勢照顧、淨零環境、防災韌性，兼顧國際競爭力與城市底蘊。"
+      ],
+      "related_statements": [],
+      "field_sources": {
+        "policy_argument": [
+          {
+            "title": "高雄市第5屆市長選舉選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/03直轄市長/115年/高雄市市長.pdf"
+          }
+        ],
+        "concrete_proposals": [
+          {
+            "title": "高雄市第5屆市長選舉選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/03直轄市長/115年/高雄市市長.pdf"
+          }
+        ],
+        "related_statements": [
+          {
+            "title": "高雄市第5屆市長選舉選舉公報",
+            "url": "https://bulletin.cec.gov.tw/01選舉公報/03直轄市長/115年/高雄市市長.pdf"
+          }
+        ]
+      },
+      "published_date": "",
+      "source_title": "高雄市第5屆市長選舉選舉公報",
+      "source_url": "https://bulletin.cec.gov.tw/01選舉公報/03直轄市長/115年/高雄市市長.pdf",
+      "related_sources": [],
+      "source_type": "選舉公報",
+      "last_verified": "2026-12-23",
       "proposer_role": "候選人",
       "content_nature": "本屆競選政見",
       "role_evidence": "https://web.cec.gov.tw/central/article/65213",
