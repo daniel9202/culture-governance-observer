@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "last_updated": "2026-12-24",
+  "last_updated": "2026-12-25",
   "checked_on": "2026-12-24",
   "records": {
     "research_metrics": [
@@ -17020,6 +17020,636 @@
         "period": "2024",
         "label": "國家人權博物館業務",
         "value": 7.2,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助經費來源",
+        "metric": "團體及個人",
+        "period": "2011",
+        "label": "公務預算",
+        "value": 1189.98,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助經費來源",
+        "metric": "團體及個人",
+        "period": "2012",
+        "label": "公務預算",
+        "value": 3327.76,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助經費來源",
+        "metric": "團體及個人",
+        "period": "2013",
+        "label": "公務預算",
+        "value": 3845.68,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助經費來源",
+        "metric": "團體及個人",
+        "period": "2014",
+        "label": "公務預算",
+        "value": 3528.56,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助經費來源",
+        "metric": "團體及個人",
+        "period": "2015",
+        "label": "公務預算",
+        "value": 3719.72,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助經費來源",
+        "metric": "團體及個人",
+        "period": "2016",
+        "label": "公務預算",
+        "value": 5275.7,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助經費來源",
+        "metric": "團體及個人",
+        "period": "2017",
+        "label": "公務預算",
+        "value": 5562.31,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助經費來源",
+        "metric": "團體及個人",
+        "period": "2018",
+        "label": "公務預算",
+        "value": 5977.67,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助經費來源",
+        "metric": "團體及個人",
+        "period": "2018",
+        "label": "前瞻基礎建設",
+        "value": 868.11,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助經費來源",
+        "metric": "團體及個人",
+        "period": "2019",
+        "label": "公務預算",
+        "value": 6814.25,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助經費來源",
+        "metric": "團體及個人",
+        "period": "2019",
+        "label": "前瞻基礎建設",
+        "value": 602.06,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助經費來源",
+        "metric": "團體及個人",
+        "period": "2020",
+        "label": "公務預算",
+        "value": 8904.12,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助經費來源",
+        "metric": "團體及個人",
+        "period": "2020",
+        "label": "前瞻基礎建設",
+        "value": 1345.23,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助經費來源",
+        "metric": "團體及個人",
+        "period": "2020",
+        "label": "紓困振興",
+        "value": 3071.35,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助經費來源",
+        "metric": "團體及個人",
+        "period": "2021",
+        "label": "公務預算",
+        "value": 3764.31,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助經費來源",
+        "metric": "團體及個人",
+        "period": "2021",
+        "label": "前瞻基礎建設",
+        "value": 420.4,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助經費來源",
+        "metric": "團體及個人",
+        "period": "2021",
+        "label": "紓困振興",
+        "value": 2127.39,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助經費來源",
+        "metric": "團體及個人",
+        "period": "2022",
+        "label": "公務預算",
+        "value": 4997.95,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助經費來源",
+        "metric": "團體及個人",
+        "period": "2022",
+        "label": "前瞻基礎建設",
+        "value": 483.77,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助經費來源",
+        "metric": "團體及個人",
+        "period": "2022",
+        "label": "紓困振興",
+        "value": 264.87,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助經費來源",
+        "metric": "團體及個人",
+        "period": "2023",
+        "label": "公務預算",
+        "value": 6734.96,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助經費來源",
+        "metric": "團體及個人",
+        "period": "2023",
+        "label": "前瞻基礎建設",
+        "value": 625.51,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助經費來源",
+        "metric": "團體及個人",
+        "period": "2023",
+        "label": "紓困振興",
+        "value": 1307.62,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助經費來源",
+        "metric": "團體及個人",
+        "period": "2024",
+        "label": "公務預算",
+        "value": 13344.74,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助經費來源",
+        "metric": "團體及個人",
+        "period": "2024",
+        "label": "前瞻基礎建設",
+        "value": 394.88,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助經費來源",
+        "metric": "團體及個人",
+        "period": "2024",
+        "label": "紓困振興",
+        "value": 95.33,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助經費來源",
+        "metric": "縣市政府",
+        "period": "2011",
+        "label": "公務預算",
+        "value": 2531.31,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助經費來源",
+        "metric": "縣市政府",
+        "period": "2012",
+        "label": "公務預算",
+        "value": 1005.65,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助經費來源",
+        "metric": "縣市政府",
+        "period": "2013",
+        "label": "公務預算",
+        "value": 1770.51,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助經費來源",
+        "metric": "縣市政府",
+        "period": "2014",
+        "label": "公務預算",
+        "value": 1914.57,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助經費來源",
+        "metric": "縣市政府",
+        "period": "2015",
+        "label": "公務預算",
+        "value": 1569.09,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助經費來源",
+        "metric": "縣市政府",
+        "period": "2016",
+        "label": "公務預算",
+        "value": 1059.68,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助經費來源",
+        "metric": "縣市政府",
+        "period": "2017",
+        "label": "公務預算",
+        "value": 1863.41,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助經費來源",
+        "metric": "縣市政府",
+        "period": "2018",
+        "label": "公務預算",
+        "value": 1500.8,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助經費來源",
+        "metric": "縣市政府",
+        "period": "2018",
+        "label": "前瞻基礎建設",
+        "value": 2013.66,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助經費來源",
+        "metric": "縣市政府",
+        "period": "2019",
+        "label": "公務預算",
+        "value": 857.18,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助經費來源",
+        "metric": "縣市政府",
+        "period": "2019",
+        "label": "前瞻基礎建設",
+        "value": 3528.52,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助經費來源",
+        "metric": "縣市政府",
+        "period": "2020",
+        "label": "公務預算",
+        "value": 1687.35,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助經費來源",
+        "metric": "縣市政府",
+        "period": "2020",
+        "label": "前瞻基礎建設",
+        "value": 3885.83,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助經費來源",
+        "metric": "縣市政府",
+        "period": "2021",
+        "label": "公務預算",
+        "value": 1291.59,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助經費來源",
+        "metric": "縣市政府",
+        "period": "2021",
+        "label": "前瞻基礎建設",
+        "value": 1843.47,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助經費來源",
+        "metric": "縣市政府",
+        "period": "2021",
+        "label": "紓困振興",
+        "value": 27.3,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助經費來源",
+        "metric": "縣市政府",
+        "period": "2022",
+        "label": "公務預算",
+        "value": 823.69,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助經費來源",
+        "metric": "縣市政府",
+        "period": "2022",
+        "label": "前瞻基礎建設",
+        "value": 2557.75,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助經費來源",
+        "metric": "縣市政府",
+        "period": "2023",
+        "label": "公務預算",
+        "value": 5563.63,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助經費來源",
+        "metric": "縣市政府",
+        "period": "2023",
+        "label": "前瞻基礎建設",
+        "value": 950.2,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助經費來源",
+        "metric": "縣市政府",
+        "period": "2024",
+        "label": "公務預算",
+        "value": 1611.48,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助經費來源",
+        "metric": "縣市政府",
+        "period": "2024",
+        "label": "前瞻基礎建設",
+        "value": 199.77,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助經費來源",
+        "metric": "縣市政府",
+        "period": "2024",
+        "label": "紓困振興",
+        "value": 20.0,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助縣市政府",
+        "metric": "補助金額",
+        "period": "2013",
+        "label": "人文及文學發展業務",
+        "value": 6.62,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助縣市政府",
+        "metric": "補助金額",
+        "period": "2013",
+        "label": "文化交流業務",
+        "value": 2.82,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助縣市政府",
+        "metric": "補助金額",
+        "period": "2013",
+        "label": "文化設施規劃與設置",
+        "value": 842.0,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助縣市政府",
+        "metric": "補助金額",
+        "period": "2013",
+        "label": "文化創意產業發展計畫",
+        "value": 29.15,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助縣市政府",
+        "metric": "補助金額",
+        "period": "2013",
+        "label": "文化資產業務",
+        "value": 384.78,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助縣市政府",
+        "metric": "補助金額",
+        "period": "2013",
+        "label": "社區營造業務",
+        "value": 402.23,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助縣市政府",
+        "metric": "補助金額",
+        "period": "2013",
+        "label": "博物館業務之推展",
+        "value": 2.9,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助縣市政府",
+        "metric": "補助金額",
+        "period": "2013",
+        "label": "視覺及表演藝術之策劃與發展",
+        "value": 100.01,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助縣市政府",
+        "metric": "補助金額",
+        "period": "2012",
+        "label": "人文及文學發展業務",
+        "value": 8.87,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助縣市政府",
+        "metric": "補助金額",
+        "period": "2012",
+        "label": "文化交流業務",
+        "value": 0.3,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助縣市政府",
+        "metric": "補助金額",
+        "period": "2012",
+        "label": "文化設施規劃與設置",
+        "value": 146.0,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助縣市政府",
+        "metric": "補助金額",
+        "period": "2012",
+        "label": "文化創意產業發展計畫",
+        "value": 21.13,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助縣市政府",
+        "metric": "補助金額",
+        "period": "2012",
+        "label": "文化資產業務",
+        "value": 301.96,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助縣市政府",
+        "metric": "補助金額",
+        "period": "2012",
+        "label": "社區營造業務",
+        "value": 361.69,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助縣市政府",
+        "metric": "補助金額",
+        "period": "2012",
+        "label": "視覺及表演藝術之策劃與發展",
+        "value": 165.7,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助縣市政府",
+        "metric": "補助金額",
+        "period": "2011",
+        "label": "文化交流業務",
+        "value": 2.5,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助縣市政府",
+        "metric": "補助金額",
+        "period": "2011",
+        "label": "文化設施規劃與設置",
+        "value": 1273.5,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助縣市政府",
+        "metric": "補助金額",
+        "period": "2011",
+        "label": "文化創意產業發展計畫",
+        "value": 14.43,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助縣市政府",
+        "metric": "補助金額",
+        "period": "2011",
+        "label": "文化資產業務",
+        "value": 300.34,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助縣市政府",
+        "metric": "補助金額",
+        "period": "2011",
+        "label": "社區營造業務",
+        "value": 392.16,
+        "unit": "百萬元",
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
+      },
+      {
+        "series": "公款補助縣市政府",
+        "metric": "補助金額",
+        "period": "2011",
+        "label": "視覺及表演藝術之策劃與發展",
+        "value": 548.38,
         "unit": "百萬元",
         "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=8"
       }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "last_updated": "2026-12-24",
+  "last_updated": "2026-12-25",
   "checked_on": "2026-12-24",
   "records": {
     "budget_books": [
@@ -4051,6 +4051,303 @@
         "sha256": "2a3165d04b268d2dc418ec646ec45a9934b33fd553c128725b4bc52a6e82c812",
         "source_url": "https://www.boch.gov.tw/home/zh-tw/informationlist_246",
         "file_url": "https://themefile.culture.tw/file/2026-11-03/14ced382-752c-4a97-89ab-a387242ab133/115%E5%B9%B4%E5%BA%A6%E6%96%87%E5%8C%96%E9%83%A8%E6%96%87%E5%8C%96%E8%B3%87%E7%94%A2%E5%B1%80%E5%96%AE%E4%BD%8D%E9%A0%90%E7%AE%97(PDF).pdf"
+      },
+      {
+        "book_id": "4ea24bdd49a19fc3",
+        "category": "所屬機關",
+        "agency": "國立傳統藝術中心",
+        "year": "2014",
+        "document": "單位預算",
+        "pages": "93",
+        "sha256": "4ea24bdd49a19fc32d76550c07906ed46b1aaf70a569716ea6c63e3be006e19e",
+        "source_url": "https://www.ncfta.gov.tw/News_Content.aspx?n=1732&s=69218",
+        "file_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/ncftahistory/ncfta_ce/O_budget/740257181545_A.pdf"
+      },
+      {
+        "book_id": "15a4f2b9ef64c656",
+        "category": "所屬機關",
+        "agency": "國立臺灣史前文化博物館",
+        "year": "2014",
+        "document": "單位預算",
+        "pages": "75",
+        "sha256": "15a4f2b9ef64c656bfe1c00ad8205ebc05c1cbeab6f6bf9b527764da09403a5f",
+        "source_url": "https://www.nmp.gov.tw/News_Content.aspx?n=2115&s=71869",
+        "file_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL25tcGhpc3RvcnkvZGQxN2MyMDEtNDZhNy00ZjAyLWEyYjQtZWJmZGIzMjA0OWFjLnBkZg%3d%3d&n=MTAz5bm05bqm5rOV5a6a6aCQ566XLnBkZg%3d%3d"
+      },
+      {
+        "book_id": "cc4b2254cd14b355",
+        "category": "所屬機關",
+        "agency": "國立臺灣史前文化博物館",
+        "year": "2015",
+        "document": "單位預算",
+        "pages": "83",
+        "sha256": "cc4b2254cd14b355a4b556060af88b6358d5e89cd8fa95e7a4ebbcc996e39b32",
+        "source_url": "https://www.nmp.gov.tw/News_Content.aspx?n=2115&s=71871",
+        "file_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL25tcGhpc3RvcnkvYzk1MzdiNTktZDIxNi00NWJmLTgzMGUtNjRmYTZhYzM2OWI0LnBkZg%3d%3d&n=MTA05bm05bqm5rOV5a6a6aCQ566XLnBkZg%3d%3d"
+      },
+      {
+        "book_id": "4b2699709fbcfd70",
+        "category": "所屬機關",
+        "agency": "國立臺灣美術館及所屬",
+        "year": "2014",
+        "document": "單位預算",
+        "pages": "109",
+        "sha256": "4b2699709fbcfd706095fe573f96c2426ed57c69876b7bac58f9e48d1af1ea59",
+        "source_url": "https://www.ntmofa.gov.tw/News_Content.aspx?n=1408&s=67212",
+        "file_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMTgwMy9iYjJiMjc4OS0wZmM2LTQ5YzItODhiNC0wNGM0Y2Q1NTZhN2YucGRm&n=MTAz5bm05bqm5ZyL576O6aSo5Y%2bK5omA5bGs5Zau5L2N6aCQ566XLnBkZg%3d%3d"
+      },
+      {
+        "book_id": "2b32b07a4ef54731",
+        "category": "所屬機關",
+        "agency": "國立臺灣美術館及所屬",
+        "year": "2015",
+        "document": "單位預算",
+        "pages": "184",
+        "sha256": "2b32b07a4ef54731371795565a2093f735daba36ebf0526e43ef227e356f3335",
+        "source_url": "https://www.ntmofa.gov.tw/News_Content.aspx?n=1408&s=67212",
+        "file_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMTgwMy82ZDc1OWVkOS1jZjY0LTQ0OGYtYjZmNC05NTVlZThhNWQ0OTYucGRm&n=MTA05bm05bqm5ZyL576O6aSo5Y%2bK5omA5bGs5Zau5L2N6aCQ566XLnBkZg%3d%3d"
+      },
+      {
+        "book_id": "c114f05d351ba096",
+        "category": "所屬機關",
+        "agency": "國立臺灣工藝研究發展中心",
+        "year": "2014",
+        "document": "單位預算",
+        "pages": "81",
+        "sha256": "c114f05d351ba096064acff456003af9056343b4aca64ff323cedbfc7a544d0f",
+        "source_url": "http://www.ntcri.gov.tw/home/zh-tw/informationlist_6/7422148",
+        "file_url": "https://tcdbdata.ntcri.gov.tw/upload/file/2023-11-02/b1f2b91c-9974-410b-a803-37aefc2c6e0d/103%E5%B9%B4%E5%BA%A6%E6%B3%95%E5%AE%9A%E9%A0%90%E7%AE%97%E6%9B%B8.pdf"
+      },
+      {
+        "book_id": "67783584517f6a86",
+        "category": "所屬機關",
+        "agency": "國立臺灣工藝研究發展中心",
+        "year": "2015",
+        "document": "單位預算",
+        "pages": "85",
+        "sha256": "67783584517f6a86d4e5ca594c80b05bad7cce4d2fead16de5ab78d6c445fd2a",
+        "source_url": "http://www.ntcri.gov.tw/home/zh-tw/informationlist_6/7422152",
+        "file_url": "https://tcdbdata.ntcri.gov.tw/upload/file/2023-11-02/d79ef2da-63fc-4597-9487-0684c17ea4a9/104%E5%B9%B4%E5%BA%A6%E6%B3%95%E5%AE%9A%E9%A0%90%E6%9B%B8%E7%AE%97.pdf"
+      },
+      {
+        "book_id": "a878062058efa25a",
+        "category": "所屬機關",
+        "agency": "文化部影視及流行音樂產業局",
+        "year": "2014",
+        "document": "單位預算",
+        "pages": "99",
+        "sha256": "a878062058efa25af19c989d4ed2d245bc0ab89cd3f72127217be4aa9750d6ee",
+        "source_url": "https://www.bamid.gov.tw/News_Content.aspx?n=3660&s=125242",
+        "file_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNTEwL3JlbGZpbGUvMTMwMjAvMTI1MjQyLzRkZGU2NmMxLWE0ZjctNDRjNy04NGQ5LWE5YTMzNjlhY2VlMS5wZGY%3d&n=MTAz5bm05bqm5paH5YyW6YOo5b2x6KaW5Y%2bK5rWB6KGM6Z%2bz5qiC55Si5qWt5bGA5Zau5L2N6aCQ566XKOazleWumumgkOeulykucGRm"
+      },
+      {
+        "book_id": "786fe1f45c5f8b7f",
+        "category": "所屬機關",
+        "agency": "文化部影視及流行音樂產業局",
+        "year": "2015",
+        "document": "單位預算",
+        "pages": "110",
+        "sha256": "786fe1f45c5f8b7fd316bbeb8e4741b92c6a31ae7e91c5dbaa82f5aae5469cba",
+        "source_url": "https://www.bamid.gov.tw/News_Content.aspx?n=3660&s=125198",
+        "file_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/contenthistory/592136426.pdf"
+      },
+      {
+        "book_id": "95d1cde734e5e35f",
+        "category": "單位預算",
+        "agency": "文化部",
+        "year": "2014",
+        "document": "單位預算",
+        "pages": "251",
+        "sha256": "95d1cde734e5e35fe3903f2315e4f616f7e64086cd6838afe16afb7abbdbae9f",
+        "source_url": "https://www.moc.gov.tw/News.aspx?n=143",
+        "file_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL21vY2hpc3RvcnkvY2NhSW1hZ2VzL2FkbWluc3RyYXRpb24vMjkxLzIwMTQwMzA1LWIucGRm&n=MjAxNDAzMDUtYi5wZGY%3d&icon=.pdf"
+      },
+      {
+        "book_id": "4268ed13350e17d4",
+        "category": "單位預算",
+        "agency": "文化部",
+        "year": "2015",
+        "document": "單位預算",
+        "pages": "316",
+        "sha256": "4268ed13350e17d489a74f143c357373090baac6aab5ab0c7b276702e1bf1ce7",
+        "source_url": "https://www.moc.gov.tw/News_Content.aspx?n=143&s=3393",
+        "file_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/mochistory/images/accounting/2015/20150306-1.pdf"
+      },
+      {
+        "book_id": "8865c460418419ab",
+        "category": "所屬機關",
+        "agency": "文化資產局",
+        "year": "2014",
+        "document": "單位預算",
+        "pages": "104",
+        "sha256": "8865c460418419ab03fb8d7ee1ac5668f0817f449b9eb1959d74575b42369df9",
+        "source_url": "https://www.boch.gov.tw/home/zh-tw/informationlist_246/81494",
+        "file_url": "https://themefile.culture.tw/file/2021-12-01/c5d091dc-b580-4cb1-88c6-f1b2ad66c4f7/103%E5%B9%B4%E5%BA%A6%E6%9C%AC%E5%B1%80%E5%96%AE%E4%BD%8D%E9%A0%90%E7%AE%97.pdf"
+      },
+      {
+        "book_id": "e78247aa56649375",
+        "category": "所屬機關",
+        "agency": "文化資產局",
+        "year": "2015",
+        "document": "單位預算",
+        "pages": "113",
+        "sha256": "e78247aa566493751f26e21de78804d3fe634b0375253fe9199870ac6bfb303e",
+        "source_url": "https://www.boch.gov.tw/home/zh-tw/informationlist_246/81479",
+        "file_url": "https://themefile.culture.tw/file/2021-12-01/456548f2-daef-4138-b07d-fa61ea9f6aee/104%E5%B9%B4%E5%BA%A6%E6%9C%AC%E5%B1%80%E5%96%AE%E4%BD%8D%E9%A0%90%E7%AE%97.pdf"
+      },
+      {
+        "book_id": "8e0b174445cc401b",
+        "category": "所屬機關",
+        "agency": "國立臺灣博物館",
+        "year": "2014",
+        "document": "單位預算",
+        "pages": "74",
+        "sha256": "8e0b174445cc401bbc2277676f9340411ece653df71c7f3c4c273a5abae8924f",
+        "source_url": "https://www.ntm.gov.tw/News.aspx?n=9907",
+        "file_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/ntmhistory/9d260329-a81f-4f76-8a00-aada572e1442.pdf"
+      },
+      {
+        "book_id": "f3591a9bae4ada93",
+        "category": "單位預算",
+        "agency": "文化部",
+        "year": "2013",
+        "document": "單位預算",
+        "pages": "237",
+        "sha256": "f3591a9bae4ada9351174fa15839dc7fc54e62c49a856306d81531066383a77a",
+        "source_url": "https://www.moc.gov.tw/News.aspx?n=143",
+        "file_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL21vY2hpc3RvcnkvY2NhSW1hZ2VzL2FkbWluc3RyYXRpb24vMC8yMDEzMDMwNS1iLnBkZg%3d%3d&n=MjAxMzAzMDUtYi5wZGY%3d&icon=.pdf"
+      },
+      {
+        "book_id": "91af8f6798183951",
+        "category": "所屬機關",
+        "agency": "文化部影視及流行音樂產業局",
+        "year": "2013",
+        "document": "單位預算",
+        "pages": "86",
+        "sha256": "91af8f679818395112a789aa9bb23acc3abf0e248ebe06e30a256c2e336ac259",
+        "source_url": "https://www.bamid.gov.tw/News_Content.aspx?n=3660&s=125241",
+        "file_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNTEwL3JlbGZpbGUvMTMwMjAvMTI1MjQxL2NiNTU0ZmNhLWFiN2EtNDA0ZC1iZTdjLTZmZDgzOTFhYjA3ZS5wZGY%3d&n=MTAy5bm05bqm5paH5YyW6YOo5b2x6KaW5Y%2bK5rWB6KGM6Z%2bz5qiC55Si5qWt5bGA5Zau5L2N6aCQ566XKOazleWumumgkOeulykucGRm"
+      },
+      {
+        "book_id": "8a23c838932a0abe",
+        "category": "所屬機關",
+        "agency": "國立臺灣美術館及所屬",
+        "year": "2013",
+        "document": "單位預算",
+        "pages": "183",
+        "sha256": "8a23c838932a0abe964cd334f9509d7f63255b241c3a625c50d753b4a5d27cb5",
+        "source_url": "https://www.ntmofa.gov.tw/News_Content.aspx?n=1408&s=67212",
+        "file_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMTgwMy9mZWQ2Yjk1ZC0wM2RhLTRmZTUtOTNhNC02NWE2MDhlMGVhN2UucGRm&n=MTAy5bm05bqm5ZyL576O6aSo5Y%2bK5omA5bGs5Zau5L2N6aCQ566XLnBkZg%3d%3d"
+      },
+      {
+        "book_id": "dacc799d53375c55",
+        "category": "所屬機關",
+        "agency": "國立臺灣博物館",
+        "year": "2013",
+        "document": "單位預算",
+        "pages": "70",
+        "sha256": "dacc799d53375c55c2648a6aada6ff3ac3f6a884492a5982f51b9ed0cf9fa8ab",
+        "source_url": "https://www.ntm.gov.tw/News.aspx?n=9907",
+        "file_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/ntmhistory/b93daea2-dbc2-455e-b35b-4306a5a1dd77.pdf"
+      },
+      {
+        "book_id": "f02ea06e229b17ae",
+        "category": "所屬機關",
+        "agency": "國立臺灣史前文化博物館",
+        "year": "2013",
+        "document": "單位預算",
+        "pages": "100",
+        "sha256": "f02ea06e229b17ae8fc0cc14e39b8a034d929ae8f3d953d00b1f6f45152fdc09",
+        "source_url": "https://www.nmp.gov.tw/News_Content.aspx?n=2115&s=71867",
+        "file_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL25tcGhpc3RvcnkvYmNjMTdkNDMtMjJlMC00Mjk1LTg1MjMtMWQyZWVkMjE1ZTFkLnBkZg%3d%3d&n=MTAy5bm05bqm5rOV5a6a6aCQ566XLnBkZg%3d%3d"
+      },
+      {
+        "book_id": "804a3077986079ce",
+        "category": "所屬機關",
+        "agency": "國立臺灣工藝研究發展中心",
+        "year": "2013",
+        "document": "單位預算",
+        "pages": "93",
+        "sha256": "804a3077986079cef39308fa15706de4266bf3d8193b374947f40e02721bc090",
+        "source_url": "http://www.ntcri.gov.tw/home/zh-tw/informationlist_6/7422147",
+        "file_url": "https://tcdbdata.ntcri.gov.tw/upload/file/2023-11-02/05ee858e-fe34-45ca-9db2-06fc61b04b17/102%E5%B9%B4%E5%BA%A6%E6%B3%95%E5%AE%9A%E9%A0%90%E7%AE%97.pdf"
+      },
+      {
+        "book_id": "5204d4ed112b600c",
+        "category": "所屬機關",
+        "agency": "國立傳統藝術中心",
+        "year": "2013",
+        "document": "單位預算",
+        "pages": "73",
+        "sha256": "5204d4ed112b600cc99cad7a25a5114a7e28fbd6d322b537a5952a90e56c159c",
+        "source_url": "https://www.ncfta.gov.tw/News_Content.aspx?n=1732&s=69214",
+        "file_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/ncftahistory/ncfta_ce/O_budget/56066614257_A.pdf"
+      },
+      {
+        "book_id": "2ecddb238fd05639",
+        "category": "所屬機關",
+        "agency": "國立傳統藝術中心",
+        "year": "2015",
+        "document": "單位預算",
+        "pages": "98",
+        "sha256": "2ecddb238fd056399ab24063ca42067022ac091f1a23e0638c799fd723e55ffe",
+        "source_url": "https://www.ncfta.gov.tw/News_Content.aspx?n=1732&s=69222",
+        "file_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/ncftahistory/ncfta_ce/O_budget/12645594637_A.pdf"
+      },
+      {
+        "book_id": "27eb85cf55dcf54a",
+        "category": "所屬機關",
+        "agency": "文化資產局",
+        "year": "2013",
+        "document": "單位預算",
+        "pages": "45",
+        "sha256": "27eb85cf55dcf54ad1039d1de343f2db12b2d650356aa48be14c6ed7cb069d5a",
+        "source_url": "https://www.boch.gov.tw/home/zh-tw/informationlist_246/81497",
+        "file_url": "https://themefile.culture.tw/file/2021-12-01/8d8e5c31-a141-4704-9da4-cbf3c1feaa67/102%E5%B9%B4%E5%BA%A6%E6%9C%AC%E5%B1%80%E5%96%AE%E4%BD%8D%E9%A0%90%E7%AE%97(%E4%B8%8B).pdf"
+      },
+      {
+        "book_id": "cf13ecaa5a5b1443",
+        "category": "所屬機關",
+        "agency": "國立臺灣博物館",
+        "year": "2015",
+        "document": "單位預算",
+        "pages": "14",
+        "sha256": "cf13ecaa5a5b14438aa84c4ddcc4d845812dde4fbc03aa4f48b4d5b3f4391ed1",
+        "source_url": "https://www.ntm.gov.tw/News.aspx?n=9907",
+        "file_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/ntmhistory/0237133d-a580-49e8-8d4f-5766eccc878c.pdf"
+      },
+      {
+        "book_id": "a3dc6a984a75847f",
+        "category": "基金",
+        "agency": "文化發展基金",
+        "year": "2023",
+        "document": "決算",
+        "pages": "40",
+        "sha256": "a3dc6a984a75847fdfbe3395522a41422a21635a13b23c045c1b360b1fec4436",
+        "source_url": "https://www.moc.gov.tw/News_Content.aspx?n=143&s=202130",
+        "file_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/202130/7da3f897-63ce-4dc8-a78e-8ddedf7148ed.pdf"
+      },
+      {
+        "book_id": "c00386c92922018c",
+        "category": "基金",
+        "agency": "文化發展基金",
+        "year": "2024",
+        "document": "決算",
+        "pages": "40",
+        "sha256": "c00386c92922018c40899bebe1aaa50f545de1dc2b2e8ce167cc12e28393e98c",
+        "source_url": "https://www.moc.gov.tw/News_Content.aspx?n=143&s=232872",
+        "file_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/232872/74be240d-41ed-4712-a18c-c2b1ceb4e041.pdf"
+      },
+      {
+        "book_id": "eac3fca6ac37bff8",
+        "category": "基金",
+        "agency": "文化發展基金",
+        "year": "2025",
+        "document": "決算",
+        "pages": "39",
+        "sha256": "eac3fca6ac37bff89706eb04040126f9b31d98f652d4b5d247378ef14a2fa37c",
+        "source_url": "https://www.moc.gov.tw/News_Content.aspx?n=143&s=250893",
+        "file_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/250893/42ae64d8-504b-4e8b-a605-0446dac83d5f.pdf"
       }
     ],
     "institution_amounts": [

@@ -719,7 +719,7 @@ export async function find(host, db, reports, regions, load) {
         items.push({ cat, title, url, data: [cat, title, ...extra] });
       for (const [id, title] of Object.entries({
         central: "中央文化政策 統計",
-        policy: "中央文化政策 政策內容 施政計畫 白皮書",
+        policy: "中央文化政策 政策內容 施政計畫 文化發展基金",
         local: "地方文化政策與縣市地圖",
         "central-0": "中央文化預決算 年度趨勢",
         "central-2": "中央補助與地方配合款",
@@ -729,6 +729,9 @@ export async function find(host, db, reports, regions, load) {
         "local-5": "文化資產",
         institutions: "文化部與所屬機構預算 行政法人 基金會 預算書",
         subsidy: "中央補助 歷年補助 社區營造 地方文化館 地方配合款",
+        grants: "文化部捐補助款對象分析 縣市政府 行政法人 財團法人 補助對象 公視 國藝會 文策院 表演藝術中心 中央社 央廣 特別預算 前瞻",
+        fund: "文化發展基金 公共藝術 購藏 財源 用途",
+        whitepaper: "2018 文化政策白皮書 落實情形 追蹤",
         household: "家庭文化支出 文化消費 休閒 教育 書報雜誌 旅遊",
         employment: "文化就業 就業人數 出版 表演 設計 影視 產業",
         creative: "文創產業統計 營業額 家數 內銷 外銷 GDP",
@@ -745,7 +748,7 @@ export async function find(host, db, reports, regions, load) {
         "reports-4": "民眾文化參與及消費調查",
         journal: "CPME 學術研究",
         election: "大選政見追蹤",
-        meetings: "全國文化會議",
+        meetings: "全國文化會議 文化政策白皮書",
         conference: "全國文化會議 實錄 手冊 文件",
       }))
         add("主題", title, "#" + id);

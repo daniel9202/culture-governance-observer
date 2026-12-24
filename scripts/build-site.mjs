@@ -1,4 +1,5 @@
-import { cpSync, existsSync, mkdirSync, readdirSync, rmSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 
@@ -43,7 +44,7 @@ const siteFiles = [
   "regions.js", "region.html", "region.js", "candidate.html", "candidate.js",
 ];
 const dataFiles = [
-  "central_finance.json", "policy_reports.json", "research.json", "observatory.json", "central_plan.json", "conference_issues.json",
+  "central_finance.json", "policy_reports.json", "research.json", "observatory.json", "central_plan.json", "subsidy.json", "conference_issues.json",
   "candidates.json", "shared_policy_groups.json", "civic_policy_calls.json", "governments.json",
   "local_cultural_issues.json", "pledge_fulfillment.json", "region_metrics.json", "registered_candidates.json", "election_districts.json", "party_colors.json",
 ];
@@ -53,5 +54,19 @@ for (const file of dataFiles) cpSync(resolve(root, "data", file), resolve(dist, 
 // 號次資料由資料端產生；還沒有檔案時前台只是不顯示號次，建置不該失敗。
 if (existsSync(resolve(root, "data", "ballot_numbers.json"))) cpSync(resolve(root, "data", "ballot_numbers.json"), resolve(dist, "data", "ballot_numbers.json"));
 cpSync(resolve(root, "data", "election_results.json"), resolve(dist, "data", "election_results.json"));
+
+// 依檔案內容換掉 dist 裡的 ?v=，資料或程式一改，訪客就會拿到新檔；原始檔的版本號不用手動改。
+const pages = readdirSync(dist).filter(file => /\.(js|html|css)$/.test(file));
+const hash = file => createHash("sha256").update(readFileSync(resolve(dist, file))).digest("hex").slice(0, 10);
+const link = /((?:data\/)?[\w-]+\.(?:js|css|json))\?v=[\w.-]+/g;
+for (let round = 0, changed = true; changed; round++) {
+  if (round > 20) throw new Error("版本號無法穩定，檔案可能互相引用");
+  changed = false;
+  for (const page of pages) {
+    const path = resolve(dist, page), before = readFileSync(path, "utf8");
+    const after = before.replace(link, (all, file) => existsSync(resolve(dist, file)) ? `${file}?v=${hash(file)}` : all);
+    if (after !== before) { writeFileSync(path, after); changed = true; }
+  }
+}
 
 console.log("site build passed");

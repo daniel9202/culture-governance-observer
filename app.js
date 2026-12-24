@@ -7,8 +7,8 @@ import {
   params,
   remember,
   study,
-} from "./explore.js?v=20261224-20";
-import { observatoryData, observe, sections } from "./observatory.js?v=20261224-20";
+} from "./explore.js?v=20261225-1";
+import { observatoryData, observe, sections } from "./observatory.js?v=20261225-1";
 function countyMap(g) {
   let lines = "",
     shapes = "",
@@ -113,7 +113,7 @@ async function start() {
       "data/governments.json",
       "data/region_metrics.json",
       "map-geometry.json",
-      "data/research.json?v=20261224-1",
+      "data/research.json?v=20261224-2",
     ].map(loadJson),
   );
   const db = research.records;
@@ -782,18 +782,18 @@ async function start() {
   const openData = [
     ["中央文化財政", "文化支出與總預算的比較", reading("占總預算", yr.map((y, i) => [y, (central[i][0] / central[i][2]) * 100]), "%", 2, "百分點"), [["", "central-0"]]],
     ["文化部與所屬機構預算", "各機關歲出與歷年預算書，2026 年含改列的地方補助", "", [["", "institutions"]]],
-    ["中央補助", "", reading("社造與地方館補助", granted, "億元", 2, "", true), [["歷年補助", "subsidy"], ["各縣市比較", "central-2"]]],
+    ["中央補助", "", reading("社造與地方館補助", granted, "億元", 2, "", true), [["補助對象", "grants"], ["歷年補助", "subsidy"], ["各縣市比較", "central-2"]]],
     ["文化參與", "", reading("參觀博物館", museum, "%", 1, "百分點"), [["參與率調查", "reports-4"], ["參與頻率", "frequency"]]],
     ["文化消費", "", reading("文化幣領取率", coin, "%", 1, "百分點"), [["文化幣", "reports-1"], ["文化內容消費", "reports-2"], ["家庭文化支出", "household"]]],
     ["文化產業與就業", "", reading("文化就業", jobs, "萬人", 1, "", true), [["文化就業", "employment"], ["文創產業統計", "creative"], ["文創產業年報", "reports-3"]]],
   ];
-  const hubPages = { central: "統計", policy: "政策內容", meetings: "全國文化會議" };
+  const hubPages = { central: "統計", policy: "政策內容", meetings: "會議與白皮書" };
   const policyTexts = [
-    ["施政計畫的變化", "比較文化部每年的施政目標，看哪些議題上升、哪些下降", "2013–2027 年", [["", "plans"]]],
-    ["白皮書落實情形", "文化部公布的文化政策白皮書執行情形", "2022 年", [["", "whitepaper"]]],
+    ["施政計畫的變化", "比較文化部每年的施政目標，看哪些議題上升、哪些下降", "2012–2027 年", [["", "plans"]]],
+    ["文化發展基金", "基金的沿革、財源、用途與歷年收支", "2023 年起", [["", "fund"]]],
   ];
   const meetingTexts = [
-    ["建議與回應", "對照會議上的提問、建議與政府答覆", "2021–2022、2026 年", [["", "tracking"]]],
+    ["會議與白皮書追蹤", "", "2018–2026 年", [["會議的建議與回應", "tracking"], ["白皮書落實情形", "whitepaper"]]],
     ["三屆議題比較", "看每屆各議題占多少意見，點開可讀原文", "2017、2021–2022、2026 年", [["", "forums"]]],
     ["會議實錄與文件", "按屆次查閱實錄、手冊與意見回復", `${conferenceDocs.length} 份文件`, [["", "conference"]]],
   ];
@@ -809,8 +809,8 @@ async function start() {
       .join("") +
     "</div></section>" +
     [
-      ["policy", "從政策文件看文化部在談什麼、怎麼改變。", policyTexts],
-      ["meetings", "2017、2021–2022、2026 年三屆會議的意見、回應與文件。", meetingTexts],
+      ["policy", "從施政計畫和基金看文化部在談什麼、錢怎麼用。", policyTexts],
+      ["meetings", "三屆全國文化會議的意見、回應與文件，以及 2018 年白皮書的落實情形。", meetingTexts],
     ]
       .map(
         ([id, lead, items]) =>
@@ -891,8 +891,7 @@ async function start() {
       presidential = key === "presidential",
       election = key === "election" || presidential,
       extra = Object.hasOwn(sections, key) || ["compare", "journal", "find"].includes(key),
-      whitepaper = key === "whitepaper",
-      conference = conferenceRoutes.has(key) || whitepaper,
+      conference = conferenceRoutes.has(key),
       home = !(cent || local || election || conference || book || extra);
     for (const id of ["topics", "library"]) q("#" + id).hidden = !home;
     q("#election").hidden = !election;
@@ -925,7 +924,7 @@ async function start() {
             ? "#library"
             : local || ["compare", "resources"].includes(key)
               ? "#local"
-              : cent || conference || ["tracking", "institutions", "plans", "forums", "whitepaper", "subsidy", "household", "employment", "creative"].includes(key)
+              : cent || conference || ["tracking", "institutions", "plans", "forums", "whitepaper", "grants", "fund", "subsidy", "household", "employment", "creative"].includes(key)
                 ? "#central"
                 : election ? "#election" : "#" + key)
         )
@@ -934,15 +933,7 @@ async function start() {
       });
     series = book ? +book[1] : 0;
     showFeature(series);
-    q("#conference").classList.toggle("papers-only", whitepaper);
-    q("#conference .back").href = whitepaper ? "#policy" : "#meetings";
-    q("#conference .back").textContent = whitepaper ? "← 政策內容" : "← 全國文化會議";
-    q("#conference h1").textContent = whitepaper ? "文化政策白皮書落實情形" : "會議實錄與文件";
-    q("#conference .lead p").textContent = whitepaper
-      ? "文化部公布的白皮書執行情形，文件在新分頁開啟。"
-      : "按屆次查閱會議實錄、政策建議與政府回應。文件在新分頁開啟。";
-    if (whitepaper) document.title = "文化政策白皮書落實情形｜文化治理觀察站";
-    else if (conference) showConference(key);
+    if (conference) showConference(key);
     if (hub) document.title = (key === "central" ? "" : hubPages[key] + "｜") + "中央文化政策｜文化治理觀察站";
     if (election) document.title = q("#election-tabs [aria-current]").textContent + "｜大選政見追蹤｜文化治理觀察站";
     const extraPage = q("#extra");

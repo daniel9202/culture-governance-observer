@@ -7,6 +7,7 @@ import os
 import re
 import subprocess
 import sys
+from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
@@ -932,7 +933,8 @@ def check_official_page(where, row):
     url = urlparse(row["source_url"])
     if url.scheme != "https" or url.hostname not in {"file.moc.gov.tw", "www.moc.gov.tw", "themefile.culture.tw", "www.bamid.gov.tw",
                                                      "www.ncfta.gov.tw", "www.nhrm.gov.tw", "www.nmp.gov.tw", "www.nmth.gov.tw",
-                                                     "www.nmtl.gov.tw", "www.ntcri.gov.tw", "www.ntm.gov.tw", "www.ntmofa.gov.tw"}:
+                                                     "www.nmtl.gov.tw", "www.ntcri.gov.tw", "www.ntm.gov.tw", "www.ntmofa.gov.tw",
+                                                     "ws.dgbas.gov.tw"}:
         raise ValueError(f"{where} 非核准來源 {url.hostname}")
     if int(row["page"]) < 1 or url.fragment != "page=" + row["page"]:
         raise ValueError(f"{where} 頁碼與連結不符")
@@ -958,7 +960,133 @@ def build_policy_plans():
         total = sum(int(r["thousand"]) for r in rows("institution_amounts.csv") if r["scope"] in ("主管歲出預算", "一般性補助款（主管歲出外）") and r["year"] == year)
         if sum(int(r["thousand"]) for r in budget if r["year"] == year) != total:
             raise ValueError(f"plan_budgets.csv: {year} 年合計與主管歲出預算加一般性補助款不符")
-    return {"goals": goals, "budget": budget, "topics": POLICY_TOPICS}
+    return {"goals": goals, "budget": budget, "topics": POLICY_TOPICS, **build_grants(), "fund": build_culture_fund()}
+
+
+GRANT_TOPICS = set(POLICY_TOPICS) - {"國家語言", "藝文體驗與文化幣"} | {"國家語言與人文推廣", "文化論壇"}
+
+
+def build_grants():
+    # 只收縣市政府、行政法人、財團法人三類；給民間團體與個人的補助年度還不完整，不放。
+    books = {r["book_id"]: r for r in rows("budget_books.csv")}
+    grants, special = rows("subsidy_recipients.csv"), rows("special_budget_recipients.csv")
+    groups = {"直轄市政府", "縣市政府", "行政法人", "財團法人"}
+    for number, r in enumerate(grants, 2):
+        where = f"subsidy_recipients.csv:{number}"
+        book = books[r["book_id"]]
+        if r["category"] not in groups or not (r["agency"] and r["item"]) or int(r["thousand"]) <= 0:
+            raise ValueError(f"{where} 缺少欄位、類別或金額有誤")
+        if r["category"].endswith("法人") != bool(r["recipient"]):
+            raise ValueError(f"{where} 法人要寫名稱，縣市政府不寫")
+        if r["category"].endswith("政府") and r["topic"] not in GRANT_TOPICS:
+            raise ValueError(f"{where} 業務不在清單內：{r['topic']}")
+        if (book["agency"], book["year"]) != (r["agency"], r["year"]) or not 1 <= int(r["page"]) <= int(book["pages"]) \
+                or r["source_url"] != book["file_url"] + "#page=" + r["page"]:
+            raise ValueError(f"{where} 與預算書書目不符")
+    for names, start, total in (({"直轄市政府", "縣市政府"}, 2013, 25146194), ({"行政法人"}, 2015, 27976867), ({"財團法人"}, 2013, 39689530)):
+        chosen = [r for r in grants if r["category"] in names]
+        years = {int(r["year"]) for r in chosen}
+        # 總額只鎖 2026 年以前已核對的資料，之後的年度可以直接往下加
+        if years != set(range(start, max(years) + 1)) or max(years) < 2026 or sum(int(r["thousand"]) for r in chosen if int(r["year"]) <= 2026) != total:
+            raise ValueError(f"subsidy_recipients.csv: {names} 年度缺漏或合計不符")
+    for number, r in enumerate(special, 2):
+        where = f"special_budget_recipients.csv:{number}"
+        if not all(r[k] for k in ("special_budget", "period", "agency", "item", "category")) or int(r["thousand"]) <= 0:
+            raise ValueError(f"{where} 缺少欄位或金額有誤")
+        check_official_page(where, r)
+    for r in grants:
+        del r["book_id"]
+    return {"grants": grants, "special": special}
+
+
+CIVIL = "民間、學校與其他"
+CORPORATIONS = "公設財團法人與行政法人"
+SUBSIDY_GROUPS = {"縣市政府": "縣市政府", "公設財團法人": CORPORATIONS, "行政法人": CORPORATIONS,
+                  **dict.fromkeys(("公司與工作室", "民間團體", "民間基金會", "個人", "學校", "未能歸類"), CIVIL)}
+SUBSIDY_FIELDS = {"影視與流行音樂", "表演與視覺藝術", "文化資產", "文化創意產業", "社區營造與博物館", "人文、出版與文學", "傳統藝術與工藝",
+                  "國際與兩岸交流", "人權與綜合規劃", "數位建設與數位文創", "場館與文化生活圈建設", "原表沒寫科目", "其他"}
+
+
+def build_subsidy():
+    summary, official, relief, basis = (rows(f"subsidy_{n}.csv") for n in ("summary", "official", "relief", "basis"))
+    groups, amounts, seen = defaultdict(set), Counter(), set()
+    for number, r in enumerate(summary, 2):
+        where, year = f"subsidy_summary.csv:{number}", int(r["year"])
+        key = tuple(r[k] for k in ("year", "fund", "recipient", "unit", "field"))
+        allowed = SUBSIDY_GROUPS if r["fund"] == "一般補助" else {"縣市政府", "機構、團體與個人"}
+        if key in seen:
+            raise ValueError(f"{where} 重複")
+        if r["fund"] not in ("一般補助", "前瞻") or r["recipient"] not in allowed or r["field"] not in SUBSIDY_FIELDS:
+            raise ValueError(f"{where} 經費、對象或業務不在清單內：{r['fund']}／{r['recipient']}／{r['field']}")
+        seen.add(key)
+        r["thousand"] = int(r["thousand"])
+        if r["fund"] == "一般補助":
+            group = SUBSIDY_GROUPS[r["recipient"]]
+            groups[year].add(group)
+            amounts[group, year, r["field"] == "原表沒寫科目"] += r["thousand"]
+    for year, names in groups.items():
+        for group in names:
+            match = [b for b in basis if b["group"] == group and int(b["from"]) <= year <= int(b["to"] or year)]
+            if len(match) != 1:
+                raise ValueError(f"subsidy_basis.csv: {group} {year} 年要剛好對到一列")
+            if (match[0]["field_known"] == "N") != (amounts[group, year, True] > amounts[group, year, False]):
+                raise ValueError(f"subsidy_basis.csv: {group} {year} 年 field_known 和資料不符（過半沒寫科目填 N）")
+    if len({(r["year"], r["measure"], r["recipient"]) for r in official}) != len(official):
+        raise ValueError("subsidy_official.csv: 項目重複")
+    for number, r in enumerate(official, 2):
+        if r["measure"] not in {"公務預算", "前瞻基礎建設", "紓困振興", "文化部決算"} or int(r["thousand"]) < 0:
+            raise ValueError(f"subsidy_official.csv:{number} 項目或金額有誤")
+    for number, r in enumerate(relief, 2):
+        if int(r["count"]) <= 0 or r["count_unit"] not in ("人", "件") or not (r["thousand"] or r["amount_note"]):
+            raise ValueError(f"subsidy_relief.csv:{number} 核定數或金額有誤")
+    for r in official + relief:
+        if urlparse(r["source_url"]).hostname not in {"stat.moc.gov.tw", "www.moc.gov.tw"} or not r["source_url"].startswith("https://"):
+            raise ValueError(f"補助統計來源不是文化部網站：{r['source_url']}")
+    # 三類對象都有資料的年度才上網站
+    whole = {year for year, names in groups.items() if len(names) == 3}
+    return {"subsidyData": {
+        "rows": [[int(r["year"]), r["recipient"], r["unit"], r["field"], r["thousand"]] for r in summary if r["fund"] == "一般補助" and int(r["year"]) in whole],
+        "forward": [[int(r["year"]), r["recipient"], r["field"], r["thousand"]] for r in summary if r["fund"] == "前瞻"],
+        "official": official, "relief": relief, "basis": basis}}
+
+
+def build_culture_fund():
+    records = rows("culture_fund.csv")
+    amounts = {(r["year"], r["basis"], r["item"]): float(r["thousand"]) for r in records}
+    if len(amounts) != len(records):
+        raise ValueError("culture_fund.csv: 項目重複")
+    for number, r in enumerate(records, 2):
+        check_official_page(f"culture_fund.csv:{number}", r)
+    for year, basis in {(r["year"], r["basis"]) for r in records}:
+        get = lambda item: amounts[year, basis, item]
+        parts = lambda item: sum(v for (y, b, i), v in amounts.items() if (y, b) == (year, basis) and i.startswith(item + "／"))
+        gaps = (parts("基金來源") - get("基金來源"), parts("基金用途") - get("基金用途"),
+                get("基金來源") - get("基金用途") - get("本期賸餘（短絀）"),
+                get("期初基金餘額") + get("本期賸餘（短絀）") - get("期末基金餘額"))
+        if max(map(abs, gaps)) > 0.01:
+            raise ValueError(f"culture_fund.csv: {year} {basis} 收支不平衡 {gaps}")
+    return records
+
+
+def build_whitepaper():
+    items, progress = rows("whitepaper_strategies.csv"), rows("whitepaper_progress.csv")
+    strategies = [r for r in items if r["level"] == "策略"]
+    keys = [(r["chapter"], r["section"]) for r in strategies]
+    if len(keys) != 42 or len(set(keys)) != 42 or {(r["chapter"], r["section"]) for r in items} != set(keys) \
+            or {(r["chapter"], r["section"]) for r in progress} != set(keys):
+        raise ValueError("白皮書應有 42 項策略，且每項都要有 2022 年的回報")
+    for number, r in enumerate(items, 2):
+        if r["level"] not in ("策略", "方案") or int(r["page"]) < 1 or (r["level"] == "方案" and not r["text"]):
+            raise ValueError(f"whitepaper_strategies.csv:{number} 缺少欄位")
+    for number, r in enumerate(progress, 2):
+        if not (r["measure"] and r["status_2022"]):
+            raise ValueError(f"whitepaper_progress.csv:{number} 缺少欄位")
+        check_official_page(f"whitepaper_progress.csv:{number}", r)
+    by_key = lambda records, key: [r for r in records if (r["chapter"], r["section"]) == key]
+    pick = lambda records, *fields: [{k: r[k] for k in fields} for r in records]
+    return [{"chapter": c, "section": s,
+             "items": [r for r in pick(by_key(items, (c, s)), "level", "item_no", "title", "text", "page") if r["text"]],
+             "progress": pick(by_key(progress, (c, s)), "measure", "status_2022", "page", "source_url")} for c, s in keys]
 
 
 def build_conference_opinions():
@@ -980,12 +1108,12 @@ def build_conference_opinions():
         check_official_page(where, r)
     if tracking.keys() - seen:
         raise ValueError("conference_opinions.csv: 建議表有意見未歸類")
-    return {"topics": topics, "opinions": records}
+    return {"topics": topics, "opinions": records, "whitepaper": build_whitepaper()}
 
 
-def write(name, records, **meta):
+def write(name, records, indent=2, **meta):
     payload = {"schema_version": "1.1", "last_updated": date.today().isoformat(), **meta, "records": records}
-    (OUTPUT / name).write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (OUTPUT / name).write_text(json.dumps(payload, ensure_ascii=False, indent=indent) + "\n", encoding="utf-8")
 
 if __name__ == "__main__":
     candidates = build_candidates()
@@ -1011,6 +1139,7 @@ if __name__ == "__main__":
     write("policy_reports.json", build_policy_reports())
     write("observatory.json", build_observatory(), checked_on="2026-12-24")
     write("central_plan.json", build_policy_plans())
+    write("subsidy.json", build_subsidy(), indent=None)
     write("conference_issues.json", build_conference_opinions())
     write("research.json", build_research(), checked_on="2026-12-24")
     write("region_metrics.json", build_region_metrics())
