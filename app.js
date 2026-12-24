@@ -7,8 +7,8 @@ import {
   params,
   remember,
   study,
-} from "./explore.js?v=20261224-3";
-import { observatoryData, observe, sections } from "./observatory.js?v=20261224-8";
+} from "./explore.js?v=20261224-20";
+import { observatoryData, observe, sections } from "./observatory.js?v=20261224-20";
 function countyMap(g) {
   let lines = "",
     shapes = "",
@@ -782,7 +782,7 @@ async function start() {
   const openData = [
     ["中央文化財政", "文化支出與總預算的比較", reading("占總預算", yr.map((y, i) => [y, (central[i][0] / central[i][2]) * 100]), "%", 2, "百分點"), [["", "central-0"]]],
     ["文化部與所屬機構預算", "各機關歲出與歷年預算書，2026 年含改列的地方補助", "", [["", "institutions"]]],
-    ["中央補助", "", reading("核定補助", granted, "億元", 2, "", true), [["歷年補助", "subsidy"], ["各縣市比較", "central-2"]]],
+    ["中央補助", "", reading("社造與地方館補助", granted, "億元", 2, "", true), [["歷年補助", "subsidy"], ["各縣市比較", "central-2"]]],
     ["文化參與", "", reading("參觀博物館", museum, "%", 1, "百分點"), [["參與率調查", "reports-4"], ["參與頻率", "frequency"]]],
     ["文化消費", "", reading("文化幣領取率", coin, "%", 1, "百分點"), [["文化幣", "reports-1"], ["文化內容消費", "reports-2"], ["家庭文化支出", "household"]]],
     ["文化產業與就業", "", reading("文化就業", jobs, "萬人", 1, "", true), [["文化就業", "employment"], ["文創產業統計", "creative"], ["文創產業年報", "reports-3"]]],
@@ -1024,6 +1024,7 @@ async function start() {
 
       city = data.findIndex((r) => r[0] === focusCity) + 1;
       change(i);
+      document.title = `${q("#finance h1").textContent}｜${local ? "地方" : "中央"}文化政策｜文化治理觀察站`;
     }
     if (key === "library") q("#library").scrollIntoView();
     else scrollTo(0, 0);

@@ -223,7 +223,7 @@ function timeline(host, title, unit, series, note, credit) {
         `<tr><td>${date(yr)}</td>${lines
           .map((s) => {
             const r = s.values.get(yr);
-            return `<td>${r ? ext(r.source_url, fmt(r.value)) : missing(yr)}</td>`;
+            return `<td>${!r ? missing(yr) : r.parts ? `${fmt(r.value)}<small class="tp-parts">${r.parts.map((p) => ext(p.url, p.label)).join("")}</small>` : ext(r.source_url, fmt(r.value))}</td>`;
           })
           .join("")}</tr>`,
     )
@@ -318,7 +318,7 @@ function timeline(host, title, unit, series, note, credit) {
             r?.value ?? "",
             unit,
             r ? r.note || note : missing(y),
-            r?.source_url || "",
+            r?.parts ? r.parts.map((p) => `${p.label} 億元：${p.url}`).join("；") : r?.source_url || "",
           ];
         }),
       ),

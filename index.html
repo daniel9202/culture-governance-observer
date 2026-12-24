@@ -1638,6 +1638,12 @@
       .tp-item {display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:12px 0;border-top:1px solid #cad6d3}
       .tp-item .tp-year {color:var(--t);font-size:18px;font-variant-numeric:tabular-nums}
       .tp-links {display:flex;gap:20px}
+      .tp-parts {display:block;font-size:13px;font-weight:400;line-height:1.6}
+      .tp-parts a {display:block;white-space:nowrap}
+      @media(max-width:720px){
+        main :is(td,dd,small,p,.guide,.sources,.tp-links,.plan-detail,.pair,#meta,.report) a {padding-block:6px}
+        .tp-parts a {padding-block:5px}
+      }
       @media(max-width:850px){
         .tp-facts>div {width:100%}
         .tp-map {height:560px}
@@ -1875,10 +1881,10 @@
       <a href="#home">回到頁首 ↑</a>
       <p>
         <a href="methodology.html">資料方法</a> · <a href="updates.html">更新紀錄</a> ·
-        <a href="about.html">關於本站</a><a href="about.html#sitemap">網站架構圖</a><a href="#find">全站搜尋</a> · <a href="mailto:cj@tacps.tw">聯絡我們</a>
+        <a href="about.html">關於本站</a> · <a href="about.html#sitemap">網站架構圖</a> · <a href="#find">全站搜尋</a> · <a href="mailto:cj@tacps.tw">聯絡我們</a>
       </p>
     </footer>
     <script src="nav.js?v=20261218-1"></script>
-    <script type="module" src="app.js?v=20261224-9"></script>
+    <script type="module" src="app.js?v=20261224-20"></script>
   </body>
 </html>
