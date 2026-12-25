@@ -718,8 +718,12 @@ export async function find(host, db, reports, regions, load) {
       const add = (cat, title, url, ...extra) =>
         items.push({ cat, title, url, data: [cat, title, ...extra] });
       for (const [id, title] of Object.entries({
-        central: "中央文化政策 統計",
-        policy: "中央文化政策 政策內容 施政計畫 文化發展基金",
+        central: "文化統計 財政 補助 參與 消費 就業",
+        policy: "文化政策 七項業務 施政計畫 文化發展基金",
+        publishing: "出版與閱讀 漫畫 文學 書店 數位出版",
+        "publishing-text": "出版與閱讀 說法怎麼變 施政計畫",
+        "publishing-budget": "出版與閱讀 預算怎麼變",
+        "publishing-money": "出版與閱讀 錢給了誰 補助名單",
         local: "地方文化政策與縣市地圖",
         "central-0": "中央文化預決算 年度趨勢",
         "central-2": "中央補助與地方配合款",

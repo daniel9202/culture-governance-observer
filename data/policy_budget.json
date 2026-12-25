@@ -1,0 +1,327 @@
+{
+ "checked_on": "2026-12-26",
+ "records": {
+  "policy_budget": [
+   {
+    "topic": "publishing",
+    "year": 2016,
+    "item": "文學發展及閱讀推廣",
+    "thousand": 85895,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/201602/fbfe0a1e-0bfe-4ae1-9a42-ac972a5d3f6d.pdf"
+   },
+   {
+    "topic": "publishing",
+    "year": 2016,
+    "item": "出版事業之輔導",
+    "thousand": 66679,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/201602/fbfe0a1e-0bfe-4ae1-9a42-ac972a5d3f6d.pdf"
+   },
+   {
+    "topic": "publishing",
+    "year": 2016,
+    "item": "圖文出版發展計畫",
+    "thousand": 55000,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/201602/fbfe0a1e-0bfe-4ae1-9a42-ac972a5d3f6d.pdf"
+   },
+   {
+    "topic": "publishing",
+    "year": 2017,
+    "item": "文學發展及閱讀推廣",
+    "thousand": 95035,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/201703/04dc34c3-d0cf-4acd-8a21-5d8b4e1b3d95.pdf"
+   },
+   {
+    "topic": "publishing",
+    "year": 2017,
+    "item": "出版事業之輔導",
+    "thousand": 124066,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/201703/04dc34c3-d0cf-4acd-8a21-5d8b4e1b3d95.pdf"
+   },
+   {
+    "topic": "publishing",
+    "year": 2017,
+    "item": "出版產業振興方案",
+    "thousand": 91400,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/201703/04dc34c3-d0cf-4acd-8a21-5d8b4e1b3d95.pdf"
+   },
+   {
+    "topic": "publishing",
+    "year": 2018,
+    "item": "文學發展及閱讀推廣",
+    "thousand": 60905,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/201803/7929d46f-acec-4436-af14-aa89fc8cac57.pdf"
+   },
+   {
+    "topic": "publishing",
+    "year": 2018,
+    "item": "出版事業之輔導",
+    "thousand": 99501,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/201803/7929d46f-acec-4436-af14-aa89fc8cac57.pdf"
+   },
+   {
+    "topic": "publishing",
+    "year": 2018,
+    "item": "出版產業振興方案",
+    "thousand": 90460,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/201803/7929d46f-acec-4436-af14-aa89fc8cac57.pdf"
+   },
+   {
+    "topic": "publishing",
+    "year": 2019,
+    "item": "文學發展及閱讀推廣",
+    "thousand": 53155,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/201902/bf16c256-f83e-4775-8729-7b208ad6709d.pdf"
+   },
+   {
+    "topic": "publishing",
+    "year": 2019,
+    "item": "出版事業之輔導",
+    "thousand": 119488,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/201902/bf16c256-f83e-4775-8729-7b208ad6709d.pdf"
+   },
+   {
+    "topic": "publishing",
+    "year": 2019,
+    "item": "出版產業振興方案",
+    "thousand": 100460,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/201902/bf16c256-f83e-4775-8729-7b208ad6709d.pdf"
+   },
+   {
+    "topic": "publishing",
+    "year": 2020,
+    "item": "文學發展及閱讀推廣",
+    "thousand": 63840,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/202003/6d803d5e-beec-4aaf-957e-c1294ff14b34.pdf"
+   },
+   {
+    "topic": "publishing",
+    "year": 2020,
+    "item": "出版事業之輔導",
+    "thousand": 76793,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/202003/6d803d5e-beec-4aaf-957e-c1294ff14b34.pdf"
+   },
+   {
+    "topic": "publishing",
+    "year": 2020,
+    "item": "出版產業振興方案",
+    "thousand": 112460,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/202003/6d803d5e-beec-4aaf-957e-c1294ff14b34.pdf"
+   },
+   {
+    "topic": "publishing",
+    "year": 2021,
+    "item": "文學發展及閱讀推廣",
+    "thousand": 56937,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/3567/db974250-7654-43a7-bad1-c0dc8535980d.pdf"
+   },
+   {
+    "topic": "publishing",
+    "year": 2021,
+    "item": "出版事業之輔導",
+    "thousand": 66421,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/3567/db974250-7654-43a7-bad1-c0dc8535980d.pdf"
+   },
+   {
+    "topic": "publishing",
+    "year": 2021,
+    "item": "出版產業振興方案",
+    "thousand": 109777,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/3567/db974250-7654-43a7-bad1-c0dc8535980d.pdf"
+   },
+   {
+    "topic": "publishing",
+    "year": 2022,
+    "item": "文學發展及閱讀推廣",
+    "thousand": 58381,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/202203/9374686e-c56c-46bd-b01e-727c4e8d3423.pdf"
+   },
+   {
+    "topic": "publishing",
+    "year": 2022,
+    "item": "出版事業之輔導",
+    "thousand": 61318,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/202203/9374686e-c56c-46bd-b01e-727c4e8d3423.pdf"
+   },
+   {
+    "topic": "publishing",
+    "year": 2022,
+    "item": "出版產業振興方案",
+    "thousand": 136668,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/202203/9374686e-c56c-46bd-b01e-727c4e8d3423.pdf"
+   },
+   {
+    "topic": "publishing",
+    "year": 2023,
+    "item": "文學發展及閱讀推廣",
+    "thousand": 52543,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/103624/f7d43403-e9fb-431e-b4cc-fb0ba7a08175.pdf"
+   },
+   {
+    "topic": "publishing",
+    "year": 2023,
+    "item": "出版事業之輔導",
+    "thousand": 71178,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/103624/f7d43403-e9fb-431e-b4cc-fb0ba7a08175.pdf"
+   },
+   {
+    "topic": "publishing",
+    "year": 2023,
+    "item": "出版產業振興方案",
+    "thousand": 159649,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/103624/f7d43403-e9fb-431e-b4cc-fb0ba7a08175.pdf"
+   },
+   {
+    "topic": "publishing",
+    "year": 2024,
+    "item": "文學發展及閱讀推廣",
+    "thousand": 52543,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/200845/5605b6df-64b6-4e24-92ae-a68cc4031adf.pdf"
+   },
+   {
+    "topic": "publishing",
+    "year": 2024,
+    "item": "出版事業之輔導",
+    "thousand": 72251,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/200845/5605b6df-64b6-4e24-92ae-a68cc4031adf.pdf"
+   },
+   {
+    "topic": "publishing",
+    "year": 2024,
+    "item": "出版產業振興方案",
+    "thousand": 141240,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/200845/5605b6df-64b6-4e24-92ae-a68cc4031adf.pdf"
+   },
+   {
+    "topic": "publishing",
+    "year": 2024,
+    "item": "保護出版文化內容原創力",
+    "thousand": 220000,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/200845/5605b6df-64b6-4e24-92ae-a68cc4031adf.pdf"
+   },
+   {
+    "topic": "publishing",
+    "year": 2025,
+    "item": "文學發展及閱讀推廣",
+    "thousand": 60103,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/241129/8cb4c491-aec2-4cbf-b8ec-0bd72fe91d1f.pdf"
+   },
+   {
+    "topic": "publishing",
+    "year": 2025,
+    "item": "出版事業之輔導",
+    "thousand": 80257,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/241129/8cb4c491-aec2-4cbf-b8ec-0bd72fe91d1f.pdf"
+   },
+   {
+    "topic": "publishing",
+    "year": 2025,
+    "item": "出版產業振興方案",
+    "thousand": 192000,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/241129/8cb4c491-aec2-4cbf-b8ec-0bd72fe91d1f.pdf"
+   },
+   {
+    "topic": "publishing",
+    "year": 2025,
+    "item": "保護出版文化內容原創力",
+    "thousand": 217500,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/241129/8cb4c491-aec2-4cbf-b8ec-0bd72fe91d1f.pdf"
+   },
+   {
+    "topic": "publishing",
+    "year": 2026,
+    "item": "文學發展及閱讀推廣",
+    "thousand": 143683,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/264065/7c7827bf-aba7-4fa0-8d07-bda8911ca005.pdf"
+   },
+   {
+    "topic": "publishing",
+    "year": 2026,
+    "item": "出版事業之輔導",
+    "thousand": 189917,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/264065/7c7827bf-aba7-4fa0-8d07-bda8911ca005.pdf"
+   },
+   {
+    "topic": "publishing",
+    "year": 2026,
+    "item": "出版產業振興方案",
+    "thousand": 185180,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/264065/7c7827bf-aba7-4fa0-8d07-bda8911ca005.pdf"
+   },
+   {
+    "topic": "publishing",
+    "year": 2026,
+    "item": "保護出版文化內容原創力",
+    "thousand": 254191,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/264065/7c7827bf-aba7-4fa0-8d07-bda8911ca005.pdf"
+   },
+   {
+    "topic": "publishing",
+    "year": 2027,
+    "item": "文學發展及閱讀推廣",
+    "thousand": 127255,
+    "status": "預算案",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/261635/d8ca69a2-8424-46d8-bc34-775e39ac03db.pdf"
+   },
+   {
+    "topic": "publishing",
+    "year": 2027,
+    "item": "出版事業之輔導",
+    "thousand": 266701,
+    "status": "預算案",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/261635/d8ca69a2-8424-46d8-bc34-775e39ac03db.pdf"
+   },
+   {
+    "topic": "publishing",
+    "year": 2027,
+    "item": "出版產業振興方案",
+    "thousand": 220000,
+    "status": "預算案",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/261635/d8ca69a2-8424-46d8-bc34-775e39ac03db.pdf"
+   },
+   {
+    "topic": "publishing",
+    "year": 2027,
+    "item": "保護出版文化內容原創力",
+    "thousand": 292300,
+    "status": "預算案",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/261635/d8ca69a2-8424-46d8-bc34-775e39ac03db.pdf"
+   }
+  ]
+ }
+}

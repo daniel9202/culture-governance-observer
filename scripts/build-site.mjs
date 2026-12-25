@@ -37,14 +37,14 @@ rmSync(dist, { recursive: true, force: true });
 mkdirSync(resolve(dist, "data"), { recursive: true });
 
 const siteFiles = [
-  "index.html", "styles.css", "app.js", "explore.js", "observatory.js", "nav.js", "cities.js", "mayors.html", "map.html", "map.js", "map-geometry.json", "district-geometry.json", "township-geometry.json",
+  "index.html", "styles.css", "app.js", "explore.js", "observatory.js", "policy.js", "nav.js", "cities.js", "mayors.html", "map.html", "map.js", "map-geometry.json", "district-geometry.json", "township-geometry.json",
   "councilors.html", "candidate-list.js", "public-candidates.js", "civic.html",
   "civic.js", "methodology.html", "updates.html", "about.html",
   "fulfillment.html", "fulfillment.js", "regions.html",
   "regions.js", "region.html", "region.js", "candidate.html", "candidate.js",
 ];
 const dataFiles = [
-  "central_finance.json", "policy_reports.json", "research.json", "observatory.json", "central_plan.json", "subsidy.json", "conference_issues.json",
+  "central_finance.json", "policy_reports.json", "research.json", "observatory.json", "central_plan.json", "subsidy.json", "topics_2025.json", "policy_budget.json", "conference_issues.json",
   "candidates.json", "shared_policy_groups.json", "civic_policy_calls.json", "governments.json",
   "local_cultural_issues.json", "pledge_fulfillment.json", "region_metrics.json", "registered_candidates.json", "election_districts.json", "party_colors.json",
 ];

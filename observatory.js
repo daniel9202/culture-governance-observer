@@ -12,14 +12,14 @@ import {
 } from "./explore.js?v=20261225-1";
 
 export const sections = {
-  institutions: ["文化部與所屬機構預算", "central", "中央文化政策"],
-  subsidy: ["歷年中央補助", "central", "中央文化政策"],
-  grants: ["文化部捐補助款對象分析", "central", "中央文化政策"],
-  household: ["家庭文化支出", "central", "中央文化政策"],
-  employment: ["文化就業", "central", "中央文化政策"],
-  creative: ["文創產業統計", "central", "中央文化政策"],
-  plans: ["施政計畫的變化", "policy", "政策內容"],
-  fund: ["文化發展基金", "policy", "政策內容"],
+  institutions: ["文化部與所屬機構預算", "central", "文化統計"],
+  subsidy: ["歷年中央補助", "central", "文化統計"],
+  grants: ["文化部捐補助款對象分析", "central", "文化統計"],
+  household: ["家庭文化支出", "central", "文化統計"],
+  employment: ["文化就業", "central", "文化統計"],
+  creative: ["文創產業統計", "central", "文化統計"],
+  plans: ["施政計畫的變化", "policy", "文化政策"],
+  fund: ["文化發展基金", "policy", "文化政策"],
   forums: ["三屆會議的議題比較", "meetings", "會議與白皮書"],
   tracking: ["會議與白皮書追蹤", "meetings", "會議與白皮書"],
   whitepaper: ["會議與白皮書追蹤", "meetings", "會議與白皮書"],
