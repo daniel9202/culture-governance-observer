@@ -720,32 +720,6 @@ async function start() {
         '<a href="' + p + '.html"><i>→</i><small>' + s + "</small><b>" + t + "</b><span>" + d + "</span></a>",
     )
     .join("");
-  document
-    .querySelectorAll(".major a")
-    .forEach((a, i) =>
-      a.insertAdjacentHTML(
-        "beforeend",
-        '<svg aria-hidden="true" viewBox="0 0 220 168"><g stroke="currentColor" fill="none" stroke-width="1.1">' +
-          Array.from({ length: 23 }, (_, j) =>
-            i === 2
-              ? `<ellipse cx="121" cy="${72 + j * 4}" rx="91" ry="38"/>`
-              : i === 1
-              ? '<path d="M' + j * 10 + " 170 V" + (120 - ((j * 37) % 90)) + 'h6V170"/>'
-              : i === 0
-                ? '<path d="M' +
-                  j * 5 +
-                  " 170 V" +
-                  (145 - j * 4) +
-                  " L" +
-                  (90 + j * 5) +
-                  " " +
-                  (80 - j * 4) +
-                  'l98 50"/>'
-                : '<circle cx="132" cy="130" r="' + (24 + j * 4.6) + '"/>',
-          ).join("") +
-          "</g></svg>",
-      ),
-    );
   const signed = (x, digits) => (x > 0 ? "+" : x < 0 ? "−" : "±") + Math.abs(x).toFixed(digits);
   // points：[年度標示, 數值]。relative：以百分比表示增減；否則是百分點或原單位的差
   const reading = (label, points, unit, digits, gap, relative) => {
@@ -794,14 +768,14 @@ async function start() {
   ];
   // 文化統計、文化政策兩個入口，以及政策之下的會議頁：[分頁與標題, 說明]
   const hubPages = {
-    central: ["文化統計", "選一項，看歷年圖表和說明。數字是最新一期，以及和前一期的差別。"],
-    policy: ["文化政策", "選一項業務，看文化部怎麼說、預算怎麼變、錢給了誰。"],
-    meetings: ["會議與白皮書", "三屆全國文化會議的意見、回應與文件，以及 2018 年白皮書的落實情形。"],
+    central: ["文化統計", "政府花多少錢在文化上、補助了誰，民眾多常參加文化活動、花多少錢，又有多少人靠文化工作維生。這裡用政府公布的歷年統計和調查，呈現台灣的文化環境。數字下方是和前一期相比的變化。"],
+    policy: ["文化政策", "政府怎麼支持創作、保存文化，讓每個人都能參與。"],
+    meetings: ["會議與白皮書", "《文化基本法》規定文化部每四年召開全國文化會議，聽取各界意見。這裡收錄 2017 年以來三屆會議的意見、政府回應與文件，以及 2018 年《文化政策白皮書》的落實情形。"],
   };
   const policyTexts = [
-    ["文化部寫了什麼", [["施政計畫的變化", "plans"], ["文化發展基金", "fund"]]],
-    ["全國文化會議", [["建議與回應", "tracking"], ["三屆議題比較", "forums"], ["實錄與文件", "conference"]]],
-    ["2018 年白皮書", [["落實情形", "whitepaper"]]],
+    [["施政計畫的變化", "plans"], "文化部每年寫下隔年要做的事。把歷年放在一起，看重點怎麼移動。"],
+    [["文化發展基金", "fund"], "依《文化基本法》設置，在一般預算之外支持文化發展和公共媒體。"],
+    [["全國文化會議與白皮書", "meetings"], "民間提出的意見、政府的回應，以及 2018 年白皮書後來做到多少。"],
   ];
   const meetingTexts = [
     ["會議與白皮書追蹤", "", "2018–2026 年", [["會議的建議與回應", "tracking"], ["白皮書落實情形", "whitepaper"]]],
@@ -890,8 +864,10 @@ async function start() {
       election = key === "election" || presidential,
       extra = Object.hasOwn(sections, key) || isPolicyPage(key) || ["compare", "journal", "find"].includes(key),
       conference = conferenceRoutes.has(key),
-      home = !(cent || local || election || conference || book || extra);
-    for (const id of ["topics", "library"]) q("#" + id).hidden = !home;
+      shelf = key === "library",
+      home = !(cent || local || election || conference || book || extra || shelf);
+    q("#topics").hidden = !home;
+    q("#library").hidden = !shelf;
     q("#election").hidden = !election;
     q("#conference").hidden = !conference;
     if (election) {
@@ -912,7 +888,7 @@ async function start() {
       back.textContent = meetings ? "← 文化政策" : "← 首頁";
     }
     if (key === "central") fillHub();
-    if (key === "policy") policyHub(q("#hub-policy"), loadJson, policyTexts);
+    if (key === "policy") policyHub(q("#hub-policy"), policyTexts);
     q("#local").hidden = key !== "local";
     q("#finance").hidden = !m;
     q("#bookback").hidden = !book;
@@ -956,13 +932,16 @@ async function start() {
     }
     q("#last-check").textContent = stamp;
 
-    q("#library h2").ariaLevel = book && !series ? "1" : null;
+    q("#library h2").ariaLevel = shelf || (book && !series) ? "1" : null;
+    q("#library").classList.toggle("as-page", shelf);
+    q("#library-back").hidden = q("#library-intro").hidden = !shelf;
+    if (shelf) document.title = "研究資料庫｜文化治理觀察站";
     q("#library h2").innerHTML = series
       ? series === 3
         ? "年報目錄"
         : "歷年報告與原檔"
       : "研究資料庫<small>RESEARCH LIBRARY</small>";
-    if (book || home) {
+    if (book || shelf) {
       q("#library").hidden = false;
       kind = book ? "reports" : "all";
       q("#series").hidden = !book;
@@ -1021,7 +1000,6 @@ async function start() {
       change(i);
       document.title = `${q("#finance h1").textContent}｜${local ? "地方" : "中央"}文化政策｜文化治理觀察站`;
     }
-    if (key === "library") q("#library").scrollIntoView();
     else scrollTo(0, 0);
   }
   pick("");

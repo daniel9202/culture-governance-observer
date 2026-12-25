@@ -50,32 +50,30 @@ const failed = (host) => (error) => {
   host.innerHTML = "<p>資料載入失敗，請重新整理或稍後再試。</p>";
 };
 
-// 總覽：放在中央入口的「文化政策」頁
-export function policyHub(host, loadJson, documents) {
-  if (host.querySelector(".biz")) return;
-  host.innerHTML = '<p role="status">載入資料中…</p>';
-  load(loadJson)
-    .then(({ topics }) => {
-      const max = Math.max(...topics.map((t) => t.total));
-      host.innerHTML = `<section class="block"><h2>七項業務</h2><p>金額是 2025 年核定的補助與捐助，合計 ${money(sum(topics, (t) => t.total))}。${SCOPE}</p>
-      <div class="biz">${topics
-        .map((t) => {
-          const org = t.layers.rule.org,
-            ready = isPolicyPage(t.key),
-            tag = ready ? "a" : "div";
-          return `<${tag}${ready ? ` href="#${t.key}"` : ""}><b>${esc(t.title)}${ready ? ` ${more}` : "<i>建構中</i>"}</b><span>${t.cards
-            .filter((c) => !c.title.startsWith("施政計畫沒有"))
-            .slice(0, 3)
-            .map((c) => esc(c.title.replace(/（.*）/, "")))
-            .join("；")}</span>${bar([["is-text", t.total - org], ["is-batch", org]], max)}<span class="num">${money(t.total)}</span></${tag}>`;
-        })
-        .join("")}</div>
-      <div class="key"><span><i class="is-text"></i>其他補助</span><span><i class="is-batch"></i>直接捐給行政法人與公設財團法人，如公視、文策院</span></div></section>
-      <section class="block"><h2>跨業務的政策文件</h2><dl class="docs">${documents
-        .map(([name, links]) => `<div><dt>${name}</dt><dd>${links.map(([text, id]) => `<a href="#${id}">${text}</a>`).join("")}</dd></div>`)
-        .join("")}</dl></section>`;
-    })
-    .catch(failed(host));
+// 文化部的分工：[業務, 主管單位, 管什麼]，依《文化部處務規程》與 2025 年預算科目
+const LAW = "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=";
+const FIELDS = [
+  [TITLE, "人文及出版司", "文學、漫畫、圖書出版和實體書店。支持作家和漫畫家創作，協助出版社、書店經營，也推廣閱讀。", "publishing"],
+  ["國家語言", "人文及出版司", "臺灣各固有族群的語言和臺灣手語。《文化基本法》把它們定為國家語言，要求國家保存、復振，讓語言繼續使用下去。"],
+  ["表演與視覺藝術", "藝術發展司", "戲劇、舞蹈、音樂、美術和公共藝術。支持藝文團體和藝術家創作、展演，也培育年輕藝術家。"],
+  ["社區與博物館", "文化資源司", "博物館、地方文化館和社區營造。協助地方經營文化場館，讓居民參與整理和分享自己的地方文化。"],
+  ["文化創意產業", "文創發展司", "讓文化內容成為產品和產業，包括時尚、文化科技和產業投資，也包括鼓勵年輕人參與藝文活動的文化幣。"],
+  ["影視音與公共媒體", "影視及流行音樂發展司", "電影、電視、廣播和流行音樂，以及公視、中央廣播電臺和中央通訊社。"],
+  ["文化交流", "文化交流司", "國際和兩岸的文化往來，包括到海外展演、藝文人才交流與合作。"],
+];
+
+// 文化政策總覽
+export function policyHub(host, documents) {
+  host.innerHTML ||= `<div class="prose"><p>${ext(LAW + "H0170151", "《文化基本法》")}在 2019 年公布，寫明人民有創作、參與文化和選擇語言的權利，也要求政府寬列文化預算，並讓民眾參與政策。文化政策就是把這些原則變成實際的工作。</p>
+    <p>全國性的文化事務由文化部統籌。文化部每年提出施政計畫、編列預算，再透過補助、捐助和自己辦理的活動執行。文化的範圍很廣，所以部內依領域分成不同的司，有的管出版，有的管藝術，有的管博物館和社區。下面就照這個分工介紹。</p></div>
+    <section class="block"><h2>文化部管哪些事</h2><div class="biz">${FIELDS.map(([name, unit, text, key]) => {
+      const tag = key ? "a" : "div";
+      return `<${tag}${key ? ` href="#${key}"` : ""}><div><b>${name}${key ? ` ${more}` : "<i>建構中</i>"}</b><small>${unit}</small></div><p>${text}</p></${tag}>`;
+    }).join("")}</div>
+    <p class="scope">分工依${ext(LAW + "H0010029", "《文化部處務規程》")}整理。國家語言的經費編在人文推廣業務，本站另外列出。文化資產由文化資產局負責，還沒有整理進來。</p></section>
+    <section class="block"><h2>整體的政策文件</h2><p>不屬於單一領域，談的是整個文化部的方向。</p><div class="biz">${documents
+      .map(([[name, id], text]) => `<a href="#${id}"><b>${name} ${more}</b><p>${text}</p></a>`)
+      .join("")}</div></section>`;
 }
 
 const bar = (parts, max) =>
@@ -158,14 +156,21 @@ function prepare({ topics, budget, goals }, db) {
 }
 const turn = (before, after) => `<p class="next"><a href="#${before[0]}">← ${before[1]}</a>${after ? `<a href="#${after[0]}">${after[1]} →</a>` : ""}</p>`;
 
-function homeView({ topic, total, series, plans, related }) {
-  const step = (i, key, text, side) => `<section class="step"><span class="dot">${i}</span><div><h2><a href="#${key}">${TABS[key]} ${more}</a></h2><p>${text}</p></div><div>${side}</div></section>`;
-  const say = (years, text) => `<small>${years} 年</small><p>${text}</p>`;
-  return `<p class="lead1">漫畫、文學、書店和數位出版。這裡分三頁，依序看說法、預算和錢的去向。</p>
-  ${step(1, "publishing-text", "施政計畫裡談出版的標題，2012 年以來換過好幾次。", say("2021–2023", "強化出版跨界應用") + say("2026–2027", "推動出版產業振興方案，保護文化內容原創力"))}
-  ${step(2, "publishing-budget", `2023 年 ${money(total(2023))}，2026 年 ${money(total(2026))}，三年增加到 ${(total(2026) / total(2023)).toFixed(1)} 倍。`, bars(series(total), { w: 400, h: 130, max: total(2027), label: "歷年出版預算" }))}
-  ${step(3, "publishing-money", `2025 年核定 ${money(topic.total)}，共 ${topic.n} 筆。${SCOPE}`, plans.slice(0, 3).map((p) => `<div class="mini"><span>${p.name}</span><b class="num">${money(p.amt)}</b>${bar([["is-text", p.amt]], plans[0].amt)}</div>`).join(""))}
-  ${related("這三頁只談出版；想看全國的閱讀和出版產業：", "read", "house", "revenue")}`;
+// 四個計畫各做什麼，依 2025 年預算書的項目
+const ABOUT = {
+  文學發展及閱讀推廣: "補助文學活動、文學獎和文學營，支持作家駐村與文學交流。",
+  出版事業之輔導: "支持數位出版、有聲書、翻譯出版和參加書展，也辦理金鼎獎、金漫獎。",
+  出版產業振興方案: "獎勵漫畫、繪本和青年創作，營運漫畫基地，協助作者和作品到國內外行銷。",
+  保護出版文化內容原創力: "2024 年新增。支持中長篇漫畫、創新書市、獨立書店，以及電子書借閱。",
+};
+
+function homeView({ topic, total, plans, related }) {
+  return `<div class="prose"><p>這一塊談的是書：作者怎麼寫、出版社怎麼出、書店怎麼賣，讀者又怎麼讀到。範圍包括文學、漫畫、繪本、數位出版和實體書店，由文化部的人文及出版司負責。</p></div>
+  <section class="block"><h2>政策在做什麼</h2><div class="prose"><p>依 2026 年的施政計畫，主要有三個方向。第一是支持創作，獎勵文學、漫畫、繪本和圖文書。第二是用金鼎獎、金漫獎等獎項肯定作品，再透過版權行銷和外譯推向國際。第三是扶植實體書店、推動數位出版，並舉辦書展和閱讀活動，讓更多人買書、看書。</p></div></section>
+  <section class="block"><h2>有哪些計畫</h2><p>這些工作在預算書裡編成四個計畫。</p><div class="biz">${PLANS.map((name) => `<a href="#${planKey(name)}"><b>${name} ${more}</b><p>${ABOUT[name]}</p></a>`).join("")}</div></section>
+  <section class="block"><h2>錢怎麼分配</h2><div class="prose"><p>四個計畫在 2026 年共編列 ${money(total(2026))}，是 2023 年的 ${(total(2026) / total(2023)).toFixed(1)} 倍。這些錢一部分由文化部自己辦活動，一部分補助創作者、出版社、書店和民間團體。</p><p>2025 年的補助名單共有 ${topic.n} 筆、${money(topic.total)}，其中「${plans[0].name}」最多，有 ${money(plans[0].amt)}。</p></div><p class="scope">${SCOPE}</p>
+  <div class="major"><a href="#publishing-text"><b>說法怎麼變</b><span>2012 年以來，文化部在施政計畫裡怎麼談出版。</span><i aria-hidden="true">→</i></a><a href="#publishing-budget"><b>預算怎麼變</b><span>2016 年以來，四個計畫每年編了多少錢。</span><i aria-hidden="true">→</i></a><a href="#publishing-money"><b>錢給了誰</b><span>2025 年的補助分到哪些計畫、哪些人和單位。</span><i aria-hidden="true">→</i></a></div></section>
+  ${related("全國的閱讀情形和出版產業：", "read", "house", "revenue")}`;
 }
 
 function textView({ goals, related }) {

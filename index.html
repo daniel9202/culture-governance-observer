@@ -1346,18 +1346,6 @@
       .major {
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
-      .major a[href="#local"] {
-        color: #91391f;
-        background: #faeae1;
-      }
-      .major a[href="#election"] {
-        color: #143235;
-        background: #e9ecea;
-      }
-      .major a[href="#meetings"] {
-        color: var(--t);
-        background: color-mix(in srgb, var(--t) 7%, transparent);
-      }
       @media (max-width: 960px) {
         .centralGrid {
           grid-template-columns: 1fr 1fr;
@@ -1849,19 +1837,20 @@
       .pol .narrow {display:none}
       .pol .mid {max-width:620px}
       /* 業務首頁 */
-      .pol .step {display:grid;grid-template-columns:44px minmax(0,1fr) 400px;gap:0 20px;align-items:center;padding:26px 0;border-top:1px solid var(--line)}
-      .pol .lead1+.step {margin-top:32px;border-top-color:var(--ink)}
-      .pol .step p {max-width:30em;margin:5px 0 8px}
+      .pol .prose p {max-width:42em;font-size:18px;line-height:1.85}
+      .pol .prose p+p {margin-top:12px}
+      .pol .block>.prose {margin-top:8px}
+      .pol .major {margin:28px 0 0}
       .pol .dot {width:32px;height:32px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink);font-weight:700;line-height:32px;text-align:center}
-      .pol .mini {display:grid;grid-template-columns:1fr auto;gap:2px 12px;margin-bottom:9px;font-size:15px}
-      .pol .mini .bar {grid-column:1/-1}
       /* 總覽與名單 */
       .pol .biz {margin-top:14px}
-      .pol .biz>* {display:grid;grid-template-columns:14em minmax(0,1fr) 220px 6em;gap:0 24px;align-items:center;padding:15px 0;border-top:1px solid var(--line)}
+      .pol .biz>* {display:grid;grid-template-columns:15em minmax(0,1fr);gap:0 28px;padding:18px 0;border-top:1px solid var(--line)}
+      .pol .biz small {display:block}
+      .pol .biz p {margin:0;max-width:44em;color:var(--ink)}
       .pol :is(.biz,.list) b {font-weight:500}
       .pol .biz b {font-size:18px}
       .pol .biz b i {display:inline-block;margin-left:8px;padding:1px 6px;border:1px solid var(--line);color:var(--soft);font-size:13px;font-style:normal;font-weight:400;white-space:nowrap}
-      .pol :is(.biz,.list) .num {font-weight:600;text-align:right}
+      .pol .list .num {font-weight:600;text-align:right}
       .pol .block>p+.list {margin-top:14px}
       .pol .list>* {display:grid;grid-template-columns:16em minmax(0,1fr) 7em;gap:0 22px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}
       .pol .list small {grid-column:1/-1}
@@ -1912,17 +1901,17 @@
       .pol .rel a,.pol .next a,.pol .docs a {text-decoration:none}
       .pol .rel a:hover,.pol .next a:hover,.pol .docs a:hover {text-decoration:underline}
       .pol .next {display:flex;justify-content:space-between;gap:20px;margin-top:26px}
-      /* 首頁引導 */
-      .guide {display:grid;grid-template-columns:1fr 1fr;gap:0 56px;margin-bottom:34px}
-      .guide section {padding:18px 0 4px;border-top:2px solid #2b2b2b}
-      .guide :is(p,h2,ul) {margin:0}
-      .guide p {color:#626262}
-      .guide h2 {margin:6px 0 4px;font:900 34px/1.35 "Noto Serif TC",serif}
-      .guide h2 a {color:#2b2b2b;text-decoration:none}
-      .guide h2 a:hover {text-decoration:underline;text-underline-offset:6px}
-      .guide i {color:var(--t);font:700 26px "Noto Sans TC",sans-serif}
-      .guide ul {display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:12px;padding:0;list-style:none;color:#626262}
-      .guide li a {color:var(--t);font-weight:600}
+      /* 有底色的按鈕：首頁六個入口、業務首頁的三個子頁 */
+      .major a,.major a+a {display:flex;flex-direction:column;padding:24px 26px 56px;color:#075c56;background:#e2efeb;text-decoration:none}
+      .major a:is(:nth-child(2),:nth-child(4)) {color:#91391f;background:#faeae1}
+      .major a:is(:nth-child(3),:nth-child(5)) {color:#143235;background:#e9ecea}
+      .major b {margin:0 0 8px;color:#2b2b2b;font-size:28px;letter-spacing:0}
+      .major span {max-width:none;color:#2b2b2b;line-height:1.7}
+      .major i {top:auto;right:24px;bottom:16px}
+      /* 研究資料庫自成一頁 */
+      #library.as-page h2 {font-size:clamp(30px,3.6vw,44px)}
+      #library.as-page {border-top:0}
+      #library-intro {max-width:46em;margin:0 0 20px;color:#626262}
       /* 文化統計入口 */
       #national .lead h1 {color:var(--ink)}
       #national .lead p {color:var(--soft)}
@@ -1942,18 +1931,13 @@
       .stat>p strong::before {content:none}
       .stat>p u {margin-left:3px;font-size:14px;font-weight:500;text-decoration:none}
       @media(max-width:850px) {
-        .guide {grid-template-columns:1fr;gap:26px}
-        .guide h2 {font-size:29px}
         .pol .lead1 {font-size:19px}
         .pol .tabs {justify-content:space-between;gap:12px;font-size:15px}
         .pol .wide {display:none}
         .pol .narrow {display:block}
         .pol .multi {grid-template-columns:1fr;gap:34px}
-        .pol .step {grid-template-columns:34px minmax(0,1fr);gap:0 14px;align-items:start}
-        .pol .step>div:last-child {grid-column:2;margin-top:12px}
-        .pol .biz>* {grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
-        .pol .biz>*>span:nth-child(2) {order:3;grid-column:1/-1;font-size:15px}
-        .pol .biz .bar {order:4;grid-column:1/-1}
+        .pol .prose p {font-size:17px}
+        .pol .biz>* {grid-template-columns:1fr;gap:6px}
         .pol .list>* {grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}
         .pol .list .bar {order:3;grid-column:1/-1}
         .pol .list small {order:4}
@@ -1965,6 +1949,10 @@
       }
       @media(max-width:720px) {
         .major {grid-template-columns:1fr}
+        .major a,.major a+a {padding:18px 52px 18px 18px}
+        .major b {margin-bottom:4px;font-size:23px}
+        .major span {font-size:15px}
+        .major i {top:18px;right:16px;bottom:auto}
       }
     </style>
   </head>
@@ -1989,40 +1977,15 @@
       <section id="topics">
         <div class="lead">
           <h1>探索台灣文化治理</h1>
-          <p>先選你想知道的事。</p>
-        </div>
-        <div class="guide">
-          <section>
-            <p>文化部想做什麼，錢給了誰？</p>
-            <h2><a href="#policy">文化政策 <i>→</i></a></h2>
-            <p>選一項業務，依序看說法、預算和補助名單。</p>
-            <ul>
-              <li><a href="#publishing">出版與閱讀</a></li>
-              <li><a href="#plans">施政計畫的變化</a></li>
-              <li>其他六項業務建構中</li>
-            </ul>
-          </section>
-          <section>
-            <p>大家多常參加文化活動，政府花多少錢？</p>
-            <h2><a href="#central">文化統計 <i>→</i></a></h2>
-            <p>選一項統計，看歷年數字和圖表。</p>
-            <ul>
-              <li><a href="#central-0">財政</a></li>
-              <li><a href="#grants">補助</a></li>
-              <li><a href="#reports-4">參與</a></li>
-              <li><a href="#household">消費</a></li>
-              <li><a href="#employment">就業</a></li>
-            </ul>
-          </section>
+          <p>這裡整理台灣的文化政策、預算、統計和研究，讓關心文化的人查得到政府說了什麼、做了什麼。</p>
         </div>
         <div class="major">
-          <a href="#local"
-            ><small>LOCAL</small><b>地方文化政策</b><span>縣市地圖與地方文化主題</span><i>→</i></a
-          ><a href="#election"
-            ><small>ELECTIONS</small><b>大選政見追蹤</b><span>候選人文化政見與現任追蹤</span><i>→</i></a
-          ><a href="#meetings"
-            ><small>CONFERENCE</small><b>全國文化會議</b><span>歷屆實錄、政策建議與回應</span><i>→</i></a
-          >
+          <a href="#policy"><b>文化政策</b><span>文化部管哪些事、訂了什麼計畫，錢又分配到哪裡。</span><i aria-hidden="true">→</i></a>
+          <a href="#central"><b>文化統計</b><span>政府的文化支出、民眾的文化參與和消費，以及文化產業與就業的歷年數字。</span><i aria-hidden="true">→</i></a>
+          <a href="#local"><b>地方文化政策</b><span>22 縣市的文化預算、場館、藝文活動與文化資產，可以從地圖查，也可以互相比較。</span><i aria-hidden="true">→</i></a>
+          <a href="#election"><b>大選政見追蹤</b><span>2026 年地方選舉候選人的文化政見，以及現任首長與民意代表的紀錄。</span><i aria-hidden="true">→</i></a>
+          <a href="#meetings"><b>全國文化會議</b><span>2017 年以來三屆會議的意見與政府回應，以及文化政策白皮書的落實情形。</span><i aria-hidden="true">→</i></a>
+          <a href="#library"><b>研究資料庫</b><span>文化幣、文化消費、文化參與等官方報告，以及文化政策的學術期刊書目。</span><i aria-hidden="true">→</i></a>
         </div>
       </section>
       <section id="national" hidden>
@@ -2111,7 +2074,8 @@
         </div>
       </div>
       <section id="extra" hidden></section>
-      <section id="library">
+      <section id="library" hidden>
+        <a class="back" id="library-back" href="#home">← 首頁</a>
         <div id="bookback" hidden><a href="#library">← 研究資料庫</a><a href="#central">文化統計</a></div>
         <div id="series" role="navigation" aria-label="報告系列" hidden></div>
         <article id="feature" hidden></article>
@@ -2122,6 +2086,7 @@
             <input id="search" type="search" aria-label="搜尋研究資料庫" placeholder="搜尋報告或期刊" />
           </div>
         </div>
+        <p id="library-intro">收錄文化部、文化內容策進院等機關公布的報告與調查，全國文化會議的文件，以及《文化：政策・管理・新創》的歷期書目。</p>
         <div class="library-filters" role="group" aria-label="資料類型">
           <button data-kind="all" aria-pressed="true">全部</button>
           <button data-kind="reports" aria-pressed="false">官方報告</button>
