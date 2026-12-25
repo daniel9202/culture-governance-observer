@@ -7,9 +7,9 @@ import {
   params,
   remember,
   study,
-} from "./explore.js?v=20261225-1";
+} from "./explore.js?v=20261226-2";
 import { observatoryData, observe, sections } from "./observatory.js?v=20261225-1";
-import { isPolicyPage, policyHub, policyPage, spark } from "./policy.js?v=20261226-1";
+import { isPolicyPage, policyHub, policyPage, spark } from "./policy.js?v=20261226-2";
 function countyMap(g) {
   let lines = "",
     shapes = "",
@@ -753,9 +753,9 @@ async function start() {
       .sort()
       .map(([year, people]) => [year, people / 1e4]);
   // 每類統計：[類別, [[名稱, 數字, [[子頁, 連結], …], 相關政策], …]]；第一個子頁也是名稱的連結
-  const budgetLink = ["出版的預算怎麼變", "publishing-budget"],
-    moneyLink = ["出版的錢給了誰", "publishing-money"],
-    topicLink = ["出版與閱讀", "publishing"];
+  const budgetLink = [["出版的預算", "publishing-budget"], ["藝術的預算", "arts-budget"]],
+    moneyLink = [["出版的錢給了誰", "publishing-money"], ["藝術的錢給了誰", "arts-money"]],
+    topicLink = [["出版與閱讀", "publishing"], ["表演與視覺藝術", "arts"]];
   const openData = [
     ["財政", [
       ["中央文化財政", reading("占總預算", yr.map((y, i) => [y, (central[i][0] / central[i][2]) * 100]), "%", 2, "百分點"), [["", "central-0"]]],
@@ -784,7 +784,7 @@ async function start() {
   ];
   const linkTo = ([name, id]) => `<a href="#${id}">${name}</a>`;
   const statRow = ([name, figure, links, related]) =>
-    `<div class="stat"><div><h3>${linkTo([name, links[0][1]])}</h3>${links.length > 1 ? `<p>${links.map(linkTo).join("")}</p>` : ""}${related ? `<p class="rp">相關政策：${linkTo(related)}</p>` : ""}</div>${figure}</div>`;
+    `<div class="stat"><div><h3>${linkTo([name, links[0][1]])}</h3>${links.length > 1 ? `<p>${links.map(linkTo).join("")}</p>` : ""}${related ? `<p class="rp">相關政策：${related.map(linkTo).join("、")}</p>` : ""}</div>${figure}</div>`;
   q("#central-hub").innerHTML =
     `<section id="hub-central">${openData.map(([name, rows]) => `<section class="stat-cat"><h2>${name}</h2><div>${rows.map(statRow).join("")}</div></section>`).join("")}</section>
     <section id="hub-policy" class="pol"></section>
