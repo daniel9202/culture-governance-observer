@@ -1,7 +1,7 @@
 import { esc, ext } from "./explore.js?v=20261226-2";
 
 // 文化政策：總覽 → 業務首頁 → 說法／預算／錢給了誰 → 單一計畫。各業務的文字與計畫寫在 TOPICS
-const files = ["data/topics_2025.json", "data/policy_budget.json?v=20261226-2", "data/central_plan.json?v=20261224-4"];
+const files = ["data/topics_2025.json?v=20261227-1", "data/policy_budget.json?v=20261226-5", "data/central_plan.json?v=20261224-4"];
 const TABS = { text: "說法怎麼變", budget: "預算怎麼變", money: "錢給了誰" };
 const TOPICS = {
   publishing: {
@@ -34,7 +34,7 @@ const TOPICS = {
     plansNote: "這些工作在預算書裡主要編成八個計畫。",
     plans: {
       表演藝術之輔導與推動: "補助演藝團隊創作、演出和推廣，媒合團隊進駐演藝場所，也補助縣市扶植在地團隊。",
-      對財團法人國家文化藝術基金會捐助: "捐給國藝會，由國藝會辦理演藝團隊年度獎助、視覺藝術組織營運等補助。",
+      對財團法人國家文化藝術基金會捐助: "捐給國藝會，主要用來補助演藝團隊和視覺藝術組織的營運。",
       視覺藝術之輔導與推動: "補助視覺藝術的展覽、活動和研究，支持藝術村和藝術銀行。",
       視覺藝術能量提升暨品牌開展計畫: "2024 年新增。支持大型策展，並協助中壯世代藝術家辦展覽、開拓國際市場。",
       展演藝術之推廣與應用: "扶植青年藝術家，補助視覺藝術團體辦理或參加國際藝術展會。",
@@ -65,7 +65,14 @@ const TOPICS = {
       對財團法人國家文化藝術基金會捐助: "這筆錢直接捐給國家文化藝術基金會，沒有對應的補助要點。國藝會再依自己的規定補助團隊和藝術家。",
       視覺藝術之輔導與推動: "捐給臺灣美術基金會辦理藝術銀行的 4,977 萬元，沒有對應的補助要點。",
     },
-    listNote: "國家表演藝術中心、國立中正紀念堂、國立國父紀念館和桃園市立美術館的經費，名單裡找不到，所以沒有列出。",
+// 名單裡找不到的場館經費：[預算項目, 2025 年預算書列的付款方式]
+    unlisted: [
+      ["國家表演藝術中心", "捐給行政法人"],
+      ["國立國父紀念館", "撥進它的基金"],
+      ["桃園市立美術館", "補助桃園市政府蓋館"],
+      ["國立中正紀念堂管理處", "撥進它的基金"],
+    ],
+    rowNote: { 對財團法人國家文化藝術基金會捐助: "國藝會再分給藝文團隊，點進去看分給了誰。" },
     stats: ["artsJoin", "artsJobs", "artsRevenue"],
     statsNote: "全國的藝術參與、就業和產業：",
   },
@@ -105,6 +112,7 @@ const load = (loadJson) =>
     .then(([topics, budget, plan]) => ({
       topics: topics.records.topics,
       budget: budget.records.policy_budget,
+      regrants: budget.records.regrants,
       goals: plan.records.goals,
     }))
     .catch((error) => {
@@ -229,7 +237,7 @@ function prepare(id, data, db) {
     `<aside class="rel"><h2>相關統計</h2><p>${lead}</p><ul>${keys.map((k) => stats[k]()).map(([name, to, text]) => `<li><a href="#${to}">${name} ${more}</a><span>${text}</span></li>`).join("")}</ul></aside>`;
   // 出版社、書店以外的業務，單位類別不寫「書店」
   const kind = (name) => (id === "publishing" ? name : name.replace("公司、書店與工作室", "公司與工作室"));
-  return { id, info, names, planKey, topic, budget, goals: data.goals, years, amount, total: group("support"), group, series, items, plans, related, kind };
+  return { id, info, names, planKey, topic, budget, goals: data.goals, regrants: data.regrants, years, amount, total: group("support"), group, series, items, plans, related, kind };
 }
 const turn = (before, after) => `<p class="next"><a href="#${before[0]}">← ${before[1]}</a>${after ? `<a href="#${after[0]}">${after[1]} →</a>` : ""}</p>`;
 
@@ -297,7 +305,7 @@ function budgetView({ id, info, names, planKey, budget, years, amount, total, gr
 const row = (name, line, amt, note = "", href = "") =>
   `<${href ? `a href="#${href}"` : "div"}><b>${esc(name)}${href ? ` ${more}` : ""}</b>${line}<span class="num">${money(amt)}</span>${note ? `<small>${note}</small>` : ""}</${href ? "a" : "div"}>`;
 
-function moneyView({ id, info, names, planKey, topic, items, plans, related, kind }) {
+function moneyView({ id, info, names, planKey, amount, topic, items, plans, related, kind }) {
   const max = plans[0].amt,
     // 兩個計畫都編了的項目，以及給行政法人的專案，都不能歸到單一計畫
     shared = items.filter((i) => i.list.n && !names.includes(i.plan)),
@@ -307,17 +315,19 @@ function moneyView({ id, info, names, planKey, topic, items, plans, related, kin
   const ranked = Object.entries(kinds).sort((a, b) => b[1] - a[1]);
   return `<p class="lead1">2025 年，文化部核定 <b>${money(topic.total)}</b>，共 ${topic.n} 筆。</p><p class="scope">${SCOPE}這是核定數，不能和預算相減。其他年度的名單還沒有對到計畫。</p>
   <section class="block"><h2>分到哪些計畫</h2><div class="key"><span><i class="is-text"></i>官方寫明</span><span><i class="is-batch"></i>本站推定</span><span><i class="is-none"></i>未能對應</span></div>
-  <div class="list">${plans.map((p) => row(p.name, bar([["is-text", p.text], ["is-batch", p.batch]], max), p.amt, "", planKey(p.name))).join("")}${shared.map((i) => row(i.name, bar([["is-none", i.list.amt]], max), i.list.amt, `${i.list.n} 筆。有兩個計畫都編了這筆錢，名單沒寫用哪一個，未能對應到計畫。`)).join("")}${direct ? row("給行政法人的專案", bar([["is-none", direct]], max), direct, `${topic.orgs.length} 筆，給${[...new Set(topic.orgs.map((o) => esc(o[1])))].join("、")}，未能對應到計畫。`) : ""}${row("未能對應", bar([["is-none", topic.unmatched.amt]], max), topic.unmatched.amt, `${topic.unmatched.n} 筆，案名看不出屬於哪個計畫。`)}</div>
-  <p class="scope">「官方寫明」是案名或文化部文件看得出屬於這個計畫；「本站推定」是本站依核准日期、金額或用途判斷。${info.listNote || ""}</p>
+  <div class="list">${plans.map((p) => row(p.name, bar([["is-text", p.text], ["is-batch", p.batch]], max), p.amt, info.rowNote?.[p.name], planKey(p.name))).join("")}${shared.map((i) => row(i.name, bar([["is-none", i.list.amt]], max), i.list.amt, `${i.list.n} 筆。有兩個計畫都編了這筆錢，名單沒寫用哪一個，未能對應到計畫。`)).join("")}${direct ? row("給行政法人的專案", bar([["is-none", direct]], max), direct, `${topic.orgs.length} 筆，給${[...new Set(topic.orgs.map((o) => esc(o[1])))].join("、")}，未能對應到計畫。`) : ""}${row("未能對應", bar([["is-none", topic.unmatched.amt]], max), topic.unmatched.amt, `${topic.unmatched.n} 筆，案名看不出屬於哪個計畫。`)}</div>
+  <p class="scope">「官方寫明」是案名或文化部文件看得出屬於這個計畫；「本站推定」是本站依核准日期、金額或用途判斷。</p>
   <details><summary>看未能對應裡金額較大的</summary><ul class="lines">${topic.unmatched.big.map(([name, who, amt]) => `<li><span>${esc(name)}<small>${who === "個人" ? "個人，不列姓名" : esc(who)}</small></span><span class="num">${money(amt)}</span></li>`).join("")}</ul></details></section>
+  ${info.unlisted ? `<section class="block"><h2>不在名單裡的場館經費</h2><p>這四筆是 2025 年的預算，名單裡找不到，也沒有算進上面的總額。原因可能是付款方式和一般補助不同。</p><ul class="lines">${info.unlisted.map(([name, how]) => `<li><span>${name}<small>${how}</small></span><span class="num">${money(amount(2025, name))}</span></li>`).join("")}</ul></section>` : ""}
   <section class="block"><h2>給了哪些人和單位</h2><p>個人不列姓名。不含上面「未能對應」的 ${topic.unmatched.n} 筆。</p><div class="list">${ranked.map(([name, amt]) => row(kind(name), bar([["is-text", amt]], ranked[0][1]), amt)).join("")}</div></section>
   ${related(`這頁只談${info.short}；想看文化部全部的補助：`, "grants", "subsidy", "cities")}${turn([`${id}-budget`, TABS.budget], [planKey(plans[0].name), "看金額最高的計畫"])}`;
 }
 
-function planView({ id, info, plans, years, amount, series, related, kind: label }, name) {
+function planView({ id, info, regrants, plans, years, amount, series, related, kind: label }, name) {
   const plan = plans.find((p) => p.name === name),
     given = plan.items.filter((i) => i.list.n).sort((a, b) => b.list.amt - a.list.amt),
     missing = plan.items.filter((i) => !i.list.n),
+    passed = regrants.filter((r) => r.item === name),
     rules = {};
   for (const i of plan.items) {
     for (const [rule, , , source] of i.list.rules) if (rule) rules[rule] = source.endsWith("寫明");
@@ -332,10 +342,16 @@ function planView({ id, info, plans, years, amount, series, related, kind: label
     <p>${list.batch ? `${list.text ? money(list.batch) : "全部"}由${tag(false)}屬於這一項。` : tag(true)}${list.top.length ? (list.orgs > list.top.length ? `${list.orgs} 個單位中，金額最高的 ${list.top.length} 個：` : "受補助單位：") : ""}</p>
     ${list.top.length ? `<ul class="lines">${list.top.map(([unit, amt]) => `<li><span>${esc(unit)}</span><span class="num">${money(amt)}</span></li>`).join("")}</ul>` : ""}${i.note ? `<p class="scope">${esc(i.note)}</p>` : ""}</details>`;
   };
-  return `<p class="lead1">2025 年從這個計畫核定了 <b>${money(plan.amt)}</b>，分成 ${given.length} 項。</p><p class="scope">${SCOPE}編列是預算、核定是名單，兩者不能相減。</p>
+  // 收款單位再分出去的錢，取代名單只有一筆總額的說明
+  const lines = (rows) => `<ul class="lines">${rows.map(([unit, thousand]) => `<li><span>${esc(unit)}</span><span class="num">${money(thousand * 1e3)}</span></li>`).join("")}</ul>`;
+  const onward = () =>
+    `<p>名單上只有一筆，給國家文化藝術基金會。國藝會的決算寫明，這筆錢有四分之三用在三個專案，最多的是演藝團隊年度獎助：</p>${passed
+      .map((r) => `<details class="who"><summary><b>${r.name}</b><b class="num">${money(r.thousand * 1e3)}</b></summary><p>${r.note}${ext(r.source_url, "看國藝會原檔")}</p>${r.groups.map((g) => (g.name ? `<p><b>${g.name}（${g.recipients.length} 團）</b></p>` : "") + lines(g.recipients)).join("")}</details>`)
+      .join("")}<p class="scope">依國藝會 2027 年度預算書所附的 2025 年決算整理，六項金額只算文化部捐的錢。每一件補助給了誰，可以到${ext("https://www.ncafroc.org.tw/search_founding_list.html", "國藝會的補助名單資料庫")}查詢。跨年度的補助，資料庫和決算有時列在不同年。</p>`;
+  return `<p class="lead1">2025 年從這個計畫核定了 <b>${money(plan.amt)}</b>，${passed.length ? "全數捐給國藝會" : `分成 ${given.length} 項`}。</p><p class="scope">${SCOPE}編列是預算、核定是名單，兩者不能相減。</p>
   <ol class="path">${step(1, "這個計畫做什麼", "2025 年預算書", `<ul class="lines">${plan.items.map((i) => `<li><span>${esc(i.name)}</span><span class="num">${i.budget === null ? "與其他項目合編" : `補助編列 ${money(i.budget * 1e3)}`}</span></li>`).join("")}</ul>`)}
   ${step(2, "歷年預算", "億元，含文化部自己辦的費用；2027 年是預算案", `<div class="mid">${bars(series((year) => amount(year, name)), { w: 480, h: 170, max: Math.max(...years.map((year) => amount(year, name))), label: name })}</div>`)}
   ${step(3, "依哪個規定申請", "補助要點", `<ul class="lines">${Object.entries(rules).map(([rule, official]) => `<li><span>${esc(rule)}</span>${tag(official)}</li>`).join("")}</ul>${info.noRule[name] ? `<p class="scope">${info.noRule[name]}</p>` : ""}`)}
-  ${step(4, "給了誰、多少錢", "2025 年補助名單", given.map(who).join("") + (missing.length ? `<p class="warn">預算書有編、但名單裡找不到，未能對應：${missing.map((i) => esc(i.name)).join("、")}。</p>` : ""))}</ol>
+  ${step(4, "給了誰、多少錢", passed.length ? "2025 年決算" : "2025 年補助名單", (passed.length ? onward() : given.map(who).join("")) + (missing.length ? `<p class="warn">預算書有編、但名單裡找不到，未能對應：${missing.map((i) => esc(i.name)).join("、")}。</p>` : ""))}</ol>
   ${related("想看文化部全部的補助和預算：", "grants", "institutions")}${turn([`${id}-money`, TABS.money])}`;
 }
