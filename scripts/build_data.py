@@ -39,8 +39,17 @@ _TOPIC_CATEGORY_MAP = None
 TOPIC_WARNINGS = []
 
 def rows(name):
+    # 欄位內的換行統一成 \n，否則同一份 CSV 在 Windows 與 Linux 會建出不同的 JSON。
     with (INPUT / name).open(encoding="utf-8-sig", newline="") as f:
-        return list(csv.DictReader(f))
+        records = list(csv.DictReader(io.StringIO(f.read().replace("\r\n", "\n"), newline="")))
+    # 有 id 欄的檔案一律不得重複，避免同一筆資料重複寫入。
+    seen = {}
+    for index, row in enumerate(records, start=2):
+        record_id = (row.get("id") or "").strip()
+        if record_id and record_id in seen:
+            raise ValueError(f"{name} row {index}: duplicate id {record_id}（與 row {seen[record_id]} 重複）")
+        seen[record_id] = index
+    return records
 
 def topic_category_map():
     global _TOPIC_CATEGORY_MAP
@@ -1111,9 +1120,27 @@ def build_conference_opinions():
     return {"topics": topics, "opinions": records, "whitepaper": build_whitepaper()}
 
 
+def last_updated(path, content):
+    """內容與現有檔案相同時沿用原日期，只有內容真的改變才換成今天。"""
+    try:
+        previous = json.loads(path.read_text(encoding="utf-8"))
+        previous_date = previous.pop("last_updated")
+    except (OSError, ValueError, KeyError, AttributeError, TypeError):
+        return date.today().isoformat()
+    # 先轉成 JSON 再比，避免 tuple、數字鍵等型別差異被當成內容改變。
+    same = previous == json.loads(json.dumps(content))
+    return previous_date if same else date.today().isoformat()
+
+
+def write_json(name, content, indent=2):
+    path = OUTPUT / name
+    updated = last_updated(path, {"schema_version": "1.1", **content})
+    payload = {"schema_version": "1.1", "last_updated": updated, **content}
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=indent) + "\n", encoding="utf-8")
+
+
 def write(name, records, indent=2, **meta):
-    payload = {"schema_version": "1.1", "last_updated": date.today().isoformat(), **meta, "records": records}
-    (OUTPUT / name).write_text(json.dumps(payload, ensure_ascii=False, indent=indent) + "\n", encoding="utf-8")
+    write_json(name, {**meta, "records": records}, indent)
 
 if __name__ == "__main__":
     candidates = build_candidates()
@@ -1148,5 +1175,5 @@ if __name__ == "__main__":
     write("ballot_numbers.json", ballot_numbers, sources=ballot_sources)
     write("election_results.json", election_results, sources=result_sources)
     write("election_districts.json", districts, source=districts_source)
-    (OUTPUT / "party_colors.json").write_text(json.dumps({"schema_version": "1.1", "last_updated": date.today().isoformat(), **party_colors}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    write_json("party_colors.json", party_colors)
     print("data validation passed")
