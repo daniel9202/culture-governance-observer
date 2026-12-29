@@ -9,7 +9,7 @@ import {
   study,
 } from "./explore.js?v=20261226-2";
 import { observatoryData, observe, sections } from "./observatory.js?v=20261225-1";
-import { isPolicyPage, policyHub, policyPage, spark } from "./policy.js?v=20261230-5";
+import { isPolicyPage, policyHub, policyPage, spark } from "./policy.js?v=20261230-9";
 function countyMap(g) {
   let lines = "",
     shapes = "",
@@ -771,7 +771,7 @@ async function start() {
       .map(([year, people]) => [year, people / 1e4]);
   // 每類統計：[類別, [[名稱, 數字, [[子頁, 連結], …], 相關政策], …]]；第一個子頁也是名稱的連結
   const budgetLink = [["各項業務的預算", "policy"]],
-    moneyLink = [["各項業務的錢給了誰", "policy"]],
+    moneyLink = [["各項業務的經費分配與補助對象", "policy"]],
     topicLink = [["出版與閱讀", "publishing"], ["表演與視覺藝術", "arts"]];
   const openData = [
     ["財政", [
