@@ -307,6 +307,8 @@ for (const [id, topic] of Object.entries(TOPICS)) {
 export const isPolicyPage = (key) => Object.hasOwn(pages, key);
 
 const ALLOCATION_BOOK = "https://file.moc.gov.tw/001/Upload/470/relfile/10557/241129/8cb4c491-aec2-4cbf-b8ec-0bd72fe91d1f.pdf#page=74";
+// 獎補助對象五類的顏色（使用者 2026-12-30 選定堆疊橫條）
+const KINDS = { 公設財團法人: "k-fund", 行政法人: "k-agency", 縣市政府與所屬機構: "k-local", 其他民間團體: "k-civil", 個人: "k-person" };
 const SCOPE = "名單只算文化部本部 8 個補助科目，不含影視局、文化資產局與各館所。";
 const comma = (v, d = 0) => v.toLocaleString("zh-TW", { minimumFractionDigits: d, maximumFractionDigits: d });
 const money = (yuan) => (yuan >= 1e8 ? `${comma(yuan / 1e8, 2)} 億元` : `${comma(yuan / 1e4)} 萬元`);
@@ -552,12 +554,11 @@ function moneyView({ id, info, names, planKey, amount, topic, items, plans, allo
       ["業務費", operating, "文化部自行辦理或委託辦理活動、調查、行銷和行政的費用。"],
       ["設備及投資", capital, "設備、系統和工程。"],
     ].filter(([, thousand]) => thousand),
-    most = Math.max(...recipients.map((r) => r.amount)),
     split = (name, part, all, max, note) => `<div><b>${name}<small>${share(part, all)}</small></b>${bar([["is-text", part]], max)}<span class="num">${money(part)}</span><small>${note}</small></div>`;
   return `<p class="lead1">2025 年，${info.whole}編列 <b>${money(whole * 1e3)}</b>，其中獎補助費占 <b>${share(grants, whole)}</b>，業務費占 <b>${share(operating, whole)}</b>。</p>
   <section class="block"><h2>經費性質</h2><p>2025 年法定預算的編列數。${info.venues ? "場館營運與興建經費另計，不在這裡。" : ""}</p><div class="list">${natures.map(([name, thousand, note]) => split(name, thousand * 1e3, whole * 1e3, Math.max(operating, grants, capital) * 1e3, note)).join("")}</div>
   <p class="scope">依${ext(ALLOCATION_BOOK, "文化部 2025 年度單位預算")}「歲出計畫提要及分支計畫概況表」的用途別加總。</p></section>
-  <section class="block"><h2>獎補助對象</h2><p>2025 年核定 ${topic.n} 筆，共 ${money(topic.total)}。${info.unlisted ? "名單裡沒有場館的營運或興建經費，另外列在本頁下方。" : ""}</p><div class="list">${recipients.map((r) => split(r.name, r.amount, topic.total, most, `${r.n} 筆。${r.name === "個人" ? "不列姓名。" : ""}${r.parts.length > 1 || /財團|行政/.test(r.name) ? `${r.parts.map(([name, amt]) => `${esc(name)} ${money(amt)}`).join("、")}。` : ""}`)).join("")}</div>
+  <section class="block"><h2>獎補助對象</h2><p>2025 年核定 ${topic.n} 筆，共 ${money(topic.total)}。${info.unlisted ? "名單裡沒有場館的營運或興建經費，另外列在本頁下方。" : ""}</p><div class="mix" role="img" aria-label="獎補助對象比例：${recipients.map((r) => `${r.name} ${share(r.amount, topic.total)}`).join("、")}">${recipients.map((r) => `<i class="${KINDS[r.name]}" style="width:${(r.amount / topic.total) * 100}%">${r.amount / topic.total >= 0.12 ? share(r.amount, topic.total) : ""}</i>`).join("")}</div><div class="list mixed">${recipients.map((r) => `<div><b><i class="${KINDS[r.name]}" aria-hidden="true"></i>${r.name}</b><span>${share(r.amount, topic.total)}</span><span class="num">${money(r.amount)}</span><small>${r.n} 筆。${r.name === "個人" ? "不列姓名。" : ""}${r.parts.length > 1 || /財團|行政/.test(r.name) ? `${r.parts.map(([name, amt]) => `${esc(name)} ${money(amt)}`).join("、")}。` : ""}</small></div>`).join("")}</div>
   <p class="scope">${SCOPE}核定數取自補助名單，和上面的預算編列數來源不同，總額不會相等，不能相減。${next ? `核定數含案名寫明屬於 2026 年度的 ${money(next)}。` : ""}對象類別由本站依名稱整理；公設財團法人指政府捐助設立的基金會。縣市的美術館列在縣市政府。</p></section>
   <section class="block"><h2>各計畫核定金額</h2><div class="key"><span><i class="is-text"></i>官方寫明</span><span><i class="is-batch"></i>本站推定</span><span><i class="is-none"></i>未能對應</span></div>
   <div class="list">${plans.map((p) => p.amt === 0 ? `<a href="#${planKey(p.name)}"><b>${p.name} ${more}</b><small>名單裡找不到寫明屬於這個計畫的補助。</small></a>` : row(p.name, bar([["is-text", p.text], ["is-batch", p.batch]], max), p.amt, info.rowNote?.[p.name], planKey(p.name))).join("")}${shared.map((i) => row(i.name, bar([["is-none", i.list.amt]], max), i.list.amt, info.sharedNotes?.[i.name] || `${i.list.n} 筆。有兩個計畫都編了這筆錢，名單沒寫用哪一個，未能對應到計畫。`)).join("")}${direct ? row(info.direct || "給行政法人的專案", bar([["is-none", direct]], max), direct, `${topic.orgs.length} 筆，給${[...new Set(topic.orgs.map((o) => esc(o[1])))].join("、")}，未能對應到計畫。`) : ""}${topic.unmatched.n ? row("未能對應", bar([["is-none", topic.unmatched.amt]], max), topic.unmatched.amt, `${topic.unmatched.n} 筆，案名看不出屬於哪個計畫。`) : ""}</div>

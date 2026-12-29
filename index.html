@@ -1855,6 +1855,17 @@
       .pol .list>* {display:grid;grid-template-columns:16em minmax(0,1fr) 7em;gap:0 22px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}
       .pol .list small {grid-column:1/-1}
       .pol .list b small {display:inline;margin-left:8px;font-weight:400}
+      .pol .k-fund {background:#7a4a80;color:#fff}
+      .pol .k-agency {background:#006861;color:#fff}
+      .pol .k-local {background:#3f86b5;color:#fff}
+      .pol .k-civil {background:#b44824;color:#fff}
+      .pol .k-person {background:#a9afab;color:var(--ink)}
+      .pol .mix {display:flex;gap:2px;height:40px;margin:16px 0 12px}
+      .pol .mix i {display:grid;place-items:center;min-width:2px;overflow:hidden;font-size:14px;font-style:normal;font-weight:600}
+      .pol .mixed>* {grid-template-columns:minmax(0,1fr) 5em 7em}
+      .pol .mixed>*>span {text-align:right}
+      .pol .mixed b i {display:inline-block;width:12px;height:12px;margin-right:10px}
+      .pol .mixed small {padding-left:22px}
       .pol .docs {margin-top:12px}
       .pol .docs>div {display:grid;grid-template-columns:9em 1fr;gap:4px 18px;padding:11px 0;border-top:1px solid var(--line)}
       .pol .docs dt {font-weight:600}
@@ -1940,6 +1951,7 @@
         .pol .prose p {font-size:17px}
         .pol .biz>* {grid-template-columns:1fr;gap:6px}
         .pol .list>* {grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}
+        .pol .mixed>* {grid-template-columns:minmax(0,1fr) 3.4em 5.6em;gap:4px 8px}
         .pol .list .bar {order:3;grid-column:1/-1}
         .pol .list small {order:4}
         .pol .docs>div,.pol .era {grid-template-columns:1fr}
@@ -2129,6 +2141,6 @@
       </p>
     </footer>
     <script src="nav.js?v=20261218-1"></script>
-    <script type="module" src="app.js?v=20261230-9"></script>
+    <script type="module" src="app.js?v=20261230-11"></script>
   </body>
 </html>
