@@ -32,17 +32,30 @@ function renderCoverage(city,district){
   const parts=isCouncilorPage?'':`（${electedOffices.map(name=>`${name} ${winners.filter(row=>row.office===name).length}`).join('、')}）`;
   box.innerHTML=`<strong>當選人 ${winners.length} 位</strong>${parts}，已收錄文化政見 <strong>${recorded} 位（${share}%）</strong>${pending.length?`<span>雲林縣、花蓮縣驗票中，未列入。</span>`:''}<span>當選名單依中選會開票結果，尚待正式公告。</span>`;
 }
+// 手機一次列 20 位，其餘按「顯示更多」；已展開的數量記在瀏覽紀錄，從候選人頁返回時不會縮回去。
+const PAGE=20,phoneList=matchMedia('(max-width:720px)');
+let shown=history.state?.shown||PAGE;
+const more=Object.assign(document.createElement('button'),{type:'button',className:'cards-more',hidden:true});
+cards.after(more);
+const saveShown=()=>history.replaceState({...history.state,shown},'');
+more.addEventListener('click',()=>{const from=shown;shown+=PAGE;saveShown();render();cards.children[from]?.focus({preventScroll:true})});
+phoneList.addEventListener('change',()=>render());
+// 篩選條件改變時從頭列起
+const refilter=()=>{shown=PAGE;saveShown();render()};
 function render(){
   const city=cityFilter.value,party=partyFilter.value,topic=topicFilter.value,district=districtFilter?.value||'',onlyElected=electedFilter.checked,name=nameFilter.value.trim();
   const rows=platforms.filter(x=>(!city||x.city===city)&&(!district||x.district===district)&&(!party||x.party===party)&&(!topic||recordTopicCategories(x).includes(topic))&&(!onlyElected||x.elected)&&(!name||x.candidate.includes(name)));
-  count.textContent=`顯示 ${rows.length} 位${onlyElected?'當選人':'候選人'}`;
+  count.textContent=`共 ${rows.length} 位${onlyElected?'當選人':'候選人'}`;
   renderCoverage(city,district);
   if(isCouncilorPage){
     const note=document.getElementById('incumbentNote')||count.insertAdjacentElement('afterend',Object.assign(document.createElement('p'),{id:'incumbentNote',className:'incumbent-note'}));
     note.innerHTML=incumbentLink(city?(incumbents.get(city)||new Set).size:[...incumbents.values()].reduce((sum,names)=>sum+names.size,0),city);
   }
   // 縣市長、議員列表都用精簡卡（2026-10-30），完整內容在候選人頁。
-  cards.innerHTML=rows.map(x=>renderCandidateCompact(x)).join('');
+  const visible=phoneList.matches?rows.slice(0,shown):rows,rest=rows.length-visible.length;
+  cards.innerHTML=visible.map(x=>renderCandidateCompact(x)).join('');
+  more.hidden=!rest;
+  more.textContent=`再顯示 ${Math.min(PAGE,rest)} 位（還有 ${rest} 位）`;
   if(!rows.length)empty.querySelector('strong').textContent=platforms.length?'沒有符合條件的候選人':'資料持續蒐集中';
   empty.hidden=rows.length>0;
 }
@@ -57,8 +70,8 @@ Promise.all([loadCandidateDataset({districts:isCouncilorPage,ballots:true,electe
   if(requestedCity&&platforms.some(record=>record.city===requestedCity))cityFilter.value=requestedCity;
   fillDistricts(params.get('district')||'');
   if(electionLoaded()){electedToggle.hidden=false;electedFilter.checked=params.get('elected')==='1'}
-  cityFilter.addEventListener('change',()=>{fillDistricts();render()});
-  ['districtFilter','partyFilter','topicFilter','electedFilter'].forEach(id=>document.getElementById(id)?.addEventListener('change',render));
-  nameFilter.addEventListener('input',render);
+  cityFilter.addEventListener('change',()=>{fillDistricts();refilter()});
+  ['districtFilter','partyFilter','topicFilter','electedFilter'].forEach(id=>document.getElementById(id)?.addEventListener('change',refilter));
+  nameFilter.addEventListener('input',refilter);
   render();
 }).catch(()=>{count.textContent='資料載入失敗，請稍後再試。'});

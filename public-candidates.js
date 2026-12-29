@@ -303,12 +303,14 @@ window.loadCandidateDataset=async({districts=false,ballots=false,elected=false}=
   window.renderCandidateCompact=x=>{
     const {proposals,news,officialTopics,newsTopics,newsProposals,gazette,gazetteTopics}=candidateSummaryCounts(x),color=PARTY_COLOR_MAP[x.party]?.color;
     const shared=(x.shared_policies||[]).length?`<div class="cd-block"><p class="cd-label">共同政見</p><ul class="cd-chips">${x.shared_policies.map(policy=>`<li>${esc(policy.title)}</li>`).join('')}</ul></div>`:'';
-    // 政見標題清單；手機只列前三個，其餘用「另有 n 項」表示（樣式見 .cd-chips-more）。
-    const chips=(titles,extra='')=>`<ul class="cd-chips${extra}">${titles.map(title=>`<li>${esc(title)}</li>`).join('')}${titles.length>3?`<li class="cd-chips-more">另有 ${titles.length-3} 項</li>`:''}</ul>`;
+    const chips=(titles,extra='')=>`<ul class="cd-chips${extra}">${titles.map(title=>`<li>${esc(title)}</li>`).join('')}</ul>`;
     const block=(label,content)=>`<div class="cd-block"><p class="cd-label">${label}</p>${content}</div>`;
     // 沒有官網政見、但有公報或新聞政見時不寫「尚未收錄」，避免和下方的收錄項數矛盾。
     const official=officialTopics.length?block('官網政見',chips(officialTopics)):proposals||newsTopics.length||shared?'':block('文化政見','<p class="cd-none">尚未收錄</p>');
     const gazetteBlock=gazette?block('選舉公報政見',gazetteTopics.length?chips(gazetteTopics):`<p class="cd-none">${gazette} 項</p>`):'';
-    return `<a class="card cd-compact" href="${esc(candidateUrl(x))}"${color?` style="--party:${esc(color)}"`:''}><div class="cd-compact-head"><h3>${esc(x.candidate)}${ballotBadge(x)}${electedBadge(x)}</h3><span class="cd-party"><i></i>${esc(x.party||'政黨待確認')}</span></div><p class="cd-place">${esc([x.city,x.district?districtFullLabel(x):'',x.office].filter(Boolean).join(' · '))}</p>${gazetteBlock}${official}${newsTopics.length?block('新聞報導政見',chips(newsTopics,' cd-chips-news')):newsProposals?block('新聞報導政見',`<p class="cd-none">${newsProposals} 項</p>`):''}${shared}<dl class="cd-stats"><div><dt>收錄政見</dt><dd>${proposals}<small>項</small></dd></div><div><dt>相關新聞</dt><dd>${news}<small>則</small></dd></div></dl><span class="cd-more">看文化政見與來源 <span aria-hidden="true">→</span></span></a>`;
+    // 手機不顯示分區塊的標題清單，改用最多兩行的政見標題（樣式見 .cd-topics）。
+    const topics=uniqueValues([...gazetteTopics,...officialTopics,...newsTopics,...(x.shared_policies||[]).map(policy=>policy.title)]);
+    const brief=topics.length?`<p class="cd-topics">${topics.map(esc).join('、')}</p>`:proposals?'':'<p class="cd-topics">文化政見尚未收錄</p>';
+    return `<a class="card cd-compact" href="${esc(candidateUrl(x))}"${color?` style="--party:${esc(color)}"`:''}><div class="cd-compact-head"><h3>${esc(x.candidate)}${ballotBadge(x)}${electedBadge(x)}</h3><span class="cd-party"><i></i>${esc(x.party||'政黨待確認')}</span></div><p class="cd-place">${esc([x.city,x.district?districtFullLabel(x):'',x.office].filter(Boolean).join(' · '))}</p>${brief}${gazetteBlock}${official}${newsTopics.length?block('新聞報導政見',chips(newsTopics,' cd-chips-news')):newsProposals?block('新聞報導政見',`<p class="cd-none">${newsProposals} 項</p>`):''}${shared}<dl class="cd-stats"><div><dt>收錄政見</dt><dd>${proposals}<small>項</small></dd></div><div><dt>相關新聞</dt><dd>${news}<small>則</small></dd></div></dl><span class="cd-more"><b>看文化政見與來源 </b><span aria-hidden="true">→</span></span></a>`;
   };
 }
