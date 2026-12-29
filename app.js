@@ -9,7 +9,7 @@ import {
   study,
 } from "./explore.js?v=20261226-2";
 import { observatoryData, observe, sections } from "./observatory.js?v=20261225-1";
-import { isPolicyPage, policyHub, policyPage, spark } from "./policy.js?v=20261230-1";
+import { isPolicyPage, policyHub, policyPage, spark } from "./policy.js?v=20261230-2";
 function countyMap(g) {
   let lines = "",
     shapes = "",
