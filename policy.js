@@ -1,7 +1,7 @@
 import { esc, ext } from "./explore.js?v=20261226-2";
 
 // 文化政策：總覽 → 業務首頁 → 說法／預算／錢給了誰 → 單一計畫。各業務的文字與計畫寫在 TOPICS
-const files = ["data/topics_2025.json?v=20261229-1", "data/policy_budget.json?v=20261226-5", "data/central_plan.json?v=20261224-4"];
+const files = ["data/topics_2025.json?v=20261230-1", "data/policy_budget.json?v=20261226-5", "data/central_plan.json?v=20261224-4"];
 const TABS = { text: "說法怎麼變", budget: "預算怎麼變", money: "錢給了誰" };
 const TOPICS = {
   publishing: {
@@ -72,6 +72,18 @@ const TOPICS = {
       ["桃園市立美術館", "補助桃園市政府蓋館"],
       ["國立中正紀念堂管理處", "撥進它的基金"],
     ],
+    // 編在「擴大藝文消費及振興藝文產業」科目的偏鄉巡演，名單 8 個科目以外：[團隊, 核定元]，金額最高的五筆
+    revive: {
+      n: 45,
+      amt: 52590000,
+      top: [
+        ["明華園戲劇團", 3000000],
+        ["大開劇團", 2500000],
+        ["故事工廠", 2500000],
+        ["春河劇團", 2500000],
+        ["蘋果劇團", 2400000],
+      ],
+    },
     rowNote: { 對財團法人國家文化藝術基金會捐助: "國藝會再分給藝文團隊，點進去看分給了誰。" },
     stats: ["artsJoin", "artsJobs", "artsRevenue"],
     statsNote: "全國的藝術參與、就業和產業：",
@@ -319,6 +331,7 @@ function moneyView({ id, info, names, planKey, amount, topic, items, plans, rela
   <p class="scope">「官方寫明」是案名或文化部文件看得出屬於這個計畫；「本站推定」是本站依核准日期、金額或用途判斷。</p>
   <details><summary>看未能對應裡金額較大的</summary><ul class="lines">${topic.unmatched.big.map(([name, who, amt]) => `<li><span>${esc(name)}<small>${who === "個人" ? "個人，不列姓名" : esc(who)}</small></span><span class="num">${money(amt)}</span></li>`).join("")}</ul></details></section>
   ${info.unlisted ? `<section class="block"><h2>不在名單裡的場館經費</h2><p>這四筆是 2025 年的預算，名單裡找不到，也沒有算進上面的總額。原因可能是付款方式和一般補助不同。</p><ul class="lines">${info.unlisted.map(([name, how]) => `<li><span>${name}<small>${how}</small></span><span class="num">${money(amount(2025, name))}</span></li>`).join("")}</ul></section>` : ""}
+  ${info.revive ? `<section class="block"><h2>另一筆振興經費</h2><p>文化部另外用振興藝文產業的經費，補助表演團隊到偏鄉巡演。2025 年核定 ${info.revive.n} 筆，共 ${money(info.revive.amt)}。這筆錢編在「擴大藝文消費及振興藝文產業」，不在名單的 8 個科目裡，所以沒有算進上面的總額。</p><details><summary>看金額最高的五筆</summary><ul class="lines">${info.revive.top.map(([who, amt]) => `<li><span>${who}</span><span class="num">${money(amt)}</span></li>`).join("")}</ul></details><p class="scope">依文化部 2025 年 3 月 27 日公告的「振興振心－文化部表演藝術偏鄉巡演補助計畫」名單，已和文化部 2025 年補助報表核對。同一科目還有其他補助，本站尚未整理。</p></section>` : ""}
   <section class="block"><h2>給了哪些人和單位</h2><p>個人不列姓名。不含上面「未能對應」的 ${topic.unmatched.n} 筆。</p><div class="list">${ranked.map(([name, amt]) => row(kind(name), bar([["is-text", amt]], ranked[0][1]), amt)).join("")}</div></section>
   ${related(`這頁只談${info.short}；想看文化部全部的補助：`, "grants", "subsidy", "cities")}${turn([`${id}-budget`, TABS.budget], [planKey(plans[0].name), "看金額最高的計畫"])}`;
 }
