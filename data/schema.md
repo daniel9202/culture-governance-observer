@@ -45,6 +45,10 @@
 
 每筆記錄包含：`id`、`city`、`year`、`cultural_expenditure_budget`、`cultural_expenditure_final`、`bureau_budget`、`bureau_final`、`total_budget`、`bureau_scope_note`、`methodology`、`official_source_title`、`official_source_url`、`key_policies`、`last_verified`、`notes`。政事別文化支出與文化局（處）的機關別預決算分開保存；`bureau_scope_note` 用來標記兼辦觀光或年度中改制等口徑問題。顯示金額及比例由系統產生。
 
+## `local_finance_totals.csv`
+
+2008–2010 年地方文化支出的全國合計，一年一筆：`year`、`city_count`（當時的縣市數，25）、`cultural_expenditure_budget`、`cultural_expenditure_final`、`total_budget`（單位元）、`source_url`。當時臺中縣、臺南縣、高雄縣尚未合併，因此只用於全國合計趨勢，不拆成各縣市（2026-12-30 使用者核准）。2011 年起的合計由 `governments.csv` 加總，不寫在這裡。輸出在 `research.json`。
+
 ## `region_metrics.csv`
 
 每個縣市、年度一筆，記錄文化資產、文化場館、藝文活動、藝術節慶、藝文團體、街頭藝人，以及文化部「社區營造」與「博物館及地方文化館」計畫的中央核定補助和地方配合款。這些欄位只代表上述特定計畫，不代表中央對地方的全部補助；相關經費另列，不併入地方文化局預算或政事別文化支出。原始來源檔名保留於 `source_files`，並記錄 `source_url` 與 `last_verified`。

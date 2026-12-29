@@ -746,7 +746,7 @@ def build_central_finance():
             raise ValueError("central_finance.csv: 缺少文化統計來源")
     records.sort(key=lambda row: row["year"])
     years = [row["year"] for row in records]
-    if not years or years != list(range(2011, years[-1] + 1)) or years[-1] < 2024:
+    if not years or years != list(range(2008, years[-1] + 1)) or years[-1] < 2024:
         raise ValueError("central_finance.csv: 年度缺漏或重複")
     return records
 
@@ -794,6 +794,7 @@ def build_research():
         "participation_reports": "year",
         "regional_indicators": "city year metric",
         "cpme_articles": "url",
+        "local_finance_totals": "year",
     }
     output = {}
     for name, key in specs.items():
@@ -819,6 +820,14 @@ def build_research():
                 value = row["value"] = float(row["value"])
                 if not math.isfinite(value) or value < 0 or (row["unit"] == "%" and value > 100):
                     raise ValueError(f"{where} 統計值不合理")
+    # 縣市合併前（2008–2010 年）只有地方合計；2011 年起由 governments.csv 加總。
+    for row in output["local_finance_totals"]:
+        for key in ("year", "city_count", "cultural_expenditure_budget", "cultural_expenditure_final", "total_budget"):
+            row[key] = int(row[key])
+        if row["city_count"] != 25 or not 0 < row["cultural_expenditure_budget"] < row["total_budget"] or row["cultural_expenditure_final"] <= 0:
+            raise ValueError(f"local_finance_totals.csv: {row['year']} 年數字不合理")
+    if [row["year"] for row in output["local_finance_totals"]] != [2008, 2009, 2010]:
+        raise ValueError("local_finance_totals.csv: 年度應為 2008–2010")
     paid = [r["value"] for r in output["research_metrics"]
             if r["series"] == "消費趨勢調查" and r["period"] == "2025" and r["metric"] == "付費閱聽族群"]
     if len(paid) != 4 or sum(paid) != 100:

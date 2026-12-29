@@ -109,12 +109,12 @@ function escapeHTML(s) {
 async function start() {
   const [national, library, local, metrics, geometry, research] = await Promise.all(
     [
-      "data/central_finance.json",
+      "data/central_finance.json?v=20261230-7",
       "data/policy_reports.json?v=20261222-1",
       "data/governments.json",
       "data/region_metrics.json",
       "map-geometry.json",
-      "data/research.json?v=20261224-2",
+      "data/research.json?v=20261230-6",
     ].map(loadJson),
   );
   const db = research.records;
@@ -123,9 +123,9 @@ async function start() {
   const localData = local;
   const regions = metrics.records.filter((r) => r.year === 2024);
   const yr = Array.from({ length: 14 }, (_, i) => 2011 + i);
-  function financeSeries(rows) {
+  function financeSeries(rows, years = yr) {
     const byYear = new Map(rows.map((r) => [r.year, r]));
-    return yr.map((y) => {
+    return years.map((y) => {
       const r = byYear.get(y);
       return [r.cultural_expenditure_budget, r.cultural_expenditure_final, r.total_budget];
     });
@@ -166,7 +166,12 @@ async function start() {
     names = ["文化預算", "文化決算", "預算占比"],
     tabs = ["中央與地方", "縣市財政", "中央補助", "文化場館", "藝文活動", "文化資產"],
     titles = ["台灣文化財政", "22 縣市文化支出", "中央補助與地方配合款", "文化幣與文策院報告"],
-    total = yr.map((_, j) => [0, 1, 2].map((k) => data.reduce((s, x) => s + x[2][j][k], 0)));
+    total = yr.map((_, j) => [0, 1, 2].map((k) => data.reduce((s, x) => s + x[2][j][k], 0))),
+    // 縣市合併前的地方只有合計；year 是相對 2011 年的位置，這幾年為負數
+    earlyYears = db.local_finance_totals.map((r) => r.year),
+    early = financeSeries(db.local_finance_totals, earlyYears),
+    earlyCentral = financeSeries(national.records, earlyYears),
+    shownYear = () => yr[0] + year;
   let mode = 0,
     year = 13,
     metric = 0,
@@ -187,7 +192,7 @@ async function start() {
   }
   function table(h, r) {
     remember({
-      y: yr[year],
+      y: shownYear(),
       measure: metric,
       plan,
       city: mode === 0 ? data[city - 1]?.[0] : mode === 1 ? null : focusCity,
@@ -201,7 +206,7 @@ async function start() {
         : mode === 2
           ? tools.firstElementChild.value
           : names[metric]) +
-      (mode === 1 ? " " + yr[year] : "");
+      (mode === 1 ? " " + shownYear() : "");
     actions(q("#finance-actions"), () => ({
       title,
       rows: [h, ...r],
@@ -218,9 +223,17 @@ async function start() {
   const small = (u) => "<small>" + u.trim() + "</small>";
   const unit = () => (metric === 2 ? "%" : " 億元"),
     get = (row) => (metric === 2 ? (row[0] / row[2]) * 100 : row[metric] / 1e8),
-    area = () => (city ? data[city - 1][0] : "22 縣市合計");
+    area = () => (city ? data[city - 1][0] : "各縣市合計");
   function trend() {
-    let lines = [central.map(get), (city ? data[city - 1][2] : total).map(get)],
+    const before = city ? [] : early;
+    year = Math.max(year, -before.length);
+    const years = [...(city ? [] : earlyYears), ...yr],
+      last = years.length - 1,
+      at = year + before.length;
+    let lines = [
+        [...(city ? [] : earlyCentral), ...central].map(get),
+        [...before, ...(city ? data[city - 1][2] : total)].map(get),
+      ],
       labels = ["中央政府", area()],
       h = q("#chart"),
       W = h.clientWidth,
@@ -228,14 +241,14 @@ async function start() {
       B = W < 530 ? 205 : 260,
       R = W - 24,
       T = 18,
-      x = (i) => L + ((R - L) * i) / 13,
+      x = (i) => L + ((R - L) * i) / last,
       max = Math.max(...lines.flat()),
       p = 10 ** Math.floor(Math.log10(max / 5)) / 5,
       top = Math.ceil(max / (5 * p)) * 5 * p,
       y = (t) => B - (t * (B - T)) / top;
     q("#stats").innerHTML = lines
       .map(
-        (r, i) => "<section>" + labels[i] + " · " + yr[year] + "<b>" + n(r[year]) + small(unit()) + "</b></section>",
+        (r, i) => "<section>" + labels[i] + " · " + shownYear() + "<b>" + n(r[at]) + small(unit()) + "</b></section>",
       )
       .join("");
     let z =
@@ -264,11 +277,11 @@ async function start() {
         Number(a.toPrecision(3)) +
         "</text>";
     }
-    yr.forEach((t, j) => {
-      if (W > 660 || [0, 4, 8, 13].includes(j))
+    years.forEach((t, j) => {
+      if (W > 660 || [2008, 2011, 2015, 2019, 2024].includes(t))
         z += '<text x="' + x(j) + '" y="' + (B + 24) + '" text-anchor="middle">' + t + "</text>";
     });
-    z += '<path d="M' + x(year) + " " + T + "V" + B + '" stroke="#667d7a" stroke-dasharray="3 3"/>';
+    z += '<path d="M' + x(at) + " " + T + "V" + B + '" stroke="#667d7a" stroke-dasharray="3 3"/>';
     lines.forEach((r, i) => {
       let c = i ? "#b44824" : "#7a4a80";
       z +=
@@ -289,7 +302,7 @@ async function start() {
               '" cy="' +
               y(a) +
               '" r="' +
-              (j === year ? 6 : 3) +
+              (j === at ? 6 : 3) +
               '"/>',
           )
           .join("");
@@ -298,23 +311,25 @@ async function start() {
     h.onclick = (e) => {
       year = Math.max(
         0,
-        Math.min(13, Math.round(((e.clientX - h.getBoundingClientRect().left - L) * 13) / (R - L))),
-      );
+        Math.min(last, Math.round(((e.clientX - h.getBoundingClientRect().left - L) * last) / (R - L))),
+      ) - before.length;
       q("#rail").value = year;
       trend();
     };
-    q("#rail").setAttribute("aria-valuetext", yr[year] + " 年");
+    q("#rail").setAttribute("aria-valuetext", shownYear() + " 年");
     table(
       ["年度", ...labels.map((t) => t + "（" + unit().trim() + "）")],
-      yr.map((t, j) => [t, ...lines.map((r) => n(r[j]))]).reverse(),
+      years.map((t, j) => [t, ...lines.map((r) => n(r[j]))]).reverse(),
     );
   }
   function draw() {
     if (mode >= 3) return regional();
     if (mode === 0) {
       v.innerHTML =
-        '<div id="chart"></div><input type="range" aria-label="查看年度" id="rail" min="0" max="13" value="' +
-        year +
+        '<div id="chart"></div><input type="range" aria-label="查看年度" id="rail" min="' +
+        (city ? 0 : -early.length) +
+        '" max="13" value="' +
+        Math.max(year, city ? 0 : -early.length) +
         '">';
       q("#rail").oninput = (e) => {
         year = +e.target.value;
@@ -506,7 +521,7 @@ async function start() {
     q("#stats").innerHTML = "";
     q("#workspace").classList.toggle("trend", i === 0);
     q("#sub").textContent = [
-      "2011–2024　年度趨勢",
+      "2008–2024　年度趨勢（個別縣市自 2011 年起）",
       "2011–2024　歷年趨勢與最新年度排名",
       "2024　兩類計畫核定經費",
     ][i];
@@ -518,7 +533,7 @@ async function start() {
     document
       .querySelectorAll("#finance nav button")
       .forEach((x, j) => x.setAttribute("aria-pressed", i === +x.dataset.index));
-    if (!i) sel(["22 縣市合計", ...data.map((r) => r[0])], city, "地方範圍", (j) => (city = j));
+    if (!i) sel(["各縣市合計", ...data.map((r) => r[0])], city, "地方範圍", (j) => (city = j));
     if (i === 1) {
       year = yr.length - 1;
       if (focusCity && !params().has("field")) remember({ field: focusCity });
@@ -527,7 +542,9 @@ async function start() {
     if (i === 2) sel(["兩類計畫合計", "社區營造", "博物館及地方文化館"], plan, "計畫", (j) => (plan = j));
     meta.innerHTML =
       i < 2
-        ? "2011–2024 年，政事別文化支出，採當年價格。占比以各級政府總預算為分母，地方合計按總額計算。中央與地方不相加。<br>文化部文化統計網　" +
+        ? (i ? "2011" : "2008") + "–2024 年，政事別文化支出，採當年價格。占比以各級政府總預算為分母，地方合計按總額計算。中央與地方不相加。" +
+          (i ? "" : "地方合計在 2008–2010 年為合併前的 25 縣市，2011 年起為 22 縣市；選個別縣市時從 2011 年開始。") +
+          "<br>文化部文化統計網　" +
           link(moc + "StatisticsData.aspx?id=4", "中央原表") +
           "　" +
           link(moc + "StatisticsData.aspx?id=10", "地方原表")
@@ -973,7 +990,7 @@ async function start() {
         const v = Number(state.get(name));
         return Number.isInteger(v) && v >= 0 && v <= max ? v : 0;
       };
-      year = yr.includes(+state.get("y")) ? yr.indexOf(+state.get("y")) : yr.length - 1;
+      year = +state.get("y") >= yr[0] - (i ? 0 : early.length) && +state.get("y") <= yr.at(-1) ? +state.get("y") - yr[0] : yr.length - 1;
       metric = pickIndex("measure", 2);
       plan = pickIndex("plan", 2);
       if (i >= 3) picks[i - 3] = pickIndex("topic", topics[i - 3].length - 1);
@@ -985,7 +1002,7 @@ async function start() {
         events = latest("藝文活動數");
       info.innerHTML =
         (i === 0
-          ? `2025 年中央文化支出法定預算 <b>${n(budget.value / 1e8)} 億元</b>，每人 ${num4(latest("文化支出預算每人金額").value)} 元（暫時資料，不含追加減）　${link(budget.source_url, "文化部原表")}。下圖採預決算均完整的共同年度。`
+          ? `2025 年中央文化支出法定預算 <b>${n(budget.value / 1e8)} 億元</b>，每人 ${num4(latest("文化支出預算每人金額").value)} 元（暫時資料，不含追加減）　${link(budget.source_url, "文化部原表")}。下圖採預決算均完整的年度。`
           : i === 4
             ? `2025 年全國藝文活動 <b>${num4(events.value)} 個</b>，出席 ${num4(latest("藝文活動出席人次").value)} 千人次（暫時資料）　${link(events.source_url, "文化部原表")}。下圖按 2024 年縣市資料比較。`
             : local

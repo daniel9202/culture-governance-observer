@@ -1,7 +1,28 @@
 {
   "schema_version": "1.1",
-  "last_updated": "2026-12-18",
+  "last_updated": "2026-12-30",
   "records": [
+    {
+      "year": 2008,
+      "cultural_expenditure_budget": 22186875000,
+      "cultural_expenditure_final": 20955027000,
+      "total_budget": 1711717426000,
+      "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=4"
+    },
+    {
+      "year": 2009,
+      "cultural_expenditure_budget": 26979874000,
+      "cultural_expenditure_final": 24736165000,
+      "total_budget": 1809667004000,
+      "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=4"
+    },
+    {
+      "year": 2010,
+      "cultural_expenditure_budget": 26056072000,
+      "cultural_expenditure_final": 24941682000,
+      "total_budget": 1714937403000,
+      "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=4"
+    },
     {
       "year": 2011,
       "cultural_expenditure_budget": 27938177000,

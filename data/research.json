@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "last_updated": "2026-12-25",
+  "last_updated": "2026-12-30",
   "checked_on": "2026-12-24",
   "records": {
     "research_metrics": [
@@ -37243,6 +37243,32 @@
         "authors": "張維倫、王維元",
         "doi": "",
         "url": "https://tacps.tw/journal-articles-zh/issue-5-2-8-zh/"
+      }
+    ],
+    "local_finance_totals": [
+      {
+        "year": 2008,
+        "city_count": 25,
+        "cultural_expenditure_budget": 20008907000,
+        "cultural_expenditure_final": 18650467000,
+        "total_budget": 864419420000,
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=10"
+      },
+      {
+        "year": 2009,
+        "city_count": 25,
+        "cultural_expenditure_budget": 22335343000,
+        "cultural_expenditure_final": 19814079000,
+        "total_budget": 958867634000,
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=10"
+      },
+      {
+        "year": 2010,
+        "city_count": 25,
+        "cultural_expenditure_budget": 18840245000,
+        "cultural_expenditure_final": 16999412000,
+        "total_budget": 977402406000,
+        "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=10"
       }
     ]
   }
