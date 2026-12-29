@@ -1,7 +1,7 @@
 import { esc, ext } from "./explore.js?v=20261226-2";
 
 // 文化政策：總覽 → 業務首頁 → 說法／預算／錢給了誰 → 單一計畫。各業務的文字與計畫寫在 TOPICS
-const files = ["data/topics_2025.json?v=20261227-1", "data/policy_budget.json?v=20261226-5", "data/central_plan.json?v=20261224-4"];
+const files = ["data/topics_2025.json?v=20261229-1", "data/policy_budget.json?v=20261226-5", "data/central_plan.json?v=20261224-4"];
 const TABS = { text: "說法怎麼變", budget: "預算怎麼變", money: "錢給了誰" };
 const TOPICS = {
   publishing: {
