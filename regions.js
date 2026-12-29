@@ -5,7 +5,9 @@ Promise.all([loadCandidateDataset(),...['governments','local_cultural_issues','c
   cities.forEach(city=>regionCity.append(new Option(city,city)));
   regionCity.addEventListener('change',()=>{if(regionCity.value)location.href=regionUrl(regionCity.value)});
   regions.innerHTML=cities.map(city=>{
-    const n=p.records.filter(x=>x.city===city),q=i.records.filter(x=>x.city===city),v=c.records.filter(x=>x.city===city),years=g.records.filter(x=>x.city===city).map(x=>Number(x.year)).filter(Number.isFinite),stats=m.records.find(x=>x.city===city);
-    return `<article class="card region-card"><div class="card-meta"><span class="tag">${escapeHtml(stats?.year||'待查核')} 文化統計</span></div><h3>${escapeHtml(city)}</h3><p class="summary">藝文活動 ${escapeHtml(stats?.arts_events_total?.toLocaleString('zh-TW')||'—')} 個 · 文化展演場地 ${escapeHtml(stats?.cultural_venues_total?.toLocaleString('zh-TW')||'—')} 處<br>候選人 ${new Set(n.map(x=>x.candidate)).size} 位 · 政見 ${n.length} 筆 · 地區文化議題 ${q.length} 筆 · 民間訴求 ${v.length} 筆<br>文化預算 ${years.length?`${Math.min(...years)}–${Math.max(...years)} 年`:'尚待查核'}</p><div class="source-row"><a href="region.html?city=${encodeURIComponent(city)}">查看儀表板 →</a></div></article>`;
+    const mine=x=>x.city===city,rows=p.records.filter(mine),issues=i.records.filter(mine).length,calls=c.records.filter(mine).length,stats=m.records.find(mine);
+    const cell=(label,value,unit)=>`<div><dt>${label}</dt><dd>${escapeHtml(value?.toLocaleString('zh-TW')??'—')}<small>${unit}</small></dd></div>`;
+    const more=[issues&&`地區文化議題 ${issues} 筆`,calls&&`民間訴求 ${calls} 筆`].filter(Boolean).join('、');
+    return `<article class="card region-card"><h3>${escapeHtml(city)}</h3><dl class="cd-stats">${cell('藝文活動',stats?.arts_events_total,'個')}${cell('展演場地',stats?.cultural_venues_total,'處')}${cell('有政見的候選人',new Set(rows.map(x=>x.candidate)).size,'位')}${cell('收錄政見',rows.length,'筆')}</dl>${more?`<p class="region-more">另有${more}</p>`:''}<div class="source-row"><a href="${regionUrl(city)}" aria-label="查看${escapeHtml(city)}儀表板">查看儀表板 →</a></div></article>`;
   }).join('');
 }).catch(()=>{regions.innerHTML='<p class="empty">資料載入失敗，請稍後再試。</p>'});

@@ -38,8 +38,14 @@ Promise.all([loadCandidateDataset({districts:office==='councilor',ballots:true,e
   }
   const rest=sameOffice.filter(record=>record!==target).sort((a,b)=>a.candidate.localeCompare(b.candidate,'zh-Hant'));
   if(rest.length){
-    othersTitle.textContent=`${city}其他${OFFICE_LABEL[office]}候選人`;
-    othersList.innerHTML=rest.map(record=>`<a class="candidate-chip" href="${escapeHtml(candidateUrl(record))}">${escapeHtml(record.candidate)}${record.elected?'<span class="chip-elected">當選</span>':''}<small>${escapeHtml(record.party||'')}</small></a>`).join('');
+    // 縣市長與縣轄市長共用同一個列表頁，但不是同一場選舉，這裡要分開列。
+    const chip=record=>`<a class="candidate-chip" href="${escapeHtml(candidateUrl(record))}">${escapeHtml(record.candidate)}${record.elected?'<span class="chip-elected">當選</span>':''}<small>${escapeHtml(record.party||'')}</small></a>`;
+    const current=target?officeName(target):OFFICE_LABEL[office];
+    const offices=[...new Set([current,...rest.map(officeName)])].map(name=>[name,rest.filter(record=>officeName(record)===name)]).filter(([,list])=>list.length);
+    const heading=name=>`${city}${name===current&&target?'其他':''}${name}候選人`;
+    othersTitle.textContent=heading(offices[0][0]);
+    othersList.innerHTML=offices[0][1].map(chip).join('');
+    othersList.insertAdjacentHTML('afterend',offices.slice(1).map(([name,list])=>`<h3 class="candidate-others-office">${escapeHtml(heading(name))}</h3><div class="candidate-chips">${list.map(chip).join('')}</div>`).join(''));
     others.hidden=false;
   }
 }).catch(()=>{card.innerHTML='<p class="empty">資料載入失敗，請稍後再試。</p>'});

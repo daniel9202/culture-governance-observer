@@ -1791,7 +1791,7 @@
       #workspace .tools {flex-wrap:wrap}
       @media(max-width:540px){#workspace .tools select:first-child:nth-last-child(3){grid-column:1/-1}.readout strong{width:100%}.readout{font-size:14px}.readout span{width:100%}}
       /* 文化統計、文化政策：文字炭黑、預算金黃、補助磚紅，松綠只給連結 */
-      .pol,#national {--ink:#2b2b2b;--soft:#626262;--line:#dedcd6;--bud:#c98500;--sub:#b44824;--sub-soft:#f0cdbd;color:var(--ink)}
+      .pol,#national {--ink:#2b2b2b;--soft:#626262;--line:#dedcd6;--bud:#7a4a80;--sub:#b44824;--sub-soft:#f0cdbd;color:var(--ink)}
       .pol {padding-bottom:56px}
       .pol :is(h1,h2,h3,p,ul,ol,dl,dd) {margin:0}
       .pol :is(ul,ol) {list-style:none;padding:0}
@@ -1915,15 +1915,23 @@
       .pol .next {display:flex;justify-content:space-between;gap:20px;margin-top:26px}
       /* 有底色的按鈕：首頁六個入口、業務首頁的三個子頁 */
       .major a,.major a+a {display:flex;flex-direction:column;padding:24px 26px 56px;color:#075c56;background:#e2efeb;text-decoration:none}
-      .major a:is(:nth-child(2),:nth-child(4)) {color:#91391f;background:#faeae1}
-      .major a:is(:nth-child(3),:nth-child(5)) {color:#143235;background:#e9ecea}
       .major b {margin:0 0 8px;color:#2b2b2b;font-size:28px;letter-spacing:0}
       .major span {max-width:none;color:#2b2b2b;line-height:1.7}
       .major i {top:auto;right:24px;bottom:16px}
       /* 研究資料庫自成一頁 */
       #library.as-page h2 {font-size:clamp(30px,3.6vw,44px)}
       #library.as-page {border-top:0}
+      #library .tools {align-items:center}
+      #library .tools>a {white-space:nowrap}
       #library-intro {max-width:46em;margin:0 0 20px;color:#626262}
+      @media(max-width:720px) {#library-intro {margin-top:12px}}
+      /* 載入失敗 */
+      #load-error {padding:36px 0 60px}
+      #load-error p {margin:10px 0 20px}
+      /* 說明文字斷行：避免最後一行只剩一兩個字；頁尾連結不從中間拆開 */
+      :is(p,li,dd,small,summary) {text-wrap:pretty}
+      :is(h1,h2,h3,h4,.lead p,.major span,#sites span,.pol .scope,.pol .biz *,.pol .list *) {text-wrap:balance}
+      footer a {white-space:nowrap}
       /* 文化統計入口 */
       #national .lead h1 {color:var(--ink)}
       #national .lead p {color:var(--soft)}
@@ -1971,9 +1979,6 @@
   </head>
   <body>
     <a class="skip" href="#main">跳到主要內容</a>
-    <div id="load-error" role="alert" hidden>
-      部分資料載入失敗，請重新整理。<a href="map.html">前往政見地圖</a>
-    </div>
     <header>
       <a class="brand" href="#home"
         ><svg viewBox="0 0 54 54" aria-hidden="true">
@@ -1987,6 +1992,11 @@
       </div>
     </header>
     <main id="main" tabindex="-1">
+      <section id="load-error" role="alert" hidden>
+        <h1>這一頁沒有載入成功</h1>
+        <p>有資料檔沒有下載完成，可能是網路暫時不穩。</p>
+        <button type="button">重新載入</button>
+      </section>
       <section id="topics">
         <div class="lead">
           <h1>探索台灣文化治理</h1>
@@ -2134,13 +2144,13 @@
       </section>
     </main>
     <footer><small id="last-check"></small>
-      <a href="#home">回到頁首 ↑</a>
+      <a href="#main" data-to-top>回到頁首 ↑</a>
       <p>
         <a href="methodology.html">資料方法</a> · <a href="updates.html">更新紀錄</a> ·
         <a href="about.html">關於本站</a> · <a href="about.html#sitemap">網站架構圖</a> · <a href="#find">全站搜尋</a> · <a href="mailto:cj@tacps.tw">聯絡我們</a>
       </p>
     </footer>
-    <script src="nav.js?v=20261218-1"></script>
-    <script type="module" src="app.js?v=20261230-11"></script>
+    <script src="nav.js?v=20261230-20"></script>
+    <script type="module" src="app.js?v=20261230-20"></script>
   </body>
 </html>

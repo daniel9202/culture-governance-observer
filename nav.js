@@ -30,6 +30,9 @@ window.reportUrl=(ids,name)=>{
 };
 window.reportLink=(ids,name)=>`<a class="report-link" href="${reportUrl(ids,name).replace(/&/g,'&amp;')}" target="_blank" rel="noopener">回報錯誤</a>`;
 document.querySelector('footer > p:last-child')?.insertAdjacentHTML('beforeend',` · <a href="${reportUrl().replace(/&/g,'&amp;')}" target="_blank" rel="noopener">意見回報</a>`);
+// 「回到頁首」只捲到本頁最上方，不改網址；index.html 已有連結，其他頁在這裡補上。
+document.querySelector('.h4 footer')?.insertAdjacentHTML('beforeend','<a href="#main" data-to-top>回到頁首 ↑</a>');
+document.querySelector('[data-to-top]')?.addEventListener('click',event=>{event.preventDefault();scrollTo(0,0);document.getElementById('main')?.focus({preventScroll:true})});
 // 匿名流量統計：只在正式站與公測站送出，沒有 Cookie 與訪客 ID，失敗不影響頁面。
 // 在網址加 ?no_track=1 可讓這個瀏覽器不再計入（管理者自用），?no_track=0 恢復。
 (()=>{

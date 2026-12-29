@@ -89,10 +89,13 @@ function countBadge(list,x,y,align){
   return `<g class="map-count"><rect x="${cx-w/2}" y="${y-8}" width="${w}" height="16" rx="8"/><text x="${cx}" y="${y+3.7}" text-anchor="middle">${n}</text><title>${n} 位${districtLayer==='indigenous'?'原住民選舉區':'區域選舉區'}議員候選人（本站已收錄）</title></g>`;
 }
 
+// 手機上地圖縮到一半大小，標籤字級放大（styles.css），位置也要往下讓開圓點。
+const phoneMap=matchMedia('(max-width:720px)');
+phoneMap.addEventListener('change',()=>{if(geometry)drawMap()});
 function drawMap(){
   const svg=document.getElementById('taiwanMap'),groups=byOffice[office];
   svg.setAttribute('viewBox',geometry.viewBox.join(' '));
-  const insets=geometry.insets.map(inset=>{const [x,y,w,h]=inset.box,[lx,ly,anchor]=inset.label_at;return `<rect class="inset-frame" x="${x}" y="${y}" width="${w}" height="${h}"/><text class="inset-label" x="${lx}" y="${ly}" text-anchor="${anchor}">${esc(inset.label)}</text>`}).join('');
+  const insets=geometry.insets.map(inset=>{const [x,y,w,h]=inset.box,[lx,ly,anchor]=inset.label_at;return `<rect class="inset-frame" x="${x}" y="${y}" width="${w}" height="${h}"/><text class="inset-label" x="${lx}" y="${ly}" text-anchor="${anchor}">${esc(phoneMap.matches?inset.label.replace(/（.*）/,''):inset.label)}</text>`}).join('');
   const shapes=geometry.counties.map(county=>{
     const count=(groups.get(county.name)||[]).length;
     return `<path class="county${county.name===activeCity?' is-active':''}${office==='mayor'&&incumbentMayor(county.name)?' is-incumbent':''}" d="${county.d}" data-city="${esc(county.name)}" tabindex="0" role="button" aria-label="${esc(county.name)}：${count?`已收錄 ${count} 位${OFFICES[office].label}候選人的文化政策`:'尚未收錄'}"></path>`;
@@ -105,7 +108,7 @@ function drawMap(){
     // 引線標註朝海面方向排列圓點與名稱，避免壓到陸地
     const align=county.callout?(x<ax?'end':'start'):'middle',textAnchor={start:'start',end:'end',middle:'middle'}[align];
     const leader=county.callout?`<line class="map-leader" x1="${ax}" y1="${ay}" x2="${x}" y2="${y+(list.length?0:-4)}"/><circle class="map-leader-end" cx="${ax}" cy="${ay}" r="1.8"/>`:'';
-    const labelY=list.length?y+(office==='councilor'?19:17):y,labelX=align==='start'?x-5.5:align==='end'?x+5.5:x;
+    const labelY=list.length?y+(office==='councilor'?19:17)+(phoneMap.matches?6:0):y,labelX=align==='start'?x-5.5:align==='end'?x+5.5:x;
     return `<g class="map-marker${list.length?'':' is-empty'}" data-city="${esc(county.name)}">${leader}${list.length?mark(list,x,y,align):''}<text class="map-label" x="${labelX}" y="${labelY}" text-anchor="${textAnchor}">${esc(county.name)}</text></g>`;
   }).join('');
   svg.innerHTML=`<title id="mapTitle">台灣各縣市${OFFICES[office].label}候選人文化政策收錄情形</title>${insets}<g class="counties">${shapes}</g><g class="districts"></g><g class="district-labels"></g><path class="county-outline county-outline-hover" d=""/><path class="county-outline county-outline-active" d="${esc(geometry.counties.find(county=>county.name===activeCity)?.d||'')}"/><g class="markers">${markers}</g>`;

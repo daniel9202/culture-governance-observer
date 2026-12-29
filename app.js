@@ -95,7 +95,8 @@ function countyMap(g) {
   return map;
 }
 async function loadJson(file) {
-  const response = await fetch(file);
+  // 網路偶爾中斷時多試一次，仍失敗才顯示載入失敗
+  const response = await fetch(file).catch(() => fetch(file));
   if (!response.ok) throw Error(file + " " + response.status);
   return response.json();
 }
@@ -105,6 +106,34 @@ function escapeHTML(s) {
     (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
   );
 }
+
+// 選單與載入失敗畫面不依賴資料，放在 start() 外面，資料沒下載完也能用。
+const menuButton = document.getElementById("hamb"),
+  menu = document.getElementById("topnav");
+const setMenu = (open) => {
+  menu.classList.toggle("open", open);
+  menuButton.setAttribute("aria-expanded", open);
+};
+menuButton.onclick = () => setMenu(!menu.classList.contains("open"));
+menu.onclick = () => setMenu(false);
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape" || !menu.classList.contains("open")) return;
+  setMenu(false);
+  menuButton.focus();
+});
+const loadError = document.getElementById("load-error");
+loadError.querySelector("button").onclick = () => location.reload();
+function showLoadError() {
+  for (const section of document.getElementById("main").children) section.hidden = section !== loadError;
+}
+// 首頁不需要資料；其他分頁載入失敗時顯示說明，不要讓讀者停在首頁。
+const atHome = () => ["", "#home"].includes(location.hash);
+function routeWithoutData() {
+  if (atHome()) {
+    for (const section of document.getElementById("main").children) section.hidden = section.id !== "topics";
+  } else showLoadError();
+}
+document.getElementById("topics").hidden = !atHome();
 
 async function start() {
   const [national, library, local, metrics, geometry, research] = await Promise.all(
@@ -720,11 +749,6 @@ async function start() {
     e.preventDefault();
     q("#main").focus();
   };
-  q("#hamb").onclick = (e) => e.target.setAttribute("aria-expanded", q("#topnav").classList.toggle("open"));
-  q("#topnav").onclick = () => {
-    q("#topnav").classList.remove("open");
-    q("#hamb").setAttribute("aria-expanded", false);
-  };
   q("#sites").innerHTML = [
     ["mayors", "縣市長候選人", "各縣市長候選人的文化政見", "候選人政見"],
     ["councilors", "議員候選人", "各縣市議員候選人的文化政見", "候選人政見"],
@@ -871,6 +895,7 @@ async function start() {
   };
   map.onpointerleave = () => map.querySelectorAll(".hot").forEach((el) => el.classList.remove("hot"));
   function route() {
+    loadError.hidden = true;
     let key = location.hash.slice(1).split("?")[0] || "home",
       m = key.match(/^(central|local)-([0-5])$/),
       book = key.match(/^reports-([01234])$/),
@@ -943,7 +968,7 @@ async function start() {
       if (key === "journal") journal(extraPage, db);
       if (key === "find")
         find(extraPage, db, library.records, regions, loadJson).catch(
-          () => (q("#load-error").hidden = false),
+          () => showLoadError(),
         );
       document.title = extraPage.querySelector("h1").textContent + "｜文化治理觀察站";
     }
@@ -953,6 +978,7 @@ async function start() {
     q("#library").classList.toggle("as-page", shelf);
     q("#library-back").hidden = q("#library-intro").hidden = !shelf;
     if (shelf) document.title = "研究資料庫｜文化治理觀察站";
+    if (key === "local") document.title = "地方文化政策｜文化治理觀察站";
     q("#library h2").innerHTML = series
       ? series === 3
         ? "年報目錄"
@@ -1031,5 +1057,6 @@ async function start() {
 }
 start().catch((error) => {
   console.error(error);
-  document.getElementById("load-error").hidden = false;
+  routeWithoutData();
+  window.addEventListener("hashchange", routeWithoutData);
 });

@@ -288,7 +288,7 @@ window.loadCandidateDataset=async({districts=false,ballots=false,elected=false}=
     return `<section class="cd-sub cd-sub-gazette">${record.policy_title?`<h3>${esc(record.policy_title)}</h3>`:''}${subTags([record])}${argumentBox([record])}${proposalList([record])}${subFoot(uniqueLinks(links),record.published_date)}</section>`;
   };
   const zone=(title,content,emptyText,count)=>`<section class="cd-zone"><h3 class="cd-zone-title">${esc(title)}${count?`<span class="cd-zone-count">${esc(count)}</span>`:''}</h3>${content||`<p class="cd-empty">${esc(emptyText)}</p>`}</section>`;
-  window.candidateSummaryCounts=x=>{const records=x.records||[];return {proposals:records.reduce((sum,record)=>sum+recordProposals(record).length,0),news:records.filter(isNewsRecord).length,officialTopics:uniqueValues(records.filter(isOfficialRecord).map(record=>record.official_topic||record.policy_title||newsParts(record).headline)),newsTopics:uniqueValues(records.filter(isNewsRecord).map(record=>record.policy_title))}};
+  window.candidateSummaryCounts=x=>{const records=x.records||[];return {proposals:records.reduce((sum,record)=>sum+recordProposals(record).length,0),news:records.filter(isNewsRecord).length,officialTopics:uniqueValues(records.filter(isOfficialRecord).map(record=>record.official_topic||record.policy_title||newsParts(record).headline)),newsTopics:uniqueValues(records.filter(isNewsRecord).map(record=>record.policy_title)),newsProposals:records.filter(isNewsRecord).reduce((sum,record)=>sum+recordProposals(record).length,0),gazette:records.filter(isGazetteRecord).reduce((sum,record)=>sum+recordProposals(record).length,0),gazetteTopics:uniqueValues(records.filter(isGazetteRecord).map(record=>record.policy_title))}};
   // 候選人頁：完整卡片。
   window.renderCandidateDetail=(x,{openShared=true}={})=>{
     const records=x.records||[],gazette=records.filter(isGazetteRecord),official=records.filter(isOfficialRecord),news=records.filter(isNewsRecord);
@@ -301,9 +301,14 @@ window.loadCandidateDataset=async({districts=false,ballots=false,elected=false}=
   window.PARTY_COLOR_MAP=window.PARTY_COLOR_MAP||{};
   // 縣市長列表：精簡卡，整張連到候選人頁。
   window.renderCandidateCompact=x=>{
-    const {proposals,news,officialTopics,newsTopics}=candidateSummaryCounts(x),color=PARTY_COLOR_MAP[x.party]?.color;
+    const {proposals,news,officialTopics,newsTopics,newsProposals,gazette,gazetteTopics}=candidateSummaryCounts(x),color=PARTY_COLOR_MAP[x.party]?.color;
     const shared=(x.shared_policies||[]).length?`<div class="cd-block"><p class="cd-label">共同政見</p><ul class="cd-chips">${x.shared_policies.map(policy=>`<li>${esc(policy.title)}</li>`).join('')}</ul></div>`:'';
-    const topics=officialTopics.length?`<ul class="cd-chips">${officialTopics.map(topic=>`<li>${esc(topic)}</li>`).join('')}</ul>`:'<p class="cd-none">尚未收錄</p>';
-    return `<a class="card cd-compact" href="${esc(candidateUrl(x))}"${color?` style="--party:${esc(color)}"`:''}><div class="cd-compact-head"><h3>${esc(x.candidate)}${ballotBadge(x)}${electedBadge(x)}</h3><span class="cd-party"><i></i>${esc(x.party||'政黨待確認')}</span></div><p class="cd-place">${esc([x.city,x.district?districtFullLabel(x):'',x.office].filter(Boolean).join(' · '))}</p><div class="cd-block"><p class="cd-label">官網政見</p>${topics}</div>${newsTopics.length?`<div class="cd-block"><p class="cd-label">新聞報導政見</p><ul class="cd-chips cd-chips-news">${newsTopics.map(topic=>`<li>${esc(topic)}</li>`).join('')}</ul></div>`:''}${shared}<dl class="cd-stats"><div><dt>收錄政見</dt><dd>${proposals}<small>項</small></dd></div><div><dt>相關新聞</dt><dd>${news}<small>則</small></dd></div></dl><span class="cd-more">看文化政見與來源 <span aria-hidden="true">→</span></span></a>`;
+    // 政見標題清單；手機只列前三個，其餘用「另有 n 項」表示（樣式見 .cd-chips-more）。
+    const chips=(titles,extra='')=>`<ul class="cd-chips${extra}">${titles.map(title=>`<li>${esc(title)}</li>`).join('')}${titles.length>3?`<li class="cd-chips-more">另有 ${titles.length-3} 項</li>`:''}</ul>`;
+    const block=(label,content)=>`<div class="cd-block"><p class="cd-label">${label}</p>${content}</div>`;
+    // 沒有官網政見、但有公報或新聞政見時不寫「尚未收錄」，避免和下方的收錄項數矛盾。
+    const official=officialTopics.length?block('官網政見',chips(officialTopics)):proposals||newsTopics.length||shared?'':block('文化政見','<p class="cd-none">尚未收錄</p>');
+    const gazetteBlock=gazette?block('選舉公報政見',gazetteTopics.length?chips(gazetteTopics):`<p class="cd-none">${gazette} 項</p>`):'';
+    return `<a class="card cd-compact" href="${esc(candidateUrl(x))}"${color?` style="--party:${esc(color)}"`:''}><div class="cd-compact-head"><h3>${esc(x.candidate)}${ballotBadge(x)}${electedBadge(x)}</h3><span class="cd-party"><i></i>${esc(x.party||'政黨待確認')}</span></div><p class="cd-place">${esc([x.city,x.district?districtFullLabel(x):'',x.office].filter(Boolean).join(' · '))}</p>${gazetteBlock}${official}${newsTopics.length?block('新聞報導政見',chips(newsTopics,' cd-chips-news')):newsProposals?block('新聞報導政見',`<p class="cd-none">${newsProposals} 項</p>`):''}${shared}<dl class="cd-stats"><div><dt>收錄政見</dt><dd>${proposals}<small>項</small></dd></div><div><dt>相關新聞</dt><dd>${news}<small>則</small></dd></div></dl><span class="cd-more">看文化政見與來源 <span aria-hidden="true">→</span></span></a>`;
   };
 }
