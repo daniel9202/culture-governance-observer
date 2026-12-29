@@ -95,10 +95,19 @@ function countyMap(g) {
   return map;
 }
 async function loadJson(file) {
-  // 網路偶爾中斷時多試一次，仍失敗才顯示載入失敗
-  const response = await fetch(file).catch(() => fetch(file));
-  if (!response.ok) throw Error(file + " " + response.status);
-  return response.json();
+  // 斷線、下載不完整或伺服器暫時出錯（5xx、429）時，隔 0.5 秒、1.5 秒再試；檔案不存在等錯誤不重試
+  for (const wait of [500, 1500, 0]) {
+    let status = 0;
+    try {
+      const response = await fetch(file);
+      status = response.status;
+      if (response.ok) return await response.json();
+    } catch (error) {
+      console.warn(file, error);
+    }
+    if (!wait || (status >= 400 && status < 500 && status !== 429)) throw Error(file + " " + status);
+    await new Promise((done) => setTimeout(done, wait));
+  }
 }
 function escapeHTML(s) {
   return String(s).replace(
@@ -126,12 +135,44 @@ loadError.querySelector("button").onclick = () => location.reload();
 function showLoadError() {
   for (const section of document.getElementById("main").children) section.hidden = section !== loadError;
 }
-// 首頁不需要資料；其他分頁載入失敗時顯示說明，不要讓讀者停在首頁。
+// 首頁用網址的 # 切換畫面，跳到主要內容時不能改動 #，直接移動焦點。
+document.querySelector(".skip").onclick = (e) => {
+  e.preventDefault();
+  document.getElementById("main").focus();
+};
+document.getElementById("sites").innerHTML = [
+  ["mayors", "縣市長候選人", "各縣市長候選人的文化政見", "候選人政見"],
+  ["councilors", "議員候選人", "各縣市議員候選人的文化政見", "候選人政見"],
+  ["map", "政見地圖", "從地圖查看各縣市的文化政見", "地圖"],
+  ["fulfillment", "現任追蹤", "首長過去政見的實現進度與民意代表任內問政", "現任者"],
+  ["civic", "民間訴求", "民間團體提出的文化政策訴求", "民間"],
+]
+  .map(
+    ([p, t, d, s]) =>
+      '<a href="' + p + '.html"><i>→</i><small>' + s + "</small><b>" + t + "</b><span>" + d + "</span></a>",
+  )
+  .join("");
+function showElection(presidential) {
+  document.getElementById("sites").hidden = document.getElementById("election-description").hidden = presidential;
+  document.getElementById("presidential-note").hidden = !presidential;
+  for (const link of document.querySelectorAll("#election-tabs a")) {
+    const current = link.hash === (presidential ? "#presidential" : "#election");
+    if (current) {
+      link.setAttribute("aria-current", "page");
+      document.title = link.textContent + "｜大選政見追蹤｜文化治理觀察站";
+    } else link.removeAttribute("aria-current");
+  }
+}
+// 首頁與大選政見追蹤的入口不需要資料，載入失敗也照常顯示；其他分頁顯示說明，不要讓讀者停在首頁。
 const atHome = () => ["", "#home"].includes(location.hash);
+const homeTitle = document.title;
 function routeWithoutData() {
-  if (atHome()) {
-    for (const section of document.getElementById("main").children) section.hidden = section.id !== "topics";
-  } else showLoadError();
+  document.title = homeTitle;
+  const election = ["#election", "#presidential"].includes(location.hash);
+  if (!atHome() && !election) return showLoadError();
+  for (const section of document.getElementById("main").children)
+    section.hidden = section.id !== (election ? "election" : "topics");
+  if (election) showElection(location.hash === "#presidential");
 }
 document.getElementById("topics").hidden = !atHome();
 
@@ -744,23 +785,6 @@ async function start() {
     page = 0;
     books();
   };
-  // 首頁用網址的 # 切換畫面，跳到主要內容時不能改動 #，直接移動焦點。
-  q(".skip").onclick = (e) => {
-    e.preventDefault();
-    q("#main").focus();
-  };
-  q("#sites").innerHTML = [
-    ["mayors", "縣市長候選人", "各縣市長候選人的文化政見", "候選人政見"],
-    ["councilors", "議員候選人", "各縣市議員候選人的文化政見", "候選人政見"],
-    ["map", "政見地圖", "從地圖查看各縣市的文化政見", "地圖"],
-    ["fulfillment", "現任追蹤", "首長過去政見的實現進度與民意代表任內問政", "現任者"],
-    ["civic", "民間訴求", "民間團體提出的文化政策訴求", "民間"],
-  ]
-    .map(
-      ([p, t, d, s]) =>
-        '<a href="' + p + '.html"><i>→</i><small>' + s + "</small><b>" + t + "</b><span>" + d + "</span></a>",
-    )
-    .join("");
   const signed = (x, digits) => (x > 0 ? "+" : x < 0 ? "−" : "±") + Math.abs(x).toFixed(digits);
   // points：[年度標示, 數值]。relative：以百分比表示增減；否則是百分點或原單位的差
   const reading = (label, points, unit, digits, gap, relative) => {
@@ -912,14 +936,6 @@ async function start() {
     q("#library").hidden = !shelf;
     q("#election").hidden = !election;
     q("#conference").hidden = !conference;
-    if (election) {
-      q("#sites").hidden = q("#election-description").hidden = presidential;
-      q("#presidential-note").hidden = !presidential;
-      for (const link of q("#election-tabs").querySelectorAll("a")) {
-        if (link.hash === "#" + key) link.setAttribute("aria-current", "page");
-        else link.removeAttribute("aria-current");
-      }
-    }
     q("#national").hidden = !hub;
     if (hub) {
       for (const id of Object.keys(hubPages)) q("#hub-" + id).hidden = id !== key;
@@ -956,7 +972,7 @@ async function start() {
     showFeature(series);
     if (conference) showConference(key);
     if (hub) document.title = hubPages[key][0] + "｜文化治理觀察站";
-    if (election) document.title = q("#election-tabs [aria-current]").textContent + "｜大選政見追蹤｜文化治理觀察站";
+    if (election) showElection(presidential);
     const extraPage = q("#extra");
     extraPage.hidden = !extra;
     extraPage.replaceChildren();
