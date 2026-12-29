@@ -9,7 +9,7 @@ import {
   study,
 } from "./explore.js?v=20261226-2";
 import { observatoryData, observe, sections } from "./observatory.js?v=20261225-1";
-import { isPolicyPage, policyHub, policyPage, spark } from "./policy.js?v=20261230-3";
+import { isPolicyPage, policyHub, policyPage, spark } from "./policy.js?v=20261230-5";
 function countyMap(g) {
   let lines = "",
     shapes = "",
@@ -753,8 +753,8 @@ async function start() {
       .sort()
       .map(([year, people]) => [year, people / 1e4]);
   // 每類統計：[類別, [[名稱, 數字, [[子頁, 連結], …], 相關政策], …]]；第一個子頁也是名稱的連結
-  const budgetLink = [["出版的預算", "publishing-budget"], ["藝術的預算", "arts-budget"], ["社區與博物館的預算", "community-budget"]],
-    moneyLink = [["出版的錢給了誰", "publishing-money"], ["藝術的錢給了誰", "arts-money"], ["社區與博物館的錢給了誰", "community-money"]],
+  const budgetLink = [["各項業務的預算", "policy"]],
+    moneyLink = [["各項業務的錢給了誰", "policy"]],
     topicLink = [["出版與閱讀", "publishing"], ["表演與視覺藝術", "arts"]];
   const openData = [
     ["財政", [
@@ -762,9 +762,9 @@ async function start() {
       ["文化部與所屬機構預算", "", [["", "institutions"]], budgetLink],
     ]],
     ["補助", [["中央補助", reading("社造與地方館補助", granted, "億元", 2, "", true), [["補助對象", "grants"], ["歷年補助", "subsidy"], ["各縣市比較", "central-2"]], moneyLink]]],
-    ["參與", [["文化參與", reading("參觀博物館", museum, "%", 1, "百分點"), [["參與率調查", "reports-4"], ["參與頻率", "frequency"]], [...topicLink, ["社區與博物館", "community"]]]]],
-    ["消費", [["文化消費", reading("文化幣領取率", coin, "%", 1, "百分點"), [["文化幣", "reports-1"], ["文化內容消費", "reports-2"], ["家庭文化支出", "household"]], topicLink]]],
-    ["產業與就業", [["文化產業與就業", reading("文化就業", jobs, "萬人", 1, "", true), [["文化就業", "employment"], ["文創產業統計", "creative"], ["文創產業年報", "reports-3"]], topicLink]]],
+    ["參與", [["文化參與", reading("參觀博物館", museum, "%", 1, "百分點"), [["參與率調查", "reports-4"], ["參與頻率", "frequency"]], [...topicLink, ["社區與博物館", "community"], ["影視音與公共媒體", "media"]]]]],
+    ["消費", [["文化消費", reading("文化幣領取率", coin, "%", 1, "百分點"), [["文化幣", "reports-1"], ["文化內容消費", "reports-2"], ["家庭文化支出", "household"]], [...topicLink, ["文化創意產業", "creative-industry"]]]]],
+    ["產業與就業", [["文化產業與就業", reading("文化就業", jobs, "萬人", 1, "", true), [["文化就業", "employment"], ["文創產業統計", "creative"], ["文創產業年報", "reports-3"]], [...topicLink, ["影視音與公共媒體", "media"], ["文化創意產業", "creative-industry"]]]]],
   ];
   // 文化統計、文化政策兩個入口，以及政策之下的會議頁：[分頁與標題, 說明]
   const hubPages = {
