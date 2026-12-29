@@ -294,7 +294,7 @@
     "topic": "publishing",
     "year": 2026,
     "item": "文學發展及閱讀推廣",
-    "thousand": 143683,
+    "thousand": 143927,
     "status": "法定預算",
     "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/264065/7c7827bf-aba7-4fa0-8d07-bda8911ca005.pdf",
     "group": "support"
@@ -321,7 +321,7 @@
     "topic": "publishing",
     "year": 2026,
     "item": "保護出版文化內容原創力",
-    "thousand": 254191,
+    "thousand": 273457,
     "status": "法定預算",
     "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/264065/7c7827bf-aba7-4fa0-8d07-bda8911ca005.pdf",
     "group": "support"
@@ -330,7 +330,7 @@
     "topic": "publishing",
     "year": 2027,
     "item": "文學發展及閱讀推廣",
-    "thousand": 127255,
+    "thousand": 127499,
     "status": "預算案",
     "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/261635/d8ca69a2-8424-46d8-bc34-775e39ac03db.pdf",
     "group": "support"
@@ -1456,7 +1456,7 @@
     "group": "build",
     "year": 2026,
     "item": "地方藝文場館深耕",
-    "thousand": 1761,
+    "thousand": 101761,
     "status": "法定預算",
     "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/264065/7c7827bf-aba7-4fa0-8d07-bda8911ca005.pdf"
    },
@@ -1582,7 +1582,7 @@
     "group": "build",
     "year": 2027,
     "item": "地方藝文場館深耕",
-    "thousand": 2000,
+    "thousand": 144072,
     "status": "預算案",
     "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/261635/d8ca69a2-8424-46d8-bc34-775e39ac03db.pdf"
    },
@@ -1628,6 +1628,825 @@
     "year": 2027,
     "item": "對財團法人國家文化藝術基金會捐助",
     "thousand": 267157,
+    "status": "預算案",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/261635/d8ca69a2-8424-46d8-bc34-775e39ac03db.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "support",
+    "year": 2016,
+    "item": "社區營造及村落文化發展",
+    "thousand": 295841,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/201602/fbfe0a1e-0bfe-4ae1-9a42-ac972a5d3f6d.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "build",
+    "year": 2016,
+    "item": "文化設施規劃與設置",
+    "thousand": 51000,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/201602/fbfe0a1e-0bfe-4ae1-9a42-ac972a5d3f6d.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "support",
+    "year": 2016,
+    "item": "博物館及地方藝文場館深耕計畫",
+    "thousand": 342158,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/201602/fbfe0a1e-0bfe-4ae1-9a42-ac972a5d3f6d.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "venue",
+    "year": 2016,
+    "item": "國立歷史博物館",
+    "thousand": 173529,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/201602/fbfe0a1e-0bfe-4ae1-9a42-ac972a5d3f6d.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "support",
+    "year": 2017,
+    "item": "社區營造及村落文化發展",
+    "thousand": 310337,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/201703/04dc34c3-d0cf-4acd-8a21-5d8b4e1b3d95.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "build",
+    "year": 2017,
+    "item": "文化設施規劃與設置",
+    "thousand": 386900,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/201703/04dc34c3-d0cf-4acd-8a21-5d8b4e1b3d95.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "support",
+    "year": 2017,
+    "item": "博物館及地方藝文場館深耕計畫",
+    "thousand": 525111,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/201703/04dc34c3-d0cf-4acd-8a21-5d8b4e1b3d95.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "venue",
+    "year": 2017,
+    "item": "國立歷史博物館",
+    "thousand": 164329,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/201703/04dc34c3-d0cf-4acd-8a21-5d8b4e1b3d95.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "support",
+    "year": 2018,
+    "item": "社區營造及村落文化發展",
+    "thousand": 293908,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/201803/7929d46f-acec-4436-af14-aa89fc8cac57.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "build",
+    "year": 2018,
+    "item": "文化設施規劃與設置",
+    "thousand": 357525,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/201803/7929d46f-acec-4436-af14-aa89fc8cac57.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "support",
+    "year": 2018,
+    "item": "博物館事業推展",
+    "thousand": 61946,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/201803/7929d46f-acec-4436-af14-aa89fc8cac57.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "venue",
+    "year": 2018,
+    "item": "國立歷史博物館",
+    "thousand": 205341,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/201803/7929d46f-acec-4436-af14-aa89fc8cac57.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "build",
+    "year": 2018,
+    "item": "國家鐵道博物館",
+    "thousand": 871482,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/201803/7929d46f-acec-4436-af14-aa89fc8cac57.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "support",
+    "year": 2018,
+    "item": "博物館及地方藝文場館深耕計畫",
+    "thousand": 542930,
+    "status": "文化部統計",
+    "source_url": "https://stat.moc.gov.tw/eBook_List_DoL.aspx?year=2025&id=114_13#page=23"
+   },
+   {
+    "topic": "community",
+    "group": "support",
+    "year": 2019,
+    "item": "社區營造及村落文化發展",
+    "thousand": 289344,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/201902/bf16c256-f83e-4775-8729-7b208ad6709d.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "build",
+    "year": 2019,
+    "item": "文化設施規劃與設置",
+    "thousand": 3810,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/201902/bf16c256-f83e-4775-8729-7b208ad6709d.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "support",
+    "year": 2019,
+    "item": "博物館事業推展",
+    "thousand": 33530,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/201902/bf16c256-f83e-4775-8729-7b208ad6709d.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "venue",
+    "year": 2019,
+    "item": "國立歷史博物館",
+    "thousand": 234949,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/201902/bf16c256-f83e-4775-8729-7b208ad6709d.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "build",
+    "year": 2019,
+    "item": "國家鐵道博物館",
+    "thousand": 959605,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/201902/bf16c256-f83e-4775-8729-7b208ad6709d.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "build",
+    "year": 2019,
+    "item": "國家漫畫博物館",
+    "thousand": 286391,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/201902/bf16c256-f83e-4775-8729-7b208ad6709d.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "support",
+    "year": 2019,
+    "item": "博物館及地方藝文場館深耕計畫",
+    "thousand": 817000,
+    "status": "文化部統計",
+    "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=57"
+   },
+   {
+    "topic": "community",
+    "group": "support",
+    "year": 2020,
+    "item": "社區營造及村落文化發展",
+    "thousand": 306881,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/202003/6d803d5e-beec-4aaf-957e-c1294ff14b34.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "build",
+    "year": 2020,
+    "item": "文化設施規劃與設置",
+    "thousand": 9588,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/202003/6d803d5e-beec-4aaf-957e-c1294ff14b34.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "support",
+    "year": 2020,
+    "item": "博物館事業推展",
+    "thousand": 63573,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/202003/6d803d5e-beec-4aaf-957e-c1294ff14b34.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "venue",
+    "year": 2020,
+    "item": "國立歷史博物館",
+    "thousand": 161949,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/202003/6d803d5e-beec-4aaf-957e-c1294ff14b34.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "build",
+    "year": 2020,
+    "item": "國家鐵道博物館",
+    "thousand": 500988,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/202003/6d803d5e-beec-4aaf-957e-c1294ff14b34.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "build",
+    "year": 2020,
+    "item": "國家漫畫博物館",
+    "thousand": 222460,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/202003/6d803d5e-beec-4aaf-957e-c1294ff14b34.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "support",
+    "year": 2020,
+    "item": "博物館及地方藝文場館深耕計畫",
+    "thousand": 835000,
+    "status": "文化部統計",
+    "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=57"
+   },
+   {
+    "topic": "community",
+    "group": "support",
+    "year": 2021,
+    "item": "社區營造及村落文化發展",
+    "thousand": 296846,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/3567/db974250-7654-43a7-bad1-c0dc8535980d.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "build",
+    "year": 2021,
+    "item": "文化設施規劃與設置",
+    "thousand": 9414,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/3567/db974250-7654-43a7-bad1-c0dc8535980d.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "support",
+    "year": 2021,
+    "item": "博物館事業推展",
+    "thousand": 49032,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/3567/db974250-7654-43a7-bad1-c0dc8535980d.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "venue",
+    "year": 2021,
+    "item": "國立歷史博物館",
+    "thousand": 182549,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/3567/db974250-7654-43a7-bad1-c0dc8535980d.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "build",
+    "year": 2021,
+    "item": "國家鐵道博物館",
+    "thousand": 740511,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/3567/db974250-7654-43a7-bad1-c0dc8535980d.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "build",
+    "year": 2021,
+    "item": "國家漫畫博物館",
+    "thousand": 19144,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/3567/db974250-7654-43a7-bad1-c0dc8535980d.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "support",
+    "year": 2021,
+    "item": "博物館及地方藝文場館深耕計畫",
+    "thousand": 543000,
+    "status": "文化部統計",
+    "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=57"
+   },
+   {
+    "topic": "community",
+    "group": "support",
+    "year": 2022,
+    "item": "社區營造及村落文化發展",
+    "thousand": 287236,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/202203/9374686e-c56c-46bd-b01e-727c4e8d3423.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "build",
+    "year": 2022,
+    "item": "文化設施規劃與設置",
+    "thousand": 7889,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/202203/9374686e-c56c-46bd-b01e-727c4e8d3423.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "support",
+    "year": 2022,
+    "item": "博物館事業推展",
+    "thousand": 47641,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/202203/9374686e-c56c-46bd-b01e-727c4e8d3423.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "venue",
+    "year": 2022,
+    "item": "國立歷史博物館",
+    "thousand": 199664,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/202203/9374686e-c56c-46bd-b01e-727c4e8d3423.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "build",
+    "year": 2022,
+    "item": "國家兒童未來館",
+    "thousand": 64960,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/202203/9374686e-c56c-46bd-b01e-727c4e8d3423.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "build",
+    "year": 2022,
+    "item": "國家鐵道博物館",
+    "thousand": 680352,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/OldFiles/AdminUploads/files/202203/9374686e-c56c-46bd-b01e-727c4e8d3423.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "support",
+    "year": 2022,
+    "item": "博物館及地方藝文場館深耕計畫",
+    "thousand": 445000,
+    "status": "文化部統計",
+    "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=57"
+   },
+   {
+    "topic": "community",
+    "group": "support",
+    "year": 2023,
+    "item": "社區營造及村落文化發展",
+    "thousand": 289623,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/103624/f7d43403-e9fb-431e-b4cc-fb0ba7a08175.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "build",
+    "year": 2023,
+    "item": "文化設施規劃與設置",
+    "thousand": 7033,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/103624/f7d43403-e9fb-431e-b4cc-fb0ba7a08175.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "support",
+    "year": 2023,
+    "item": "博物館事業推展",
+    "thousand": 58200,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/103624/f7d43403-e9fb-431e-b4cc-fb0ba7a08175.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "venue",
+    "year": 2023,
+    "item": "國立歷史博物館",
+    "thousand": 197091,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/103624/f7d43403-e9fb-431e-b4cc-fb0ba7a08175.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "build",
+    "year": 2023,
+    "item": "國家鐵道博物館",
+    "thousand": 661502,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/103624/f7d43403-e9fb-431e-b4cc-fb0ba7a08175.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "build",
+    "year": 2023,
+    "item": "國家兒童未來館",
+    "thousand": 221268,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/103624/f7d43403-e9fb-431e-b4cc-fb0ba7a08175.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "support",
+    "year": 2023,
+    "item": "博物館及地方藝文場館深耕計畫",
+    "thousand": 715300,
+    "status": "文化部統計",
+    "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=57"
+   },
+   {
+    "topic": "community",
+    "group": "support",
+    "year": 2024,
+    "item": "社區營造及村落文化發展",
+    "thousand": 306599,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/200845/5605b6df-64b6-4e24-92ae-a68cc4031adf.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "build",
+    "year": 2024,
+    "item": "文化設施規劃與設置",
+    "thousand": 7027,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/200845/5605b6df-64b6-4e24-92ae-a68cc4031adf.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "support",
+    "year": 2024,
+    "item": "博物館事業推展",
+    "thousand": 47382,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/200845/5605b6df-64b6-4e24-92ae-a68cc4031adf.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "venue",
+    "year": 2024,
+    "item": "國立歷史博物館",
+    "thousand": 174406,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/200845/5605b6df-64b6-4e24-92ae-a68cc4031adf.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "support",
+    "year": 2024,
+    "item": "支持臺灣文化內容再開發",
+    "thousand": 192443,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/200845/5605b6df-64b6-4e24-92ae-a68cc4031adf.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "build",
+    "year": 2024,
+    "item": "國家鐵道博物館",
+    "thousand": 1499764,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/200845/5605b6df-64b6-4e24-92ae-a68cc4031adf.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "build",
+    "year": 2024,
+    "item": "國家兒童未來館",
+    "thousand": 247322,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/200845/5605b6df-64b6-4e24-92ae-a68cc4031adf.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "build",
+    "year": 2024,
+    "item": "國家漫畫博物館",
+    "thousand": 324440,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/200845/5605b6df-64b6-4e24-92ae-a68cc4031adf.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "support",
+    "year": 2024,
+    "item": "博物館及地方藝文場館深耕計畫",
+    "thousand": 627000,
+    "status": "文化部統計",
+    "source_url": "https://stat.moc.gov.tw/StatisticsData.aspx?id=57"
+   },
+   {
+    "topic": "community",
+    "group": "support",
+    "year": 2025,
+    "item": "社區營造及村落文化發展",
+    "thousand": 314008,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/241129/8cb4c491-aec2-4cbf-b8ec-0bd72fe91d1f.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "build",
+    "year": 2025,
+    "item": "文化設施規劃與設置",
+    "thousand": 10196,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/241129/8cb4c491-aec2-4cbf-b8ec-0bd72fe91d1f.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "support",
+    "year": 2025,
+    "item": "博物館事業推展",
+    "thousand": 70551,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/241129/8cb4c491-aec2-4cbf-b8ec-0bd72fe91d1f.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "venue",
+    "year": 2025,
+    "item": "國立歷史博物館",
+    "thousand": 168586,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/241129/8cb4c491-aec2-4cbf-b8ec-0bd72fe91d1f.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "support",
+    "year": 2025,
+    "item": "支持臺灣文化內容再開發",
+    "thousand": 166986,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/241129/8cb4c491-aec2-4cbf-b8ec-0bd72fe91d1f.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "support",
+    "year": 2025,
+    "item": "博物館及地方藝文場館深耕計畫",
+    "thousand": 584787,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/241129/8cb4c491-aec2-4cbf-b8ec-0bd72fe91d1f.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "support",
+    "year": 2025,
+    "item": "地方創生文化事業發展",
+    "thousand": 64763,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/241129/8cb4c491-aec2-4cbf-b8ec-0bd72fe91d1f.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "build",
+    "year": 2025,
+    "item": "國家鐵道博物館",
+    "thousand": 1152686,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/241129/8cb4c491-aec2-4cbf-b8ec-0bd72fe91d1f.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "build",
+    "year": 2025,
+    "item": "國家兒童未來館",
+    "thousand": 87629,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/241129/8cb4c491-aec2-4cbf-b8ec-0bd72fe91d1f.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "build",
+    "year": 2025,
+    "item": "國家漫畫博物館",
+    "thousand": 84600,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/241129/8cb4c491-aec2-4cbf-b8ec-0bd72fe91d1f.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "support",
+    "year": 2026,
+    "item": "社區營造及村落文化發展",
+    "thousand": 250606,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/264065/7c7827bf-aba7-4fa0-8d07-bda8911ca005.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "build",
+    "year": 2026,
+    "item": "文化設施規劃與設置",
+    "thousand": 9596,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/264065/7c7827bf-aba7-4fa0-8d07-bda8911ca005.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "support",
+    "year": 2026,
+    "item": "博物館事業推展",
+    "thousand": 60685,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/264065/7c7827bf-aba7-4fa0-8d07-bda8911ca005.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "venue",
+    "year": 2026,
+    "item": "國立歷史博物館",
+    "thousand": 206586,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/264065/7c7827bf-aba7-4fa0-8d07-bda8911ca005.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "support",
+    "year": 2026,
+    "item": "支持臺灣文化內容再開發",
+    "thousand": 106673,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/264065/7c7827bf-aba7-4fa0-8d07-bda8911ca005.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "support",
+    "year": 2026,
+    "item": "博物館及地方藝文場館深耕計畫",
+    "thousand": 392886,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/264065/7c7827bf-aba7-4fa0-8d07-bda8911ca005.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "support",
+    "year": 2026,
+    "item": "地方創生文化事業發展",
+    "thousand": 41763,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/264065/7c7827bf-aba7-4fa0-8d07-bda8911ca005.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "support",
+    "year": 2026,
+    "item": "人文驅動未來社會研究與發展",
+    "thousand": 11426,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/264065/7c7827bf-aba7-4fa0-8d07-bda8911ca005.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "build",
+    "year": 2026,
+    "item": "國家鐵道博物館",
+    "thousand": 1047776,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/264065/7c7827bf-aba7-4fa0-8d07-bda8911ca005.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "build",
+    "year": 2026,
+    "item": "國家兒童未來館",
+    "thousand": 130241,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/264065/7c7827bf-aba7-4fa0-8d07-bda8911ca005.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "build",
+    "year": 2026,
+    "item": "國家漫畫博物館",
+    "thousand": 187746,
+    "status": "法定預算",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/264065/7c7827bf-aba7-4fa0-8d07-bda8911ca005.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "support",
+    "year": 2027,
+    "item": "社區營造及村落文化發展",
+    "thousand": 316841,
+    "status": "預算案",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/261635/d8ca69a2-8424-46d8-bc34-775e39ac03db.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "build",
+    "year": 2027,
+    "item": "文化設施規劃與設置",
+    "thousand": 10216,
+    "status": "預算案",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/261635/d8ca69a2-8424-46d8-bc34-775e39ac03db.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "support",
+    "year": 2027,
+    "item": "博物館事業推展",
+    "thousand": 102584,
+    "status": "預算案",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/261635/d8ca69a2-8424-46d8-bc34-775e39ac03db.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "venue",
+    "year": 2027,
+    "item": "國立歷史博物館",
+    "thousand": 243756,
+    "status": "預算案",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/261635/d8ca69a2-8424-46d8-bc34-775e39ac03db.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "support",
+    "year": 2027,
+    "item": "支持臺灣文化內容再開發",
+    "thousand": 120000,
+    "status": "預算案",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/261635/d8ca69a2-8424-46d8-bc34-775e39ac03db.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "support",
+    "year": 2027,
+    "item": "博物館及地方藝文場館深耕計畫",
+    "thousand": 472628,
+    "status": "預算案",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/261635/d8ca69a2-8424-46d8-bc34-775e39ac03db.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "support",
+    "year": 2027,
+    "item": "地方創生文化事業發展",
+    "thousand": 60000,
+    "status": "預算案",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/261635/d8ca69a2-8424-46d8-bc34-775e39ac03db.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "support",
+    "year": 2027,
+    "item": "人文驅動未來社會研究與發展",
+    "thousand": 14075,
+    "status": "預算案",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/261635/d8ca69a2-8424-46d8-bc34-775e39ac03db.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "build",
+    "year": 2027,
+    "item": "文化部聯合典藏中心",
+    "thousand": 60000,
+    "status": "預算案",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/261635/d8ca69a2-8424-46d8-bc34-775e39ac03db.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "build",
+    "year": 2027,
+    "item": "國家鐵道博物館",
+    "thousand": 650000,
+    "status": "預算案",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/261635/d8ca69a2-8424-46d8-bc34-775e39ac03db.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "build",
+    "year": 2027,
+    "item": "國家兒童未來館",
+    "thousand": 750000,
+    "status": "預算案",
+    "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/261635/d8ca69a2-8424-46d8-bc34-775e39ac03db.pdf"
+   },
+   {
+    "topic": "community",
+    "group": "build",
+    "year": 2027,
+    "item": "國家漫畫博物館",
+    "thousand": 50000,
     "status": "預算案",
     "source_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/261635/d8ca69a2-8424-46d8-bc34-775e39ac03db.pdf"
    }
