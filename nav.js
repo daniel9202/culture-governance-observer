@@ -42,7 +42,7 @@ document.querySelector('[data-to-top]')?.addEventListener('click',event=>{event.
   const segmenter=new Intl.Segmenter('zh-Hant',{granularity:'word'}),HAN=/\p{Script=Han}/u;
   // 介詞、連接詞和數字跟著後面的詞；其他單字（的、圖、者…）跟著前面的詞，不單獨落在行首。
   const TO_NEXT=/^([與及和或並而在從由將以為把被對向於依按各每第該本此不未無很更最也都就可再又只若如因但]|\d[\d,.]*)$/u;
-  const canBreak=(before,after)=>(HAN.test(before)||HAN.test(after))&&!TO_NEXT.test(before)&&(!/^\p{Script=Han}$/u.test(after)||TO_NEXT.test(after));
+  const canBreak=(before,after)=>!(after==='為'&&/^\p{Script=Han}$/u.test(before))&&(HAN.test(before)||HAN.test(after))&&!TO_NEXT.test(before)&&(!/^\p{Script=Han}$/u.test(after)||TO_NEXT.test(after));
   const phrase=block=>{
     block.querySelectorAll('wbr.ph').forEach(mark=>{if(mark.parentElement.closest(BLOCK)===block)mark.remove()});
     block.normalize();
