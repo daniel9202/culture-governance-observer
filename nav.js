@@ -33,6 +33,54 @@ document.querySelector('footer > p:last-child')?.insertAdjacentHTML('beforeend',
 // 「回到頁首」只捲到本頁最上方，不改網址；index.html 已有連結，其他頁在這裡補上。
 document.querySelector('.h4 footer')?.insertAdjacentHTML('beforeend','<a href="#main" data-to-top>回到頁首 ↑</a>');
 document.querySelector('[data-to-top]')?.addEventListener('click',event=>{event.preventDefault();scrollTo(0,0);document.getElementById('main')?.focus({preventScroll:true})});
+// 中文依詞換行：瀏覽器會把「公開資料」從中間拆開，這裡在詞與詞之間插入 <wbr>，配合樣式 .by-phrase 只在這些位置換行。
+// 不支援 Intl.Segmenter 的瀏覽器維持原樣；表格、圖表與表單不處理。
+(()=>{
+  const main=document.querySelector('main');
+  if(!main||!window.Intl?.Segmenter)return;
+  const BLOCK='p,li,dd,small,summary,figcaption,h1,h2,h3,h4,.major span,.sources,.cd-argument',SKIP='svg,table,script,style,select,button,textarea';
+  const segmenter=new Intl.Segmenter('zh-Hant',{granularity:'word'}),HAN=/\p{Script=Han}/u;
+  // 介詞、連接詞和數字跟著後面的詞；其他單字（的、圖、者…）跟著前面的詞，不單獨落在行首。
+  const TO_NEXT=/^([與及和或並而在從由將以為把被對向於依按各每第該本此不未無很更最也都就可再又只若如因但]|\d[\d,.]*)$/u;
+  const canBreak=(before,after)=>(HAN.test(before)||HAN.test(after))&&!TO_NEXT.test(before)&&(!/^\p{Script=Han}$/u.test(after)||TO_NEXT.test(after));
+  const phrase=block=>{
+    block.querySelectorAll('wbr.ph').forEach(mark=>{if(mark.parentElement.closest(BLOCK)===block)mark.remove()});
+    block.normalize();
+    const walker=document.createTreeWalker(block,NodeFilter.SHOW_TEXT),nodes=[];
+    let text='';
+    while(walker.nextNode()){
+      const node=walker.currentNode,parent=node.parentElement;
+      if(parent.closest(BLOCK)!==block||parent.closest(SKIP))continue;
+      nodes.push([node,text.length]);text+=node.data;
+    }
+    if(text.length<8||!HAN.test(text))return;
+    const words=[...segmenter.segment(text)],breaks=[];
+    for(let i=1;i<words.length;i++)if(words[i-1].isWordLike&&words[i].isWordLike&&canBreak(words[i-1].segment,words[i].segment))breaks.push(words[i].index);
+    for(const [node,start] of nodes){
+      const end=start+node.length;
+      for(const at of breaks.filter(at=>at>=start&&at<end).reverse()){
+        const mark=document.createElement('wbr');mark.className='ph';
+        (at===start?node:node.splitText(at-start)).before(mark);
+      }
+    }
+    block.classList.add('by-phrase');
+  };
+  const run=blocks=>{
+    observer.disconnect();
+    for(const block of blocks)if(block.isConnected&&!block.closest(SKIP))phrase(block);
+    observer.observe(main,{childList:true,subtree:true});
+  };
+  const observer=new MutationObserver(records=>{
+    const blocks=new Set();
+    for(const {target,addedNodes} of records){
+      const own=target.closest?.(BLOCK);
+      if(own)blocks.add(own);
+      for(const node of addedNodes)if(node.nodeType===1){if(node.matches(BLOCK))blocks.add(node);node.querySelectorAll(BLOCK).forEach(block=>blocks.add(block))}
+    }
+    run(blocks);
+  });
+  run(main.querySelectorAll(BLOCK));
+})();
 // 匿名流量統計：只在正式站與公測站送出，沒有 Cookie 與訪客 ID，失敗不影響頁面。
 // 在網址加 ?no_track=1 可讓這個瀏覽器不再計入（管理者自用），?no_track=0 恢復。
 (()=>{

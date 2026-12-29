@@ -725,6 +725,8 @@ body.h4{--ink:#132f37;--paper:#fffefa;--surface:#fffefa;--tint:#eef5f2;--lime:#0
 @media(max-width:720px){.h4 .region-card{padding:16px}}
 /* 說明文字斷行：避免最後一行只剩一兩個字；頁尾連結不從中間拆開 */
 .h4 :is(p,li,dd,small,summary){text-wrap:pretty}
+/* 只在 nav.js 標出的詞界換行；欄位太窄時仍可拆開，避免超出版面 */
+.by-phrase{word-break:keep-all;overflow-wrap:anywhere}
 .h4 :is(h1,h2,h3,h4,.h4-lead p,.regions-note,.map-source-note,.cd-empty,.cd-chips li){text-wrap:balance}
 .h4 footer a{white-space:nowrap}
 /* 列表頁姓名搜尋 */

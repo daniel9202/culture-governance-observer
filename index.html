@@ -1930,6 +1930,8 @@
       #load-error p {margin:10px 0 20px}
       /* 說明文字斷行：避免最後一行只剩一兩個字；頁尾連結不從中間拆開 */
       :is(p,li,dd,small,summary) {text-wrap:pretty}
+      /* 只在 nav.js 標出的詞界換行；欄位太窄時仍可拆開，避免超出版面 */
+      .by-phrase{word-break:keep-all;overflow-wrap:anywhere}
       :is(h1,h2,h3,h4,.lead p,.major span,#sites span,.pol .scope,.pol .biz *,.pol .list *) {text-wrap:balance}
       footer a {white-space:nowrap}
       /* 文化統計入口 */
@@ -2150,7 +2152,7 @@
         <a href="about.html">關於本站</a> · <a href="about.html#sitemap">網站架構圖</a> · <a href="#find">全站搜尋</a> · <a href="mailto:cj@tacps.tw">聯絡我們</a>
       </p>
     </footer>
-    <script src="nav.js?v=20261230-20"></script>
+    <script src="nav.js?v=20261230-21"></script>
     <script type="module" src="app.js?v=20261230-20"></script>
   </body>
 </html>
