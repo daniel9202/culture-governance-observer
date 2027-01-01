@@ -39,8 +39,8 @@ const layerList=city=>(byOffice.councilor.get(city)||[]).filter(layerMatches);
 // 名冊姓名可能附原住民族傳統名字（例：林筱薇IcyangTamana），因此以「名冊姓名以本站姓名開頭」比對。
 let registered={mayor:new Map,councilor:new Map},registeredSources=[];
 const registeredIn=(key,city)=>registered[key].get(city)||[];
-// 現任縣市長登記連任（名冊 incumbent＝是，資料端依中選會名冊判定）
-const incumbentMayor=city=>registeredIn('mayor',city).find(record=>record.incumbent==='是');
+// 2026 年連任的縣市長：登記時是現任（名冊 incumbent＝是），且在當選名單上
+const reelectedMayor=city=>registeredIn('mayor',city).find(record=>record.incumbent==='是'&&electedList().some(row=>row.city===city&&row.office==='縣市長'&&row.candidate===record.candidate));
 // 縣轄市長不畫在地圖上（縣轄市在縣以下，底圖沒有對應範圍），但地圖是進站入口，
 // 所以縣市長模式的側欄要有一行把人帶到「縣市長政見」頁的該縣市。
 let township={byCity:new Map,registered:new Map};
@@ -98,7 +98,7 @@ function drawMap(){
   const insets=geometry.insets.map(inset=>{const [x,y,w,h]=inset.box,[lx,ly,anchor]=inset.label_at;return `<rect class="inset-frame" x="${x}" y="${y}" width="${w}" height="${h}"/><text class="inset-label" x="${lx}" y="${ly}" text-anchor="${anchor}">${esc(phoneMap.matches?inset.label.replace(/（.*）/,''):inset.label)}</text>`}).join('');
   const shapes=geometry.counties.map(county=>{
     const count=(groups.get(county.name)||[]).length;
-    return `<path class="county${county.name===activeCity?' is-active':''}${office==='mayor'&&incumbentMayor(county.name)?' is-incumbent':''}" d="${county.d}" data-city="${esc(county.name)}" tabindex="0" role="button" aria-label="${esc(county.name)}：${count?`已收錄 ${count} 位${OFFICES[office].label}候選人的文化政策`:'尚未收錄'}"></path>`;
+    return `<path class="county${county.name===activeCity?' is-active':''}${office==='mayor'&&reelectedMayor(county.name)?' is-incumbent':''}" d="${county.d}" data-city="${esc(county.name)}" tabindex="0" role="button" aria-label="${esc(county.name)}：${count?`已收錄 ${count} 位${OFFICES[office].label}候選人的文化政策`:'尚未收錄'}"></path>`;
   }).join('');
   const mark=office==='councilor'?countBadge:dots;
   const markers=geometry.counties.map(county=>{
@@ -318,9 +318,9 @@ function districtNote(city){
 }
 function showTooltip(city,event){
   const tip=document.getElementById('mapTooltip');
-  const incumbent=incumbentMayor(city);
+  const incumbent=reelectedMayor(city);
   // 只顯示目前切換的職務；兩者並陳在下方的「縣市比較」表與各縣市地方頁
-  tip.innerHTML=`<strong>${esc(city)}</strong>${office==='mayor'&&incumbent?`<span class="tip-incumbent">現任縣市長 ${esc(incumbent.candidate)} 登記連任</span>`:''}${tooltipRow(office,city,office==='councilor'?`${districtLayer==='indigenous'?'原住民':'區域'}選舉區議員`:OFFICES[office].label)}<span class="tip-source">參選人數：中選會登記名冊・縣市長與議員並陳見下方「縣市比較」</span>`;
+  tip.innerHTML=`<strong>${esc(city)}</strong>${office==='mayor'&&incumbent?`<span class="tip-incumbent">現任縣市長 ${esc(incumbent.candidate)}（2026 年連任）</span>`:''}${tooltipRow(office,city,office==='councilor'?`${districtLayer==='indigenous'?'原住民':'區域'}選舉區議員`:OFFICES[office].label)}<span class="tip-source">參選人數：中選會登記名冊・縣市長與議員並陳見下方「縣市比較」</span>`;
   tip.hidden=false;moveTooltip(event);
 }
 function moveTooltip(event){
@@ -350,28 +350,29 @@ function buildMayorIncumbents(pledges,records){
   return byCity;
 }
 function incumbentCard(item){
-  const party=partyInfo(item.party),checked=item.pledges.filter(row=>row.status!=='not_checked').length;
+  // 政見資料的 party 是 2022 年的推薦政黨，卡片要顯示這次當選的推薦政黨
+  const partyName=electedList().find(row=>row.city===item.city&&row.office==='縣市長'&&row.candidate===item.candidate)?.party||item.party;
+  const party=partyInfo(partyName),checked=item.pledges.filter(row=>row.status!=='not_checked').length;
   const counts=FULFILLMENT_STATUS.map(([key,label])=>[key,label,item.pledges.filter(row=>row.status===key).length]).filter(([, ,count])=>count);
-  const lead=[item.pledges.length?`2022 年文化政見 ${item.pledges.length} 筆，已查核 ${checked} 筆`:'',item.gov.length?`任內文化施政 ${item.gov.length} 筆`:''].filter(Boolean).join(' · ');
+  const lead=[item.pledges.length?`2022 年文化政見 ${item.pledges.length} 筆，已查核 ${checked} 筆`:'',item.gov.length?`上屆文化施政 ${item.gov.length} 筆`:''].filter(Boolean).join(' · ');
   return `<a class="map-incumbent" href="fulfillment.html?city=${encodeURIComponent(item.city)}" style="${partyStyle(party)}">
     <p class="map-incumbent-label">${esc(item.current_office||'現任縣市長')}</p>
-    <div class="map-candidate-head"><div><h3>${esc(item.candidate)}</h3><span class="map-party"><i></i>${esc(item.party||party.short)}</span></div></div>
+    <div class="map-candidate-head"><div><h3>${esc(item.candidate)}</h3><span class="map-party"><i></i>${esc(partyName||party.short)}</span></div></div>
     <p>${esc(lead)}</p>
     ${counts.length?`<ul class="map-incumbent-status">${counts.map(([key,label,count])=>`<li class="status-${key}">${esc(label)} <strong>${count}</strong></li>`).join('')}</ul>`:''}
-    <span class="map-candidate-more">看政見實現與任內施政 →</span>
+    <span class="map-candidate-more">看上屆政見實現與施政 →</span>
   </a>`;
 }
 
 // 當選縣市長（點縣轄市時為縣轄市長）：名單來自中選會；有收錄文化政策的連到候選人頁，沒有的也照列。
 function electedMayorBlock(city,town){
   if(!electionLoaded())return '';
-  if(ELECTION_PENDING_CITIES.includes(city))return '<p class="map-elected map-elected-pending"><span>當選人</span>驗票中，中選會公告後補上</p>';
   const winner=electedList().find(row=>row.city===city&&(town?row.office==='縣轄市長'&&row.district===town.town:row.office==='縣市長'));
   if(!winner)return '';
   const pool=town?townshipCandidates(town):(byOffice.mayor.get(city)||[]);
   const recorded=pool.find(item=>item.elected&&item.candidate===winner.candidate);
   const party=partyInfo(winner.party),name=esc(winner.candidate);
-  const status=winner.result_status==='公告當選'?'中選會公告當選':'依中選會開票結果';
+  const status=winner.result_status==='公告當選'?'選委會公告當選':'依中選會開票結果';
   return `<p class="map-elected" style="${partyStyle(party)}"><span>當選人</span><span class="map-elected-name">${recorded?`<a href="${esc(candidateUrl(recorded))}">${name}</a>`:`<strong>${name}</strong>`}<em><i></i>${esc(winner.party||party.short)}</em></span><small>${esc(status)} · 得票 ${Number(winner.votes).toLocaleString('zh-TW')} 票${recorded?'':' · 尚未收錄文化政策'}</small></p>`;
 }
 
@@ -496,7 +497,7 @@ function renderLegend(){
       :'<span><b class="legend-count">7</b>數字＝本站已收錄文化政策的議員候選人人數</span><span class="legend-district"><i></i>點選縣市後顯示選舉區界線，已收錄候選人的選舉區填色</span>';
     return}
   const present=new Set([...byOffice[office].values()].flat().map(item=>item.party));
-  document.getElementById('partyLegend').innerHTML=partyTotals().filter(row=>present.has(row.party)).map(row=>`<span style="${partyStyle(partyInfo(row.party))}"><i></i>${esc(partyInfo(row.party).short)}</span>`).join('')+([...registered.mayor.keys()].some(incumbentMayor)?'<span class="legend-incumbent"><i></i>現任縣市長登記連任</span>':'');
+  document.getElementById('partyLegend').innerHTML=partyTotals().filter(row=>present.has(row.party)).map(row=>`<span style="${partyStyle(partyInfo(row.party))}"><i></i>${esc(partyInfo(row.party).short)}</span>`).join('')+([...registered.mayor.keys()].some(reelectedMayor)?'<span class="legend-incumbent"><i></i>2026 年連任的縣市長</span>':'');
 }
 function renderParties(){
   const rows=partyTotals(),max=Math.max(...rows.map(row=>row.mayor+row.councilor),1);

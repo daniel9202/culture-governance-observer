@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "last_updated": "2026-12-23",
+  "last_updated": "2027-01-02",
   "records": [
     {
       "id": "candidate-chiayi-mayor-tsai-yi-yu-forestry-culture-001",
@@ -4305,10 +4305,11 @@
       "proposer_role": "推定現任議員",
       "content_nature": "公職政績",
       "role_evidence": "中選會本屆名冊＋議會個人頁",
-      "office_category": "民意代表",
-      "current_office": "現任高雄市議員",
+      "office_category": "已卸任",
+      "current_office": "前高雄市議員",
       "corrections": [
-        "2026-10-01｜中選會名冊核對為高雄市第12選舉區、中國國民黨候選人；高雄市議會個人政策頁明列原住民文化復育、族語與意象場域措施並完成人工審核。"
+        "2026-10-01｜中選會名冊核對為高雄市第12選舉區、中國國民黨候選人；高雄市議會個人政策頁明列原住民文化復育、族語與意象場域措施並完成人工審核。",
+        "2027-01-02｜未列入中選會2026年12月4日當選人名單公告，任期於2026年12月25日屆滿，身分由「現任高雄市議員」改為「前高雄市議員」。"
       ]
     },
     {
@@ -13984,10 +13985,11 @@
       "proposer_role": "推定現任議員",
       "content_nature": "公職政績",
       "role_evidence": "中選會本屆名冊與來源內容推定",
-      "office_category": "民意代表",
-      "current_office": "現任連江縣議員",
+      "office_category": "已卸任",
+      "current_office": "前連江縣議員",
       "corrections": [
-        "2026-11-04｜併入同來源舊列（candidate-lgn-councilor-chen-shu-chien-arts-island-001）；內容已涵蓋，未新增項目。"
+        "2026-11-04｜併入同來源舊列（candidate-lgn-councilor-chen-shu-chien-arts-island-001）；內容已涵蓋，未新增項目。",
+        "2027-01-02｜未列入中選會2026年12月4日當選人名單公告，任期於2026年12月25日屆滿，身分由「現任連江縣議員」改為「前連江縣議員」。"
       ]
     },
     {
@@ -14058,10 +14060,11 @@
       "proposer_role": "現任議員",
       "content_nature": "公職政績",
       "role_evidence": "https://www.mtcc.gov.tw/ch/Detail/7168?mcid=109198&webaid=",
-      "office_category": "民意代表",
-      "current_office": "現任連江縣議員",
+      "office_category": "已卸任",
+      "current_office": "前連江縣議員",
       "corrections": [
-        "2026-11-04｜併入同來源舊列（candidate-lgn-councilor-chen-yu-fa-mother-tongue-001）；舊列獨有內容依來源原句補入。"
+        "2026-11-04｜併入同來源舊列（candidate-lgn-councilor-chen-yu-fa-mother-tongue-001）；舊列獨有內容依來源原句補入。",
+        "2027-01-02｜未列入中選會2026年12月4日當選人名單公告，任期於2026年12月25日屆滿，身分由「現任連江縣議員」改為「前連江縣議員」。"
       ]
     },
     {

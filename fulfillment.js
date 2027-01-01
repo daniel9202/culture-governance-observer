@@ -4,8 +4,15 @@ const relatedIds=pledge=>(Array.isArray(pledge.related_records)?pledge.related_r
 const govAnchor=id=>`record-${String(id).replace(/[^\w-]/g,'_')}`;
 // 首長／民意代表分頁依 incumbentKind()（public-candidates.js）；頭銜照 current_office 顯示。
 const isMayorRecord=record=>incumbentKind(record)==='mayor';
-// 人物標頭只用資料欄位：現職 current_office（舊資料沒有就略過）與參選職務 office。
-const incumbentHead=(person,unit)=>{const first=person.rows[0];return `<div class="tracker-person-head"><h3>${escapeHtml(person.key)}</h3><p class="party">${[first.party,first.current_office,`2026 參選${first.office}`].filter(Boolean).map(escapeHtml).join(' · ')}</p><span class="tracker-person-count">${person.rows.length} 筆${unit}</span></div>`};
+// 2026 選舉結果：名單來自 data/election_results.json；該縣市該職務沒有名單時只寫參選，不寫成未當選。
+const electionOutcome=record=>{
+  if(candidateElection(record).elected)return `2026 當選${record.office}`;
+  return `2026 參選${record.office}${electedListed(record.city,record.office)?'，未當選':''}`;
+};
+// 政見資料的 party 是 2022 年的推薦政黨；標頭顯示 2026 年當選時的推薦政黨，名單讀不到時不顯示。
+const currentParty=first=>electedList().find(row=>row.city===first.city&&row.office==='縣市長'&&row.candidate===first.person)?.party||'';
+// 人物標頭只用資料欄位：現職 current_office（舊資料沒有就略過）與選舉結果。
+const incumbentHead=(person,unit)=>{const first=person.rows[0];return `<div class="tracker-person-head"><h3>${escapeHtml(person.key)}</h3><p class="party">${[first.party,first.current_office,electionOutcome(first)].filter(Boolean).map(escapeHtml).join(' · ')}</p><span class="tracker-person-count">${person.rows.length} 筆${unit}</span></div>`};
 const escapeHtml=value=>String(value??'').replace(/[&<>'"]/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[char]));
 const safeUrl=url=>{try{const parsed=new URL(url);return ['http:','https:'].includes(parsed.protocol)?parsed.href:'#'}catch{return '#'}};
 const optionValues=(key,el)=>{[...new Set(records.map(x=>x[key]).filter(Boolean))].sort(key==='city'?(a,b)=>cityRank(a)-cityRank(b):undefined).forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=key==='status'?statusLabels[v]:v;el.append(o)})};
@@ -46,7 +53,8 @@ const pledgeSourceGroup=source=>{
 const personBlock=person=>{
   const first=person.rows[0];
   return `<article class="tracker-person">
-    <div class="tracker-person-head"><h3>${escapeHtml(first.person)}</h3><p class="party">${escapeHtml(first.party)} · ${escapeHtml(first.current_office)} · ${escapeHtml(first.term)}</p><span class="tag">${escapeHtml(first.reelection_status||'')}</span><span class="tracker-person-count">${person.rows.length} 筆政見</span></div>
+    <div class="tracker-person-head"><h3>${escapeHtml(first.person)}</h3><p class="party">${[currentParty(first),first.current_office].filter(Boolean).map(escapeHtml).join(' · ')}</p><span class="tag">${escapeHtml(first.reelection_status||'')}</span><span class="tracker-person-count">${person.rows.length} 筆上屆政見</span></div>
+    <p class="tracker-term"><strong>上屆政見</strong>${[first.election,`${first.term}任期`,currentParty(first)&&currentParty(first)!==first.party?`當時的推薦政黨：${first.party==='無黨籍'?'無':first.party}`:''].filter(Boolean).map(escapeHtml).join(' · ')}</p>
     ${groupBy(person.rows,row=>row.pledge_source_title||row.pledge_source_type||'原始政見').map(source=>pledgeSourceGroup(source)).join('')}
   </article>`;
 };
@@ -57,7 +65,7 @@ const render=()=>{
   const cities=groupBy(shown,row=>row.city);
   const people=new Set(shown.map(row=>`${row.city}｜${row.person}`));
   const checked=shown.filter(row=>row.status!=='not_checked').length;
-  document.getElementById('count').textContent=`收錄政見 ${shown.length} 筆，其中已完成查核 ${checked} 筆 · ${cities.length} 個縣市 · ${people.size} 位首長`;
+  document.getElementById('count').textContent=`收錄上屆政見 ${shown.length} 筆，其中已完成查核 ${checked} 筆 · ${cities.length} 個縣市 · ${people.size} 位首長`;
   document.getElementById('empty').hidden=shown.length>0;
   document.getElementById('cards').innerHTML=cities.map(group=>`<section class="tracker-city"><h2 class="tracker-city-name">${escapeHtml(group.key)}</h2>${groupBy(group.rows,row=>row.person).map(personBlock).join('')}</section>`).join('');
   renderMayorGov();
@@ -75,7 +83,7 @@ const addCityOptions=cities=>{const select=document.getElementById('cityFilter')
 
 fetch('data/pledge_fulfillment.json').then(r=>r.json()).then(data=>{records=(data.records||[]).sort(byCity);addCityOptions(records.map(x=>x.city));optionValues('current_office',document.getElementById('officeFilter'));optionValues('status',document.getElementById('statusFilter'));document.querySelectorAll('select').forEach(x=>x.addEventListener('change',render));render()}).catch(()=>{document.getElementById('empty').hidden=false;document.getElementById('empty').innerHTML='<strong>資料尚未載入</strong><span>請稍後重新整理。</span>'});
 
-// 民意代表分頁：任內文化問政（非本屆政見），資料為 loadCandidateDataset() 的 incumbent_records；不評估實現狀態。
+// 民意代表分頁：任內文化問政（非 2026 競選政見），資料為 loadCandidateDataset() 的 incumbent_records；不評估實現狀態。
 // 身分寫在人物標頭；卡片標示來源性質 source_type，讓讀者分辨個人頁主張與實際質詢紀錄。
 let councilRecords=[];
 const councilCard=record=>`<article class="card pledge-card" id="${govAnchor(record.id)}">
@@ -109,7 +117,7 @@ const setTab=tab=>{
 };
 const initialQuery=new URLSearchParams(location.search);
 document.querySelectorAll('.tracker-switch button').forEach(button=>button.addEventListener('click',()=>setTab(button.dataset.tab)));
-loadCandidateDataset().then(data=>{
+loadCandidateDataset({elected:true}).then(data=>{
   mayorGov=(data.incumbent_records||[]).filter(isMayorRecord).sort((a,b)=>cityRank(a.city)-cityRank(b.city)||String(a.candidate).localeCompare(String(b.candidate),'zh-Hant'));
   addCityOptions(mayorGov.map(x=>x.city));
   render();

@@ -115,7 +115,7 @@ window.groupCandidateRecords=(records,sharedPolicies=[])=>{
 const OFFICE_CATEGORY_KINDS={首長:'mayor',民意代表:'representative'};
 window.incumbentKind=record=>OFFICE_CATEGORY_KINDS[record?.office_category]||(['縣市長','縣轄市長'].includes(record?.office)?'mayor':'representative');
 window.incumbentNamesByCity=records=>records.filter(record=>incumbentKind(record)!=='mayor').reduce((map,record)=>map.set(record.city,(map.get(record.city)||new Set).add(record.candidate)),new Map);
-window.incumbentLink=(count,city,className='incumbent-link')=>count?`<a class="${className}" href="fulfillment.html?tab=council${city?`&city=${encodeURIComponent(city)}`:''}">${city?'本縣市':''}另有 ${count} 位民意代表的任內文化問政紀錄（非本屆政見）→</a>`:'';
+window.incumbentLink=(count,city,className='incumbent-link')=>count?`<a class="${className}" href="fulfillment.html?tab=council${city?`&city=${encodeURIComponent(city)}`:''}">${city?'本縣市':''}另有 ${count} 位民意代表的任內文化問政紀錄（非 2026 競選政見）→</a>`:'';
 // 議員選區：資料本身有 district 欄位（資料端日後新增）就用資料的值；
 // 沒有時依中選會名冊（registered_candidates.json）以「縣市＋姓名」查詢，姓名比對規則同地圖（名冊姓名可能附原住民族傳統名字）。
 // 名冊同縣市有兩位以上符合時不猜，留空。名冊約 400 KB，只有需要選區的頁面才以 loadCandidateDataset({districts:true}) 載入。
@@ -144,11 +144,11 @@ const candidateBallot=record=>{
 };
 // 當選人（data/election_results.json，2026-12-03）：中選會開票結果或公告當選名單，一人一列。
 // 比對規則同號次：縣市＋職務＋姓名，同名有兩位以上時不猜；議員另比對選舉區（有的話）。
-// 雲林縣、花蓮縣驗票中，名單暫不收，前台以 ELECTION_PENDING_CITIES 說明。
 let electedRows=[],electedSources=new Map;
-window.ELECTION_PENDING_CITIES=['雲林縣','花蓮縣'];
 window.electionLoaded=()=>electedRows.length>0;
 window.electedList=()=>electedRows;
+// 某縣市某職務的當選名單是否已收錄；沒收錄時不能把人寫成未當選。
+window.electedListed=(city,office)=>electedRows.some(row=>row.city===city&&row.office===office);
 const candidateElection=record=>{
   const rows=electedRows.filter(item=>item.city===record.city&&item.office===record.office&&(!record.district||!item.district||item.district===record.district));
   const exact=rows.filter(item=>item.candidate===record.candidate);
@@ -231,8 +231,8 @@ window.loadCandidateDataset=async({districts=false,ballots=false,elected=false}=
   window.ballotSource=x=>x.ballot_number?`<details class="ballot-source"><summary>號次來源</summary><p>來自中央與地方選委會資料</p><a href="${esc(safe(x.ballot_source_url))}" target="_blank" rel="noopener">${esc(x.ballot_source_title)} ↗</a>${x.ballot_as_of?`<small>公告／製表日期：${esc(x.ballot_as_of)}</small>`:''}</details>`:'';
   // 當選標記：整張卡片是連結的地方只放標籤；來源（開票結果或公告、得票數）在候選人頁與地方頁展開。
   // 標籤只寫「當選」；開票結果或公告的區別寫在滑鼠提示、來源與列表頁的收錄比例說明。
-  window.electedBadge=x=>x.elected?`<span class="elected-badge" title="${esc(x.elected_status==='公告當選'?'中選會公告當選':'依中選會開票結果，尚待正式公告')}">當選</span>`:'';
-  window.electedSource=x=>x.elected?`<details class="ballot-source elected-source"><summary>當選資料來源</summary><p>${esc(x.elected_status==='公告當選'?'中選會公告當選':'中選會開票結果（尚待正式公告）')} · 得票 ${esc(Number(x.elected_votes).toLocaleString('zh-TW'))} 票</p><a href="${esc(safe(x.elected_source_url))}" target="_blank" rel="noopener">${esc(x.elected_source_title)} ↗</a>${x.elected_as_of?`<small>資料時間：${esc(x.elected_as_of)}</small>`:''}</details>`:'';
+  window.electedBadge=x=>x.elected?`<span class="elected-badge" title="${esc(x.elected_status==='公告當選'?'選委會公告當選':'依中選會開票結果，尚待正式公告')}">當選</span>`:'';
+  window.electedSource=x=>x.elected?`<details class="ballot-source elected-source"><summary>當選資料來源</summary><p>${esc(x.elected_status==='公告當選'?'選委會公告當選':'中選會開票結果（尚待正式公告）')} · 得票 ${esc(Number(x.elected_votes).toLocaleString('zh-TW'))} 票</p><a href="${esc(safe(x.elected_source_url))}" target="_blank" rel="noopener">${esc(x.elected_source_title)} ↗</a>${x.elected_as_of?`<small>資料時間：${esc(x.elected_as_of)}</small>`:''}</details>`:'';
   window.officeKey=office=>String(office).includes('議員')?'councilor':'mayor';
   window.candidateUrl=record=>`candidate.html?${new URLSearchParams({city:record.city,office:officeKey(record.office),name:record.candidate})}`;
   window.regionUrl=city=>`region.html?city=${encodeURIComponent(city)}`;
@@ -294,7 +294,7 @@ window.loadCandidateDataset=async({districts=false,ballots=false,elected=false}=
     const records=x.records||[],gazette=records.filter(isGazetteRecord),official=records.filter(isOfficialRecord),news=records.filter(isNewsRecord);
     const shared=officeKey(x.office)==='councilor'?`${sharedPolicySection('政黨共同政見',x.party_shared_policies||[],openShared)}${sharedPolicySection('區域共同政見',x.regional_shared_policies||[],openShared)}`:'';
     const notes=(x.public_notes||[]).length?`<div class="policy-layer policy-editor-note"><h4>本站備註</h4><ul>${x.public_notes.map(item=>`<li>${item.title?`<strong>${esc(item.title)}</strong>：`:''}${esc(item.note)}</li>`).join('')}</ul></div>`:'';
-    return `<article class="card cd-card">${zone('選舉公報政見',gazette.map(gazetteSubcard).join(''),'尚未收錄選舉公報政見。',gazette.length?`${gazette.reduce((sum,record)=>sum+recordProposals(record).length,0)} 項`:'')}${zone('官網政見',officialSubcards(official),'尚未收錄候選人官網或官方社群的文化政見。',official.length?`${official.reduce((sum,record)=>sum+recordProposals(record).length,0)} 項`:'')}${zone('相關新聞',news.map(newsSubcard).join(''),'尚未收錄本屆競選政見的相關新聞。',news.length?`${news.length} 則`:'')}${shared}${notes}<small class="verification">最後查核：${esc(x.last_verified)} · ${reportLink(x.ids,`${x.city} ${x.office} ${x.candidate}`)}</small></article>`;
+    return `<article class="card cd-card">${zone('選舉公報政見',gazette.map(gazetteSubcard).join(''),'尚未收錄選舉公報政見。',gazette.length?`${gazette.reduce((sum,record)=>sum+recordProposals(record).length,0)} 項`:'')}${zone('官網政見',officialSubcards(official),'尚未收錄候選人官網或官方社群的文化政見。',official.length?`${official.reduce((sum,record)=>sum+recordProposals(record).length,0)} 項`:'')}${zone('相關新聞',news.map(newsSubcard).join(''),'尚未收錄 2026 競選政見的相關新聞。',news.length?`${news.length} 則`:'')}${shared}${notes}<small class="verification">最後查核：${esc(x.last_verified)} · ${reportLink(x.ids,`${x.city} ${x.office} ${x.candidate}`)}</small></article>`;
   };
   // 縣市長列表：精簡卡，整張連到候選人頁。
   // 政黨色：列表頁載入 data/party_colors.json 後填入（candidate-list.js）；沒有就用中性色。

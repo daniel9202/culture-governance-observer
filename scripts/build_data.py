@@ -21,8 +21,8 @@ PROPOSER_ROLES = {"候選人", "現任議員", "推定現任議員", "待判定"
 NO_DATE_NOTE = "來源頁面沒有發布日期"
 CONTENT_NATURES = {"本屆競選政見", "公職政績"}
 # 現行身分狀態。判斷用，前台分頁與 related_records 驗證都讀這欄。
-# 沒有任何公職身分的候選人當一般候選人處理，不收公職政績紀錄，所以沒有「已卸任」。
-OFFICE_CATEGORIES = {"首長", "民意代表"}
+# 沒有任何公職身分的候選人當一般候選人處理，不新收公職政績紀錄；已收錄、後來卸任的改填「已卸任」，前台不顯示。
+OFFICE_CATEGORIES = {"首長", "民意代表", "已卸任"}
 # 候選人頁「官網政見」區只收這幾種來源；official_topic 有值時 source_type 必須是其一。
 OFFICIAL_SOURCE_TYPES = {"候選人官網", "候選人官方社群", "政黨候選人頁"}
 REVIEW_STATUSES = {"人工審核", "AI初審待複核"}
@@ -609,15 +609,12 @@ def build_election_results(registered, districts):
         records.append(record)
     for index, source in enumerate(sources, 1):
         source["id"] = f"S{index}"
-    # 驗票中的雲林、花蓮暫不列入完整性檢查；不能將缺資料當作落選。
-    skipped = {"雲林縣", "花蓮縣"}
     expected = {}
     for r in registered:
-        if r["city"] not in skipped and r["office"] in {"縣市長", "縣轄市長"}:
+        if r["office"] in {"縣市長", "縣轄市長"}:
             expected[(r["city"], r["office"], r["district"])] = 1
     for d in districts:
-        if d["city"] not in skipped:
-            expected[(d["city"], "縣市議員", d["district"])] = d["seats"]
+        expected[(d["city"], "縣市議員", d["district"])] = d["seats"]
     counts = {}
     for r in records:
         key = (r["city"], r["office"], r["district"])

@@ -25,7 +25,7 @@ Promise.all([loadCandidateDataset({districts:office==='councilor',ballots:true,e
     document.title='找不到候選人｜文化治理觀察站';
     kicker.textContent=city?`${city} / ${OFFICE_LABEL[office]}`:'';
     title.textContent='找不到這位候選人';
-    card.innerHTML='<p class="empty">本站目前沒有這位候選人的本屆競選文化政見，可能尚未收錄，或姓名已更正。可從上方連結查看該縣市的所有候選人。</p>';
+    card.innerHTML='<p class="empty">本站目前沒有這位候選人的 2026 競選文化政見，可能尚未收錄，或姓名已更正。可從上方連結查看該縣市的所有候選人。</p>';
   }else{
     document.title=`${target.candidate}｜${city}${officeName(target)}候選人文化政見｜文化治理觀察站`;
     kicker.textContent=`${city}${target.district?` ${districtLabel(target)}`:''} / ${officeName(target)}候選人`;

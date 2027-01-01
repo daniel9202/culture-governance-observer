@@ -18,19 +18,16 @@ function fillDistricts(selected=''){
   districtFilter.value=districts.includes(selected)?selected:'';
 }
 // 當選人收錄比例：分母是中選會名單上的當選人（依目前的縣市、選區篩選），分子是其中已收錄本屆競選文化政見的人。
-// 雲林縣、花蓮縣驗票中，名單暫不收，另行說明。
 const electedOffices=isCouncilorPage?['縣市議員']:['縣市長','縣轄市長'];
 function renderCoverage(city,district){
   const box=document.getElementById('electedCoverage');
   if(!electionLoaded()){box.hidden=true;return}
-  const pending=ELECTION_PENDING_CITIES.filter(name=>!city||name===city);
-  if(city&&pending.length){box.hidden=false;box.textContent=`${city}驗票中，當選人待中選會公告後標示。`;return}
   const winners=electedList().filter(row=>electedOffices.includes(row.office)&&(!city||row.city===city)&&(!district||row.district===district));
   const recorded=platforms.filter(x=>x.elected&&(!city||x.city===city)&&(!district||x.district===district)).length;
   const share=winners.length?Math.round(recorded/winners.length*100):0;
   box.hidden=!winners.length;
   const parts=isCouncilorPage?'':`（${electedOffices.map(name=>`${name} ${winners.filter(row=>row.office===name).length}`).join('、')}）`;
-  box.innerHTML=`<strong>當選人 ${winners.length} 位</strong>${parts}，已收錄文化政見 <strong>${recorded} 位（${share}%）</strong>${pending.length?`<span>雲林縣、花蓮縣驗票中，未列入。</span>`:''}<span>當選名單依中選會開票結果，尚待正式公告。</span>`;
+  box.innerHTML=`<strong>當選人 ${winners.length} 位</strong>${parts}，已收錄文化政見 <strong>${recorded} 位（${share}%）</strong><span>當選名單依${winners.every(row=>row.result_status==='公告當選')?(isCouncilorPage?'中選會公告':'中選會與各縣選委會公告'):'中選會開票結果'}。</span>`;
 }
 // 手機一次列 20 位，其餘按「顯示更多」；已展開的數量記在瀏覽紀錄，從候選人頁返回時不會縮回去。
 const PAGE=20,phoneList=matchMedia('(max-width:720px)');

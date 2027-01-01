@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "last_updated": "2026-11-09",
+  "last_updated": "2027-01-02",
   "records": [
     {
       "id": "taipei-chiang-2022-trendy-taipei",
@@ -10,7 +10,7 @@
       "current_office": "現任臺北市長",
       "term": "第8屆（2022–2026）",
       "election": "2022臺北市長選舉",
-      "reelection_status": "具2026連任資格",
+      "reelection_status": "2026年連任",
       "topics": [
         "流行音樂",
         "文化節慶",
@@ -37,7 +37,9 @@
       "evidence_source_url": "https://culture.gov.taipei/News_Content.aspx?n=63F36AA6E434AD08&s=7297BAEF6BEA962F&sms=78D644F2755ACCAA",
       "additional_evidence": [],
       "last_verified": "2026-09-05",
-      "corrections": []
+      "corrections": [
+        "2027-01-02｜依中選會2026年12月4日當選人名單公告，連任狀態由「具2026連任資格」改為「2026年連任」。"
+      ]
     },
     {
       "id": "taipei-chiang-2022-creative-investment-fund",
@@ -47,7 +49,7 @@
       "current_office": "現任臺北市長",
       "term": "第8屆（2022–2026）",
       "election": "2022臺北市長選舉",
-      "reelection_status": "具2026連任資格",
+      "reelection_status": "2026年連任",
       "topics": [
         "文化產業",
         "投資",
@@ -74,7 +76,9 @@
       "evidence_source_url": "https://www.gov.taipei/News_Content.aspx?n=F0DDAF49B89E9413&s=A7F63625FD50F4F9&sms=72544237BBE4C5F6",
       "additional_evidence": [],
       "last_verified": "2026-09-05",
-      "corrections": []
+      "corrections": [
+        "2027-01-02｜依中選會2026年12月4日當選人名單公告，連任狀態由「具2026連任資格」改為「2026年連任」。"
+      ]
     },
     {
       "id": "taipei-chiang-2022-culture-budget-4pct",
@@ -84,7 +88,7 @@
       "current_office": "現任臺北市長",
       "term": "第8屆（2022–2026）",
       "election": "2022臺北市長選舉",
-      "reelection_status": "具2026連任資格",
+      "reelection_status": "2026年連任",
       "topics": [
         "文化預算"
       ],
@@ -106,7 +110,8 @@
       "additional_evidence": [],
       "last_verified": "2026-09-05",
       "corrections": [
-        "2026-09-05：釐清文化支出為政事別、文化預算為機關別，修正口徑說明。"
+        "2026-09-05：釐清文化支出為政事別、文化預算為機關別，修正口徑說明。",
+        "2027-01-02｜依中選會2026年12月4日當選人名單公告，連任狀態由「具2026連任資格」改為「2026年連任」。"
       ]
     },
     {
@@ -117,7 +122,7 @@
       "current_office": "現任臺北市長",
       "term": "第8屆（2022–2026）",
       "election": "2022臺北市長選舉",
-      "reelection_status": "具2026連任資格",
+      "reelection_status": "2026年連任",
       "topics": [
         "文化場域",
         "展演空間",
@@ -150,7 +155,8 @@
       ],
       "last_verified": "2026-09-07",
       "corrections": [
-        "2026-09-07｜新增寶藏巖與北投中心新村串聯的公開規劃；因尚無量化成果、法規調整或時程，狀態由未找到可驗證進度改為進行中。"
+        "2026-09-07｜新增寶藏巖與北投中心新村串聯的公開規劃；因尚無量化成果、法規調整或時程，狀態由未找到可驗證進度改為進行中。",
+        "2027-01-02｜依中選會2026年12月4日當選人名單公告，連任狀態由「具2026連任資格」改為「2026年連任」。"
       ]
     },
     {
@@ -161,7 +167,7 @@
       "current_office": "現任臺北市長",
       "term": "第8屆（2022–2026）",
       "election": "2022臺北市長選舉",
-      "reelection_status": "具2026連任資格",
+      "reelection_status": "2026年連任",
       "topics": [
         "文化記憶",
         "文化旅遊",
@@ -187,7 +193,9 @@
       "evidence_source_url": "https://www.gov.taipei/News_Content.aspx?n=F0DDAF49B89E9413&s=A7F63625FD50F4F9&sms=72544237BBE4C5F6",
       "additional_evidence": [],
       "last_verified": "2026-09-05",
-      "corrections": []
+      "corrections": [
+        "2027-01-02｜依中選會2026年12月4日當選人名單公告，連任狀態由「具2026連任資格」改為「2026年連任」。"
+      ]
     },
     {
       "id": "taoyuan-chang-2022-cultural-tourism",
@@ -197,7 +205,7 @@
       "current_office": "現任桃園市長",
       "term": "第3屆（2022–2026）",
       "election": "2022桃園市長選舉",
-      "reelection_status": "具2026連任資格",
+      "reelection_status": "2026年連任",
       "topics": [
         "文化旅遊",
         "地方歷史",
@@ -223,7 +231,9 @@
       "evidence_source_url": "",
       "additional_evidence": [],
       "last_verified": "2026-09-05",
-      "corrections": []
+      "corrections": [
+        "2027-01-02｜依中選會2026年12月4日當選人名單公告，連任狀態由「具2026連任資格」改為「2026年連任」。"
+      ]
     },
     {
       "id": "taoyuan-chang-2022-multicultural-history",
@@ -233,7 +243,7 @@
       "current_office": "現任桃園市長",
       "term": "第3屆（2022–2026）",
       "election": "2022桃園市長選舉",
-      "reelection_status": "具2026連任資格",
+      "reelection_status": "2026年連任",
       "topics": [
         "文化保存",
         "新住民",
@@ -261,7 +271,9 @@
       "evidence_source_url": "",
       "additional_evidence": [],
       "last_verified": "2026-09-05",
-      "corrections": []
+      "corrections": [
+        "2027-01-02｜依中選會2026年12月4日當選人名單公告，連任狀態由「具2026連任資格」改為「2026年連任」。"
+      ]
     },
     {
       "id": "taipei-chiang-2022-expand-arts-events",
@@ -271,7 +283,7 @@
       "current_office": "現任臺北市長",
       "term": "第8屆（2022–2026）",
       "election": "2022臺北市長選舉",
-      "reelection_status": "具2026連任資格",
+      "reelection_status": "2026年連任",
       "topics": [
         "藝文活動",
         "文化參與"
@@ -295,7 +307,9 @@
       "evidence_source_url": "",
       "additional_evidence": [],
       "last_verified": "2026-09-06",
-      "corrections": []
+      "corrections": [
+        "2027-01-02｜依中選會2026年12月4日當選人名單公告，連任狀態由「具2026連任資格」改為「2026年連任」。"
+      ]
     },
     {
       "id": "taipei-chiang-2022-lifelong-arts-education",
@@ -305,7 +319,7 @@
       "current_office": "現任臺北市長",
       "term": "第8屆（2022–2026）",
       "election": "2022臺北市長選舉",
-      "reelection_status": "具2026連任資格",
+      "reelection_status": "2026年連任",
       "topics": [
         "藝術教育",
         "終身學習",
@@ -331,7 +345,9 @@
       "evidence_source_url": "https://www.gov.taipei/News_Content.aspx?n=F0DDAF49B89E9413&sms=72544237BBE4C5F6&s=E74F3D756A37AFB8",
       "additional_evidence": [],
       "last_verified": "2026-09-06",
-      "corrections": []
+      "corrections": [
+        "2027-01-02｜依中選會2026年12月4日當選人名單公告，連任狀態由「具2026連任資格」改為「2026年連任」。"
+      ]
     },
     {
       "id": "taipei-chiang-2022-venue-rental-deregulation",
@@ -341,7 +357,7 @@
       "current_office": "現任臺北市長",
       "term": "第8屆（2022–2026）",
       "election": "2022臺北市長選舉",
-      "reelection_status": "具2026連任資格",
+      "reelection_status": "2026年連任",
       "topics": [
         "藝文團體",
         "場地租借",
@@ -367,7 +383,9 @@
       "evidence_source_url": "https://www.gov.taipei/News_Content.aspx?n=F0DDAF49B89E9413&sms=72544237BBE4C5F6&s=E74F3D756A37AFB8",
       "additional_evidence": [],
       "last_verified": "2026-09-06",
-      "corrections": []
+      "corrections": [
+        "2027-01-02｜依中選會2026年12月4日當選人名單公告，連任狀態由「具2026連任資格」改為「2026年連任」。"
+      ]
     },
     {
       "id": "taipei-chiang-2022-theatre-street",
@@ -377,7 +395,7 @@
       "current_office": "現任臺北市長",
       "term": "第8屆（2022–2026）",
       "election": "2022臺北市長選舉",
-      "reelection_status": "具2026連任資格",
+      "reelection_status": "2026年連任",
       "topics": [
         "展演空間",
         "表演藝術",
@@ -410,7 +428,8 @@
       ],
       "last_verified": "2026-09-06",
       "corrections": [
-        "2026-09-06｜排練空間供給不等於劇場聚落型展演空間，狀態由部分實現改為未找到可驗證進度。"
+        "2026-09-06｜排練空間供給不等於劇場聚落型展演空間，狀態由部分實現改為未找到可驗證進度。",
+        "2027-01-02｜依中選會2026年12月4日當選人名單公告，連任狀態由「具2026連任資格」改為「2026年連任」。"
       ]
     },
     {
@@ -421,7 +440,7 @@
       "current_office": "現任臺北市長",
       "term": "第8屆（2022–2026）",
       "election": "2022臺北市長選舉",
-      "reelection_status": "具2026連任資格",
+      "reelection_status": "2026年連任",
       "topics": [
         "文化場館",
         "文學",
@@ -448,7 +467,9 @@
       "evidence_source_url": "https://www.gov.taipei/News_Content.aspx?n=F0DDAF49B89E9413&sms=72544237BBE4C5F6&s=90EBC67EE7952E3D",
       "additional_evidence": [],
       "last_verified": "2026-09-06",
-      "corrections": []
+      "corrections": [
+        "2027-01-02｜依中選會2026年12月4日當選人名單公告，連任狀態由「具2026連任資格」改為「2026年連任」。"
+      ]
     },
     {
       "id": "taipei-chiang-2022-youth-dance-space",
@@ -458,7 +479,7 @@
       "current_office": "現任臺北市長",
       "term": "第8屆（2022–2026）",
       "election": "2022臺北市長選舉",
-      "reelection_status": "具2026連任資格",
+      "reelection_status": "2026年連任",
       "topics": [
         "展演空間",
         "青年",
@@ -501,7 +522,8 @@
       ],
       "last_verified": "2026-09-06",
       "corrections": [
-        "2026-09-06｜補充台北通帳號登入的預約平台，以及藝響空間為既有計畫、名單有重複釋出的查證結果。"
+        "2026-09-06｜補充台北通帳號登入的預約平台，以及藝響空間為既有計畫、名單有重複釋出的查證結果。",
+        "2027-01-02｜依中選會2026年12月4日當選人名單公告，連任狀態由「具2026連任資格」改為「2026年連任」。"
       ]
     },
     {
@@ -512,7 +534,7 @@
       "current_office": "現任苗栗縣長",
       "term": "第19屆（2022–2026）",
       "election": "2022苗栗縣縣長選舉",
-      "reelection_status": "具2026連任資格",
+      "reelection_status": "2026年連任",
       "topics": [
         "文化傳承",
         "多元族群"
@@ -537,7 +559,9 @@
       "evidence_source_url": "",
       "additional_evidence": [],
       "last_verified": "2026-10-28",
-      "corrections": []
+      "corrections": [
+        "2027-01-02｜依中選會2026年12月4日當選人名單公告，連任狀態由「具2026連任資格」改為「2026年連任」。"
+      ]
     },
     {
       "id": "nantou-hsu-2022-diversity",
@@ -547,7 +571,7 @@
       "current_office": "現任南投縣長",
       "term": "第19屆（2022–2026）",
       "election": "2022南投縣縣長選舉",
-      "reelection_status": "具2026連任資格",
+      "reelection_status": "2026年連任",
       "topics": [],
       "topic_categories": [],
       "topic_subcategories": [],
@@ -566,7 +590,9 @@
       "evidence_source_url": "",
       "additional_evidence": [],
       "last_verified": "2026-10-28",
-      "corrections": []
+      "corrections": [
+        "2027-01-02｜依中選會2026年12月4日當選人名單公告，連任狀態由「具2026連任資格」改為「2026年連任」。"
+      ]
     },
     {
       "id": "pingtung-chou-2022-culture-tourism",
@@ -576,7 +602,7 @@
       "current_office": "現任屏東縣長",
       "term": "第19屆（2022–2026）",
       "election": "2022屏東縣縣長選舉",
-      "reelection_status": "具2026連任資格",
+      "reelection_status": "2026年連任",
       "topics": [
         "文化觀光",
         "地方文史",
@@ -604,7 +630,8 @@
       "additional_evidence": [],
       "last_verified": "",
       "corrections": [
-        "2026-10-27 狀態由 not_assessable 改為 not_checked：本站尚未查核，非政見性質無法評估"
+        "2026-10-27 狀態由 not_assessable 改為 not_checked：本站尚未查核，非政見性質無法評估",
+        "2027-01-02｜依中選會2026年12月4日當選人名單公告，連任狀態由「具2026連任資格」改為「2026年連任」。"
       ]
     },
     {
@@ -615,7 +642,7 @@
       "current_office": "現任屏東縣長",
       "term": "第19屆（2022–2026）",
       "election": "2022屏東縣縣長選舉",
-      "reelection_status": "具2026連任資格",
+      "reelection_status": "2026年連任",
       "topics": [
         "原住民族文化",
         "文化觀光"
@@ -641,7 +668,8 @@
       "additional_evidence": [],
       "last_verified": "",
       "corrections": [
-        "2026-10-27 狀態由 not_assessable 改為 not_checked：本站尚未查核，非政見性質無法評估"
+        "2026-10-27 狀態由 not_assessable 改為 not_checked：本站尚未查核，非政見性質無法評估",
+        "2027-01-02｜依中選會2026年12月4日當選人名單公告，連任狀態由「具2026連任資格」改為「2026年連任」。"
       ]
     },
     {
@@ -652,7 +680,7 @@
       "current_office": "現任連江縣長",
       "term": "第8屆（2022–2026）",
       "election": "2022連江縣縣長選舉",
-      "reelection_status": "具2026連任資格",
+      "reelection_status": "2026年連任",
       "topics": [
         "文化產業",
         "國際文化交流"
@@ -677,7 +705,9 @@
       "evidence_source_url": "",
       "additional_evidence": [],
       "last_verified": "2026-10-28",
-      "corrections": []
+      "corrections": [
+        "2027-01-02｜依中選會2026年12月4日當選人名單公告，連任狀態由「具2026連任資格」改為「2026年連任」。"
+      ]
     },
     {
       "id": "keelung-hsieh-2022-bookstore",
@@ -687,7 +717,7 @@
       "current_office": "現任基隆市長",
       "term": "第19屆（2022–2026）",
       "election": "2022基隆市市長選舉",
-      "reelection_status": "具2026連任資格",
+      "reelection_status": "2026年連任",
       "topics": [
         "文學",
         "文化空間"
@@ -712,7 +742,9 @@
       "evidence_source_url": "https://www.klcg.gov.tw/tw/klcg1/3168-269447.html",
       "additional_evidence": [],
       "last_verified": "2026-10-28",
-      "corrections": []
+      "corrections": [
+        "2027-01-02｜依中選會2026年12月4日當選人名單公告，連任狀態由「具2026連任資格」改為「2026年連任」。"
+      ]
     },
     {
       "id": "keelung-hsieh-2022-creative",
@@ -722,7 +754,7 @@
       "current_office": "現任基隆市長",
       "term": "第19屆（2022–2026）",
       "election": "2022基隆市市長選舉",
-      "reelection_status": "具2026連任資格",
+      "reelection_status": "2026年連任",
       "topics": [
         "文化產業",
         "空間活化"
@@ -748,7 +780,8 @@
       "additional_evidence": [],
       "last_verified": "",
       "corrections": [
-        "2026-10-27 狀態由 not_assessable 改為 not_checked：本站尚未查核，非政見性質無法評估"
+        "2026-10-27 狀態由 not_assessable 改為 not_checked：本站尚未查核，非政見性質無法評估",
+        "2027-01-02｜依中選會2026年12月4日當選人名單公告，連任狀態由「具2026連任資格」改為「2026年連任」。"
       ]
     },
     {
@@ -759,7 +792,7 @@
       "current_office": "現任新竹市長",
       "term": "第11屆（2022–2026）",
       "election": "2022新竹市市長選舉",
-      "reelection_status": "具2026連任資格",
+      "reelection_status": "2026年連任",
       "topics": [
         "藝文活動",
         "文化空間",
@@ -787,7 +820,8 @@
       "additional_evidence": [],
       "last_verified": "",
       "corrections": [
-        "2026-10-27 狀態由 not_assessable 改為 not_checked：本站尚未查核，非政見性質無法評估"
+        "2026-10-27 狀態由 not_assessable 改為 not_checked：本站尚未查核，非政見性質無法評估",
+        "2027-01-02｜依中選會2026年12月4日當選人名單公告，連任狀態由「具2026連任資格」改為「2026年連任」。"
       ]
     },
     {
@@ -798,7 +832,7 @@
       "current_office": "現任新竹市長",
       "term": "第11屆（2022–2026）",
       "election": "2022新竹市市長選舉",
-      "reelection_status": "具2026連任資格",
+      "reelection_status": "2026年連任",
       "topics": [
         "客家文化",
         "原住民族文化",
@@ -827,7 +861,8 @@
       "additional_evidence": [],
       "last_verified": "2026-10-28",
       "corrections": [
-        "2026-10-28 撤回與施政紀錄的關聯：本筆為政策方向型政見，依使用者 2026-10-28 原則，模糊宣示型政見不配對施政紀錄"
+        "2026-10-28 撤回與施政紀錄的關聯：本筆為政策方向型政見，依使用者 2026-10-28 原則，模糊宣示型政見不配對施政紀錄",
+        "2027-01-02｜依中選會2026年12月4日當選人名單公告，連任狀態由「具2026連任資格」改為「2026年連任」。"
       ]
     },
     {
@@ -838,7 +873,7 @@
       "current_office": "現任屏東縣長",
       "term": "第19屆（2022–2026）",
       "election": "2022屏東縣縣長選舉",
-      "reelection_status": "具2026連任資格",
+      "reelection_status": "2026年連任",
       "topics": [
         "文化觀光",
         "藝文活動"
@@ -864,7 +899,8 @@
       "additional_evidence": [],
       "last_verified": "",
       "corrections": [
-        "2026-10-27 狀態由 not_assessable 改為 not_checked：本站尚未查核，非政見性質無法評估"
+        "2026-10-27 狀態由 not_assessable 改為 not_checked：本站尚未查核，非政見性質無法評估",
+        "2027-01-02｜依中選會2026年12月4日當選人名單公告，連任狀態由「具2026連任資格」改為「2026年連任」。"
       ]
     },
     {
@@ -875,7 +911,7 @@
       "current_office": "現任基隆市長",
       "term": "第19屆（2022–2026）",
       "election": "2022基隆市市長選舉",
-      "reelection_status": "具2026連任資格",
+      "reelection_status": "2026年連任",
       "topics": [
         "多元文化",
         "文化教育"
@@ -904,7 +940,8 @@
       "last_verified": "",
       "corrections": [
         "2026-10-27 狀態由 not_assessable 改為 not_checked：本站尚未查核，非政見性質無法評估",
-        "2026-10-28 建立與任內施政紀錄的關聯"
+        "2026-10-28 建立與任內施政紀錄的關聯",
+        "2027-01-02｜依中選會2026年12月4日當選人名單公告，連任狀態由「具2026連任資格」改為「2026年連任」。"
       ]
     },
     {
@@ -915,7 +952,7 @@
       "current_office": "現任新竹市長",
       "term": "第11屆（2022–2026）",
       "election": "2022新竹市市長選舉",
-      "reelection_status": "具2026連任資格",
+      "reelection_status": "2026年連任",
       "topics": [
         "文化觀光",
         "文化資產"
@@ -941,7 +978,8 @@
       "additional_evidence": [],
       "last_verified": "",
       "corrections": [
-        "2026-10-27 狀態由 not_assessable 改為 not_checked：本站尚未查核，非政見性質無法評估"
+        "2026-10-27 狀態由 not_assessable 改為 not_checked：本站尚未查核，非政見性質無法評估",
+        "2027-01-02｜依中選會2026年12月4日當選人名單公告，連任狀態由「具2026連任資格」改為「2026年連任」。"
       ]
     }
   ]

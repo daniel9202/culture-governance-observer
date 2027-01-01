@@ -79,6 +79,8 @@ select{display:block;width:100%;border:0;background:transparent;font:700 1rem in
 .tracker-person-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem 1rem;margin-bottom:1rem}
 .tracker-person-head h3{font-size:1.4rem;letter-spacing:-.03em;margin:0}
 .tracker-person-head p{margin:0}
+.tracker-term{margin:0 0 1rem;font-size:.92rem;color:var(--muted)}
+.tracker-term strong{margin-right:.6rem;color:var(--ink)}
 .tracker-person-count{margin-left:auto;font:700 .76rem ui-monospace,monospace;color:var(--muted)}
 .pledge-card h4{font-size:1.1rem;line-height:1.45;margin:1.1rem 0 .5rem}
 .pledge-card .policy-actions h4{font-size:.78rem;letter-spacing:.08em;color:var(--muted);margin:0 0 .35rem}
@@ -527,8 +529,6 @@ main>.section:first-child,.method{padding-top:4rem}
 .map-elected em{font-style:normal;font-size:.82rem;font-weight:700;margin-left:.5rem;display:inline-flex;align-items:center;gap:.3rem}
 .map-elected em i{width:9px;height:9px;border-radius:50%;background:var(--party,var(--ink))}
 .map-elected small{grid-column:2;font-size:.8rem;color:var(--muted)}
-.map-elected-pending{display:block;color:var(--muted);font-size:.88rem}
-.map-elected-pending>span:first-child{margin-right:.6rem}
 /* H4 新風格（2026-12-18）：只作用在 <body class="h4"> 的頁面，改寫色票變數後沿用既有元件。 */
 body.h4{--ink:#132f37;--paper:#fffefa;--surface:#fffefa;--tint:#eef5f2;--lime:#006861;--muted:#476169;--line:#cad6d3;--orange:#b44824;--incumbent-fill:#c3d3e0;--teal:#006861;width:88%;max-width:1600px;margin:auto;font-variant-numeric:tabular-nums}
 .h4 a:focus-visible,.h4 button:focus-visible,.h4 select:focus-visible,.h4 input:focus-visible{outline:2px solid var(--teal);outline-offset:3px}

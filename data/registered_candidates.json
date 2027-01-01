@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "last_updated": "2026-11-09",
+  "last_updated": "2027-01-02",
   "sources": [
     {
       "offices": "縣市長",
@@ -11423,6 +11423,15 @@
       "candidate": "那莫 諾虎Namoh Nofu",
       "party": "無",
       "registered_date": "2026-09-03",
+      "incumbent": ""
+    },
+    {
+      "city": "花蓮縣",
+      "office": "縣市議員",
+      "district": "花蓮縣第5選舉區",
+      "candidate": "周駿宥",
+      "party": "無",
+      "registered_date": "2026-09-04",
       "incumbent": ""
     },
     {
