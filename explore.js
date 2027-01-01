@@ -719,7 +719,7 @@ export async function find(host, db, reports, regions, load) {
         items.push({ cat, title, url, data: [cat, title, ...extra] });
       for (const [id, title] of Object.entries({
         central: "文化統計 財政 補助 參與 消費 就業",
-        policy: "文化政策 七項業務 施政計畫 文化發展基金",
+        policy: "文化政策 八項業務 施政計畫 文化發展基金",
         publishing: "出版與閱讀 漫畫 文學 書店 數位出版",
         "publishing-text": "出版與閱讀 說法怎麼變 施政計畫",
         "publishing-budget": "出版與閱讀 預算怎麼變",
@@ -728,6 +728,10 @@ export async function find(host, db, reports, regions, load) {
         "arts-text": "表演與視覺藝術 說法怎麼變 施政計畫",
         "arts-budget": "表演與視覺藝術 預算怎麼變 場館",
         "arts-money": "表演與視覺藝術 錢給了誰 補助名單",
+        heritage: "文化資產業務 文化資產局 古蹟 歷史建築 考古遺址 古物 傳統藝術 民俗 修復",
+        "heritage-text": "文化資產 說法怎麼變 施政計畫",
+        "heritage-budget": "文化資產 預算怎麼變 前瞻 再造歷史現場",
+        "heritage-money": "文化資產 錢給了誰 補助名單",
         local: "地方文化政策與縣市地圖",
         "central-0": "中央文化預決算 年度趨勢",
         "central-2": "中央補助與地方配合款",

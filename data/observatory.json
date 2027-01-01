@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "last_updated": "2026-12-28",
+  "last_updated": "2027-01-02",
   "checked_on": "2026-12-24",
   "records": {
     "budget_books": [
@@ -4348,6 +4348,17 @@
         "sha256": "eac3fca6ac37bff89706eb04040126f9b31d98f652d4b5d247378ef14a2fa37c",
         "source_url": "https://www.moc.gov.tw/News_Content.aspx?n=143&s=250893",
         "file_url": "https://file.moc.gov.tw/001/Upload/470/relfile/10557/250893/42ae64d8-504b-4e8b-a605-0446dac83d5f.pdf"
+      },
+      {
+        "book_id": "8901ff4777ddd90b",
+        "category": "所屬機關",
+        "agency": "文化資產局",
+        "year": "2027",
+        "document": "單位預算案",
+        "pages": "134",
+        "sha256": "8901ff4777ddd90bd1f08c02fda1f11f7944c08747235ce9a93ec4ab5fee26f7",
+        "source_url": "https://www.boch.gov.tw/home/zh-tw/informationlist_246/154424",
+        "file_url": "https://themefile.culture.tw/file/2026-11-03/b3d0158b-e8cf-469e-96ff-43b891a5af5c/116%E5%B9%B4%E5%BA%A6%E6%96%87%E5%8C%96%E9%83%A8%E6%96%87%E5%8C%96%E8%B3%87%E7%94%A2%E5%B1%80%E5%96%AE%E4%BD%8D%E9%A0%90%E7%AE%97%E6%A1%88(PDF).pdf"
       }
     ],
     "institution_amounts": [

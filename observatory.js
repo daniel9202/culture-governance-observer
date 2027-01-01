@@ -9,7 +9,7 @@ import {
   ext,
   esc,
   num,
-} from "./explore.js?v=20261226-2";
+} from "./explore.js?v=20270102-1";
 
 export const sections = {
   institutions: ["文化部與所屬機構預算", "central", "文化統計"],
@@ -39,7 +39,7 @@ function download(records, title) {
 }
 let pending;
 // 完整資料檔只抓一次，入口頁與各主題頁共用
-export const observatoryData = (load) => (pending ??= load("data/observatory.json?v=20261224-3").catch((error) => {
+export const observatoryData = (load) => (pending ??= load("data/observatory.json?v=20270102-1").catch((error) => {
     pending = null;
     throw error;
   }));
