@@ -7,9 +7,9 @@ import {
   params,
   remember,
   study,
-} from "./explore.js?v=20270102-1";
-import { observatoryData, observe, sections } from "./observatory.js?v=20270102-1";
-import { isPolicyPage, policyHub, policyPage, spark } from "./policy.js?v=20270102-1";
+} from "./explore.js?v=20270102-2";
+import { observatoryData, observe, sections } from "./observatory.js?v=20270102-9";
+import { isPolicyPage, policyHub, policyPage, spark } from "./policy.js?v=20270102-6";
 function countyMap(g) {
   let lines = "",
     shapes = "",
@@ -839,6 +839,7 @@ async function start() {
   };
   const policyTexts = [
     [["施政計畫的變化", "plans"], "文化部每年寫下隔年要做的事。把歷年放在一起，看重點怎麼移動。"],
+    [["文化法律與辦法", "laws"], "文化部主管的法律、施行細則和辦法，依業務整理。"],
     [["文化發展基金", "fund"], "依《文化基本法》設置，在一般預算之外支持文化發展和公共媒體。"],
     [["全國文化會議與白皮書", "meetings"], "民間提出的意見、政府的回應，以及 2018 年白皮書後來做到多少。"],
   ];

@@ -1,15 +1,15 @@
-import { esc, ext } from "./explore.js?v=20270102-1";
+import { esc, ext } from "./explore.js?v=20270102-2";
 
 // 文化政策：總覽 → 業務首頁 → 政策論述／歷年預算／經費分配 → 單一計畫。各業務的文字與計畫寫在 TOPICS
-const files = ["data/topics_2025.json?v=20270102-1", "data/policy_budget.json?v=20270102-1", "data/central_plan.json?v=20261224-4"];
-const TABS = { text: "政策論述演變", budget: "歷年預算變化", money: "經費分配與補助對象" };
+const files = ["data/topics_2025.json?v=20270102-4", "data/policy_budget.json?v=20270102-1", "data/central_plan.json?v=20261224-4"];
+const TABS = { text: "政策論述演變", budget: "歷年預算變化", money: "經費分配與補助對象", laws: "相關法規與要點" };
 const TOPICS = {
   publishing: {
     title: "出版與閱讀",
     short: "出版",
     intro: "這一塊談的是書：作者怎麼寫、出版社怎麼出、書店怎麼賣，讀者又怎麼讀到。範圍包括文學、漫畫、繪本、數位出版和實體書店，由文化部的人文及出版司負責。",
     doing: "依 2026 年的施政計畫，主要有三個方向。第一是支持創作，獎勵文學、漫畫、繪本和圖文書。第二是用金鼎獎、金漫獎等獎項肯定作品，再透過版權行銷和外譯推向國際。第三是扶植實體書店、推動數位出版，並舉辦書展和閱讀活動，讓更多人買書、看書。",
-    plansNote: "這些工作在預算書裡編成四個計畫。",
+    plansNote: "上述業務在預算書裡編成四個計畫。",
     // 各計畫做什麼，依 2025 年預算書的項目
     plans: {
       文學發展及閱讀推廣: "補助文學活動、文學獎和文學營，支持作家駐村與文學交流。",
@@ -18,6 +18,7 @@ const TOPICS = {
       保護出版文化內容原創力: "2024 年新增。支持中長篇漫畫、創新書市、獨立書店，以及電子書借閱。",
     },
     whole: "四個計畫",
+    budgetName: "出版與閱讀的四個計畫",
     receivers: "創作者、出版社、書店和民間團體",
     textNote: "",
     budgetNote: "2024 年多了一個新計畫，2026 年則是原有的兩個計畫大幅增加。2026 年起，給縣市政府的補助改列在「一般性補助款」，已經加回來。",
@@ -31,7 +32,7 @@ const TOPICS = {
     short: "藝術",
     intro: "這一塊談的是舞臺和展場上的藝術：戲劇、舞蹈、音樂、戲曲、美術和科技藝術。作品要被看見，需要創作的人、演出的團隊、展覽和場地，也需要觀眾。文化部由藝術發展司負責。",
     doing: "依 2026 年的施政計畫，主要有四個方向。第一是養團隊，扶植中小型演藝團隊，培育人才，開發觀眾。第二是帶視覺藝術家參加國內外的藝術博覽會。第三是扶植青年藝術家，幫他們和畫廊媒合，讓作品進入市場。第四是重建臺灣藝術史，整理美術、音樂、戲曲等領域的歷史，支持各地美術館和民間研究。",
-    plansNote: "這些工作在預算書裡主要編成八個計畫。",
+    plansNote: "上述業務在預算書裡主要編成八個計畫。",
     plans: {
       表演藝術之輔導與推動: "補助演藝團隊創作、演出和推廣，媒合團隊進駐演藝場所，也補助縣市扶植在地團隊。",
       對財團法人國家文化藝術基金會捐助: "捐給國藝會，主要用來補助演藝團隊和視覺藝術組織的營運。",
@@ -44,7 +45,7 @@ const TOPICS = {
     },
     whole: "支持創作和展演的計畫",
     receivers: "藝文團體、藝術家、畫廊和縣市政府",
-    homeVenue: (group) => `國家表演藝術中心、國立中正紀念堂和國立國父紀念館的營運費，2026 年共編 ${money(group("venue")(2026))}，比上面的計畫加起來還多。`,
+    homeVenue: (group) => `國家表演藝術中心、國立中正紀念堂和國立國父紀念館的營運費，2026 年共編 ${money(group("venue")(2026))}，比支持創作和展演的計畫加起來還多。`,
     venues: {
       title: "場館營運與興建經費",
       text: "國家級場館每年都要營運費，蓋新場館的錢則看工程進度增減。兩張圖用同一個刻度，和上面的圖不同。",
@@ -92,7 +93,7 @@ const TOPICS = {
     short: "社區與博物館",
     intro: "這一塊談的是生活周遭的文化：居民一起整理自己地方的故事，縣市經營博物館和地方文化館，年輕人回到家鄉做文化工作。文化部由文化資源司負責，很多工作是把錢交給縣市政府和在地團體來做。",
     doing: "依 2026 年的施政計畫，主要有三個方向。第一是打造百大文化基地，和青年、民間團體、地方政府一起調查、保存和推廣地方文化。第二是協助縣市的博物館和地方文化館整建空間，更新展示和設備。第三是加強博物館的研究、典藏、展示和教育，鼓勵館和館合作，參與國際組織。",
-    plansNote: "這些工作在預算書裡主要編成五個計畫。",
+    plansNote: "上述業務在預算書裡主要編成五個計畫。",
     plans: {
       社區營造及村落文化發展: "補助縣市推動社區營造，也支持青年村落行動、原住民村落和民間團體的在地計畫。",
       博物館及地方藝文場館深耕計畫: "補助縣市的博物館和地方文化館，改善空間、展示和營運。",
@@ -104,7 +105,7 @@ const TOPICS = {
     receivers: "縣市政府、民間團體、地方工作者和公司",
     // 只和 2025 年比：前幾年的縣市館舍經費取自另一份統計
     change: (total) => `從 2025 年的 <b>${money(total(2025))}</b>，減少到 2026 年的 <b>${money(total(2026))}</b>。2027 年預算案編了 <b>${money(total(2027))}</b>`,
-    homeVenue: (group) => `國立歷史博物館的營運費，2026 年編 ${money(group("venue")(2026))}。興建國家級博物館和其他文化設施的錢更多，2026 年編 ${money(group("build")(2026))}，超過上面的計畫加起來。`,
+    homeVenue: (group) => `國立歷史博物館的營運費，2026 年編 ${money(group("venue")(2026))}。興建國家級博物館和其他文化設施的錢更多，2026 年編 ${money(group("build")(2026))}，超過社區與縣市館舍的計畫加起來。`,
     venues: {
       title: "國家級博物館營運與興建經費",
       text: "蓋一座國家級博物館要好幾年，每年編多少看工程進度。兩張圖用同一個刻度，和上面的圖不同。",
@@ -139,13 +140,14 @@ const TOPICS = {
     short: "文化交流",
     intro: "這一塊談的是臺灣文化怎麼走出去，也怎麼和別人來往：表演團隊到國外藝術節演出，作家和藝術家到海外駐村，駐外單位和當地的文化機構合作。文化部由文化交流司負責。",
     doing: "依 2026 年的施政計畫，主要有三個方向。第一是把優秀的藝文團隊推到國際重要的藝文平臺和年會。第二是擴大和新南向、印太地區國家的合作，辦理人才交流和新住民的文化交流。第三是帶影視團隊、作家和出版社參加國際影視平臺和書展。",
-    plansNote: "這些工作在預算書裡編成三個計畫。",
+    plansNote: "上述業務在預算書裡編成三個計畫。",
     plans: {
       全球布局策略推展計畫: "補助團體和個人出國展演、參加國際活動，也培養交流人才。",
       國際及兩岸區域布局計畫: "支持駐外據點和區域合作，補助文化臺灣基金會等團體辦理交流。",
       以文化內容為外交軟實力推動計畫: "2024 年新增。組成「文化內容國家隊」到國外參展，2025 年包含大阪世界博覽會。",
     },
     whole: "三個計畫",
+    budgetName: "文化交流的三個計畫",
     receivers: "表演團隊、藝術家、基金會和民間團體",
     eras: [
       ["推展在地文化國際化", { 2027: ["七（一）"], 2026: ["七（一）"], 2025: ["四（三）"] }],
@@ -173,7 +175,7 @@ const TOPICS = {
     short: "影視音與公共媒體",
     intro: "這一塊談的是螢幕和聲音：電影、電視、廣播、流行音樂，以及用公共經費營運的媒體，像是公視、中央廣播電臺和中央通訊社。文化部本部由影視及流行音樂發展司負責，中央通訊社的捐助編在人文及出版司的預算裡。補助電影、電視劇和流行音樂製作的工作，另外由影視及流行音樂產業局辦理。",
     doing: "依 2026 年的施政計畫，主要有三個方向。第一是健全製作環境，推動岸內影視基地和虛擬製作技術，保存流行音樂的歷史。第二是培養人才、開發原創故事，推動國際合資和合作。第三是強化公共媒體，支持公視各頻道和兒少節目，並經營國際影音平臺 TaiwanPlus。",
-    plansNote: "這些工作在預算書裡主要編成十個計畫，前四個是給公共媒體的錢。",
+    plansNote: "上述業務在預算書裡主要編成十個計畫，前四個是給公共媒體的錢。",
     plans: {
       對財團法人公視基金會捐助: "捐給公視，用在公視主頻、台語台和兒少頻道的營運與節目。",
       發展國際數位傳播: "2021 年起編列。支持國際影音平臺 TaiwanPlus，向國外介紹臺灣。",
@@ -261,7 +263,7 @@ const TOPICS = {
     book: "https://themefile.culture.tw/file/2025-07-25/5dad3ae1-5023-411d-bc1c-ebf7f1963ece/114%E5%B9%B4%E5%BA%A6%E6%9C%AC%E5%B1%80%E5%96%AE%E4%BD%8D%E9%A0%90%E7%AE%97.pdf#page=48",
     intro: "這一塊談的是留下來的東西：古蹟、歷史建築、聚落、考古遺址和古物，也包括傳統藝術、民俗和修復技術。怎麼修、怎麼維護、誰來傳承，都在這個範圍裡。這項業務由文化部的所屬機關「文化部文化資產局」負責，它有自己的預算，不是文化部本部的司。",
     doing: "依 2026 年的施政計畫，主要有三個方向。第一是修訂《文化資產保存法》等法規，做好日常維護、防災和監測。第二是推動「再造歷史現場2.0」，整合不同領域的資源，保存、展示和活化歷史場域。第三是培育傳統工匠和修復人才，把技術傳下去。",
-    plansNote: "這些工作在文化資產局的預算書裡編成八個計畫，這裡介紹其中七個。",
+    plansNote: "上述業務在文化資產局的預算書裡編成八個計畫，這裡介紹其中七個。",
     plans: {
       文化資產多元實踐計畫: "金額最大。補助縣市修復古蹟、歷史建築和聚落，也支持傳統藝術、民俗的傳習和校園推廣。",
       文化資產價值詮釋計畫: "修復之前的功課：普查、調查研究、規劃設計，以及建置文化資產資料庫。",
@@ -320,7 +322,7 @@ const TOPICS = {
     short: "文化創意產業",
     intro: "這一塊談的是文化怎麼變成產品和產業：角色圖像、時尚、文化科技、沉浸式體驗，還有文創園區。鼓勵年輕人看表演、買書的文化幣也編在這裡。文化部由文創發展司負責，產業投資和海外展會多由文化內容策進院執行。",
     doing: "依 2026 年的施政計畫，主要有四個方向。第一是用國發基金和投資抵減，吸引資金投入文化內容。第二是辦理臺灣文化創意博覽會，推廣文創商品和圖像授權。第三是發展文化科技，包括虛實體驗、時裝週和空總臺灣當代文化實驗場。第四是發文化幣給 13 到 22 歲的青少年，用在藝文消費。",
-    plansNote: "這些工作在預算書裡主要編成七個計畫。",
+    plansNote: "上述業務在預算書裡主要編成七個計畫。",
     plans: {
       藝文消費促進推展: "2024 年起編在這裡。主要是發給年輕人的文化幣，也補助表演團隊提供青年席位。",
       行政法人文化內容策進院營運與發展: "2020 年起編列。支持文化內容策進院營運，協助業者找資金、拓展市場。",
@@ -331,9 +333,9 @@ const TOPICS = {
       產業集聚效應推展: "營運花蓮、嘉義等文創園區，協助創作者進駐。",
     },
     whole: "文化創意產業的計畫",
-    receivers: "行政法人、縣市政府、表演團隊和業者",
+    receivers: "行政法人、縣市政府、表演團隊、業者，以及領文化幣的青年",
     change: (total) => `從 2025 年的 <b>${money(total(2025))}</b>，增加到 2026 年的 <b>${money(total(2026))}</b>。2027 年預算案編了 <b>${money(total(2027))}</b>`,
-    homeVenue: () => "其中最大的一筆是文化幣所在的「藝文消費促進推展」，2026 年占了六成以上。扣掉這一筆，其他計畫合計 15.96 億元。",
+    homeVenue: () => "預算裡最大的一筆是文化幣所在的「藝文消費促進推展」，2026 年占了六成以上。扣掉這一筆，其他計畫合計 15.96 億元。",
     eras: [
       ["協助文化內容產業化，推動文化創意產業發展", { 2027: ["六（一）", "六（四）", "三（一）"], 2026: ["六（一）", "六（四）", "三（一）"] }],
       ["策進文化創意產業發展", { 2025: ["三（四）", "三（二）"] }],
@@ -366,6 +368,8 @@ for (const [id, topic] of Object.entries(TOPICS)) {
   for (const tab in TABS) pages[`${id}-${tab}`] = { id, tab };
   Object.keys(topic.plans).forEach((plan, i) => (pages[`${id}-plan-${i + 1}`] = { id, plan }));
 }
+// 全站共用的法律頁；#laws-業務 會展開該業務
+for (const key of ["laws", "laws-common", ...Object.keys(TOPICS).map((id) => `laws-${id}`)]) pages[key] = { statutes: key.slice(5) };
 export const isPolicyPage = (key) => Object.hasOwn(pages, key);
 
 const ALLOCATION_BOOK = "https://file.moc.gov.tw/001/Upload/470/relfile/10557/241129/8cb4c491-aec2-4cbf-b8ec-0bd72fe91d1f.pdf#page=74";
@@ -375,7 +379,7 @@ const SCOPE = "名單只算文化部本部 8 個補助科目，不含影視局�
 const agencyOf = (info) => info.agency || "文化部";
 const scopeOf = (info) => info.scope || SCOPE;
 const comma = (v, d = 0) => v.toLocaleString("zh-TW", { minimumFractionDigits: d, maximumFractionDigits: d });
-const money = (yuan) => (yuan >= 1e8 ? `${comma(yuan / 1e8, 2)} 億元` : `${comma(yuan / 1e4)} 萬元`);
+const money = (yuan) => (yuan >= 1e8 ? `${comma(yuan / 1e8, 2)}\u00a0億元` : `${comma(yuan / 1e4)}\u00a0萬元`);
 const sum = (rows, value) => rows.reduce((total, row) => total + value(row), 0);
 const more = '<span class="ar">→</span>';
 
@@ -398,6 +402,7 @@ const load = (loadJson) =>
   (pending ??= Promise.all(files.map(loadJson))
     .then(([topics, budget, plan]) => ({
       topics: topics.records.topics,
+      commonLaws: topics.records.common_laws,
       budget: budget.records.policy_budget,
       regrants: budget.records.regrants,
       allocation: budget.records.allocation,
@@ -467,6 +472,7 @@ function bars(rows, { w, h, max, label, all }) {
 }
 
 export function policyPage(host, key, loadJson, db) {
+  if (pages[key].statutes !== undefined) return statutePage(host, pages[key].statutes, loadJson);
   const { id, tab, plan } = pages[key],
     topic = TOPICS[id],
     name = plan || TABS[tab] || topic.title,
@@ -481,7 +487,7 @@ export function policyPage(host, key, loadJson, db) {
   load(loadJson)
     .then((data) => {
       if (!body.isConnected) return;
-      const view = plan ? planView : { text: textView, budget: budgetView, money: moneyView }[tab] || homeView;
+      const view = plan ? planView : { text: textView, budget: budgetView, money: moneyView, laws: lawsView }[tab] || homeView;
       body.innerHTML = view(prepare(id, data, db), plan);
     })
     .catch(failed(body));
@@ -540,18 +546,29 @@ function prepare(id, data, db) {
     `<aside class="rel"><h2>相關統計</h2><p>${lead}</p><ul>${keys.map((k) => stats[k]()).map(([name, to, text]) => `<li><a href="#${to}">${name} ${more}</a><span>${text}</span></li>`).join("")}</ul></aside>`;
   // 出版社、書店以外的業務，單位類別不寫「書店」
   const kind = (name) => name === "縣市政府" ? "縣市政府與所屬機構" : (id === "publishing" ? name : name.replace("公司、書店與工作室", "公司與工作室").replace("文化禮金與青年席位", "其他青年席位團隊"));
-  return { id, info, names, planKey, topic, budget, goals: data.goals, regrants: data.regrants, allocation: data.allocation.find((r) => r.topic === id), years, amount, total: group("support"), group, series, items, plans, related, kind };
+  return { id, info, names, planKey, topic, commonLaws: data.commonLaws, budget, goals: data.goals, regrants: data.regrants, allocation: data.allocation.find((r) => r.topic === id), years, amount, total: group("support"), group, series, items, plans, related, kind };
 }
 const turn = (before, after) => `<p class="next"><a href="#${before[0]}">← ${before[1]}</a>${after ? `<a href="#${after[0]}">${after[1]} →</a>` : ""}</p>`;
 
-function homeView({ id, info, names, planKey, topic, total, group, plans, related }) {
+// 經費概況：獎補助費與業務費的比例只有 2025 年法定預算有整理，總額再補 2026 年
+function budgetBrief({ info, allocation, total }) {
+  const { operating, capital, grants } = allocation,
+    whole = operating + capital + grants,
+    share = (part) => `${Math.round((part / whole) * 100)}%`,
+    change = Math.round((total(2026) / total(2025) - 1) * 100);
+  return `2025 年，${info.budgetName || info.whole}共編列 ${money(whole * 1e3)}。其中獎補助費 ${money(grants * 1e3)}，約占 ${share(grants)}，用來補助${info.receivers}；業務費 ${money(operating * 1e3)}，約占 ${share(operating)}，是${agencyOf(info)}自己辦理或委託辦理各項工作的費用。2026 年共編列 ${money(total(2026))}，比 2025 年${change < 0 ? "減少" : "增加"}約 ${Math.abs(change)}%。`;
+}
+
+function homeView(view) {
+  const { id, info, names, planKey, topic, total, group, related } = view,
+    since = info.eras ? Math.min(...info.eras.flatMap((e) => Object.keys(e[1]))) : 2012,
+    entry = (tab, text) => `<a href="#${id}-${tab}"><b>${TABS[tab]}</b><span>${text}</span><i aria-hidden="true">→</i></a>`;
   return `<div class="prose"><p>${info.intro}</p></div>
-  <section class="block"><h2>業務概要</h2><div class="prose"><p>${info.doing}</p></div></section>
-  <section class="block"><h2>主要計畫</h2><p>${info.plansNote}</p><div class="biz">${names.map((name) => `<a href="#${planKey(name)}"><b>${name} ${more}</b><p>${info.plans[name]}</p></a>`).join("")}</div></section>
-  <section class="block"><h2>經費概況</h2><div class="prose"><p>${info.whole}${info.change ? `，預算${info.change(total).replace(/<\/?b>/g, "")}` : `在 2026 年共編列 ${money(total(2026))}，是 2023 年的 ${(total(2026) / total(2023)).toFixed(1)} 倍`}。這些錢一部分由${agencyOf(info)}自己辦活動，一部分補助${info.receivers}。</p>${
+  <section class="block"><h2>業務概要</h2><div class="prose"><p>${info.doing}</p><p>${budgetBrief(view)}</p>${
     info.homeVenue ? `<p>${info.venues?.run ? "另外，" : ""}${info.homeVenue(group, topic)}</p>` : ""
-  }<p>2025 年的補助名單共有 ${topic.n} 筆、${money(topic.total)}，${plans[0].amt === topic.total ? `都屬於「${plans[0].name}」` : `其中「${plans[0].name}」最多，有 ${money(plans[0].amt)}`}。</p></div><p class="scope">${scopeOf(info)}</p>
-  <div class="major"><a href="#${id}-text"><b>${TABS.text}</b><span>${info.eras ? Math.min(...info.eras.flatMap((e) => Object.keys(e[1]))) : 2012} 年以來，文化部在施政計畫裡怎麼談${info.short}。</span><i aria-hidden="true">→</i></a><a href="#${id}-budget"><b>${TABS.budget}</b><span>2016 年以來，每個計畫每年編了多少錢。</span><i aria-hidden="true">→</i></a><a href="#${id}-money"><b>${TABS.money}</b><span>2025 年業務費與獎補助費的比例，以及獎補助給了哪些對象。</span><i aria-hidden="true">→</i></a></div></section>
+  }</div></section>
+  <section class="block"><h2>政策、經費與法規</h2><div class="major">${entry("text", `${since} 年以來，文化部在施政計畫裡怎麼談${info.short}。`)}${entry("budget", "2016 年以來，每個計畫每年編了多少錢。")}${entry("money", "2025 年獎補助費的比例，以及補助對象。")}${entry("laws", `和${info.title}有關的法律、要點與作業規範。`)}</div></section>
+  <section class="block"><h2>主要計畫</h2><p>${info.plansNote}</p><div class="biz">${names.map((name) => `<a href="#${planKey(name)}"><b>${name} ${more}</b><p>${info.plans[name]}</p></a>`).join("")}</div></section>
   ${related(info.statsNote, ...info.stats)}`;
 }
 
@@ -638,6 +655,50 @@ function moneyView({ id, info, names, planKey, amount, topic, items, plans, allo
   ${info.unlisted ? `<section class="block"><h2>未列入補助名單的場館經費</h2><p>這${info.unlisted.length > 1 ? "幾" : ""}筆是 2025 年的預算，名單裡找不到，也沒有算進上面的總額。原因可能是付款方式和一般補助不同。</p><ul class="lines">${info.unlisted.map(([name, how]) => `<li><span>${name}<small>${how}</small></span><span class="num">${money(amount(2025, name))}</span></li>`).join("")}</ul></section>` : ""}
   ${info.revive ? `<section class="block"><h2>藝文振興經費</h2><p>文化部另外用振興藝文產業的經費補助藝術團隊和展覽。本站核對到 2025 年核定的 ${sum(info.revive, (r) => r[1])} 筆，共 ${money(sum(info.revive, (r) => r[2]))}。這筆錢編在「擴大藝文消費及振興藝文產業」，不在名單的 8 個科目裡，所以沒有算進上面的總額。</p><ul class="lines">${info.revive.map(([name, n, amt]) => `<li><span>${name}<small>${n} 筆</small></span><span class="num">${money(amt)}</span></li>`).join("")}</ul><p class="scope">依文化部 2025 年公告的名單：${info.revive.map(([, , , date, title]) => `${date}「${title}」`).join("、")}，已和文化部 2025 年補助報表核對。同一科目還有其他補助，本站尚未整理。</p></section>` : ""}
   ${related(`這頁只談${info.short}；想看文化部全部的補助：`, "grants", "subsidy", "cities")}${turn([`${id}-budget`, TABS.budget], [planKey(plans[0].name), "看金額最高的計畫"])}`;
+}
+
+// 相關法規與要點：只列名稱，連到文化部主管法規查詢系統；laws 依 LAW_KINDS 的順序分五組，每筆 [代碼, 名稱, 海外與兩岸為 1]
+const LAW_SITE = "https://law.moc.gov.tw/";
+const LAW_KINDS = ["補助、獎勵與徵件", "法律與辦法", "申請、審查與技術規範", "場館管理與內部作業", "組織與人事"];
+const LAW_DATE = "清單核對日期：2027\u00a0年\u00a01\u00a0月\u00a02\u00a0日。";
+const lawList = (rows) => `<ul class="laws">${rows.map(([code, name]) => `<li><a href="${LAW_SITE}LawContent.aspx?id=${code}" target="_blank" rel="noopener">${esc(name)}</a></li>`).join("")}</ul>`;
+const count = (n) => `<small>${n} 項</small>`;
+// 有海外項目的分類，國內與海外分開列
+function lawSplit(rows) {
+  const abroad = rows.filter((r) => r[2]),
+    home = rows.filter((r) => !r[2]);
+  if (!abroad.length) return lawList(rows);
+  return [["國內", home], ["海外與兩岸", abroad]].map(([name, part]) => (part.length ? `<h4>${name}${count(part.length)}</h4>${lawList(part)}` : "")).join("");
+}
+const lawFold = (title, rows, tag, open) => (rows.length ? `<details${open ? " open" : ""}><summary><${tag}>${title}${count(rows.length)}</${tag}></summary>${lawSplit(rows)}</details>` : "");
+const ABROAD_NOTE = "「海外與兩岸」指在國外辦理、以海外市場或國際推廣為主，或涉及外國、大陸、港澳的人與作品。";
+
+function lawsView({ id, info, topic, commonLaws }) {
+  // 法律與辦法集中在全站共用的一頁，這裡只留連結
+  const group = (rows, i, tag, open, to) =>
+    i === 1 && rows.length ? `<${tag} class="to"><a href="#laws-${to}">${LAW_KINDS[i]} ${more}</a>${count(rows.length)}</${tag}>` : lawFold(LAW_KINDS[i], rows, tag, open);
+  return `<p class="lead1">和${info.title}有關的要點與作業規範，依性質分類，點標題可以收合。</p><p class="scope">點名稱可到${ext(LAW_SITE, "文化部主管法規查詢系統")}看全文。業務歸屬與分類由本站整理，同一項可能出現在不同業務。${ABROAD_NOTE}已廢止的不列；每年重新訂定的只列最近一年。${LAW_DATE}</p>
+  <div class="law-groups">${topic.laws.map((rows, i) => (rows.length ? `<section class="block">${group(rows, i, "h2", i < 3, id)}</section>` : "")).join("")}<section class="block"><h2>各業務共同適用</h2>${commonLaws.map((rows, i) => group(rows, i, "h3", false, "common")).join("")}</section></div>${turn([`${id}-money`, TABS.money])}`;
+}
+
+// 全站共用的法律頁：先列法律，再依業務列法律與辦法，最後是組織與設置法
+const isStatute = ([, name]) => /(法|條例)$/.test(name) && !/辦法$/.test(name);
+function statutePage(host, target, loadJson) {
+  const title = "文化法律與辦法";
+  host.innerHTML = `<div class="pol"><p class="crumb"><a href="#home">首頁</a><span>›</span><a href="#policy">文化政策</a><span>›</span>${title}</p><h1>${title}</h1><div><p role="status">載入資料中…</p></div></div>`;
+  const body = host.firstElementChild.lastElementChild;
+  load(loadJson)
+    .then(({ topics, commonLaws }) => {
+      if (!body.isConnected) return;
+      const sets = [["common", "各業務共同適用", commonLaws], ...FIELDS.map(([name, , , id]) => [id, name, topics.find((t) => t.key === id).laws])],
+        statutes = (i) => [...new Map(sets.flatMap(([, , laws]) => laws[i].filter(isStatute)).map((r) => [r[0], r])).values()];
+      body.innerHTML = `<p class="lead1">文化部主管的法律，以及依法律訂定的細則和辦法。</p><p class="scope">點名稱可到${ext(LAW_SITE, "文化部主管法規查詢系統")}看全文。業務歸屬由本站整理，同一項可能出現在不同業務。${ABROAD_NOTE}已廢止的不列。補助要點和作業規範放在各業務的「${TABS.laws}」。${LAW_DATE}</p>
+      <div class="law-groups"><section class="block"><details open><summary><h2>法律${count(statutes(1).length)}</h2></summary>${lawList(statutes(1))}</details></section>
+      <section class="block"><h2>各業務的法律與辦法</h2>${sets.map(([id, name, laws]) => `<div data-laws="${id}">${lawFold(name, laws[1], "h3", id === target)}${id === target && id !== "common" ? `<p class="scope"><a href="#${id}-laws">${name}的要點與作業規範 ${more}</a></p>` : ""}</div>`).join("")}</section>
+      <section class="block">${lawFold("組織與設置的法律", statutes(4), "h2", false)}</section></div>`;
+      if (target) body.querySelector(`[data-laws="${target}"]`).scrollIntoView();
+    })
+    .catch(failed(body));
 }
 
 function planView({ id, info, regrants, plans, years, amount, series, related, kind: label }, name) {

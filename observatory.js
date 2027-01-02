@@ -9,7 +9,7 @@ import {
   ext,
   esc,
   num,
-} from "./explore.js?v=20270102-1";
+} from "./explore.js?v=20270102-2";
 
 export const sections = {
   institutions: ["文化部與所屬機構預算", "central", "文化統計"],

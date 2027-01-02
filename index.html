@@ -1808,13 +1808,13 @@
       .pol .crumb a {text-decoration:none}
       .pol .crumb a:hover {text-decoration:underline}
       .pol .crumb span {margin:0 12px}
-      .pol .lead1 {max-width:36em;font-size:21px;line-height:1.6}
-      .pol .scope {max-width:60em;margin-top:8px;color:var(--soft);font-size:15px}
+      .pol .lead1 {max-width:none;font-size:21px;line-height:1.6}
+      .pol .scope {max-width:none;margin-top:8px;color:var(--soft);font-size:15px}
       .pol nav.tabs {display:flex;justify-content:flex-start;gap:26px;margin:16px 0 26px;padding:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
       .pol .tabs a {flex:none;width:auto;padding:8px 0;border-bottom:3px solid transparent;color:var(--ink);font-weight:600;text-decoration:none}
       .pol .tabs [aria-current] {border-color:var(--t);color:var(--t)}
       .pol .block {margin-top:34px;padding-top:18px;border-top:1px solid var(--ink)}
-      .pol .block>p:not(.scope),#national .pol .block>p {max-width:46em;margin-top:4px;color:var(--soft)}
+      .pol .block>p:not(.scope),#national .pol .block>p:not(.scope) {max-width:none;margin-top:4px;color:var(--soft)}
       .pol details>summary {padding:6px 0;color:var(--t);font-weight:600;cursor:pointer}
       .pol details[open] {background:none}
       /* 圖 */
@@ -1837,16 +1837,28 @@
       .pol .narrow {display:none}
       .pol .mid {max-width:620px}
       /* 業務首頁 */
-      .pol .prose p {max-width:56em;font-size:18px;line-height:1.85}
+      .pol .prose p {max-width:none;font-size:18px;line-height:1.85}
       .pol .prose p+p {margin-top:12px}
       .pol .block>.prose {margin-top:8px}
-      .pol .major {margin:28px 0 0}
+      .pol .major {margin:16px 0 0}
+      .pol .laws {margin-top:12px;columns:2;column-gap:40px}
+      .pol .law-groups .block>:is(h2,h3) {display:block}
+      .pol .law-groups :is(h2,h3,h4) small {display:inline;margin-left:10px;font:400 14px/1.4 "Noto Sans TC",sans-serif}
+      .pol .law-groups summary :is(h2,h3) {display:inline;color:var(--ink)}
+      .pol .law-groups h3.to {margin:0;padding:6px 0}
+      .pol .law-groups h4 {margin:16px 0 0;color:var(--t);font-size:16px;font-weight:700}
+      .pol .law-groups h4+.laws {margin-top:2px}
+      .pol .law-groups h4~h4 {margin-top:26px}
+      .pol .laws li {padding:9px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+      .pol .laws a {color:var(--ink);text-decoration:none}
+      .pol .laws a:hover {text-decoration:underline;text-underline-offset:5px}
+      @media(min-width:721px) {.pol .major {grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.pol .major a,.pol .major a+a {padding:20px 70px 22px 26px}.pol .major i {top:22px;bottom:auto}}
       .pol .dot {width:32px;height:32px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink);font-weight:700;line-height:32px;text-align:center}
       /* 總覽與名單 */
       .pol .biz {margin-top:14px}
       .pol .biz>* {display:grid;grid-template-columns:15em minmax(0,1fr);gap:0 28px;padding:18px 0;border-top:1px solid var(--line)}
       .pol .biz small {display:block}
-      .pol .biz p {margin:0;max-width:60em;color:var(--ink)}
+      .pol .biz p {margin:0;max-width:none;color:var(--ink)}
       .pol :is(.biz,.list) b {font-weight:500}
       .pol .biz b {font-size:18px}
       .pol .biz b i {display:inline-block;margin-left:8px;padding:1px 6px;border:1px solid var(--line);color:var(--soft);font-size:13px;font-style:normal;font-weight:400;white-space:nowrap}
@@ -1930,6 +1942,8 @@
       #load-error p {margin:10px 0 20px}
       /* 說明文字斷行：避免最後一行只剩一兩個字；頁尾連結不從中間拆開 */
       :is(p,li,dd,small,summary) {text-wrap:wrap}
+      .major span {text-wrap:pretty}
+      @media(min-width:851px) {.pol :is(p,li,dd,small,summary) {text-wrap:pretty}}
       /* 只在 nav.js 標出的詞界換行；欄位太窄時仍可拆開，避免超出版面 */
       .by-phrase{word-break:keep-all;overflow-wrap:anywhere}
       :is(h1,h2,h3,h4) {text-wrap:balance}
@@ -1954,6 +1968,8 @@
       .stat>p u {margin-left:3px;font-size:14px;font-weight:500;text-decoration:none}
       @media(max-width:850px) {
         .pol .lead1 {font-size:19px}
+        .pol .laws {columns:1}
+        .pol nav.tabs {flex-wrap:wrap;justify-content:flex-start;gap:0 18px}
         .pol .tabs {justify-content:space-between;gap:12px;font-size:15px}
         .pol .wide {display:none}
         .pol .narrow {display:block}
@@ -2153,6 +2169,6 @@
       </p>
     </footer>
     <script src="nav.js?v=20261230-31"></script>
-    <script type="module" src="app.js?v=20270102-1"></script>
+    <script type="module" src="app.js?v=20270102-6"></script>
   </body>
 </html>
