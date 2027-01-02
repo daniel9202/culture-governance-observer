@@ -1347,10 +1347,18 @@ function downloads(host, d) {
     ],
   ];
   for (const [title, rows, key, note, index] of sets) {
-    const source = rows[0].source_url || rows[0].url;
+    const first = rows[0],
+      source = first.source_url || first.url,
+      // 縣市文化資源的各項數字來自不同原表，沒有單一來源網址
+      links = source
+        ? ext(source, "首筆來源")
+        : [["budget_url", "預算來源"], ["venues_url", "場所來源"], ["events_url", "活動來源"]]
+            .filter(([k]) => first[k])
+            .map(([k, name]) => ext(first[k], name))
+            .join("　");
     host.insertAdjacentHTML(
       "beforeend",
-      `<div class="entry"><div><h3>${title}</h3><p>${note}</p><small>${num(rows.length)} 筆　${ext(source, "首筆來源")}</small></div><div class="choices"><a href="#${key}">${index ? "查閱資料" : "查看圖表"} →</a><button aria-label="下載${title} CSV">下載 CSV</button></div></div>`,
+      `<div class="entry"><div><h3>${title}</h3><p>${note}</p><small>${num(rows.length)} 筆　${links}</small></div><div class="choices"><a href="#${key}">${index ? "查閱資料" : "查看圖表"} →</a><button aria-label="下載${title} CSV">下載 CSV</button></div></div>`,
     );
     host.lastElementChild.querySelector("button").onclick = () => download(rows, title);
   }
