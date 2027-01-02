@@ -8,7 +8,7 @@ import {
   remember,
   study,
 } from "./explore.js?v=20270102-2";
-import { observatoryData, observe, sections } from "./observatory.js?v=20270103-1";
+import { observatoryData, observe, sections } from "./observatory.js?v=20270103-2";
 import { isPolicyPage, policyHub, policyPage, spark } from "./policy.js?v=20270102-6";
 function countyMap(g) {
   let lines = "",

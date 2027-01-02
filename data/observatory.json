@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "last_updated": "2027-01-02",
+  "last_updated": "2027-01-03",
   "checked_on": "2026-12-24",
   "records": {
     "budget_books": [
@@ -5166,11 +5166,11 @@
         "agency": "國立傳統藝術中心",
         "scope": "主管歲出預算",
         "year": "2018",
-        "thousand": "1160676",
-        "book_id": "85d429e5d8c92bcb",
+        "thousand": "1130914",
+        "book_id": "0fd91f104a4e22fc",
         "page": "23",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMTcwOS9iMDI5MzdiMS0xZTg4LTRmZDItYjA4Yi1mNDFkZGY0ZWZjOTIucGRm&n=MTA35bm05bqm5YKz6Jed5Lit5b%2bD5Zau5L2N6aCQ566X5qGILnBkZg%3d%3d#page=23",
-        "note": "隔年預算書列為 1,130,914"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMTgwMi81OWZiNzU5Yy1hNzNiLTQzZGQtYjc5YS03MmFmNmFkMTg1MjcucGRm&n=MTA35bm05YKz6Jed5Lit5b%2bD5Zau5L2N6aCQ566XLnBkZg%3d%3d#page=23",
+        "note": ""
       },
       {
         "agency": "國立傳統藝術中心",
@@ -5266,11 +5266,11 @@
         "agency": "國立臺灣博物館",
         "scope": "主管歲出預算",
         "year": "2018",
-        "thousand": "335062",
-        "book_id": "619c001f9c7db816",
+        "thousand": "324690",
+        "book_id": "2130b754d107227c",
         "page": "22",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMTgwMy85ZjA0ZDk0OC1kZDg5LTQ3MDktYWZkYy1jZDM1NWUwMGZiYTIucGRm&n=OWYwNGQ5NDgtZGQ4OS00NzA5LWFmZGMtY2QzNTVlMDBmYmEyLnBkZg%3d%3d&icon=.pdf#page=22",
-        "note": "隔年預算書列為 324,690"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMTgwMy9lNDMwNjQzYS0zNGJhLTRjOTQtODg0OS05NjlmNmM1ZDg5NTYucGRm&n=ZTQzMDY0M2EtMzRiYS00Yzk0LTg4NDktOTY5ZjZjNWQ4OTU2LnBkZg%3d%3d&icon=.pdf#page=22",
+        "note": ""
       },
       {
         "agency": "國立臺灣博物館",
@@ -5366,11 +5366,11 @@
         "agency": "國立臺灣史前文化博物館",
         "scope": "主管歲出預算",
         "year": "2018",
-        "thousand": "249838",
-        "book_id": "f7e0988558269cb4",
+        "thousand": "246541",
+        "book_id": "6820d870704ed3c0",
         "page": "35",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL25tcGhpc3RvcnkvZTYwMjFhOGMtMmQxMS00NTNmLTg3NDctYTM5NDU0MWM2ODFjLnBkZg%3d%3d&n=MTA35bm05bqm6aCQ566X5qGILnBkZg%3d%3d#page=35",
-        "note": "隔年預算書列為 246,541"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL25tcGhpc3RvcnkvOTQwOTc4MTAtNzE3My00NTg5LWE3OTItODgxM2YwZGIzNTJlLnBkZg%3d%3d&n=MTA35bm05bqm5rOV5a6a6aCQ566XLnBkZg%3d%3d#page=35",
+        "note": ""
       },
       {
         "agency": "國立臺灣史前文化博物館",
@@ -5466,11 +5466,11 @@
         "agency": "國立臺灣工藝研究發展中心",
         "scope": "主管歲出預算",
         "year": "2018",
-        "thousand": "261232",
-        "book_id": "ec0bddcbed739903",
+        "thousand": "259054",
+        "book_id": "e114b1fa2072ee2c",
         "page": "31",
-        "source_url": "https://tcdbdata.ntcri.gov.tw/upload/file/2023-11-02/d415b1b0-6340-4405-940b-f030b8debdc0/107%E5%B9%B4%E5%BA%A6%E9%A0%90%E7%AE%97%E6%A1%88%E6%9B%B8.pdf#page=31",
-        "note": "隔年預算書列為 259,054"
+        "source_url": "https://tcdbdata.ntcri.gov.tw/upload/file/2023-11-02/cc7576e4-6ff3-4a4c-91d5-889bdf2e8dc0/107%E5%B9%B4%E5%BA%A6%E6%B3%95%E5%AE%9A%E9%A0%90%E7%AE%97%E6%9B%B8.pdf#page=31",
+        "note": ""
       },
       {
         "agency": "國立臺灣工藝研究發展中心",
@@ -5766,11 +5766,11 @@
         "agency": "國立臺灣美術館及所屬",
         "scope": "主管歲出預算",
         "year": "2018",
-        "thousand": "685061",
-        "book_id": "be886148bf0a8287",
+        "thousand": "666938",
+        "book_id": "aaf32429dd919bcd",
         "page": "40",
-        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMTgwMy8yMWI3YmY5YS1iNTNiLTRlMDctYThlYy00ZGE3ZDBlMWU3Y2IucGRm&n=MTA35bm05bqm5ZyL576O6aSo5Y%2bK5omA5bGs5Zau5L2N6aCQ566X5qGILnBkZg%3d%3d#page=40",
-        "note": "隔年預算書列為 666,938"
+        "source_url": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvT2xkRmlsZXMvQWRtaW5VcGxvYWRzL2ZpbGVzLzIwMTgwMy9mMDdjZDY2OC0yMzMzLTQyYjctOGY4OS1jMDYxN2ZhYjIwZTEucGRm&n=MTA35bm05bqm5ZyL576O6aSo5Y%2bK5omA5bGs5Zau5L2N6aCQ566XLnBkZg%3d%3d#page=40",
+        "note": ""
       },
       {
         "agency": "國立臺灣美術館及所屬",
